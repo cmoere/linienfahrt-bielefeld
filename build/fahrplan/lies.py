@@ -60,7 +60,7 @@ for k,f in F.items():
                 if e.endswith('4C'): li,zi='4','Stieghorst'
                 elif e.endswith('4E'): li,zi='4','Sieker Mitte'
                 else: zi='Rathaus'
-            if L in'34':
+            if L in'234':
                 for h in ab:
                     if j in ab[h]: LAUF.setdefault(k[1]+li+'|'+zi,{}).setdefault(h.replace('Tor s','Tor 6'),[]).append(ab[h][j]-ab['Rathaus'][j])
             fahr[j]=(sp[j],li,zi,'S' if e.startswith('S') else 'U' if e=='U' else '',t)

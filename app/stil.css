@@ -103,3 +103,12 @@ dialog.gross{width:min(1080px,95vw)}dialog.voll{width:96vw;height:94vh;max-width
 @media(max-height:800px){#hilf{top:auto;bottom:196px}#mini{width:190px;height:190px}}
 .rollt.hoch{max-height:min(62vh,560px)}
 #hud:has(#aufg) #meld{top:206px}
+
+#hud.mit #fahr,#hud.mit #tst,#hud.mit #praez,#hud.mit #sigz,#hud.mit #naechst,#hud.mit #ib-s,#hud.mit #hinw{display:none!important}
+.regler{margin:4px 0 10px}.regler summary{cursor:pointer;font-weight:600;padding:4px 0}.regler label{font-size:13px;margin-top:6px}
+.tafel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.tafel>div{background:#eef2f2;border-radius:6px;padding:10px 12px}.tafel dt{font-size:13px;color:#46565e}.tafel dd{margin:2px 0 0;font:600 24px "Barlow Condensed",Barlow}.tafel small{display:block;font:500 13px Barlow;color:#46565e}
+.mel{list-style:none;padding:0;margin:12px 0}.mel li{border-left:4px solid #0a5aa8;background:#f1f4f5;padding:10px 14px;margin:0 0 10px;border-radius:0 6px 6px 0}.mel time{display:block;font-size:13px;color:#46565e}.mel p{margin:6px 0 8px}
+.suche{display:flex;gap:8px;margin:12px 0}.suche input{flex:1;padding:7px 9px;border:1px solid #aab5b8;border-radius:5px;font:inherit}
+.faelle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.faelle button{text-align:left;display:block;padding:9px 12px}.faelle b,.faelle span{display:block}.faelle span{font-weight:400;font-size:13.5px;line-height:1.35}.eigen{list-style:none;padding:0}.eigen li{display:flex;gap:10px;align-items:center;margin:4px 0}
+#foto{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;max-width:min(1100px,94vw);background:#fbfcfb;color:#16202b;padding:10px 16px;border-radius:8px;z-index:30}#foto[hidden]{display:none}#foto label{display:grid;font-size:13px}#foto input{width:130px}#foto span{font-size:13px;color:#46565e;flex-basis:100%}
+.profil button{font-size:13.5px;padding-left:6px;padding-right:6px}.regler b{font-weight:600;float:right}.faelle button{background:#fff;border:1px solid #aab5b8;border-radius:6px;cursor:pointer}.faelle button:hover,.faelle button:focus-visible{border-color:#0a5aa8;background:#f1f6fb}td button,.mel button,.suche button,.eigen button:not(.link){background:#fff;border:1px solid #aab5b8;border-radius:5px;padding:4px 10px;font:inherit;font-size:14px;cursor:pointer}

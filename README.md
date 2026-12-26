@@ -19,9 +19,13 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 - Alle Züge der Linie 1 fahren nach dem Fahrplan des gewählten Tages, gültig ab 20.07.2026
 - Virtuelles Stellwerk mit Gleisabschnitten, Fahrstraßen, Weichenlauf und Belegung über die ganze Zuglänge, sichtbar und bedienbar als Stelltisch
 - 68 belegte Signale an ihrem Standort, Zugsicherung im Tunnel, Ampeln mit Anmeldung, Langsamfahrstellen, elf Störungen und Funk zur Leitstelle
+- Mitfahren als Fahrgast: warten, einsteigen, Platz suchen, Haltewunsch, aussteigen
+- Sonderansagen für Fahrgäste, Meldungen der Leitstelle nur im Führerstand, Störungsarchiv, Zugverfolgung und Szenarien
+- Markante Gebäude der Innenstadt, Eisenbahn bei Brackwede, Stadtbusse im Verkehr
+- Fotomodus und fünf Grafikstufen, Hall im Tunnel, Lautstärke je Geräuschgruppe
 - Einsätze mit Polizei, Rettungsdienst und Feuerwehr: Unfall im Gleis, Notfall im Zug, Polizeieinsatz am Halt, Durchfahrten mit Blaulicht und Martinshorn. Häufigkeit im Menü wählbar
 - Hauptbahnhof, Jahnplatz und Rathaus nach Fotos nachgebaut
-- Acht Wendestellen und acht Betriebslagen neben dem Regelbetrieb, Züge der Linien 2 bis 4 nach ihrem echten Fahrplan im gemeinsamen Abschnitt, Linien 3 und 4 auf Karte und Leitstelle auf ganzer Länge (nicht fahrbar)
+- Acht Wendestellen und acht Betriebslagen neben dem Regelbetrieb, Züge der Linien 2 bis 4 nach ihrem echten Fahrplan im gemeinsamen Abschnitt, Linien 2, 3 und 4 auf Karte und Leitstelle auf ganzer Länge (nicht fahrbar)
 - Signallexikon, Infrastrukturliste mit Quelle und Datenstand, neun Übungen und abschaltbare Fahrhilfen. Spielsimulation, kein Ersatz für eine Ausbildung
 - M8D und MB4 mit beweglichen Drehgestellen, Faltenbälgen, Stromabnehmern, Innenräumen und einem Führerstand, in dem jede Taste wirkt
 - Fahrzeughalle mit Galerie, Zugbildung nach Wagennummern und Fahrzeugeditor
@@ -29,7 +33,7 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 - Entwicklungsmodus mit Streckeneditor, Profil aller 42 Abschnitte, Kollisionsprüfung und Geodatenimport
 - Streckenkarte, Gleisplan, Fahrzeuglexikon, zehn Ansichten, freie Tastenbelegung, Fahrt fortsetzen
 - 42 verschiedene Fahrgäste und Passanten mit eigenen Bewegungen, Autos, Bäume mit Blättern, Fassaden mit Tiefe, weiche Schatten und Lichtschein
-- Tag und Nacht nach Datum, drei Jahreszeiten, Regen, Nebel und Schnee
+- Tag und Nacht nach Datum, vier Jahreszeiten, Regen, Gewitter, Nebel und Schnee
 
 Was geschätzt oder nicht belegt ist, steht in [DOKUMENTATION.md](DOKUMENTATION.md).
 
@@ -52,6 +56,8 @@ Die Grafik braucht eine eigene oder aktuelle eingebaute Grafikkarte. Wenn das Bi
 | M | Karte und Gleisplan |
 | D | Fernlicht |
 | F6 | Stromabnehmer heben und senken |
+| F4 | Fotomodus |
+| H | Haltewunsch beim Mitfahren |
 | F2 | Bedienhinweise am Pult |
 | 1 bis 0, C | Ansichten |
 
@@ -65,7 +71,7 @@ npm run build
 npx electron .
 ```
 
-Prüfen: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/stellwerk.mjs` (ganzer Betriebstag ohne Konflikt), `node test/wenden.mjs` (Wendestellen), `node test/betrieb.mjs` (Betriebslagen, Stelltisch, Signaleditor), `node test/uebung.mjs` (Ausbildung), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
+Prüfen: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/stellwerk.mjs` (ganzer Betriebstag ohne Konflikt), `node test/wenden.mjs` (Wendestellen), `node test/betrieb.mjs` (Betriebslagen, Stelltisch, Signaleditor), `node test/uebung.mjs` (Ausbildung), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/mit.mjs` (Mitfahren), `node test/leit.mjs` (Leitstelle und Szenarien), `node test/foto.mjs` (Fotomodus und Bildwerte), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
 
 Höhen des Landes NRW laden: im Spiel unter Einstellungen den Entwicklungsmodus einschalten, dann „Geodaten“, oder `node app/geoimport.js <Ordner>`.
 

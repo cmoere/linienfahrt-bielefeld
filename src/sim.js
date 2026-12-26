@@ -1,3 +1,4 @@
+import {halteText} from './ansagen.js';
 // Fahrsimulation ohne Darstellung: Fahrdynamik, Signale, Verkehr, Fahrplan, Bewertung
 import {DS,clamp,lerp,smooth,rng} from './route.js';
 const {abs,max,min,sqrt,sign,floor,round,sin,cos,tan,atan2,PI,hypot}=Math;
@@ -41,7 +42,7 @@ export class Fahrt{
   grenze(u){let v=this.Li(u);if(!this.bahn){const r=1/max(1e-5,abs(this.Kr(u)));v=min(v,sqrt(1.5*r)*3.6)}return v}
   limit(){let v=this.Li(this.uF);if(this.bahn)for(let q=4;q<this.F.L;q+=4)v=min(v,this.Li(this.uF-q));return v}
   naechstesLimit(){const c=this.Li(this.uF);for(let d=4;d<420;d+=4){const l=this.Li(this.uF+d);if(l!==c)return{l,d}}return null}
-  leute(){const h=(this.zeit/3600)%24;const tf=h<5?.35:h<6.5?.7:h<9?1.5:h<12?.9:h<15?1.1:h<18.5?1.5:h<21?.8:.5;const n=this.halte.length;this.halte.forEach((q,i)=>{const b={c:12,m:7,w:4,g:5,p:3,f:1.6,l:1.4}[q.env]||4;let w=round(b*tf*(this.bahn?2.3:.8)*(.4+1.2*this.r()));if(/Hauptbahnhof|Jahnplatz|Universität|ZOB/.test(q.name))w=round(w*1.7+3);w=min(w,this.bahn?90:26);const rest=(n-1-i)/(n-1);q.warten=i===n-1||this.halte[i+1]?.betr||q.betr?0:round(w*min(1,rest*1.6+.2));q.aus=i===0?0:null})}
+  leute(){const h=(this.zeit/3600)%24;const tf=h<5?.35:h<6.5?.7:h<9?1.5:h<12?.9:h<15?1.1:h<18.5?1.5:h<21?.8:.5;const n=this.halte.length;this.halte.forEach((q,i)=>{const b={c:12,m:7,w:4,g:5,p:3,f:1.6,l:1.4}[q.env]||4;let w=round(b*tf*(this.bahn?2.3:.8)*(.4+1.2*this.r()));if(/Hauptbahnhof|Jahnplatz|Universität|ZOB/.test(q.name))w=round(w*1.7+3);w=min(round(w*(this.o.fahrg??1)),this.bahn?90:26);const rest=(n-1-i)/(n-1);q.warten=i===n-1||this.halte[i+1]?.betr||q.betr?0:round(w*min(1,rest*1.6+.2));q.aus=i===0?0:null})}
   // ---- Bus frei im Raum
   busStart(){const h=this.halte[0],s=this.S(h.u);const i=this.R.ix(s);const off=this.haltOff(i);const F=this.F;const p=this.R.at(this.S(h.u-F.ax-F.wb),this.dir*off);this.x=p.x;this.z=p.z;this.h=this.dir>0?p.h:p.h+PI;this.h2=this.h;this.i0=i;this.lat=off;this.kurs=0}
   haltOff(i){return this.R.rw[i]-.42-1.275}
@@ -65,7 +66,7 @@ export class Fahrt{
     if(k==='ansage')this.ansage(true)}
   tueroffen(){this.T.ziel=1;this.e('ton',{n:'tuerauf'});const h=this.halte[this.idx];this.lever=min(this.lever,0);if(h&&h.aus===null){const n=this.halte.length,last=this.idx===n-1||!!this.halte[this.idx+1]?.betr;h.aus=last?this.anBord:min(this.anBord,round(this.anBord*(.10+.22*this.r())*(/Hauptbahnhof|Jahnplatz/.test(h.name)?1.7:1)))}if(h&&!h.ang){h.ang=1;this.bedient=true;const d=this.zeit-h.an;if(this.idx>0){h.ist=this.zeit;const e=abs(this.uF-h.u);h.fehler=e;const q=clamp(100-max(0,e-.4)*22,0,100);this.pkt.halt.push(q);const p=clamp(100-max(0,d-60)*.45-max(0,-d-90)*.3,0,100);this.pkt.puenkt.push(p);h.pp=p;this.e('halt',{h,e,d});if(this.idx===n1(this))this.ende1=1}}}
   schliessen(){for(const T of[this.tR,this.tL])if(T.ziel){T.ziel=0;T.warnt=1.3;this.e('ton',{n:'tuerzu'})}}
-  ansage(manuell){const h=this.halte[this.idx];if(!h)return;h.gesagt=true;const letzte=this.idx===this.halte.length-1;const um=h.name==='Jahnplatz'?' Umsteigemöglichkeit zu allen Stadtbahnlinien und Stadtbussen.':h.name==='Hauptbahnhof'?' Umsteigemöglichkeit zum Regional- und Fernverkehr.':'';this.e('ansage',{text:`Nächster Halt: ${sprich(h.name)}.${um}${letzte?' Endstation. Bitte alle aussteigen.':''}`,name:h.name})}
+  ansage(manuell){const h=this.halte[this.idx];if(!h)return;h.gesagt=true;const letzte=this.idx===this.halte.length-1;this.e('ansage',{text:halteText(h.name,letzte),name:h.name})}
   abzug(n,art,text){this.pkt.sicher=max(0,this.pkt.sicher-n);this.log.push({zeit:this.zeit,text,n});this.msg(text,'fehler')}
   // ---- Schritt
   step(dt){if(this.fertig)return;this.t+=dt;this.zeit+=dt;if(this.autopilot)this.auto(dt);
@@ -119,8 +120,8 @@ export class Fahrt{
   fahrgaeste(dt){const h=this.halte[this.idx];if(!this.amHalt||!h||this.T.auf<.75)return;if(h.aus===null)h.aus=0;const rate=(this.TA?this.offeneTueren*.95:this.F.tueren*.62)*dt;this._pq=(this._pq||0)+rate;while(this._pq>=1){this._pq--;if(h.aus>0){h.aus--;this.anBord--;this.bef++;this.e('aus')}else if(h.warten>0&&this.anBord<this.F.cap){h.warten--;this.anBord++;this.e('ein')}}}
   // ---- übriger Verkehr
   verkehr(dt){const R=this.R,A=this.autos,me=this.uF;const h=(this.zeit/3600)%24;const tf=h<5?.18:h<6.5?.5:h<9?1:h<15?.75:h<18.5?1:h<21?.6:.35;
-    if(!this._vt||this.t-this._vt>.5){this._vt=this.t;const kopf=!this._vi;this._vi=1;for(const dir of[1,-1]){for(let k=0;k<(kopf?34:1);k++){const u=kopf?me-150+this.r()*640:(this.r()<(dir>0?.25:.0)&&dir>0&&this.v>4?me-170:me+470+this.r()*90);const i=R.ix(this.S(u)),t=R.typ[i];if(u<20||u>this.uE-20)continue;if(R.spur(i,this.dir*dir)==null)continue;const e=R.env[i];const dn=(e==='c'?46:e==='m'?52:e==='w'?95:t==='X'?48:e==='g'?70:120)/tf;const n=A.filter(q=>q.dir===dir&&abs(q.u-u)<dn*.5).length+(this.eins?this.eins.zuege.filter(z=>z.dir===dir&&abs(z.u-u)<40).length:0);if(n||(!kopf&&this.r()<.3))continue;if(!this.bahn&&dir>0&&abs(u-me)<40)continue;if(!this.bahn&&dir>0&&u<me&&u>me-60)continue;
-            const T=this.r();A.push({u,dir,v:9*this.r()+3,f:.88+this.r()*.2,typ:T<.55?0:T<.87?1:2,L:T<.55?4.2:T<.87?4.75:5.4,col:floor(this.r()*9),id:this._id=(this._id||0)+1,lat:0,sp:this.r()<.45?1:0})}}}
+    if(!this._vt||this.t-this._vt>.5){this._vt=this.t;const kopf=!this._vi;this._vi=1;for(const dir of[1,-1]){for(let k=0;k<(kopf?34:1);k++){const u=kopf?me-150+this.r()*640:(this.r()<(dir>0?.25:.0)&&dir>0&&this.v>4?me-170:me+470+this.r()*90);const i=R.ix(this.S(u)),t=R.typ[i];if(u<20||u>this.uE-20)continue;if(R.spur(i,this.dir*dir)==null)continue;const e=R.env[i];const dn=(e==='c'?46:e==='m'?52:e==='w'?95:t==='X'?48:e==='g'?70:120)/tf/max(.05,this.o.verkehr??1);if((this.o.verkehr??1)<.05)continue;const n=A.filter(q=>q.dir===dir&&abs(q.u-u)<dn*.5).length+(this.eins?this.eins.zuege.filter(z=>z.dir===dir&&abs(z.u-u)<40).length:0);if(n||(!kopf&&this.r()<.3))continue;if(!this.bahn&&dir>0&&abs(u-me)<40)continue;if(!this.bahn&&dir>0&&u<me&&u>me-60)continue;
+            const T=this.r();A.push({u,dir,v:9*this.r()+3,f:.88+this.r()*.2,typ:T<.50?0:T<.80?1:T<.90?2:T<.95?8:7,L:T<.50?4.2:T<.80?4.75:T<.90?5.4:T<.95?7.2:12,col:floor(this.r()*9),id:this._id=(this._id||0)+1,lat:0,sp:this.r()<.45?1:0})}}}
     const bl=q=>q.lane;for(const q of A){const dirc=q.dir;let gap=200,vl=20;for(const o of A){if(o===q||o.dir!==dirc)continue;const d=(o.u-q.u)*dirc-(o.L+q.L)/2;if(d>-1&&d<gap){gap=d;vl=o.v}}if(this.eins){const g=this.eins.hinter(q);if(g&&g[0]<gap)[gap,vl]=g}
       if(!this.bahn&&dirc>0){const im=R.lane[this.i0]-this.lat>-1.6||abs(this.kurs)>.12;const steht=this.lat>R.lane[this.i0]+1.6&&this.amHalt&&this.bl!==-1;const d=(this.uF-this.F.L)-(q.u+q.L/2);if(d>-1.6&&d<gap&&!steht){gap=max(0,d);vl=max(0,this.v)}}
       if(!this.bahn&&dirc<0)for(const c of this.ecken){const d=q.u-q.L/2-c-17;if(d>-3&&d<gap&&me>c-34&&me<c+24+this.F.L){gap=max(0,d);vl=0}}
@@ -142,7 +143,7 @@ export class Fahrt{
   // ---- Vorführbetrieb (fährt selbst)
   auto(dt){const h=this.halte[this.idx],F=this.F,R=this.R;if(!h)return;this.wach=0;if(this.zwang)return;this.not=0;
     if(this.amHalt){this.lever=-.5;this.gas=0;this.brems=.4;if(abs(this.v)<.05){if(!h.ang||(!this.T.ziel&&this.T.auf===0&&!h._zu)){if(this.idx===0&&h._zu!==1&&this.T.ziel){}else if(!this.T.ziel)this.tueroffen()}
-        const fertig=!(this.eins&&this.eins.arbeitet)&&(h.aus||0)<=0&&(h.warten<=0||this.anBord>=F.cap);if(this.T.ziel&&this.T.auf>=1&&fertig&&this.zeit>=h.ab-3&&this.idx<this.halte.length-1){h._zu=1;this.schliessen()}
+        const fertig=!this.fgWarte&&!(this.eins&&this.eins.arbeitet)&&(h.aus||0)<=0&&(h.warten<=0||this.anBord>=F.cap);if(this.T.ziel&&this.T.auf>=1&&fertig&&this.zeit>=h.ab-3&&this.idx<this.halte.length-1){h._zu=1;this.schliessen()}
         if(!this.T.ziel&&this.T.auf===0&&h._zu){if(!this.bahn){this.bl=-1;this._bz=this.uF;if(R.lane[this.i0]+1<this.lat&&this.autos.some(q=>q.dir>0&&q.u>this.uF-F.L-1&&q.u<this.uF+5))return}this.feder=false}else return;}}
     if(!this.bahn&&!this.amHalt){if(this.bl===-1&&this.uF-this._bz>22)this.bl=0;if(h&&!h.ohne&&h.u-this.uF<70)this.bl=1;}else if(!this.bahn&&this.amHalt&&this.T.ziel)this.bl=0;
     if(h&&!this.amHalt&&this.v<.05&&h.u-this.uF<-.3&&!h.ohne&&this.t-(this._ueb||0)>20){this._ueb=this.t;h.ohne=true}

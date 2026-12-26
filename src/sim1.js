@@ -1,4 +1,4 @@
-// Fahrsimulation Linie 1: Zug auf dem echten Richtungsgleis, Weichen, Fahrstraßen, Zugsicherung, Zugfolge, Störungen, Leitstelle
+import {meldung,durchsage,eintrag,spaetAnsage,lageFunk} from './ansagen.js';// Fahrsimulation Linie 1: Zug auf dem echten Richtungsgleis, Weichen, Fahrstraßen, Zugsicherung, Zugfolge, Störungen, Leitstelle
 import {Einsaetze,EINSATZ} from './einsatz.js';import {Fahrt,FZG} from './sim.js';
 import {TUEREN,WL} from './masse.js';
 import {zweigweg} from './route1.js';
@@ -13,7 +13,7 @@ export function tuerlagen(zug){const o=[];let a=0;zug.forEach((w,k)=>{const L=WL
 export const STOER={weiche:'Weichenstörung',signal:'Signalstörung',tuer:'Türstörung',langsam:'Langsamfahrstelle',strom:'Ausfall der Fahrspannung',vorzug:'Zug voraus bleibt stehen',fahrgast:'Fahrgast blockiert die Tür',ampel:'Ampelausfall',freimeldung:'Gleisfreimeldung gestört',gleis:'Gleisschaden',bahnsteig:'Bahnsteig gesperrt',...EINSATZ};
 export class Fahrt1 extends Fahrt{
   schliessen(){const l=this.eins&&this.eins.arbeitet;if(l)return this.msg(l.art==='notfall'?'Rettungsdienst arbeitet noch im Zug, Türen bleiben offen':'Polizei ist noch im Zug, Türen bleiben offen','warn');super.schliessen()}
-  vorab(o){this.G0=this.R.gl[o.dir];this.G=this.G0;this.uE=this.G.n;this.bt=o.betrieb;this.stw=o.stw||new Stellwerk(this.R,{betrieb:o.betrieb,seed:o.seed});this.lang=[];this.st=[];this.TL=null;this.wei=this.stw.wv[o.dir];this.strom=1;this.funk=[];this.hand=new Map();this.we=o.wendeId?wende(this.R,o.wendeId,FZG[o.fzg].L):null;this.weg2=o.wegId?wende(this.R,o.wegId,FZG[o.fzg].L):null}
+  vorab(o){this.G0=this.R.gl[o.dir];this.G=this.G0;this.uE=this.G.n;this.bt=o.betrieb;this.stw=o.stw||new Stellwerk(this.R,{betrieb:o.betrieb,seed:o.seed});this.lang=[];this.st=[];this.TL=null;this.wei=this.stw.wv[o.dir];this.strom=1;this.funk=[];this.meld=[];this.hand=new Map();this.we=o.wendeId?wende(this.R,o.wendeId,FZG[o.fzg].L):null;this.weg2=o.wegId?wende(this.R,o.wegId,FZG[o.fzg].L):null}
   haltU(q){return this.R.haltU(q,this.dir,FZG[this.o.fzg].L)}
   sigListe(){return this.R.sig.filter(q=>q.dir===this.dir)}
   S(u){return this.G.S(u)} U(s){return this.G0.q(s)}
@@ -99,9 +99,13 @@ export class Fahrt1 extends Fahrt{
     if(art==='bahnsteig'){const k=max(v,1)+floor(this.r()*max(1,L-v-3));if(k>=L-1||this.halte[k].betr||!this.halte[k].p||this.halte[k+1]?.betr)return null;s.halt=k}
     if(art==='strom')s.u=jetzt?this.uF+60:this.uF+500+this.r()*(this.uE-this.uF-1800);
     if(art==='vorzug')s.t=jetzt?0:120+this.r()*900;this.st.push(s);return s}
-  stMeld(s,text){s.t0=this.t;this.funk.push({z:this.zeit,von:'Bordrechner',text});this.msg(text,'warn');this.e('stoer',{s,text})}
-  stEnde(s,text){s.ok=1;this.funk.push({z:this.zeit,von:'Leitstelle',text});this.msg('Leitstelle: '+text);this.e('ansageL',{text})}
-  stoerUp(dt){if(this.eins)this.eins.step(dt);for(const s of this.st){if(s.ok)continue;if(EINSATZ[s.art]){this.eins.pruefe(s);continue}
+  stMeld(s,text){s.t0=this.t;s.z0=this.zeit;s.spu=max(0,this.delay);{const m=meldung(s,this);if(m){this.meld.push(s.me={...m,z:this.zeit,art:s.art});this.e('meld',{m:s.me})}const d=durchsage(s,this);if(d)this.e('durchsage',{text:d})}this.funk.push({z:this.zeit,von:'Bordrechner',text});this.msg(text,'warn');this.e('stoer',{s,text});this.e('funkS',{text})}
+  stEnde(s,text){s.ok=1;this.funk.push({z:this.zeit,von:'Leitstelle',text});this.msg('Leitstelle: '+text);this.e('ansageL',{text});this.e('funkS',{text});const d=durchsage(s,this,1);if(d)this.e('durchsage',{text:d})}
+  stoerUp(dt){this.stoerUp1(dt);
+    // beendete Störungen melden und ablegen, Fahrplanlage im Führerraum durchsagen
+    for(const s of this.st)if(s.akt&&s.ok&&!s.ab){s.ab=1;if(s.me){s.me.bis=this.zeit;const m=meldung(s,this,1);if(s.art!=='fahrgast'){this.meld.push({...m,z:this.zeit,ende:1});this.e('meld',{m})}}this.e('archiv',{e:eintrag(s,this)})}
+    if((this._lg=(this._lg||0)+dt)>5){this._lg=0;if(!this.o.uebung&&!this.halte[this.idx]?.betr){const l=lageFunk(this);if(l){this.funk.push({z:this.zeit,von:'Leitstelle',text:l.t});this.msg('Leitstelle: '+l.t);this.e('ansageL',{});this.e('funkS',{text:l.t});if(l.d>150)this.e('durchsage',{text:spaetAnsage(l.d)})}}}}
+  stoerUp1(dt){if(this.eins)this.eins.step(dt);for(const s of this.st){if(s.ok)continue;if(EINSATZ[s.art]){this.eins.pruefe(s);continue}
       if(s.art==='weiche'){if(!s.akt&&s.w.u-this.uF<240&&s.w.u>this.uF){s.akt=1;{const f=s.w.fs;if(f&&f.z!==this.z){s.akt=0;continue}if(f)this.stw.loese(f)}s.w.st='gestoert';this.stMeld(s,`Weiche ${s.w.nr} meldet keine Endlage. Vor dem Signal halten und Leitstelle rufen (${this.tn('funk')}).`)}}
       if(s.art==='signal'){if(!s.akt&&s.sig.u-this.uF<240&&!s.sig.vorbei){s.akt=1;s.sig.st1=1;this.stw.nimmZurueck(s.sig,this.z);this.stMeld(s,`Signal ${this.sn(s.sig)} bleibt auf Halt. Anhalten und Leitstelle rufen (${this.tn('funk')}).`)}}
       if(s.art==='langsam'){if(!s.akt&&s.l.a-this.uF<450){s.akt=1;this.stMeld(s,'Langsamfahrstelle voraus: 20 km/h auf dem beschilderten Abschnitt.')}if(this.uF-this.F.L>s.l.e)s.ok=1}
@@ -115,7 +119,7 @@ export class Fahrt1 extends Fahrt{
       if(s.art==='tuer'&&s.akt&&this.T.auf>0&&!this.T.ziel)this.T.auf=max(.03,this.T.auf)}}
   // Auswahl im Funkgespräch: [Schlüssel, Text]
   funkWahl(){const o=[];const w=this.st.find(s=>s.art==='weiche'&&s.akt&&!s.ok),q=this.st.find(s=>(s.art==='signal'||s.art==='freimeldung')&&s.akt&&!s.ok),t=this.st.find(s=>s.art==='tuer'&&s.akt&&!s.ok);if(w)o.push(['weiche',`Weiche ${w.w.nr} gestört melden`]);if(q)o.push(['signal',`Halt zeigendes Signal ${this.sn(q.sig)} melden`]);if(t)o.push(['tuer',`Türstörung an Tür ${t.tuer+1} melden`]);if(this.G!==this.G0)o.push(['weg','Falschen Fahrweg melden']);const s=this.vorSignal();if(!q&&s&&s.art!=='ampel'&&s.ph==='rot'&&s.u-this.uF<60)o.push(['frage',`Signal ${this.sn(s)} zeigt Halt, warum?`]);if(this.delay>120)o.push(['spaet','Verspätung melden']);o.push(['lage','Betriebslage erfragen']);return o}
-  funkAn(k){const L=(t)=>{this.funk.push({z:this.zeit,von:'Leitstelle',text:t});this.msg('Leitstelle: '+t);this.e('ansageL',{text:t})};const steht=abs(this.v)<.2;
+  funkAn(k){const L=(t)=>{this.funk.push({z:this.zeit,von:'Leitstelle',text:t});this.msg('Leitstelle: '+t);this.e('ansageL',{text:t});this.e('funkS',{text:t})};const steht=abs(this.v)<.2;
     if(k==='weiche'){const s=this.st.find(s=>s.art==='weiche'&&s.akt&&!s.ok);if(!steht)return L('Bitte zuerst vor dem Signal anhalten.');const w=s.w;w.soll=0;w.st='laeuft';w.t=9;this.stEnde(s,`Weiche ${w.nr} wird von Hand umgestellt und verschlossen. Weiterfahrt, sobald das Signal frei zeigt.`)}
     else if(k==='signal'){const s=this.st.find(s=>(s.art==='signal'||s.art==='freimeldung')&&s.akt&&!s.ok);if(!steht)return L('Bitte zuerst vor dem Signal anhalten.');const S=this.stw,q=s.sig;if(q.weis.some(w=>w.st!=='frei')||S.belegt(this.dir,q.u+1,q.bis,this.z)||S.fs.some(f=>f.z!==this.z&&f.raum.some(b=>b.d===this.dir&&b.e>q.u&&b.a<q.bis)))return L('Der Abschnitt ist noch besetzt, bitte warten.');q.st1=0;q.ersatz=1;q.ph='gruen';for(const w of q.weis)if(w.lage){w.soll=0;w.st='laeuft';w.t=2.6}if(s.fr)S.falsch=S.falsch.filter(x=>x!==s.fr);const e=q.u;S.langsam(this.dir,e-5,e+180,30,'Fahrt auf Ersatzsignal');this.stEnde(s,`Vorbeifahrt am Signal ${this.sn(s.sig)} erlaubt, auf Sicht mit höchstens 30 km/h bis zum nächsten Signal.`)}
     else if(k==='tuer')this.isolieren();

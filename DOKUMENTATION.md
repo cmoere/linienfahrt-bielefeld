@@ -1,23 +1,26 @@
-# Dokumentation zu Version 1.7.0
+# Dokumentation zu Version 1.8.0
 
 ## Neu
 
-- U-Bahnhof Hauptbahnhof nach Fotos nachgebaut: Schachbrettboden, Kacheln, Deckenlamellen, Zwischengeschoss, Treppen und Rolltreppen
-- U-Bahnhof Jahnplatz mit Gewölbe, roten Rundstützen, Lichtkanal, gelbem Leuchtenband und Uhr, die die Spielzeit zeigt
-- Haltestelle Rathaus mit Glasdächern auf Stahlträgern und Sandsteinwand
-- Anzeiger an den Haltestellen zeigen die nächsten Abfahrten mit Linie, Ziel und Minuten
-- Führerstand mit Fahrplanhalter, Funkgerät, Lüfter, Sicherungskasten und Feuerlöscher, Rückwand in Grau
-- Innenräume mit gewölbten Sitzschalen, neuen Stoffen, Entwertern, Halteschlaufen im MB4 und Aushängen
-- Linien 3 und 4 fahren auf ganzer Länge nach Fahrplan auf Karte und in der Leitstelle, hinter dem Rathaus sind ihre Züge weiter zu sehen
-- Einsätze: Verkehrsunfall im Gleis, medizinischer Notfall im Zug und Polizeieinsatz am Halt, mit Funk, Wartezeit und Freigabe
-- Streifenwagen, Rettungswagen, Notarztwagen und Löschfahrzeug mit Blaulicht und Martinshorn, dazu Polizisten, Rettungskräfte und Feuerwehrleute
-- Autos bilden eine Gasse, der Querverkehr wartet, wenn ein Einsatzfahrzeug kommt
-- Fahrgäste sehen dem Zug entgegen und treten von der Kante zurück, Passanten bleiben bei Einsätzen stehen
-- Neue Auswahl „Einsätze“ im Menü: keine, selten, normal, oft
+- Fahrgastmodus „Mitfahren“: am Bahnsteig warten, Tür mit dem Taster öffnen, einsteigen, sitzen oder durch den Wagen gehen, Haltewunsch drücken, aussteigen. Der Fahrer wartet bis zu 30 Sekunden auf dich
+- Linie 2 fährt auf ganzer Länge nach Fahrplan mit, auf der Karte und in der Leitstelle
+- Sonderansagen bei Störungen, Umleitung, Verspätung und an Umsteigehalten. Die Leitstelle hörst du nur im Führerstand
+- Leitstelle mit Übersicht, allen Zügen, Fahrgastmeldungen zum Kopieren und Störungsarchiv mit Suche und CSV-Ausgabe. Jeden anderen Zug der Linie 1 kannst du mit der Außenkamera verfolgen
+- Elf fertige Szenarien, dazu eigene speichern
+- Hinweise zu Verspätung und Verfrühung im Führerstand
+- Kunsthalle, Neustädter Marienkirche, Altes Rathaus, Stadttheater, Bartholomäuskirche und Glückundseligkeit als eigene Gebäude
+- Eisenbahn bei Brackwede mit vier Streckengleisen, Abstellgleisen, Oberleitung, Güterwagen und durchfahrenden Zügen
+- Stadtbusse und Lastwagen im Straßenverkehr
+- Frühling als vierte Jahreszeit, dazu Gewitter mit Blitz und Donner
+- Hall im Tunnel und in den U-Bahnhöfen, gedämpfte Geräusche im Wagen, Lautstärke für zehn Gruppen einzeln
+- Fotomodus mit freier Kamera, Uhrzeit, Blickfeld und Helligkeit (F4)
+- Fünf Grafikstufen, dazu Bildauflösung, Sichtweite, Autoverkehr, Fahrgäste und Bilder je Sekunde einzeln
 
 ## Behobene Fehler
 
-- Am Jahnplatz standen an den Enden offene Tunnelröhren
+- Der Weg der Linie 2 südlich vom Landgericht folgt jetzt den echten Gleisen
+- Bahnen auf Linie 2, 3 und 4 zeigten hinter dem letzten Halt fälschlich „Wendeschleife“
+- Bei der Zugverfolgung standen Tacho und Fahrhebel des eigenen Zuges im Bild
 
 ## Offen oder nicht belegt
 
@@ -36,13 +39,19 @@
 - Überhöhung in Kurven ist errechnet, eine Quelle dafür fehlt.
 - Der Import der Landesdaten ist nur mit einem nachgebildeten Dienst getestet.
 - Hauptbahnhof, Jahnplatz und Rathaus sind nach Fotos nachgebaut. Maße, Lage der Treppen und Einbauten sind geschätzt.
-- Hinter dem Rathaus sind die Gleise der Linien 3 und 4 auf rund 180 m geradeaus ergänzt. Auf der Karte ist ihr Weg zwischen den Halten vereinfacht gezeichnet. Der Halt Marktstraße liegt dort, wo die offenen Daten August-Schroeder-Straße nennen.
+- Hinter dem Rathaus sind die Gleise der Linien 3 und 4 auf rund 180 m geradeaus ergänzt. Auf der Karte ist der Weg der Linien 2, 3 und 4 zwischen den Halten vereinfacht gezeichnet. Der Halt Marktstraße liegt dort, wo die offenen Daten August-Schroeder-Straße nennen.
 - Einsatzfahrzeuge und Uniformen sind eigene Gestaltungen ohne Wappen, Abläufe und Wartezeiten sind für das Spiel angenommen.
 - Vom Führerstand des M8D gab es kein öffentliches Foto. Belegt sind GFK-Pult, Leuchttasten, Klimaanlage und Klappsitz, die Anordnung der Tasten und Instrumente ist angenommen.
 - Lage der Drehgestelle, Achsstand, Raddurchmesser und Fußbodenhöhe sind geschätzt oder aus Fotos gemessen.
 - Die Form der MB4-Wagenenden, die Geräte unter dem Boden und die Sitzaufteilung im M8D sind ergänzt.
 - Leistungskurve, Bremswerte, Heizung und Beschlag sind angenähert.
 - Die Klappstufen bleiben im Fahrbetrieb eingeklappt, weil die Linie 1 im Spiel nur Hochbahnsteige hat. In der Fahrzeughalle lassen sie sich ausklappen.
+- Geräusche sind künstlich erzeugt, keine Aufnahmen echter Wagen. Ob sie dem Original gleichen, ist nicht geprüft. Ansagen spricht die Windows-Stimme.
+- Funk, Leitstelle, Störungsmeldungen, Auslastung und Szenarien sind eine Simulation ohne Verbindung zu moBiel. Texte und Zahlen sind für das Spiel ausgedacht.
+- Lage und Umriss von Kunsthalle, Marienkirche, Altem Rathaus, Theater, Bartholomäuskirche und Glückundseligkeit sind echt, Türme, Giebel, Farben und Fenster vereinfacht. Alle übrigen Häuser haben Fassaden aus dem Baukasten.
+- Eisenbahn bei Brackwede: Lage vom Stadtplan auf etwa 3 m abgegriffen. Höhe, Zahl der Abstellgleise, Masten und Züge sind angenähert, ein Fahrplan der Eisenbahn ist nicht enthalten. Der Bahnhof Brackwede selbst fehlt.
+- Busse im Straßenverkehr fahren ohne Linie und Fahrplan. Schienenersatzverkehr gibt es nur als Ansage und Meldung.
+- Noch nicht enthalten: Import von GTFS-Fahrplänen, Fahrplaneditor, Fahrerdienste mit Ablösung, Fahrten vom und zum Betriebshof Sieker, reiner Leitstellenmodus, fließende Wetterwechsel, Radfahrer, Leistungstest.
 - Die Linien 2, 3 und 4 fahren nur als andere Züge, fahrbar sind sie nicht. Fahrten, die es nur an Vorlesungstagen gibt, fehlen. Wagennummern sind errechnet.
 - Züge, die laut Tabelle als Linie 1 von oder nach Sieker ein- und ausrücken, fehlen.
 - Gesichter, Kleidung und Automodelle sind frei gewählt. Fassaden, Läden und Bäume zeigen nicht die echten Gebäude und Pflanzen am Standort.
@@ -69,7 +78,10 @@
 | Form, Fenster, Türen, Farben | Fotos bei Wikimedia Commons, ausgemessen, nicht übernommen | auf einige Zentimeter genau |
 | Bahnsteiglage, Türsperrung | stadtbahn-bi.wiki | geprüft |
 | Aussehen von Hauptbahnhof, Jahnplatz, Rathaus und Innenräumen | Fotos bei Wikimedia Commons, nachgebaut, nicht übernommen | Maße geschätzt |
-| Lage der Halte der Linien 3 und 4 | moBiel, Open Data Bielefeld, CC BY 4.0 | geprüft |
+| Lage der Halte der Linien 2, 3 und 4 | moBiel, Open Data Bielefeld, CC BY 4.0 | geprüft |
+| Lage der Eisenbahngleise bei Brackwede | OpenStreetMap, ODbL, vom Stadtplan abgegriffen | auf etwa 3 m genau |
+| Höhen und Farben der markanten Gebäude | OpenStreetMap, waymarking.com, mycityhunt.de | teilweise, Rest geschätzt |
+| Geräusche | für das Spiel erzeugt | nicht geprüft |
 | Tunneltiefen, Ausstattung der übrigen Halte | keine Quelle | geschätzt |
 
 ## Aufbau

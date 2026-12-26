@@ -3,7 +3,7 @@ import {clamp} from './route.js';
 const {abs,max,min,ceil,floor,round}=Math;
 export const AKTIONEN=['fern','kabine','heiz','lueft','panto','diag','ziel','blende','ktuer','wasch'];
 export const BEHALTEN=['innen','wisch','licht','fern','kabine','heiz','lueft','panto','pantoH','diag','zielart','blende','ktuer','tI','tK','besch','tMot','scheibe'];
-export function anlagenAn(f){const o=f.o,w=o.wetter,tA={sommer:24,herbst:11,winter:1}[o.jz]??15;f.tA=w==='schnee'?-3:w==='regen'?tA-4:w==='nebel'?min(tA,7):tA;const v={fern:false,kabine:false,heiz:f.tA<6?2:f.tA<13?1:0,lueft:f.tA>21?2:1,panto:1,pantoH:1,diag:0,zielart:'linie',blende:0,ktuer:0,wasch:0,tI:f.tA<18?19:f.tA+1,tK:20,besch:0,tMot:f.tA+12,scheibe:1};for(const k in v)if(f[k]===undefined)f[k]=v[k];f.volt=750;f.amp=0;f.netz=true;f.TA=f.TL.map(()=>0);f.TW=f.TL.map(()=>null);f._kl=0;f._an=0}
+export function anlagenAn(f){const o=f.o,w=o.wetter,tA={fruehling:14,sommer:24,herbst:11,winter:1}[o.jz]??15;f.tA=w==='schnee'?-3:w==='regen'?tA-4:w==='nebel'?min(tA,7):tA;const v={fern:false,kabine:false,heiz:f.tA<6?2:f.tA<13?1:0,lueft:f.tA>21?2:1,panto:1,pantoH:1,diag:0,zielart:'linie',blende:0,ktuer:0,wasch:0,tI:f.tA<18?19:f.tA+1,tK:20,besch:0,tMot:f.tA+12,scheibe:1};for(const k in v)if(f[k]===undefined)f[k]=v[k];f.volt=750;f.amp=0;f.netz=true;f.TA=f.TL.map(()=>0);f.TW=f.TL.map(()=>null);f._kl=0;f._an=0}
 export function anlagenTaste(f,k){const st=abs(f.v)<.15;
   if(k==='fern'){f.fern=!f.fern;return f.fern&&!f.licht&&f.msg('Fernlicht wirkt nur mit Fahrlicht')}
   if(k==='kabine')return f.kabine=!f.kabine;if(k==='heiz')return f.heiz=(f.heiz+1)%4;if(k==='lueft')return f.lueft=(f.lueft+1)%4;if(k==='diag')return f.diag=f.diag?0:1;
