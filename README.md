@@ -1,6 +1,6 @@
 # Linienfahrt Bielefeld
 
-Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährst die Linie 1 zwischen Schildesche und Senne, 22 Haltestellen, Stand Dezember 2026.
+Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährst die Linie 1 zwischen Schildesche und Senne, 22 Haltestellen, Stand Dezember 2026. Diese Fassung ist eine Beta zum Testen.
 
 ## Installieren
 
@@ -9,6 +9,10 @@ Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährs
 3. Windows warnt beim ersten Start, weil das Programm nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
 
 Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wunsch bei jedem Start. Spielmechanik, Strecke, Fahrzeuge, Fahrplan und Modelle haben eigene Versionen und kommen einzeln aus dem Ordner `pakete`, geprüft über die Prüfsummen in `version.json`.
+
+### Mac mit Apple-Chip
+
+ZIP entpacken und das Programm in den Ordner „Programme“ ziehen. Beim ersten Start meldet macOS, dass es den Entwickler nicht kennt. Öffne dann „Systemeinstellungen“, „Datenschutz & Sicherheit“ und klick unten auf „Dennoch öffnen“. Die Mac-Fassung ist noch nicht auf einem Mac getestet.
 
 ## Was drin ist
 
@@ -23,6 +27,9 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 - Sonderansagen für Fahrgäste, Meldungen der Leitstelle nur im Führerstand, Störungsarchiv, Zugverfolgung und Szenarien
 - Markante Gebäude der Innenstadt, Eisenbahn bei Brackwede, Stadtbusse im Verkehr
 - Fotomodus und fünf Grafikstufen, Hall im Tunnel, Lautstärke je Geräuschgruppe
+- Ersatzbusse bei gesperrter Strecke, Fahrten vom und zum Betriebshof Sieker nach Tabelle
+- Mehrere Spielstände mit Prüfsumme und Kopie, Fehlerbericht, Leistungstest, Diagnose, Handbuch
+- Gamepad, Joystick und Fahrhebel mit Profilen, Untertitel, eigene Ansagen
 - Einsätze mit Polizei, Rettungsdienst und Feuerwehr: Unfall im Gleis, Notfall im Zug, Polizeieinsatz am Halt, Durchfahrten mit Blaulicht und Martinshorn. Häufigkeit im Menü wählbar
 - Hauptbahnhof, Jahnplatz und Rathaus nach Fotos nachgebaut
 - Acht Wendestellen und acht Betriebslagen neben dem Regelbetrieb, Züge der Linien 2 bis 4 nach ihrem echten Fahrplan im gemeinsamen Abschnitt, Linien 2, 3 und 4 auf Karte und Leitstelle auf ganzer Länge (nicht fahrbar)
@@ -57,6 +64,7 @@ Die Grafik braucht eine eigene oder aktuelle eingebaute Grafikkarte. Wenn das Bi
 | D | Fernlicht |
 | F6 | Stromabnehmer heben und senken |
 | F4 | Fotomodus |
+| F5 | Diagnose |
 | H | Haltewunsch beim Mitfahren |
 | F2 | Bedienhinweise am Pult |
 | 1 bis 0, C | Ansichten |
@@ -71,9 +79,11 @@ npm run build
 npx electron .
 ```
 
-Prüfen: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/stellwerk.mjs` (ganzer Betriebstag ohne Konflikt), `node test/wenden.mjs` (Wendestellen), `node test/betrieb.mjs` (Betriebslagen, Stelltisch, Signaleditor), `node test/uebung.mjs` (Ausbildung), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/mit.mjs` (Mitfahren), `node test/leit.mjs` (Leitstelle und Szenarien), `node test/foto.mjs` (Fotomodus und Bildwerte), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
+Alles auf einmal prüfen: `node test/alle.mjs`, das Ergebnis steht in `docs/testbericht.md`. Einzeln: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/stellwerk.mjs` (ganzer Betriebstag ohne Konflikt), `node test/wenden.mjs` (Wendestellen), `node test/betrieb.mjs` (Betriebslagen, Stelltisch, Signaleditor), `node test/uebung.mjs` (Ausbildung), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/mit.mjs` (Mitfahren), `node test/leit.mjs` (Leitstelle und Szenarien), `node test/foto.mjs` (Fotomodus und Bildwerte), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
 
 Höhen des Landes NRW laden: im Spiel unter Einstellungen den Entwicklungsmodus einschalten, dann „Geodaten“, oder `node app/geoimport.js <Ordner>`.
+
+Mac: `npm run mac`, danach mit `rcodesign sign --entitlements-xml-path build/mac.plist` oder auf einem Mac mit `codesign` signieren.
 
 Setup: `npx electron-builder --win dir --x64`, danach `makensis -INPUTCHARSET UTF8 build/setup.nsi`.
 

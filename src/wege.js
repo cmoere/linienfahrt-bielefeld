@@ -29,6 +29,9 @@ export function linienwege(R){if(R._lw)return R._lw;const w=(d,a,b)=>R.weichen.f
     const n=B.n;for(const q of['x','z','y','s','lim','t','h','k'])for(let i=0;i<min(e.u+10,n);i++)B[q][i]=A[q][i];B.ua=A.ua;B.uj=round(e.u);B.kon=[...A.kon,...B.kon];o[k]={d,G:B,halte,ziel,ein:e,aus:a,linie:k[0]}};
   bau('2S',1,w(1,3150,3210),w(1,4980,5030),['Hauptbahnhof','Jahnplatz','Rathaus','Landgericht'],'Sieker',230,560);bau('2N',-1,w(-1,6700,6750),w(-1,8500,8560),['Landgericht','Rathaus','Jahnplatz','Hauptbahnhof'],'Altenhagen',560);
   bau('3S',1,w(1,3930,3990),w(1,4500,4530),['Jahnplatz','Rathaus'],'Dürkopp Tor 6',230,400);bau('3N',-1,w(-1,7200,7240),w(-1,8210,8260),['Rathaus','Jahnplatz','Hauptbahnhof'],'Babenhausen Süd',400);
+  // Gleisdreieck am Landgericht: Züge der Linie 1 vom und zum Betriebshof Sieker
+  const ein=(k,d,e,L=560)=>{if(e){const G=umweg(R,d,{u:e.u,vorn:zu(d,e,L),tempo:30});for(let i=max(0,round(e.u)-70);i<round(e.u);i++)G.lim[i]=15;o[k]={d,G,ein:e,sk:1,linie:'1'}}},aus=(k,d,a,L=560)=>{if(a){const G=umweg(R,d,{u:a.u,hinten:ab(d,a,L),tempo:15});for(let i=round(a.u)+80;i<G.n;i++)G.lim[i]=30;o[k]={d,G,aus:a,sk:1,linie:'2'}}};
+  ein('1A',1,w(1,5050,5080));ein('1C',-1,w(-1,6700,6750));aus('2B',1,w(1,4980,5030));aus('2E',-1,w(-1,6640,6690));/* letzte Fahrt bis Hauptbahnhof: Weiterfahrt ohne Fahrgäste angenommen */aus('HB',-1,w(-1,8500,8560),230);if(o.HB)o.HB.linie='1';
   if(o['3S']){o['4S']={...o['3S'],linie:'4',ziel:'Stieghorst'};o['4N']={...o['3N'],linie:'4',ziel:'Lohmannshof'}}return R._lw=o}
 // ---------- Wendestellen: nur dort, wo Weichen und Gleise vorhanden sind. an: Ankunftsrichtung, halt: letzter Halt, ab: erster Halt danach
 export const WENDEN=[

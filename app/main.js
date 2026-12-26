@@ -6,7 +6,7 @@ let w;
 if(!app.requestSingleInstanceLock())app.quit();
 else{
   app.on('second-instance',()=>{if(w){if(w.isMinimized())w.restore();w.focus()}});
-  app.whenReady().then(()=>{Menu.setApplicationMenu(null);
+  app.whenReady().then(()=>{const mac=process.platform==='darwin';Menu.setApplicationMenu(mac?Menu.buildFromTemplate([{role:'appMenu'},{label:'Fenster',submenu:[{role:'minimize',label:'Im Dock ablegen'},{role:'togglefullscreen',label:'Vollbild'},{role:'close',label:'Schließen'}]}]):null);
     w=new BrowserWindow({width:1440,height:860,minWidth:1100,minHeight:680,show:false,backgroundColor:'#e8ede9',title:'Linienfahrt Bielefeld',icon:path.join(__dirname,'icon.png'),webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,nodeIntegration:false,sandbox:true,spellcheck:false}});
     // getrennte Updates: geladene Teile prüfen, sonst die eingebaute Fassung nehmen
     const PK=require('./pakete.js')({eigen:__dirname,ordner:path.join(app.getPath('userData'),'pakete'),version:app.getVersion(),holen:(u,o)=>net.fetch(u,o),...(!app.isPackaged&&process.env.LFB_UPDATE_API?{roh:process.env.LFB_UPDATE_API}:{}),melde:p=>w&&!w.isDestroyed()&&w.webContents.send('teil-stand',p)});
@@ -18,6 +18,8 @@ else{
     ipcMain.handle('geo-hoehen',gm(async a=>{const r=await GEO.hoehen({holen:gh,punkte:a.punkte,haeuser:a.haeuser,signal:gab.signal,melde:(p,t)=>w.webContents.send('geo-stand',{p,t})});fs.writeFileSync(gd,JSON.stringify(r));return{ok:true,stand:r.stand,haeuser:r.domh.filter(Boolean).length}}));
     ipcMain.handle('geo-osm',gm(a=>GEO.osm({holen:gh,gleise:a.gleise,signal:gab.signal})));ipcMain.on('geo-ab',()=>gab&&gab.abort());ipcMain.handle('geo-lesen',()=>{try{return fs.readFileSync(gd,'utf8')}catch{return null}});ipcMain.handle('geo-weg',()=>{fs.rmSync(gd,{force:true});return true});
     laden();w.once('ready-to-show',()=>{w.maximize();w.show()});
+    // Fehlertexte aus dem Spiel mit Fundstelle an das Protokoll geben
+    w.webContents.on('console-message',e=>{if((e.level==='error'||e.level===3)&&!/Electron Security/.test(e.message||''))w.webContents.send('fehler',{t:String(e.message||'').slice(0,400),o:`${String(e.sourceId||'').split('/').pop()}:${e.lineNumber||0}`})});w.webContents.on('render-process-gone',(_,d)=>{if(d.reason!=='clean-exit')setTimeout(laden,600)});
     w.webContents.setWindowOpenHandler(()=>({action:'deny'}));w.webContents.on('will-navigate',e=>e.preventDefault());
     const test=!app.isPackaged&&process.env.LFB_UPDATE_API;
     const U=require('./update.js')({version:test?(process.env.LFB_VERSION||app.getVersion()):app.getVersion(),holen:(u,o)=>net.fetch(u,o),ordner:app.getPath('temp'),...(test?{api:test,roh:test,nurGithub:false}:{}),melde:p=>w&&!w.isDestroyed()&&w.webContents.send('update-teil',p)});

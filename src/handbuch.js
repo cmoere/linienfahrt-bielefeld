@@ -1,0 +1,23 @@
+// Spielerhandbuch. Es erklärt nur das Spiel und ersetzt keine Ausbildung
+export const HANDBUCH=(t)=>[
+['Spielstart','Im Hauptmenü wählst du links Fahrtziel, Datum, Abfahrt, Zug und Wetter. „Fahrt starten“ lädt die Strecke. „Fortsetzen“ holt die zuletzt gesicherte Fahrt zurück.'],
+['Spielarten','<b>Fahrplan</b>: du fährst eine echte Abfahrt der Linie 1. <b>Freie Fahrt</b>: Uhrzeit und Starthalt nach Wunsch. <b>Mitfahren</b>: du bist Fahrgast, der Zug fährt von allein.'],
+['Züge','Erlaubt sind M8D + M8D und M8D + MB4 + M8D. Die Führerstände der beiden M8D zeigen immer nach außen, der MB4 hat keinen Antrieb und läuft nur in der Mitte. Wagennummern suchst du in der Fahrzeughalle aus.'],
+['Zug vorbereiten',`Vor der ersten Fahrt ist der Zug aufgerüstet. Stromabnehmer hebst und senkst du mit ${t('panto')}, Fahrlicht mit ${t('licht')}, Zielanzeige mit ${t('ziel')}. Ohne Fahrspannung bewegt sich der Zug nicht.`],
+['Fahren',`${t('fahren')} schiebt den Fahrhebel nach vorn, ${t('bremsen')} zieht ihn zurück, ${t('null')} stellt ihn auf null. Du kannst den Hebel auch mit der Maus ziehen. Löse vorher die Feststellbremse mit ${t('feder')}.`],
+['Bremsen','Der Zug bremst erst elektrisch, kurz vor dem Halt mechanisch. Bei Regen, Laub und Schnee wird der Bremsweg länger, Sanden hilft. Die Fahrhilfe „Bremspunkt“ zeigt dir, wann du bremsen musst.'],
+['Totmann (Sifa)',`Bedienst du 28 Sekunden lang nichts, warnt der Zug und bremst danach von selbst. Quittieren mit ${t('tot')}. In den Einstellungen lässt sich die Einrichtung abschalten.`],
+['Türen',`Türen rechts ${t('tuerR')}, links ${t('tuerL')}, schließen ${t('zu')}. Die Tasten geben die Türen frei, Fahrgäste öffnen sie mit dem Taster. An kurzen Bahnsteigen bleibt beim langen Zug eine Tür gesperrt. Solange Türen offen sind, kann der Zug nicht anfahren.`],
+['Signale','Ein waagerechter Balken heißt Halt, ein senkrechter Fahrt. Im Tunnel gelten die Hauptsignale H 0 bis H 4. Alle Bilder stehen im Signallexikon. Zeigt ein Signal lange Halt, ruf die Leitstelle.'],
+['Zugsicherung','Im Tunnel und am Niederwall überwacht sie Tempo und Halt. Bist du zu schnell, warnt sie erst und bremst dann. Die Regeln im Spiel sind vereinfacht.'],
+['Fahrplan und Bewertung','Fahr nicht vor der Abfahrtszeit los. Die Note setzt sich aus Pünktlichkeit, Haltegenauigkeit, Komfort und Sicherheit zusammen.'],
+['Dienst','Unter „Dienst“ wählst du, wie viele Fahrten du hintereinander fährst. Nach der Endstation geht es durch die Wendeschleife. Rückt dein Zug laut Tabelle nach Sieker ein, endet der Dienst.'],
+['Leitstelle und Funk',`${t('funk')} öffnet das Gespräch, die Zifferntasten wählen die Meldung. Unter „Leitstelle“ siehst du alle Züge, Ersatzbusse, Meldungen und das Störungsarchiv. Der Funk ist erfunden und mit keinem echten System verbunden.`],
+['Betriebslagen und Szenarien','Bei gesperrter Strecke wenden die Züge vorher, auf dem Rest fahren Ersatzbusse. „Szenarien“ stellt fertige Lagen im Menü ein, eigene kannst du speichern.'],
+['Mitfahren','Mit W, A, S, D gehst du, mit der Maus schaust du dich um. E öffnet Türen, steigt ein und aus und setzt dich hin. H ist der Haltewunsch, die Eingabetaste beendet die Mitfahrt.'],
+['Spielstände','Das Spiel sichert alle zehn Sekunden. Im Pausenmenü legst du eigene Spielstände mit Namen an. Jeder Stand hat eine Prüfsumme und eine Kopie. Ist er beschädigt, springt die Kopie ein.'],
+['Steuerung anpassen','Unter „Steuerung“ belegst du Tasten neu, richtest Gamepad, Joystick oder Fahrhebel ein und speicherst Profile.'],
+['Bild und Ton','Unter „Einstellungen“ gibt es fünf Grafikstufen, einen Leistungstest, einzelne Lautstärken, Untertitel, größere Schrift und stärkere Kontraste.'],
+['Eigene Ansagen','Unter „Einstellungen“ kannst du eigene Tondateien für die Haltestellen einlesen. Der Dateiname muss den Namen der Haltestelle enthalten.'],
+['Updates','Das Spiel lädt nur geänderte Teile, prüft die Prüfsummen und behält bei einem Fehler die alte Fassung. Vorher sichert es deine Spielstände.'],
+['Wenn etwas nicht klappt',`Ruckelt das Bild, nimm eine niedrigere Grafikstufe. Fehlt die Sprache, prüf in Windows, ob eine deutsche Stimme installiert ist. ${t('messen')} blendet die Diagnose ein. „Fehlerbericht“ schreibt eine Datei, die du selbst weitergibst, das Spiel verschickt nichts.`]];

@@ -2,7 +2,7 @@ import http from 'http';import crypto from 'crypto';import {createRequire} from 
 const datei=crypto.randomBytes(3e6),summe=crypto.createHash('sha256').update(datei).digest('hex');let R={};
 const s=http.createServer((q,a)=>{if(q.url.includes('/latest')){a.writeHead(R.status||200,{'content-type':'application/json'});a.end(JSON.stringify(R.j||{}))}else if(q.url.endsWith('/version.json')){a.writeHead(R.vj?200:404);a.end(JSON.stringify(R.vj||{}))}else{a.end(datei)}}).listen(8099);
 const j=(v,d,o={})=>({tag_name:v,body:'x',assets:[{name:'Linienfahrt.Bielefeld.Setup.exe',size:datei.length,digest:d,browser_download_url:'http://127.0.0.1:8099/x.exe',...o}]});
-const n=(o={})=>{let p=[];return Object.assign(U({version:'1.1.0',holen:fetch,ordner:'/tmp/utest',api:'http://127.0.0.1:8099',roh:'http://127.0.0.1:8099',nurGithub:false,melde:x=>p.push(x),...o}),{p})};fs.mkdirSync('/tmp/utest',{recursive:true});
+const n=(o={})=>{let p=[];return Object.assign(U({version:'1.1.0',holen:fetch,system:'win32',ordner:'/tmp/utest',api:'http://127.0.0.1:8099',roh:'http://127.0.0.1:8099',nurGithub:false,melde:x=>p.push(x),...o}),{p})};fs.mkdirSync('/tmp/utest',{recursive:true});
 const t=(x,ok)=>console.log(ok?'ok   ':'FEHLT',x);
 t('Vergleich',U.neuer('1.10.0','1.9.9')&&!U.neuer('1.1.0','1.1.0')&&!U.neuer('1.0.9','1.1.0')&&U.neuer('v2.0','1.9.9'));
 R={j:j('v1.2.0','sha256:'+summe)};let u=n(),r=await u.suchen();t('neu',r.status==='neu'&&r.neu==='1.2.0');r=await u.laden();t('geladen',r.status==='bereit'&&fs.statSync(r.datei).size===datei.length&&u.p.at(-1)===1);

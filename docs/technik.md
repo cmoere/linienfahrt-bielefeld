@@ -1,0 +1,37 @@
+# Technik
+
+## Aufbau
+
+Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht mit Three.js, der Ton mit Web Audio. `npm run build` bündelt `src/` mit esbuild zu fünf Teilen: `game.js`, `strecke.js`, `fahrzeuge.js`, `fahrplan.js`, `modelle.js`.
+
+Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
+
+## Neu in 1.9.0
+
+| Datei | Inhalt |
+|---|---|
+| `src/korridor.js` | Straße neben der Bahn, Ein- und Abbiegen, Ersatzbusse mit Umläufen |
+| `src/ersatz.js` | Masten, Fahrgäste und Zielschilder des Ersatzverkehrs |
+| `src/zustand.js` | Zustand einer Fahrt packen und wiederherstellen |
+| `src/spielstand.js` | Speicherplätze, Prüfsumme, Kopie |
+| `src/fehler.js` | Fehlerprotokoll und Fehlerbericht |
+| `src/eingabe.js` | Gamepad, Joystick, Fahrhebel |
+| `src/eigenton.js` | eigene Tondateien |
+| `src/messung.js` | Diagnose und Leistungstest |
+| `src/seiten9.js`, `src/handbuch.js` | die Seiten dazu |
+
+## Datenformate
+
+- **Fahrplan** (`plandaten.js`): `PLAN[richtung][tagesart]` ist eine Liste aus `[Minute am ersten Halt, Minutenmuster, 'S' für Schultage]`. Richtung 1 führt nach Senne, −1 nach Schildesche. Tagesarten: `mf`, `sa`, `so`. Nach Mitternacht zählen die Minuten über 1440 weiter. `PLAN.sieker` enthält je Fahrt `[Richtung, Minute, Art, Muster, 'S']`.
+- **Strecke** (`linie1.js`): Achse, Gleise, Weichen, Signale, Bahnsteige und Grundrisse in Metern. x zeigt nach Osten, z nach Süden, Bezugspunkt 52,0235° N, 8,5335° O. `u` ist der Weg auf dem Richtungsgleis, `s` der Streckenmeter.
+- **Signale** (`signaldaten.js`): Name, Richtung, Lage, Bilder und Herkunft.
+- **Spielstand**: `{s: Prüfsumme, d: Text}` im lokalen Speicher unter `sp_…`. Im Text stehen Auftrag, Zug, Halte, Störungen, Meldungen, Langsamfahrstellen und die Lage aller Züge. `_alt` ist die letzte gute Fassung, `_neu` ein noch nicht bestätigter Schreibvorgang. Format 3.
+- **Updates** (`version.json`): je Teil Version, Dateien, Größe und SHA-256. `schnitt` steigt, wenn Teile nicht mehr zusammenpassen, dann ist ein ganzes Setup nötig.
+
+## Fahrstraßen
+
+Ein Signal fordert eine Fahrstraße an. Das Stellwerk prüft Weichen, Belegung und andere Fahrstraßen, stellt die Weichen, verriegelt sie und gibt erst dann das Signal frei. Hinter dem Zugschluss löst sich die Fahrstraße auf. `kontrolle()` meldet jeden Widerspruch.
+
+## Erweitern
+
+Eine weitere Linie braucht Streckendaten im selben Format, einen Fahrplan und einen Eintrag in `data.js`. Ein weiterer Wagen braucht Maße in `masse.js`, Daten in `fahrzeugdaten.js` und ein Modell in `wagen.js`. Fahrbar ist zurzeit nur die Linie 1 mit M8D und MB4.

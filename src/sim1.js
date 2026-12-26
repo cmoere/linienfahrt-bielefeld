@@ -1,4 +1,4 @@
-import {meldung,durchsage,eintrag,spaetAnsage,lageFunk} from './ansagen.js';// Fahrsimulation Linie 1: Zug auf dem echten Richtungsgleis, Weichen, Fahrstraßen, Zugsicherung, Zugfolge, Störungen, Leitstelle
+import {packen,auspacken} from './zustand.js';import {meldung,durchsage,eintrag,spaetAnsage,lageFunk} from './ansagen.js';// Fahrsimulation Linie 1: Zug auf dem echten Richtungsgleis, Weichen, Fahrstraßen, Zugsicherung, Zugfolge, Störungen, Leitstelle
 import {Einsaetze,EINSATZ} from './einsatz.js';import {Fahrt,FZG} from './sim.js';
 import {TUEREN,WL} from './masse.js';
 import {zweigweg} from './route1.js';
@@ -133,6 +133,7 @@ export class Fahrt1 extends Fahrt{
   // eigener Zustand der Bordanlagen für die nächste Fahrt
   get anlagen(){return Object.fromEntries(BEHALTEN.map(k=>[k,this[k]]))}
   // ---- Speichern und fortsetzen
-  sichern(){return{an:this.anlagen,u:this.uF,idx:this.idx,amHalt:this.amHalt,zeit:this.zeit,anBord:this.anBord,bef:this.bef,km:this.km,t:this.t,pkt:this.pkt,log:this.log,h:this.halte.map(h=>({w:h.warten,a:h.aus,g:h.ang,i:h.ist,f:h.fehler,b:h.abIst}))}}
-  laden(q){if(q.an)for(const k of BEHALTEN)if(q.an[k]!==undefined)this[k]=q.an[k];this.uF=q.u;this.idx=q.idx;this.amHalt=q.amHalt;this.zeit=q.zeit;this.anBord=q.anBord;this.bef=q.bef;this.km=q.km;this.t=q.t;this.pkt=q.pkt;this.log=q.log;this.v=0;this.kraft=0;this.lever=0;this.feder=true;this.tR.ziel=this.tL.ziel=0;this.tR.auf=this.tL.auf=0;q.h.forEach((x,i)=>{const h=this.halte[i];if(h){h.warten=x.w;h.aus=x.a;h.ang=x.g;h.ist=x.i;h.fehler=x.f;h.abIst=x.b}});this.sig.forEach(s=>{s.vorbei=this.uF>s.u});this.wei.forEach(w=>{w.durch=this.uF>=w.u});this.kiUp(0,true);this.ev.length=0}
+  stName(a){return STOER[a]}
+  sichern(){return{voll:packen(this),an:this.anlagen,u:this.uF,idx:this.idx,amHalt:this.amHalt,zeit:this.zeit,anBord:this.anBord,bef:this.bef,km:this.km,t:this.t,pkt:this.pkt,log:this.log,h:this.halte.map(h=>({w:h.warten,a:h.aus,g:h.ang,i:h.ist,f:h.fehler,b:h.abIst,o:h.ohne?1:0,z:h.zu?1:0,s:h.gesagt?1:0}))}}
+  laden(q){if(q.an)for(const k of BEHALTEN)if(q.an[k]!==undefined)this[k]=q.an[k];this.uF=q.u;this.idx=q.idx;this.amHalt=q.amHalt;this.zeit=q.zeit;this.anBord=q.anBord;this.bef=q.bef;this.km=q.km;this.t=q.t;this.pkt=q.pkt;this.log=q.log;this.v=0;this.kraft=0;this.lever=0;this.feder=true;this.tR.ziel=this.tL.ziel=0;this.tR.auf=this.tL.auf=0;q.h.forEach((x,i)=>{const h=this.halte[i];if(h){h.warten=x.w;h.aus=x.a;h.ang=x.g;h.ist=x.i;h.fehler=x.f;h.abIst=x.b;if(x.o)h.ohne=true;if(x.z)h.zu=1;if(x.s)h.gesagt=true}});this.sig.forEach(s=>{s.vorbei=this.uF>s.u});this.wei.forEach(w=>{w.durch=this.uF>=w.u});this.kiUp(0,true);auspacken(this,q.voll);this.ev.length=0}
 }

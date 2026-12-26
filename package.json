@@ -1,13 +1,14 @@
 {
  "name": "linienfahrt-bielefeld",
  "productName": "Linienfahrt Bielefeld",
- "version": "1.8.0",
+ "version": "1.9.0",
  "description": "Stadtbahn-Fahrsimulator für die Linie 1 in Bielefeld",
  "author": "Corbin Mörchen",
  "main": "app/main.js",
  "scripts": {
   "build": "node build/bau.mjs",
-  "win": "electron-builder --win --x64"
+  "win": "electron-builder --win --x64",
+  "mac": "electron-builder --mac dir --arm64"
  },
  "devDependencies": {
   "@fontsource/barlow": "^6.0.0",
@@ -62,6 +63,19 @@
    "artifactName": "Linienfahrt Bielefeld Setup ${version}.${ext}",
    "deleteAppDataOnUninstall": false
   },
-  "afterPack": "./build/nach.cjs"
+  "afterPack": "./build/nach.cjs",
+  "mac": {
+   "target": [
+    {
+     "target": "dir",
+     "arch": [
+      "arm64"
+     ]
+    }
+   ],
+   "icon": "build/icon.png",
+   "category": "public.app-category.simulation-games",
+   "identity": null
+  }
  }
 }

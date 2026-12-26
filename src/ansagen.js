@@ -2,7 +2,9 @@
 import {sprich} from './sim.js';
 const {round,max,abs,floor}=Math;
 export const UMSTIEG={Hauptbahnhof:'Umstieg zu den Linien 2, 3 und 4 sowie zum Regional- und Fernverkehr.',Jahnplatz:'Umstieg zu den Linien 2, 3 und 4 und zum Busverkehr.',Rathaus:'Umstieg zu den Linien 2, 3 und 4.',Landgericht:'Umstieg zur Linie 2.','Brackwede Bahnhof':'Umstieg zum Regionalverkehr und zum Busverkehr.'};
-export const halteText=(n,letzte)=>`Nächster Halt: ${sprich(n)}.${UMSTIEG[n]?' '+UMSTIEG[n]:''}${letzte?' Endstation. Bitte alle aussteigen.':''}`;
+export const halteText=(n,letzte,sev)=>`Nächster Halt: ${sprich(n)}.${UMSTIEG[n]?' '+UMSTIEG[n]:''}${letzte?sev?` Diese Bahn endet hier. Bitte alle aussteigen. Bis ${sprich(sev[1])} fahren Ersatzbusse. Die Haltestellen werden von den Bussen anbedient.`:' Endstation. Bitte alle aussteigen.':''}`;
+// Fahrgastmeldung zum Ersatzverkehr
+export const sevMeldung=(sev,min)=>({titel:'Linie 1 – Ersatzverkehr mit Bussen',text:`Die Strecke zwischen ${sev[0]} und ${sev[1]} ist gesperrt. Die Haltestellen in diesem Abschnitt werden nicht von der StadtBahn anbedient. Es fahren Ersatzbusse mit Anschluss an jede Bahn, die Fahrt dauert etwa ${min} Minuten.`});
 const min=s=>{const m=max(1,round(s/60));return m===1?'eine Minute':`${m} Minuten`};
 // je Störung: d Durchsage beim Beginn, e beim Ende, u Ursache, a Auswirkung, m Maßnahme
 export const TEXTE={

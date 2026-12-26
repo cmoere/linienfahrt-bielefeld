@@ -1,0 +1,88 @@
+# Bestandsaufnahme zu Version 1.9.0 Beta
+
+Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Ergebnisse stehen in [testbericht.md](testbericht.md).
+
+**Fertig**: arbeitet und ist getestet. **Teilweise**: arbeitet, deckt die Anforderung aber nicht ganz ab. **Nicht belegt**: arbeitet, das Vorbild ist nicht nachgewiesen. **Fehlt**: nicht vorhanden.
+
+## Phase 1 und 2: Strecke, Infrastruktur, Geodaten
+
+| Anforderung | Stand | Bemerkung |
+|---|---|---|
+| Linie 1 in beiden Richtungen, 22 Haltestellen | Fertig | Gleislage aus OpenStreetMap |
+| Weichen, Abstellgleise, Wendeschleifen | Fertig | alle Fahrwege befahren |
+| Bahnsteiglage, Länge, Türseite, gesperrte Türen | Fertig | Stadtbahn-Wiki und offene Daten |
+| Geländehöhen, Steigungen | Teilweise | Raster 25 m, genauere Landesdaten nachladbar |
+| Tunneltiefe, Rampen, Portale | Nicht belegt | geschätzt |
+| Überhöhung | Nicht belegt | errechnet |
+| Streckeneditor, Abschnittsprofile, Geodatenimport | Fertig | Import nur mit nachgebildetem Dienst getestet |
+| Aufzüge, Automaten, Dächer der einzelnen Haltestellen | Teilweise | Hauptbahnhof, Jahnplatz und Rathaus nach Fotos, übrige angenähert |
+
+## Phase 3 und 4: Fahrbetrieb und Fahrzeuge
+
+| Anforderung | Stand | Bemerkung |
+|---|---|---|
+| M8D + M8D und M8D + MB4 + M8D, keine anderen Züge | Fertig | gilt für Spieler, KI und Spielstände |
+| Fahrphysik mit Gewicht, Neigung, Wetter, MB4 ohne Antrieb | Fertig | Kennwerte angenähert |
+| Drehgestelle folgen einzeln dem Gleis | Fertig | |
+| Außenmodelle, Innenräume | Teilweise | nach Datenblatt und Fotos, einzelne Maße geschätzt |
+| Führerstand | Nicht belegt | alle Bedienteile wirken, Anordnung angenommen |
+| Türen einzeln, Störung, Einklemmschutz, Anfahrsperre | Fertig | |
+| Klappstufen im Fahrbetrieb | Teilweise | nur in der Fahrzeughalle ausklappbar |
+
+## Phase 5: Signale und Sicherung
+
+| Anforderung | Stand | Bemerkung |
+|---|---|---|
+| Stellwerk, Fahrstraßen, Gleisbelegung | Fertig | ganze Betriebstage ohne Konflikt |
+| Signalstandorte | Teilweise | 68 belegt, übrige errechnet und gekennzeichnet |
+| Zugsicherung, Ampelphasen | Nicht belegt | vereinfacht |
+
+## Phase 6: Stadt
+
+| Anforderung | Stand | Bemerkung |
+|---|---|---|
+| Grundrisse, Straßen, Grünflächen | Fertig | Daten der Stadt Bielefeld |
+| Fassaden | Teilweise | acht markante Gebäude eigen, übrige aus dem Baukasten |
+| Eisenbahn bei Brackwede | Teilweise | Gleise und Züge, Bahnhof fehlt |
+| Vier Jahreszeiten, Tag und Nacht | Fertig | |
+| Radfahrer | Fehlt | |
+
+## Phase 7: Fahrplan und Betrieb
+
+| Anforderung | Stand | Bemerkung |
+|---|---|---|
+| Fahrplan Linie 1 mit Umläufen, Sieker | Fertig | Umläufe errechnet, gehen an allen Tagesarten auf |
+| Linien 2 bis 4 als KI | Fertig | außerhalb der Innenstadt nur auf der Karte |
+| Ferien und Schultage | Teilweise | Schultagfahrten sind enthalten, werden aber nicht nach Ferien getrennt |
+| Störungen, Einsätze, Wenden, Pendelverkehr | Fertig | |
+| Ersatzbusse | Fertig | Takt und Fahrzeit angenommen, 3D nur an der Straße neben der Bahn |
+| Leitstelle: Übersicht, Meldungen, Archiv, Verfolgung | Fertig | |
+| Leitstelle als eigene Spielart, Eingriffe in fremde Züge | Fehlt | |
+| Fahrerdienst mit mehreren Fahrten | Teilweise | ohne Ablösung und Dienstplan |
+| GTFS-Import, Fahrplaneditor | Fehlt | |
+| Rollstühle, Kinderwagen, Fahrräder im Zug | Fehlt | |
+
+## Phase 8: Grafik und Ton
+
+| Anforderung | Stand | Bemerkung |
+|---|---|---|
+| Licht, Schatten, Wetter, Fotomodus, Grafikstufen | Fertig | |
+| Fließende Wetterwechsel während der Fahrt | Fehlt | |
+| Raumklang, Hall, einzelne Regler | Fertig | |
+| Originalgeräusche und Originalansagen | Fehlt | künstlich erzeugt, eigene Dateien für Ansagen einlesbar |
+
+## Phase 9: Qualität
+
+| Anforderung | Stand | Bemerkung |
+|---|---|---|
+| Spielstände, Kopie, Wiederherstellung | Fertig | |
+| Fehlerprotokoll, Bericht, Diagnose, Leistungstest | Fertig | |
+| Steuerung, Profile, Untertitel, Handbuch | Fertig | Gamepad mit nachgebildetem Gerät getestet |
+| Teil-Updates mit Prüfsumme | Fertig | fünf Teile |
+| Signierte Updates | Fehlt | braucht einen Schlüssel, den nur der Herausgeber hat |
+| Windows-Rechner mit Grafikkarte | Nicht belegt | noch nicht ausprobiert |
+| Mac mit Apple-Chip | Nicht belegt | gebaut und signiert, noch nicht gestartet |
+
+## Abnahme für die stabile Fassung
+
+Vor Version 2.0.0 fehlen: ein Lauf auf einem Windows-Rechner mit Grafikkarte, ein Lauf auf einem Mac, der Leistungstest auf echter Hardware und die Behebung dessen, was dabei auffällt.

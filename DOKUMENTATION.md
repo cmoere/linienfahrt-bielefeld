@@ -1,26 +1,33 @@
-# Dokumentation zu Version 1.8.0
+# Dokumentation zu Version 1.9.0
 
 ## Neu
 
-- Fahrgastmodus „Mitfahren“: am Bahnsteig warten, Tür mit dem Taster öffnen, einsteigen, sitzen oder durch den Wagen gehen, Haltewunsch drücken, aussteigen. Der Fahrer wartet bis zu 30 Sekunden auf dich
-- Linie 2 fährt auf ganzer Länge nach Fahrplan mit, auf der Karte und in der Leitstelle
-- Sonderansagen bei Störungen, Umleitung, Verspätung und an Umsteigehalten. Die Leitstelle hörst du nur im Führerstand
-- Leitstelle mit Übersicht, allen Zügen, Fahrgastmeldungen zum Kopieren und Störungsarchiv mit Suche und CSV-Ausgabe. Jeden anderen Zug der Linie 1 kannst du mit der Außenkamera verfolgen
-- Elf fertige Szenarien, dazu eigene speichern
-- Hinweise zu Verspätung und Verfrühung im Führerstand
-- Kunsthalle, Neustädter Marienkirche, Altes Rathaus, Stadttheater, Bartholomäuskirche und Glückundseligkeit als eigene Gebäude
-- Eisenbahn bei Brackwede mit vier Streckengleisen, Abstellgleisen, Oberleitung, Güterwagen und durchfahrenden Zügen
-- Stadtbusse und Lastwagen im Straßenverkehr
-- Frühling als vierte Jahreszeit, dazu Gewitter mit Blitz und Donner
-- Hall im Tunnel und in den U-Bahnhöfen, gedämpfte Geräusche im Wagen, Lautstärke für zehn Gruppen einzeln
-- Fotomodus mit freier Kamera, Uhrzeit, Blickfeld und Helligkeit (F4)
-- Fünf Grafikstufen, dazu Bildauflösung, Sichtweite, Autoverkehr, Fahrgäste und Bilder je Sekunde einzeln
+- Ersatzbusse fahren bei gesperrter Strecke wirklich: an jede Bahn angeschlossen, mit Halten, Fahrgästen, Zielschild und Haltestellenmasten, auf Karte, Anzeigern und in der Leitstelle
+- Fahrten vom und zum Betriebshof Sieker nach den Tabellen von moBiel, über das Gleisdreieck am Landgericht
+- Alle Umläufe beginnen und enden jetzt in Sieker, an allen drei Tagesarten geht der Fahrplan ohne Lücke auf
+- Letzte Fahrt um 0.30 Uhr ab Senne bis Hauptbahnhof ergänzt
+- Autos biegen an echten Einmündungen ein und ab, statt am Ende der Straße zu verschwinden
+- Mehrere Spielstände mit Namen, Vorschau, Export und Import
+- Ein Spielstand enthält jetzt auch Störungen, Meldungen, Funk und die genaue Lage aller anderen Züge
+- Prüfsumme und Kopie je Spielstand, nach einem Abbruch bietet das Spiel die letzte Fahrt an
+- Fehlerprotokoll und Fehlerbericht als Datei, es wird nichts verschickt
+- Updates prüfen vorher den freien Speicherplatz
+- Ladebildschirm mit den wirklichen Schritten und ihrer Dauer
+- Joystick, Gamepad und externe Fahrhebel anlernen, Totzone, Kennlinie, Umkehrung, Steuerungsprofile und Hinweis auf doppelte Belegung
+- Untertitel für Ansagen und Funk, größere Schrift, stärkere Kontraste, Blitze abschaltbar
+- Handbuch im Spiel
+- Eigene Tondateien für die Haltestellenansagen
+- Diagnoseanzeige mit Bildrate, Speicher, Weichen, Signalen und Fahrstraßen (F5)
+- Leistungstest an 17 Messstellen mit Empfehlung für die Grafikstufe
+- Programm für Macs mit Apple-Chip
 
 ## Behobene Fehler
 
-- Der Weg der Linie 2 südlich vom Landgericht folgt jetzt den echten Gleisen
-- Bahnen auf Linie 2, 3 und 4 zeigten hinter dem letzten Halt fälschlich „Wendeschleife“
-- Bei der Zugverfolgung standen Tacho und Fahrhebel des eigenen Zuges im Bild
+- Die Abfahrt um 7.56 Uhr ab Senne fuhr bis Schildesche. Laut Tabelle endet sie am Adenauerplatz und rückt nach Sieker ein
+- Im Fahrgastmodus schlossen die Türen teils nach drei Sekunden, der Fahrer wartet jetzt
+- Züge der Linie 1 tauchten morgens an den Endstationen auf und verschwanden dort nachts
+- Bäume in der Nähe der Gleise ragten mit der Krone in den Fahrweg
+- Bei Fehlern im Programm lief das Spiel still weiter, jetzt hält es an und sichert
 
 ## Offen oder nicht belegt
 
@@ -50,10 +57,13 @@
 - Funk, Leitstelle, Störungsmeldungen, Auslastung und Szenarien sind eine Simulation ohne Verbindung zu moBiel. Texte und Zahlen sind für das Spiel ausgedacht.
 - Lage und Umriss von Kunsthalle, Marienkirche, Altem Rathaus, Theater, Bartholomäuskirche und Glückundseligkeit sind echt, Türme, Giebel, Farben und Fenster vereinfacht. Alle übrigen Häuser haben Fassaden aus dem Baukasten.
 - Eisenbahn bei Brackwede: Lage vom Stadtplan auf etwa 3 m abgegriffen. Höhe, Zahl der Abstellgleise, Masten und Züge sind angenähert, ein Fahrplan der Eisenbahn ist nicht enthalten. Der Bahnhof Brackwede selbst fehlt.
-- Busse im Straßenverkehr fahren ohne Linie und Fahrplan. Schienenersatzverkehr gibt es nur als Ansage und Meldung.
-- Noch nicht enthalten: Import von GTFS-Fahrplänen, Fahrplaneditor, Fahrerdienste mit Ablösung, Fahrten vom und zum Betriebshof Sieker, reiner Leitstellenmodus, fließende Wetterwechsel, Radfahrer, Leistungstest.
+- Stadtbusse im Straßenverkehr fahren ohne Linie und Fahrplan.
+- Ersatzbusse: Takt, Fahrzeit, Zahl der Busse und Lage der Ersatzhaltestellen sind angenommen. In der 3D-Welt fahren sie neben der Bahn zwischen Landgericht und Brackwede Friedhof, sonst nur auf Karte und in der Leitstelle.
+- Noch nicht enthalten: Import von GTFS-Fahrplänen, Fahrplaneditor, Fahrerdienste mit Ablösung, reiner Leitstellenmodus, fließende Wetterwechsel, Radfahrer, Rollstühle und Kinderwagen, signierte Update-Pakete.
 - Die Linien 2, 3 und 4 fahren nur als andere Züge, fahrbar sind sie nicht. Fahrten, die es nur an Vorlesungstagen gibt, fehlen. Wagennummern sind errechnet.
-- Züge, die laut Tabelle als Linie 1 von oder nach Sieker ein- und ausrücken, fehlen.
+- Fahrten vom und zum Betriebshof Sieker fährt nur die KI. Wohin der letzte Zug nach 0.52 Uhr ab Hauptbahnhof fährt, steht in keiner Tabelle, sein weiterer Weg ist angenommen.
+- Originalaufnahmen der Bielefelder Ansagen sind nicht enthalten. Belegt ist nur, dass moBiel an Endhaltestellen, Jahnplatz und Hauptbahnhof eine männliche Computerstimme nutzt, der Wortlaut im Spiel ist angenommen.
+- Die Mac-Fassung ist gebaut, aber auf keinem Mac gestartet worden. Sie ist nicht bei Apple beglaubigt.
 - Gesichter, Kleidung und Automodelle sind frei gewählt. Fassaden, Läden und Bäume zeigen nicht die echten Gebäude und Pflanzen am Standort.
 - Die neue Grafik braucht mehr Leistung. Auf schwächeren Rechnern hilft die niedrige Stufe in den Einstellungen.
 - Das Spiel ist noch nicht auf einem Windows-Rechner mit echter Grafikkarte getestet.
@@ -81,10 +91,14 @@
 | Lage der Halte der Linien 2, 3 und 4 | moBiel, Open Data Bielefeld, CC BY 4.0 | geprüft |
 | Lage der Eisenbahngleise bei Brackwede | OpenStreetMap, ODbL, vom Stadtplan abgegriffen | auf etwa 3 m genau |
 | Höhen und Farben der markanten Gebäude | OpenStreetMap, waymarking.com, mycityhunt.de | teilweise, Rest geschätzt |
+| Männliche Stimme auf Bahnsteigen | Neue Westfälische, Februar 2025 | nur Stimme belegt, Wortlaut angenommen |
+| Fahrten nach Sieker | moBiel, Tabellen der Linien 1 und 2, gültig ab 20.07.2026 | geprüft |
 | Geräusche | für das Spiel erzeugt | nicht geprüft |
 | Tunneltiefen, Ausstattung der übrigen Halte | keine Quelle | geschätzt |
 
 ## Aufbau
+
+Formate und Zusammenhänge: [docs/technik.md](docs/technik.md). Bestandsaufnahme: [docs/status.md](docs/status.md). Ergebnisse der Prüfungen: [docs/testbericht.md](docs/testbericht.md).
 
 | Datei | Inhalt |
 |---|---|
