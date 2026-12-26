@@ -2,9 +2,19 @@
 
 ## Aufbau
 
-Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht mit Three.js, der Ton mit Web Audio. `npm run build` bündelt `src/` mit esbuild zu fünf Teilen: `game.js`, `strecke.js`, `fahrzeuge.js`, `fahrplan.js`, `modelle.js`.
+Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht mit Three.js, der Ton mit Web Audio. `npm run build` bündelt `src/` mit esbuild zu fünf Teilen und beschreibt den Programmkern als sechsten: `game.js`, `strecke.js`, `fahrzeuge.js`, `fahrplan.js`, `modelle.js`.
 
 Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
+
+## Neu in 1.10.0
+
+| Datei | Inhalt |
+|---|---|
+| `app/main.js` | Starter: nimmt den Programmkern aus einem geladenen Update oder die eingebaute Fassung |
+| `app/kern.js` | Fenster, Updates, Sicherungen, bis 1.9.0 in `main.js` |
+| `src/updates.js` | Update-Seite mit einer Suche und einem Knopf |
+| `src/strassen.js` | Nebenstraßen: Abstandsfeld für den Boden, Laternen, geparkte Autos |
+| `src/bordrechner.js` | acht Seiten, Tasten, Zeichnung am Gerät und groß |
 
 ## Neu in 1.9.0
 
@@ -26,7 +36,8 @@ Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`
 - **Strecke** (`linie1.js`): Achse, Gleise, Weichen, Signale, Bahnsteige und Grundrisse in Metern. x zeigt nach Osten, z nach Süden, Bezugspunkt 52,0235° N, 8,5335° O. `u` ist der Weg auf dem Richtungsgleis, `s` der Streckenmeter.
 - **Signale** (`signaldaten.js`): Name, Richtung, Lage, Bilder und Herkunft.
 - **Spielstand**: `{s: Prüfsumme, d: Text}` im lokalen Speicher unter `sp_…`. Im Text stehen Auftrag, Zug, Halte, Störungen, Meldungen, Langsamfahrstellen und die Lage aller Züge. `_alt` ist die letzte gute Fassung, `_neu` ein noch nicht bestätigter Schreibvorgang. Format 3.
-- **Updates** (`version.json`): je Teil Version, Dateien, Größe und SHA-256. `schnitt` steigt, wenn Teile nicht mehr zusammenpassen, dann ist ein ganzes Setup nötig.
+- **Updates** (`version.json`): je Teil Version, Dateien, Größe und SHA-256. `schnitt` steigt, wenn Teile nicht mehr zusammenpassen, dann ist ein ganzes Setup nötig. `rahmen` steigt bei neuem Electron oder neuem Starter, auch dann braucht es das Setup. `programm` steht neben `teile`, weil Programme bis 1.9.0 es dort nicht kennen. Geladene Teile liegen im Nutzerordner unter `pakete`, startet der Kern zweimal nicht richtig, gilt wieder die eingebaute Fassung.
+- **Nebenstraßen** (`linie1.js`, `strassen`): je Straße `[halbe Breite, x, z, dx, dz, …]` in Dezimetern.
 
 ## Fahrstraßen
 

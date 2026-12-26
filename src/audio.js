@@ -1,7 +1,15 @@
+// Glocke: Eigentöne einer angeschlagenen Metallschale (Verhältnisse 1 : 2,7 : 5,1 : 7,9), leicht verstimmte Paare schweben gegeneinander
+const GLOCKE=[[1,1,1.25],[1.0042,.6,1.15],[2.71,.62,.72],[2.724,.35,.66],[5.08,.34,.38],[7.92,.18,.22],[11.3,.09,.12]];
+// Tonstufen des Umrichters: bis zur Grundfrequenz (Hz) gilt der Takt als Vielfaches, 0 heißt fester Takt. Angenommen, für die Bielefelder Wagen nicht belegt
+const TAKT=[[9,0],[17,21],[27,15],[43,9],[74,5],[98,3],[999,1]];
+export const EIGEN={klingel:'klingel',schlag:'klingel',hupe:'signalhorn',tuerauf:'tuerauf',tuerzu:'tuerzu',blink:'blinker'};
 export class Ton{
   constructor(){this.vol=.8;this.spr=true;this.on=false}
   start(){if(this.c){this.c.resume();return}const c=this.c=new (window.AudioContext||window.webkitAudioContext)();this.m=c.createGain();this.m.gain.value=this.vol;const k=c.createDynamicsCompressor();this.m.connect(k);k.connect(c.destination);
-    const n=c.createBuffer(1,c.sampleRate*3,c.sampleRate),d=n.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=(b+.02*w)/1.02;d[i]=w*.5+b*1.6}this.nb=n}
+    const n=c.createBuffer(1,c.sampleRate*3,c.sampleRate),d=n.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=(b+.02*w)/1.02;d[i]=w*.5+b*1.6}this.nb=n;
+    {const sr=c.sampleRate,L=sr*1.7|0,G=this.gl=c.createBuffer(1,L,sr),g=G.getChannelData(0),f0=905;let m=0;for(const[v,a,t]of GLOCKE){const w=2*Math.PI*f0*v/sr,q=Math.exp(-1/(t*sr*.42)),ph=Math.random()*6.28;let e=a;for(let i=0;i<L;i++){g[i]+=Math.sin(w*i+ph)*e;e*=q}}let l=0;for(let i=0;i<sr*.012;i++){const w=Math.random()*2-1;l+=(w-l)*.5;g[i]+=(w-l)*1.4*(1-i/(sr*.012))}for(let i=0;i<40;i++)g[i]*=i/40;for(let i=0;i<L;i++)m=Math.max(m,Math.abs(g[i]));for(let i=0;i<L;i++)g[i]*=(1-i/L)/m}}
+  // ein Anschlag, jeder ein wenig anders. Im Führerstand dumpfer, die Glocke sitzt außen unter dem Wagen
+  schlag(l=1,t0=0){const c=this.c;if(!c)return;const s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();s.buffer=this.gl;s.playbackRate.value=.995+Math.random()*.01;f.type='lowpass';f.frequency.value=this.inn?3600:9500;g.gain.value=.30*l*(.9+Math.random()*.2)*(this.inn?.8:1);s.connect(f);f.connect(g);g.connect(this.zi||this.dir||this.m);s.start(c.currentTime+t0)}
   setVol(v){this.vol=v;if(this.m)this.m.gain.value=v}
   // Gruppen mit eigenem Regler: mot Fahrmotor, roll Rollen, kurve, weiche, tuer, umg Umgebung, kab Führerstand
   regler(k,v){(this.pegel=this.pegel||{})[k]=v;const G=this.gr&&this.gr[k];if(G)G.gain.value=v}
@@ -12,7 +20,7 @@ export class Ton{
   osz(typ,f,lp,gr='mot'){const c=this.c,o=c.createOscillator();o.type=typ;o.frequency.value=f;const g=c.createGain();g.gain.value=0;let n=o;if(lp){const fi=c.createBiquadFilter();fi.type='lowpass';fi.frequency.value=lp;o.connect(fi);n=fi;g.lp=fi}n.connect(g);g.connect(this.gruppe(gr));o.start();this.q.push(o);return{o,g,lp:g.lp}}
   fahrt(art,motor){if(!this.c)return;this.ende();this.q=[];this.b=this.c.createGain();this.b.gain.value=1;this.b.connect(this.m);this.iso=this.c.createBiquadFilter();this.iso.type='lowpass';this.iso.frequency.value=9000;this.iso.connect(this.b);this.dir=this.b;this.fa=this.c.createConvolver();this.hg=this.c.createGain();this.hg.gain.value=0;this.b.connect(this.fa);this.fa.connect(this.hg);this.hg.connect(this.m);this.ra=null;this.gr={};this.raum('frei');this.art=art;this.motor=motor;
     this.roll=this.rausch(180,.6);this.roll2=this.rausch(900,.5);this.wind=this.rausch(500,.3,'bandpass','umg');this.regen=this.rausch(3800,.4,'bandpass','umg');this.br=this.rausch(2400,2);this.stadt=this.rausch(260,.4,'bandpass','umg');this.laub=this.rausch(1500,.5,'bandpass','umg');this.funkR=this.rausch(1900,1.1,'bandpass','kab');
-    if(art==='bahn'){this.w1=this.osz('triangle',300);this.w2=this.osz('sine',600);this.w3=this.osz('sawtooth',100,700);this.qu=this.osz('sawtooth',2150,3200,'kurve');this.qu2=this.osz('triangle',2900,5200,'kurve');this.luf=this.rausch(320,.8,'bandpass','kab')}
+    if(art==='bahn'){this.gt=this.osz('sine',250,900);this.brumm=this.osz('sine',100,240,'kab');this.kl=this.rausch(1150,7);this.eigF=null;this.w1=this.osz('triangle',300);this.w2=this.osz('sine',600);this.w3=this.osz('sawtooth',100,700);this.qu=this.osz('sawtooth',2150,3200,'kurve');this.qu2=this.osz('triangle',2900,5200,'kurve');this.luf=this.rausch(320,.8,'bandpass','kab')}
     else if(motor==='diesel'){this.d1=this.osz('sawtooth',30,260);this.d2=this.osz('square',60,340);this.dn=this.rausch(700,.7)}else{this.w1=this.osz('triangle',300);this.w2=this.osz('sine',600);this.luf=this.rausch(300,.8)}
     this.klick=0;this.gg=1;this.rpm=600}
   ende(){if(this.q){for(const s of this.q)try{s.stop()}catch(e){}this.b.disconnect();this.q=null;this.ho=null;this.gr=null;this.dir=null;this.iso=null}this.still()}
@@ -20,7 +28,15 @@ export class Ton{
   update(f,o,dt){if(!this.q)return;const t=this.c.currentTime,v=Math.abs(f.v),S=(p,x,k=.08)=>p.setTargetAtTime(x,t,k);const inn=o.innen?1:0,tun=o.tunnel;const kr=f.kraft;
     {const F=o.fern??1;for(const k of['mot','roll','kurve'])if(this.gr[k])S(this.gr[k].gain,(this.pegel?.[k]??1)*F,.12)}S(this.wind.g.gain,Math.min(.10,v*v*.00016)*(1-inn*.4));S(this.regen.g.gain,o.regen*(1-tun)*(inn?.05:.035));S(this.stadt.g.gain,(1-tun)*(inn?.02:.06));
     if(this.art==='bahn'){S(this.iso.frequency,inn?(o.kab?1500:2300)+9000*Math.min(1,(o.offen||0)*.8):19000,.18);this.raum(o.raum||'frei');const ob={S:[1.15,1.5,150],E:[.9,.7,120],R:[1,1,120],Q:[1.1,1.1,130],T:[1.75,1.9,135]}[o.oberbau]||[1,1,120];S(this.roll.g.gain,Math.min(.6,v*.022*ob[0]),.25);S(this.roll.f.frequency,ob[2]+v*16);S(this.roll2.g.gain,Math.min(.16,v*.004*ob[1]),.25);S(this.luf.g.gain,.008+.011*(f.lueft??1)+(v<.1?.010:0));S(this.luf.f.frequency,260+70*(f.lueft??1));
-      const last=Math.min(1,Math.abs(kr)/1.2);const fr=v*41+45,mod=v<3.3?430:v<7?430+ (v-3.3)*70:688;S(this.w1.o.frequency,fr*2,.03);S(this.w2.o.frequency,mod,.05);S(this.w3.o.frequency,fr,.03);const a=(v>.05||kr>.05?1:0)*(o.motor??1);S(this.w1.g.gain,a*(.012+.05*last)*Math.min(1,v/4));S(this.w2.g.gain,a*.028*last*(v<9?1:.25));S(this.w3.g.gain,a*.03*last);
+      // Antrieb des M8D: Taktstufen des Umrichters, Zahneingriff des Getriebes, Motorlüfter. Auch beim elektrischen Bremsen zu hören
+      this.inn=inn;const EF=this.eigen&&this.eigen.get('fahrgeraeusch');if(EF&&!this.eigF){const s=this.c.createBufferSource(),g=this.c.createGain();s.buffer=EF;s.loop=true;g.gain.value=0;s.connect(g);g.connect(this.gruppe('mot'));s.start();this.q.push(s);this.eigF={s,g}}
+      const eig=this.eigF?0:1;if(this.eigF){S(this.eigF.g.gain,Math.min(1,v/6)*(o.motor??1)*.7,.15);S(this.eigF.s.playbackRate,.45+v/14*.75,.12)}
+      const last=Math.min(1,Math.abs(kr)/1.2),fs=v*4.9+(kr>.05?.9:0),T=TAKT.find(t=>fs<t[0]),fc=T[1]?fs*T[1]:255,a=(v>.05||kr>.05?1:0)*(o.motor??1)*eig;if(this.takt!==T){this.takt=T;for(const w of[this.w1,this.w2])w.o.frequency.setValueAtTime(w===this.w1?fc:fc*2,t)}
+      S(this.w1.o.frequency,fc,.02);S(this.w2.o.frequency,fc*2,.02);const tk=T[1]===1?.12:T[1]===3?.4:1;S(this.w1.g.gain,a*.050*last*tk,.04);S(this.w2.g.gain,a*.034*last*tk*(kr<0?.8:1),.04);S(this.w3.o.frequency,Math.max(20,fs*6),.03);S(this.w3.g.gain,a*.030*last*Math.min(1,v/3));
+      S(this.gt.o.frequency,Math.max(30,v*41.7),.03);S(this.gt.g.gain,a*(.010+.030*last)*Math.min(1,v/5)*(v>17?.75:1));S(this.brumm.g.gain,f.netz===false?0:.007*(inn?1:.4));
+      // singende Räder bei höherem Tempo, auf festem Gleis im Tunnel deutlicher
+      S(this.kl.g.gain,Math.max(0,Math.min(1,(v-6)/11))*.030*ob[1]);S(this.kl.f.frequency,900+v*26);
+      if(v<.06&&this.vv>.06&&this.vv<1.2)this.in('roll',()=>this.tick(52,.10));this.vv=v;
       // Bogenquietschen: ab engem Radius, stärker bei trockener Schiene, in jedem Bogen etwas anders
       const k=Math.abs(o.K),nass=o.nass?.25:1,ei=o.eigen??.5;const st=k>1/90&&v>1.5?Math.min(1,(k-1/90)*70)*Math.min(1,v/6)*nass*(.25+ei*1.1):0;S(this.qu.g.gain,st*.034*(.55+.45*Math.sin(t*(2.2+ei*2.4))),.16);S(this.qu.o.frequency,1700+ei*900+150*Math.sin(t*1.7));S(this.qu2.g.gain,st>.45?(st-.45)*.03*(.5+.5*Math.sin(t*5.3+ei*9)):0,.12);S(this.qu2.o.frequency,2600+ei*1100+90*Math.sin(t*3.1));
       S(this.laub.g.gain,(o.gruen||0)*.022*(inn?.3:1)*(.7+.3*Math.sin(t*.37)));S(this.funkR.g.gain,this.fuS&&o.kab?.05:0,.05);if(o.voegel&&Math.random()<dt*.55*o.voegel)this.vogel(inn)}
@@ -39,16 +55,18 @@ export class Ton{
   tick(f,v){this.huell(f,'sine',.002,.09,v*2);this.zisch(500,.05,v)}
   // Martinshorn: zwei Töne im Wechsel, Lautstärke nach Entfernung, Tonhöhe nach Annäherung
   horn(l,ph,dop,innen){if(!this.q||!this.c)return;if(!this.ho){if(l<=0)return;this.ho=[this.osz('sawtooth',435,1500),this.osz('square',870,1900)]}const t=this.c.currentTime,f=(Math.floor(ph/.72)%2?580:435)*dop,a=(ph%5.76)<5.5?1:.0;this.ho[0].o.frequency.setTargetAtTime(f,t,.012);this.ho[1].o.frequency.setTargetAtTime(f*2.01,t,.012);for(const h of this.ho)h.lp.frequency.setTargetAtTime(innen?900:2300,t,.05);this.ho[0].g.gain.setTargetAtTime(l*.13*a*(innen?.55:1),t,.04);this.ho[1].g.gain.setTargetAtTime(l*.035*a*(innen?.4:1),t,.04)}
-  spiel(n){if(!this.c)return;const g={weiche:'weiche',weiche2:'weiche',tuerauf:'tuer',tuerzu:'tuer',tuerdicht:'tuer',bord:'umg',unfall:'umg',schritt:'umg',gong:'ans',warn:'menu',fehler:'menu',gut:'menu'}[n]||'kab';this.in(g,()=>this.spiel1(n))}
+  spiel(n){if(!this.c)return;const g={weiche:'weiche',weiche2:'weiche',tuerauf:'tuer',tuerzu:'tuer',tuerdicht:'tuer',bord:'umg',unfall:'umg',schritt:'umg',gong:'ans',warn:'menu',fehler:'menu',gut:'menu'}[n]||'kab';const E=EIGEN[n]&&this.eigen&&this.eigen.get(EIGEN[n]);if(E)return n==='schlag'?0:this.datei(E,1,g);this.in(g,()=>this.spiel1(n))}
   spiel1(n){const H=(...a)=>this.huell(...a);switch(n){case'donner':for(let i=0;i<5;i++)this.zisch(70+Math.random()*60,2.2+Math.random()*2,.5,i*.25+Math.random()*.3,.5);break;case'funkaus':this.zisch(2200,.12,.05);H(900,'square',.002,.03,.02);break;
     case'weiche':this.zisch(900,.12,.10);H(140,'sawtooth',.02,1.6,.03,.05,120,500);break;case'weiche2':H(95,'sine',.002,.12,.22);this.zisch(700,.08,.14);break;case'funk':H(1320,'sine',.005,.09,.07);H(1760,'sine',.005,.12,.07,.12);this.zisch(2600,.25,.04,.2);break;
-    case'klingel':for(const t of[0,.17])for(const[f,v,d]of[[1180,.16,.9],[2410,.10,.6],[3190,.07,.4],[4480,.04,.25]])H(f,'sine',.002,d,v,t);break;
+    case'klingel':this.schlag(1);this.schlag(.92,.17);break;case'schlag':this.schlag(.95);break;case'taste':H(2100,'sine',.001,.022,.03);this.zisch(3200,.012,.03);break;
     case'hupe':for(const f of[370,466])H(f,'sawtooth',.02,.5,.14,0,null,1800);break;
-    case'tuerauf':this.zisch(1800,.5,.12);H(220,'triangle',.05,1.1,.03,.1,190);H(880,'sine',.01,.25,.06);H(1175,'sine',.01,.35,.06,.14);break;
-    case'tuerzu':for(let i=0;i<5;i++)H(1560,'square',.005,.12,.035,i*.25,null,3500);this.zisch(1500,.6,.10,1.4);break;
+    // Türen: Freigabeton, Entriegeln, Elektromotor, Anschlag
+    case'tuerauf':H(880,'sine',.01,.25,.06);H(1175,'sine',.01,.35,.06,.14);this.zisch(1200,.05,.20,.05);H(105,'sine',.002,.07,.16,.05);H(168,'sawtooth',.12,1.25,.020,.12,232,700);this.zisch(900,1.3,.045,.12);this.zisch(500,.08,.16,1.5);H(82,'sine',.002,.10,.18,1.5);break;
+    case'tuerzu':for(let i=0;i<5;i++)H(1560,'sine',.005,.13,.05,i*.25);H(232,'sawtooth',.1,1.5,.018,1.3,160,650);this.zisch(850,1.6,.040,1.3);break;
     case'tuerdicht':H(120,'sine',.002,.12,.25);this.zisch(700,.12,.15);break;
     case'wasch':this.zisch(3600,1.1,.07);H(95,'sawtooth',.02,1.4,.02,0,null,400);break;case'panto':this.zisch(1400,.5,.10);H(82,'sawtooth',.05,2.3,.035,.1,112,420);this.tick(140,.12);break;case'luft':this.zisch(2600,.7,.16);break;case'sand':this.zisch(3200,1.6,.06);break;case'relais':H(1900,'square',.001,.03,.03);break;
-    case'blink':H(1500,'square',.001,.018,.035);break;case'blink2':H(1150,'square',.001,.018,.03);break;
+    // Blinkrelais: Anker zieht an und fällt ab
+    case'blink':this.zisch(2600,.014,.16,0,1.6);H(410,'triangle',.001,.022,.07);break;case'blink2':this.zisch(1900,.012,.11,0,1.6);H(320,'triangle',.001,.020,.055);break;
     case'wunsch':H(988,'sine',.005,.5,.12);H(1318,'sine',.005,.4,.05);break;
     case'totmann':for(let i=0;i<12;i++)H(740,'square',.01,.16,.07,i*.3,null,2500);break;
     case'bord':H(70,'sine',.002,.22,.5);this.zisch(300,.25,.3);break;case'unfall':this.zisch(420,.9,.7);H(60,'sine',.002,.4,.8);this.zisch(3500,.5,.25,.05);break;
@@ -60,6 +78,6 @@ export class Ton{
   weiterS(){const n=this.sq&&this.sq.shift();if(!n){this.sl=null;return}const[text,k,l,name]=n,id=this.sl={};this.unter&&this.unter(text,k);const fertig=()=>{if(this.sl!==id)return;if(k==='funk'){this.fuS=0;this.spiel('funkaus')}setTimeout(()=>{if(this.sl===id)this.weiterS()},350)};const eg=this.eigen,AB=eg&&k==='ans'&&name&&eg.get(name);if(k!=='funk'&&eg&&eg.get('gong'))this.datei(eg.get('gong'),l);else this.spiel(k==='funk'?'funk':'gong');const vo=this.vol*(this.pegel?.[k==='steig'?'ans':k]??1)*l;const SY=window.speechSynthesis;if(AB&&this.spr&&vo>.01&&this.q){setTimeout(()=>{if(this.sl!==id)return;const m=/ersatzbusse/i.test(text)?eg.get('ersatzverkehr'):/alle aussteigen/i.test(text)?eg.get('endstation'):null;this.datei(AB,l);if(m)setTimeout(()=>this.sl===id&&this.datei(m,l),AB.duration*1000+250);setTimeout(fertig,(AB.duration+(m?m.duration+.25:0))*1000+200)},(eg.get('gong')?.duration??.8)*1000);return}if(!this.spr||!SY||vo<.01)return setTimeout(fertig,600);
     setTimeout(()=>{if(this.sl!==id)return;const V=SY.getVoices().filter(v=>/^de/i.test(v.lang));if(!V.length)return fertig();const u=new SpeechSynthesisUtterance(text),w=/katja|hedda|natural|female/i,m=/stefan|conrad|killian|male|mann/i;u.lang='de-DE';u.voice=k==='funk'||k==='steig'?V.find(v=>m.test(v.name)&&!w.test(v.name))||V[V.length-1]:V.find(v=>w.test(v.name))||V[0];u.rate=k==='funk'?1.06:.96;u.pitch=k==='funk'?.86:1;u.volume=Math.min(1,vo);if(k==='funk')this.fuS=1;u.onend=u.onerror=fertig;const T=3000+text.length*95;setTimeout(fertig,T+4000);SY.speak(u)},k==='funk'?450:900)}
   // eigene Aufnahme über den Lautsprecher der Umgebung
-  datei(b,l=1){if(!this.q)return;const s=this.c.createBufferSource(),g=this.c.createGain();s.buffer=b;g.gain.value=l;s.connect(g);g.connect(this.gruppe('ans'));s.start();this.q.push(s)}
+  datei(b,l=1,gr='ans'){if(!this.q)return;const s=this.c.createBufferSource(),g=this.c.createGain();s.buffer=b;g.gain.value=l;s.connect(g);g.connect(this.gruppe(gr));s.start();this.q.push(s)}
   still(){this.sq=[];this.sl=null;this.fuS=0;if(window.speechSynthesis)speechSynthesis.cancel()}
 }

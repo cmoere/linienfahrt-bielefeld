@@ -1,4 +1,4 @@
-# Bestandsaufnahme zu Version 1.9.0 Beta
+# Bestandsaufnahme zu Version 1.10.0 Beta
 
 Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Ergebnisse stehen in [testbericht.md](testbericht.md).
 
@@ -26,6 +26,7 @@ Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Erg
 | Drehgestelle folgen einzeln dem Gleis | Fertig | |
 | Außenmodelle, Innenräume | Teilweise | nach Datenblatt und Fotos, einzelne Maße geschätzt |
 | Führerstand | Nicht belegt | alle Bedienteile wirken, Anordnung angenommen |
+| Bordrechner mit acht Seiten | Nicht belegt | alles wirkt, Aufbau frei gestaltet |
 | Türen einzeln, Störung, Einklemmschutz, Anfahrsperre | Fertig | |
 | Klappstufen im Fahrbetrieb | Teilweise | nur in der Fahrzeughalle ausklappbar |
 
@@ -42,6 +43,7 @@ Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Erg
 | Anforderung | Stand | Bemerkung |
 |---|---|---|
 | Grundrisse, Straßen, Grünflächen | Fertig | Daten der Stadt Bielefeld |
+| Nebenstraßen mit Rand, Gehweg, Markierung | Fertig | 72 km, Ausstattung angenommen |
 | Fassaden | Teilweise | acht markante Gebäude eigen, übrige aus dem Baukasten |
 | Eisenbahn bei Brackwede | Teilweise | Gleise und Züge, Bahnhof fehlt |
 | Vier Jahreszeiten, Tag und Nacht | Fertig | |
@@ -69,7 +71,7 @@ Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Erg
 | Licht, Schatten, Wetter, Fotomodus, Grafikstufen | Fertig | |
 | Fließende Wetterwechsel während der Fahrt | Fehlt | |
 | Raumklang, Hall, einzelne Regler | Fertig | |
-| Originalgeräusche und Originalansagen | Fehlt | künstlich erzeugt, eigene Dateien für Ansagen einlesbar |
+| Originalgeräusche und Originalansagen | Fehlt | künstlich erzeugt, eigene Dateien für Ansagen und Geräusche einlesbar |
 
 ## Phase 9: Qualität
 
@@ -78,7 +80,7 @@ Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Erg
 | Spielstände, Kopie, Wiederherstellung | Fertig | |
 | Fehlerprotokoll, Bericht, Diagnose, Leistungstest | Fertig | |
 | Steuerung, Profile, Untertitel, Handbuch | Fertig | Gamepad mit nachgebildetem Gerät getestet |
-| Teil-Updates mit Prüfsumme | Fertig | fünf Teile |
+| Alles über „Updates“ suchen und installieren | Fertig | sechs Teile samt Programm, nur Electron braucht das Setup |
 | Signierte Updates | Fehlt | braucht einen Schlüssel, den nur der Herausgeber hat |
 | Windows-Rechner mit Grafikkarte | Nicht belegt | noch nicht ausprobiert |
 | Mac mit Apple-Chip | Nicht belegt | gebaut und signiert, noch nicht gestartet |

@@ -1,3 +1,4 @@
+import {brTaste} from './bordrechner.js';
 import {packen,auspacken} from './zustand.js';import {meldung,durchsage,eintrag,spaetAnsage,lageFunk} from './ansagen.js';// Fahrsimulation Linie 1: Zug auf dem echten Richtungsgleis, Weichen, Fahrstraßen, Zugsicherung, Zugfolge, Störungen, Leitstelle
 import {Einsaetze,EINSATZ} from './einsatz.js';import {Fahrt,FZG} from './sim.js';
 import {TUEREN,WL} from './masse.js';
@@ -47,7 +48,7 @@ export class Fahrt1 extends Fahrt{
   zug1(){const z=this.z;z.u=this.uF;z.v=max(0,this.v);z.d=this.dir;const G=this.G;if(G===this.G0)z.G=this.aufWende?this.we.hin:null;else{if(G.umweg)z.G=G;else{G.ub=G.uw;G.ue=G.n-2;G.kon=G.kon||[];z.G=G}}}
   sperre(h,u){return this.TL.map(t=>{const x=u-t.z;return x<h.p.a+.45||x>h.p.e-.45})}
   // ---- Bedienung
-  taste(k){if(AKTIONEN.includes(k))return anlagenTaste(this,k);if(k==='klingel')this._kl=.5;if(k==='ansage')this._an=2;if(k==='weiche')return this.stelle();if(k==='isol')return this.isolieren();if(k==='vor')return this.pauseVor();if(k==='funk')return this.e('funk');if((k==='tuerR'||k==='tuerL')&&this.G!==this.G0)return this.msg('Kein Bahnsteig an diesem Gleis','warn');super.taste(k)}
+  taste(k){if(k.startsWith('br:')){this.wach=0;return brTaste(this,k.slice(3))}if(AKTIONEN.includes(k))return anlagenTaste(this,k);if(k==='klingel')this._kl=.5;if(k==='ansage')this._an=2;if(k==='weiche')return this.stelle();if(k==='isol')return this.isolieren();if(k==='vor')return this.pauseVor();if(k==='funk')return this.e('funk');if((k==='tuerR'||k==='tuerL')&&this.G!==this.G0)return this.msg('Kein Bahnsteig an diesem Gleis','warn');super.taste(k)}
   tueroffen(){const h=this.halte[this.idx];if(h&&h.betr)return this.msg('Hier steigt niemand ein oder aus','warn');if(h&&h.p){h.sperr=this.sperre(h,this.uF);const n=h.sperr.filter(Boolean).length;if(n&&this.idx>=0&&!h._sp){h._sp=1;this.msg(n===1?'Bahnsteig kürzer als der Zug: eine Tür bleibt gesperrt':`Bahnsteig kürzer als der Zug: ${n} Türen bleiben gesperrt`)}}super.tueroffen();
     const s=this.st.find(q=>q.art==='tuer'&&!q.akt&&this.idx===q.halt);if(s){s.akt=1;this.stMeld(s,`Türstörung: Tür ${s.tuer+1} schließt nicht. Tür sperren (${this.tn('isol')}) oder Leitstelle rufen.`)}}
   sn(q){return q.ref||(q.w?'vor Weiche '+q.w.nr:'voraus')}

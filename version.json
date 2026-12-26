@@ -1,32 +1,33 @@
 {
- "version": "1.9.0",
+ "version": "1.10.0",
  "datum": "2026-12-26",
  "schnitt": 2,
+ "rahmen": 1,
  "infrastruktur": "2026.12.3",
  "geodaten": "2026.12.26",
  "teile": {
   "spiel": {
-   "v": "1.9.0",
+   "v": "1.10.0",
    "dateien": [
     {
      "n": "game.js",
-     "groesse": 1532990,
-     "sha256": "d4004349ea76b1acefe69fe2d312e637a3446ff4cce17f102ecaf432f8d339c2"
+     "groesse": 1556465,
+     "sha256": "d4e1b1d680b571b1a785cce4b859071f75bf8293f796d59fb2d5f33ba46f9485"
     },
     {
      "n": "stil.css",
-     "groesse": 27989,
-     "sha256": "b581bc7a368d613fa95303cff10e9478c497036595bd3e976342a3a5a7331df6"
+     "groesse": 28894,
+     "sha256": "6d0ad8d239cd5b12946db5569cf007ef4e38ec5c396deffee5d29b9698e99f3f"
     }
    ]
   },
   "strecke": {
-   "v": "2026.12.3",
+   "v": "2026.12.4",
    "dateien": [
     {
      "n": "strecke.js",
-     "groesse": 1366369,
-     "sha256": "334cc8d5b50c55569be4fd6fc0cadc52ed4d5c046874aa9fc8a36e677dc19bc9"
+     "groesse": 1423973,
+     "sha256": "d39697c5aab7b8f461e506237e8de46f82b956b9c6b117c7f0c9f149cb8fe61d"
     }
    ]
   },
@@ -60,5 +61,52 @@
     "sha256": "49c1bef56042daf8688a574142ec05d67da642ad7e6164417c73fe9af7cfb921"
    }
   ]
- }
+ },
+ "programm": {
+  "v": "1.10.0",
+  "dateien": [
+   {
+    "n": "index.html",
+    "groesse": 491,
+    "sha256": "2ce975a7396daba52a8f869193b7b83994338f768fd992a31758954344bc7885"
+   },
+   {
+    "n": "kern.js",
+    "groesse": 7039,
+    "sha256": "69670a56b90371aaf295abf0bca6156e971cbc8267fd84b1e1ffa5d65fc9048e"
+   },
+   {
+    "n": "preload.js",
+    "groesse": 1536,
+    "sha256": "7e86e42a079e3cba0f1aa766f9b1796cdad4d9748bb871906b219160d9e66bf3"
+   },
+   {
+    "n": "update.js",
+    "groesse": 4507,
+    "sha256": "e06e0cb81bef332f266c7e516033f4a387c6ee2ed1a19f5d306c3f8e923c7b5d"
+   },
+   {
+    "n": "pakete.js",
+    "groesse": 5907,
+    "sha256": "f19b8e3ab3b7f14c89b1dc974930a657fbc0cb6453b7f93a27a774328115366c"
+   },
+   {
+    "n": "geoimport.js",
+    "groesse": 8143,
+    "sha256": "699ab628ac06936e6f8d641dd0f2f4c40c80ce7a0c1ed090b25bed87e2ba388d"
+   }
+  ]
+ },
+ "notizen": [
+  "Die Update-Suche findet jetzt alles auf einmal und „Installieren“ lädt, prüft und startet neu. Auch das Programm selbst kommt darüber, das Setup ist nur noch bei einem neuen Unterbau nötig",
+  "Startet ein geladenes Update zweimal nicht richtig, nimmt das Spiel von selbst wieder die eingebaute Fassung",
+  "72 km Nebenstraßen mit sauberen Kanten, Rinne, Bordstein, Gehweg und Mittelstrichen, dazu Laternen und geparkte Autos",
+  "Klingel mit dem Klang einer angeschlagenen Glocke, einzeln oder als Dauerklingeln",
+  "Fahrgeräusch des M8D mit Tonstufen des Umrichters, Getriebe und elektrischer Bremse, dazu singende Räder bei höherem Tempo",
+  "Türen, Blinkrelais und Bordrechner klingen neu",
+  "Eigene Aufnahmen auch für Klingel, Signalhorn, Türen, Blinker und Fahrgeräusch",
+  "Bordrechner mit acht Seiten: Fahrt, Linie und Ziel, Ansagen, Funk, Türen, Technik, Fahrgäste, Einstellungen. Bedienbar mit den Tasten am Gerät, mit einem Klick auf das Bild oder groß mit F8",
+  "Sonderdurchsagen wählen, Halt von Hand ansagen, einzelne Türen sperren und alle Türen zentral öffnen",
+  "Blinker geht nach dem Abbiegen von selbst aus, abschaltbar. Auch die anderen Züge blinken vor engen Bögen und zeigen Bremslicht"
+ ]
 }

@@ -1,36 +1,27 @@
-# Dokumentation zu Version 1.9.0
+# Dokumentation zu Version 1.10.0
 
 ## Neu
 
-- Ersatzbusse fahren bei gesperrter Strecke wirklich: an jede Bahn angeschlossen, mit Halten, Fahrgästen, Zielschild und Haltestellenmasten, auf Karte, Anzeigern und in der Leitstelle
-- Fahrten vom und zum Betriebshof Sieker nach den Tabellen von moBiel, über das Gleisdreieck am Landgericht
-- Alle Umläufe beginnen und enden jetzt in Sieker, an allen drei Tagesarten geht der Fahrplan ohne Lücke auf
-- Letzte Fahrt um 0.30 Uhr ab Senne bis Hauptbahnhof ergänzt
-- Autos biegen an echten Einmündungen ein und ab, statt am Ende der Straße zu verschwinden
-- Mehrere Spielstände mit Namen, Vorschau, Export und Import
-- Ein Spielstand enthält jetzt auch Störungen, Meldungen, Funk und die genaue Lage aller anderen Züge
-- Prüfsumme und Kopie je Spielstand, nach einem Abbruch bietet das Spiel die letzte Fahrt an
-- Fehlerprotokoll und Fehlerbericht als Datei, es wird nichts verschickt
-- Updates prüfen vorher den freien Speicherplatz
-- Ladebildschirm mit den wirklichen Schritten und ihrer Dauer
-- Joystick, Gamepad und externe Fahrhebel anlernen, Totzone, Kennlinie, Umkehrung, Steuerungsprofile und Hinweis auf doppelte Belegung
-- Untertitel für Ansagen und Funk, größere Schrift, stärkere Kontraste, Blitze abschaltbar
-- Handbuch im Spiel
-- Eigene Tondateien für die Haltestellenansagen
-- Diagnoseanzeige mit Bildrate, Speicher, Weichen, Signalen und Fahrstraßen (F5)
-- Leistungstest an 17 Messstellen mit Empfehlung für die Grafikstufe
-- Programm für Macs mit Apple-Chip
+- Die Update-Suche findet jetzt alles auf einmal und „Installieren“ lädt, prüft und startet neu. Auch das Programm selbst kommt darüber, das Setup ist nur noch bei einem neuen Unterbau nötig
+- Startet ein geladenes Update zweimal nicht richtig, nimmt das Spiel von selbst wieder die eingebaute Fassung
+- 72 km Nebenstraßen mit sauberen Kanten, Rinne, Bordstein, Gehweg und Mittelstrichen, dazu Laternen und geparkte Autos
+- Klingel mit dem Klang einer angeschlagenen Glocke, einzeln oder als Dauerklingeln
+- Fahrgeräusch des M8D mit Tonstufen des Umrichters, Getriebe und elektrischer Bremse, dazu singende Räder bei höherem Tempo
+- Türen, Blinkrelais und Bordrechner klingen neu
+- Eigene Aufnahmen auch für Klingel, Signalhorn, Türen, Blinker und Fahrgeräusch
+- Bordrechner mit acht Seiten: Fahrt, Linie und Ziel, Ansagen, Funk, Türen, Technik, Fahrgäste, Einstellungen. Bedienbar mit den Tasten am Gerät, mit einem Klick auf das Bild oder groß mit F8
+- Sonderdurchsagen wählen, Halt von Hand ansagen, einzelne Türen sperren und alle Türen zentral öffnen
+- Blinker geht nach dem Abbiegen von selbst aus, abschaltbar. Auch die anderen Züge blinken vor engen Bögen und zeigen Bremslicht
 
 ## Behobene Fehler
 
-- Die Abfahrt um 7.56 Uhr ab Senne fuhr bis Schildesche. Laut Tabelle endet sie am Adenauerplatz und rückt nach Sieker ein
-- Im Fahrgastmodus schlossen die Türen teils nach drei Sekunden, der Fahrer wartet jetzt
-- Züge der Linie 1 tauchten morgens an den Endstationen auf und verschwanden dort nachts
-- Bäume in der Nähe der Gleise ragten mit der Krone in den Fahrweg
-- Bei Fehlern im Programm lief das Spiel still weiter, jetzt hält es an und sichert
+- Graue Zacken und Löcher in Nebenstraßen
 
 ## Offen oder nicht belegt
 
+- Nebenstraßen: Lage und Breite sind aus dem Stadtplan abgeleitet. Gehwege, Bordsteine, Mittelstriche, Laternen und geparkte Autos sind ergänzt und nicht vor Ort geprüft.
+- Tonstufen des Umrichters und Klang der Klingel sind angenommen. Belegt ist nur, dass der M8D vier Drehstrommotoren mit je 95 kW hat.
+- Aufbau und Seiten des Bordrechners sind frei gestaltet, das echte Gerät ist nicht dokumentiert.
 - Tunneltiefen, Rampenneigungen und Portalhöhen sind geschätzt. Nur die Ebenen am Hauptbahnhof (−2 und −3) sind belegt.
 - Geländehöhen haben ein Raster von 25 m und können einige Meter abweichen.
 - Dächer, Bänke, Masten und Farben der Haltestellen sind angenähert, Lage und Länge der Bahnsteige nicht.
@@ -72,6 +63,8 @@
 
 | Daten | Quelle | Stand |
 |---|---|---|
+| Lage der Nebenstraßen | Stadtplan der Stadt Bielefeld, CC BY 4.0 | Lage abgeleitet, Ausstattung ergänzt |
+| Fahrmotoren des M8D | Datenblatt bei trampicturebook.de | Zahl und Leistung belegt, Klang angenommen |
 | Signalstandorte, Signalnamen, Signalbilder | Stadtbahn-Wiki Bielefeld (stadtbahn-bi.wiki), CC BY-SA 4.0 | geprüft auf Lage am Gleis |
 | Bedeutung der Signale | BOStrab, Anlage 4 (gesetze-im-internet.de) | geprüft |
 | Phasen, Bremskurven | keine Quelle | angenommen |

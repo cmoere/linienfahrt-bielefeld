@@ -1,5 +1,5 @@
 // Linie 1: Umfeld aus amtlichen Kartendaten (Grundrisse, Straßen, Grünflächen, Wald), Bahnsteige und Wendeschleifen
-import {Eisenbahn} from './eisenbahn.js';import {WAHR,wahrzeichen} from './wahrzeichen.js';import * as THREE from 'three';
+import {strassenfeld,moebel,SF} from './strassen.js';import {Eisenbahn} from './eisenbahn.js';import {WAHR,wahrzeichen} from './wahrzeichen.js';import * as THREE from 'three';
 import {DS,clamp,lerp,smooth,rng,noise,hash2} from './route.js';
 import {GB,C,W} from './geo.js';
 import * as TX from './textures.js';
@@ -9,22 +9,32 @@ import {huelle} from './lichtraum.js';
 import {hauptbahnhof,jahnplatz,rathaus} from './bahnhof.js';
 const {sin,cos,abs,max,min,floor,ceil,round,PI,sqrt,hypot,atan2}=Math;
 // ---------- Bodenraster (Klassen: 0 Grundstück, 1 Straße, 2 Grün, 3 Wald, 4 Platz, 5 Wasser, 6 Bahnfläche, 7 außerhalb)
-let KL=null,KT=null;
-export async function ladeRaster(){if(KL)return;const im=new Image();im.src=L1PNG;await im.decode();const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=512;const g=c.getContext('2d',{willReadFrequently:true});KL=new Uint8Array(w*h);const P=new Uint16Array(w*h);
+let KL=null,KT=null,SFELD=null;
+export async function ladeRaster(R){if(KL)return;const im=new Image();im.src=L1PNG;await im.decode();const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=512;const g=c.getContext('2d',{willReadFrequently:true});KL=new Uint8Array(w*h);const P=new Uint16Array(w*h);
   const V=[0x0000,0xF000,0x0F00,0x00F0,0x000F,0x0F00,0x7007,0x0700];
-  for(let y=0;y<h;y+=512){const n=min(512,h-y);g.clearRect(0,0,w,512);g.drawImage(im,0,-y);const d=g.getImageData(0,0,w,n).data;for(let i=0,k=y*w;i<w*n;i++,k++){const q=min(7,round(d[i*4]/30));KL[k]=q;P[k]=V[q]}}
+  for(let y=0;y<h;y+=512){const n=min(512,h-y);g.clearRect(0,0,w,512);g.drawImage(im,0,-y);const d=g.getImageData(0,0,w,n).data;for(let i=0,k=y*w;i<w*n;i++,k++){KL[k]=min(7,round(d[i*4]/30))}}
+  KL.w=w;KL.h=h;SFELD=strassenfeld(R,KL,R.L.l1.raster);for(let k=0;k<P.length;k++)P[k]=SFELD.nah[k]?V[0]:V[KL[k]];
   // Klassengrenzen glätten
   {const o=new Int32Array([-1,0,1]),B=P;const Q=new Uint16Array(P);for(let y=1;y<h-1;y++)for(let x=1,k=y*w+1;x<w-1;x++,k++){const q=B[k];if(KL[k]===7||(B[k-1]===q&&B[k+1]===q&&B[k-w]===q&&B[k+w]===q&&B[k-w-1]===q&&B[k+w+1]===q&&B[k-w+1]===q&&B[k+w-1]===q))continue;let a=0,b=0,c=0,d=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const v=B[k+j*w+i],g=(i?1:2)*(j?1:2);a+=(v>>12)*g;b+=((v>>8)&15)*g;c+=((v>>4)&15)*g;d+=(v&15)*g}Q[k]=(round(a/16)<<12)|(round(b/16)<<8)|(round(c/16)<<4)|round(d/16)}P.set(Q)}
-  KL.w=w;KL.h=h;KT=new THREE.DataTexture(P,w,h,THREE.RGBAFormat,THREE.UnsignedShort4444Type);KT.minFilter=THREE.LinearMipmapLinearFilter;KT.magFilter=THREE.LinearFilter;KT.generateMipmaps=true;KT.anisotropy=4;KT.needsUpdate=true}
-function bodenMaterial(jz,nass,ra){const sn=jz==='schnee';const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:nass?.6:.97,metalness:0,map:sn?TX.gras(sn):TX.flaeche('gras').map});const ex={tA:sn?TX.asphalt('#8f9296'):TX.flaeche('asphalt').map,tP:TX.flaeche('pflaster').map,tW:sn?TX.waldboden(jz):TX.flaeche('erde').map};m.userData.ex=ex;
-  m.onBeforeCompile=s=>{s.uniforms.tK={value:KT};s.uniforms.tA={value:ex.tA};s.uniforms.tP={value:ex.tP};s.uniforms.tW={value:ex.tW};s.uniforms.uR={value:new THREE.Vector4(ra[0],ra[1],1/(ra[2]*KL.w),1/(ra[2]*KL.h))};
+  KT=new THREE.DataTexture(P,w,h,THREE.RGBAFormat,THREE.UnsignedShort4444Type);KT.minFilter=THREE.LinearMipmapLinearFilter;KT.magFilter=THREE.LinearFilter;KT.generateMipmaps=true;KT.anisotropy=4;KT.needsUpdate=true}
+function bodenMaterial(jz,nass,ra){const sn=jz==='schnee';const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:nass?.6:.97,metalness:0,map:sn?TX.gras(sn):TX.flaeche('gras').map});const ex={tA:sn?TX.asphalt('#8f9296'):TX.flaeche('asphalt').map,tP:TX.flaeche('pflaster').map,tG:TX.flaeche('platten').map,tW:sn?TX.waldboden(jz):TX.flaeche('erde').map};m.userData.ex=ex;
+  m.onBeforeCompile=s=>{s.uniforms.tK={value:KT};s.uniforms.tA={value:ex.tA};s.uniforms.tP={value:ex.tP};s.uniforms.tS={value:SFELD.t};s.uniforms.tG={value:ex.tG};s.uniforms.uS={value:new THREE.Vector4(ra[0],ra[1],1/(SF*SFELD.W),1/(SF*SFELD.H))};s.uniforms.tW={value:ex.tW};s.uniforms.uR={value:new THREE.Vector4(ra[0],ra[1],1/(ra[2]*KL.w),1/(ra[2]*KL.h))};
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWp=(modelMatrix*vec4(position,1.)).xz;');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vWp;uniform sampler2D tK,tA,tP,tW;uniform vec4 uR;').replace('#include <map_fragment>',`
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vWp;uniform sampler2D tK,tA,tP,tW,tS,tG;uniform vec4 uR,uS;').replace('#include <map_fragment>',`
       vec2 kp=(vWp-uR.xy)*uR.zw;vec4 kk=texture2D(tK,kp);vec4 k=smoothstep(vec4(.40),vec4(.58),kk);
-      vec2 vr=mat2(.79,.61,-.61,.79)*vWp;float ln=texture2D(map,vr/97.).g*.9+texture2D(map,vWp/29.).g*.5;vec3 gr=mix(texture2D(map,vWp/3.2).rgb,texture2D(map,vr/7.9).rgb,.55)*(.62+ln*1.15);vec3 as=texture2D(tA,vWp/5.).rgb,pf=texture2D(tP,vWp/2.6).rgb,wa=texture2D(tW,vWp/3.7).rgb;
+      vec2 vr=mat2(.79,.61,-.61,.79)*vWp;float ln=texture2D(map,vr/97.).g*.9+texture2D(map,vWp/29.).g*.5;vec3 gr=mix(texture2D(map,vWp/3.2).rgb,texture2D(map,vr/7.9).rgb,.55)*(.62+ln*1.15);vec3 as=mix(texture2D(tA,vWp/5.).rgb,texture2D(tA,vr/8.3).rgb,.5),pf=texture2D(tP,vWp/2.6).rgb,wa=texture2D(tW,vWp/3.7).rgb;
       float st=vColor.a;vec3 tint=vColor.rgb;
-      vec3 b=mix(gr*tint,pf*.78,st);b=mix(b,gr*tint,k.g);b=mix(b,wa*.8,k.b);b=mix(b,pf*.9,k.a);b=mix(b,as*.95,k.r);diffuseColor.rgb=b;`).replace('#include <color_fragment>','')};
-  m.customProgramCacheKey=()=>'boden1';return m}
+      vec3 b=mix(gr*tint,pf*.78,st);b=mix(b,gr*tint,k.g);b=mix(b,wa*.8,k.b);b=mix(b,pf*.9,k.a);b=mix(b,as*.95,k.r);
+      // Nebenstraßen: Fahrbahn, Rinne, Bordstein, Gehweg, Mittelstriche
+      vec4 sf=texture2D(tS,(vWp-uS.xy)*uS.zw);float sd=(sf.r*255.-128.)/15.,fw=max(fwidth(sd),.012);if(sf.r>.004){
+        float frei=(1.-k.g*.85)*(1.-k.b)*(1.-k.a);vec3 gw=texture2D(tG,vWp/2.4).rgb*vec3(.80,.80,.79);float geh=smoothstep(-2.25-fw,-2.25+fw,sd)*frei,kante=1.-smoothstep(.05,.05+fw*1.5,abs(sd+2.25));
+        b=mix(b,mix(gw,gw*.62,kante*.6),geh);float ban=smoothstep(-1.1,-.2,sd)*(1.-frei);b=mix(b,wa*vec3(1.05,1.,.92),ban*.85);
+        float bo=smoothstep(-.17-fw*.5,-.17+fw*.5,sd);b=mix(b,mix(vec3(.60,.595,.58),b,.15)*(.9+ln*.12),bo*mix(1.,.55,1.-frei));
+        float fb=smoothstep(-fw*.5,fw*.5,sd);float spur=.93+.07*smoothstep(.5,2.2,sd);vec3 fa=as*.93*spur*(.86+ln*.16);float ri=(1.-smoothstep(.30-fw*.5,.30+fw*.5,sd))*frei;fa=mix(fa,pf*vec3(.66,.66,.67),ri*.8);fa*=1.-.42*(1.-smoothstep(0.,.10+fw,sd));
+        float la=abs(sf.g*255.-128.)/22.,lw=max(fwidth(la),.012);float ph=(sf.b-.502)*2.125;vec2 pv=vec2(ph,(sf.a-.502)*2.125);float str=step(.004,sf.g)*(1.-smoothstep(.06-lw*.5,.06+lw*.5,la))*smoothstep(.42,.58,pv.x/max(.2,length(pv)))*smoothstep(.5,1.,sd)*min(1.,.12/lw+.15);fa=mix(fa,vec3(.74,.745,.73),str*.86);
+        b=mix(b,fa,fb);}
+      diffuseColor.rgb=b;`).replace('#include <color_fragment>','')};
+  m.customProgramCacheKey=()=>'boden2';return m}
 // ---------- Grundrisse
 const PO=[];let polyFertig=null;
 function grundrisse(L){if(polyFertig&&polyFertig.L===L)return polyFertig;const HA=new Map(L.ha.map(q=>[q[0],q]));const out=[];let idx=-1;for(const z of L.haeuser){idx++;const a=z.slice(1).split(' ').map(p=>{const[x,y]=p.split(',');return[x/10,y/10]});let S=0,x=0,y=0;for(let i=0;i<a.length;i++){const p=a[i],q=a[(i+1)%a.length],c=p[0]*q[1]-q[0]*p[1];S+=c;x+=(p[0]+q[0])*c;y+=(p[1]+q[1])*c}if(abs(S)<16)continue;x/=3*S;y/=3*S;if(S>0)a.reverse();
@@ -41,6 +51,7 @@ const EXT1=(R,alt)=>alt+(alt<5000?392:401);
 // Ausstattung je Halt: Dachform, Dachlänge, Bänke. Bahnsteiglage, -länge und -breite kommen aus der Streckendatenbank, die Ausstattung ist angenähert.
 const STIL={'Schildesche':[1,18,3],'Heidegärten':[0,8,2],'Kattenkamp':[0,12,2],'Deciusstraße':[1,12,2],'Johannesstift':[0,20,3],'Sudbrackstraße':[1,14,2],'Rathaus':[1,28,4],'Landgericht':[0,24,3],'Adenauerplatz':[1,22,3],'Bethel':[0,22,3],'Friedrich-List-Straße':[0,12,2],'Eggeweg':[1,12,2],'Brackwede Bahnhof':[0,28,4],'Gaswerkstraße':[0,12,2],'Normannenstraße':[1,14,2],'Brackwede Kirche':[0,22,3],'Brackwede Friedhof':[1,10,2],'Rosenhöhe':[0,10,2],'Sennefriedhof':[1,14,2],'Senne':[0,18,3]};
 export class Welt1 extends Welt{
+  // im Winter liegt auf Gehwegen Schnee, das regelt die Oberfläche selbst
   vor(){const J=this.opt.jz;this.ra=this.R.L.l1.raster;mat.boden=bodenMaterial(J,false,this.ra);this.eis=new Eisenbahn(this.R);this.eis.bauen(this.g);this.gleisplan()}
   kl(x,z){const[a,b,q]=this.ra,i=floor((x-a)/q),j=floor((z-b)/q);return i<0||j<0||i>=KL.w||j>=KL.h?7:KL[j*KL.w+i]}
   tun(s,m=130){return this.R.tunnel.some(u=>s>u.a2+m&&s<u.b2-m)}
@@ -79,7 +90,8 @@ export class Welt1 extends Welt{
     // Straßenbäume, wo der Gehweg breit genug ist
     for(let s=R.J0+20;s<R.JE;s+=22){const i=R.ix(s),t=R.typ[i];if(t!=='S'&&t!=='E')continue;for(const m of[1,-1]){const sw=m>0?R.swR[i]:R.swL[i];if(sw<2.4||r()<.45||R.kreuz.some(k=>abs(k.s-s)<k.w+9))continue;const o=R.at(s,m*(R.rw[i]+1));if(!this.frei(o.x,o.z,2.6)||this.offD(o.x,o.z)<3.6)continue;this.baum[floor(s/CH)].push({x:o.x,z:o.z,y:R.v(R.G,s)+.05,art:1,sc:.72+r()*.22,c:r()*4|0,ro:r()*6})}}
     // Laternen
-    for(let s=R.J0+6;s<R.JE;s+=32){const i=R.ix(s),t=R.typ[i];if(t==='T')continue;for(const sd of[1,-1]){let off=sd*(R.rw[i]+.55);if(t==='R'){const p=R.spur(i,1);if(p==null||sd<0)continue;off=p-1.7+(p>0?4.3:-4.3)}const o=R.at(s,off);if(R.kreuz.some(k=>abs(k.s-s)<k.w+2)||!this.frei(o.x,o.z,.4))continue;this.lamp[floor(s/CH)].push({s,sd:t==='R'?Math.sign(off):sd,x:o.x,z:o.z,y:t==='R'?R.boden(o.x,o.z):R.v(R.G,s)+.1,h:o.h})}}}
+    for(let s=R.J0+6;s<R.JE;s+=32){const i=R.ix(s),t=R.typ[i];if(t==='T')continue;for(const sd of[1,-1]){let off=sd*(R.rw[i]+.55);if(t==='R'){const p=R.spur(i,1);if(p==null||sd<0)continue;off=p-1.7+(p>0?4.3:-4.3)}const o=R.at(s,off);if(R.kreuz.some(k=>abs(k.s-s)<k.w+2)||!this.frei(o.x,o.z,.4))continue;this.lamp[floor(s/CH)].push({s,sd:t==='R'?Math.sign(off):sd,x:o.x,z:o.z,y:t==='R'?R.boden(o.x,o.z):R.v(R.G,s)+.1,h:o.h})}}
+    moebel(this,r,CH,DS)}
   dh1(i){for(const k of this.R.L.l1.draht||[])if(i*DS>=k.a&&i*DS<=k.e)return k.h;return 5.45}
   // Platzbedarf beider Züge zur Gleismitte hin
   huelleAn(s){const R=this.R,a=huelle(R,1).l,b=huelle(R,-1).l,i=round(R.gl[1].q(s)),j=round(R.gl[-1].q(s));let m=0,n=0;for(let k=-3;k<=3;k++){m=max(m,a[i+k]||0);n=max(n,b[j+k]||0)}return m+n}

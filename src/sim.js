@@ -61,9 +61,13 @@ export class Fahrt{
     if(k==='feder'){if(st||this.feder){this.feder=!this.feder;this.e('ton',{n:'luft'})}}
     if(k==='sand'){this.sand=3;this.e('ton',{n:'sand'})}
     if(k==='licht')this.licht=!this.licht;if(k==='innen')this.innen=!this.innen;if(k==='wisch')this.wisch=(this.wisch+1)%3;
-    if(k==='blL')this.bl=this.bl===-1?0:-1;if(k==='blR')this.bl=this.bl===1?0:1;if(k==='warnb')this.bl=this.bl===2?0:2;
+    if(k==='blL'||k==='blR'||k==='warnb'){const n={blL:-1,blR:1,warnb:2}[k];this.bl=this.bl===n?0:n;this.blitz=0;this._blu=null}
     if(k==='gang'){if(st){this.gang=this.gang===1?-1:1;this.msg(this.gang>0?'Fahrtrichtung vorwärts':'Rückwärtsfahrt, höchstens 10 km/h')}else this.msg('Richtungswechsel nur im Stand','warn')}
     if(k==='ansage')this.ansage(true)}
+  // Blinker: nach dem Abbiegen oder 60 m Fahrt geht er von selbst aus, abschaltbar am Bordrechner. Im Automatikbetrieb blinkt der Zug vor engen Bögen auf der Straße
+  blinkerUp(){if(this.autopilot&&this.bahn&&this.bl!==2){const k=this.engerBogen(),b=k&&!this.Tu(this.uF)?k:0;if(b!==this.bl){this.bl=b;this.blitz=0;this._blu=null}return}
+    if(!this.bl||this.bl===2||this.blHand)return;if(this._blu==null)this._blu=this.uF;if(this.engerBogen()===this.bl)this._blu=this.uF;if(this.uF-this._blu>60)this.bl=0}
+  engerBogen(){for(let d=-this.F.L*.5;d<=32;d+=4){const k=this.Kr(this.uF+d);if(abs(k)>1/75&&!this.Tu(this.uF+d))return k>0?1:-1}return 0}
   tueroffen(){this.T.ziel=1;this.e('ton',{n:'tuerauf'});const h=this.halte[this.idx];this.lever=min(this.lever,0);if(h&&h.aus===null){const n=this.halte.length,last=this.idx===n-1||!!this.halte[this.idx+1]?.betr;h.aus=last?this.anBord:min(this.anBord,round(this.anBord*(.10+.22*this.r())*(/Hauptbahnhof|Jahnplatz/.test(h.name)?1.7:1)))}if(h&&!h.ang){h.ang=1;this.bedient=true;const d=this.zeit-h.an;if(this.idx>0){h.ist=this.zeit;const e=abs(this.uF-h.u);h.fehler=e;const q=clamp(100-max(0,e-.4)*22,0,100);this.pkt.halt.push(q);const p=clamp(100-max(0,d-60)*.45-max(0,-d-90)*.3,0,100);this.pkt.puenkt.push(p);h.pp=p;this.e('halt',{h,e,d});if(this.idx===n1(this))this.ende1=1}}}
   schliessen(){for(const T of[this.tR,this.tL])if(T.ziel){T.ziel=0;T.warnt=1.3;this.e('ton',{n:'tuerzu'})}}
   ansage(manuell){const h=this.halte[this.idx];if(!h)return;h.gesagt=true;const letzte=this.idx===this.halte.length-1;this.e('ansage',{text:halteText(h.name,letzte,letzte&&this.o.sev),name:h.name})}
@@ -87,7 +91,7 @@ export class Fahrt{
     this.v=v;this.a=lerp(this.a,(v-v0)/dt,min(1,dt*6));this.km+=abs(v)*dt;
     if(this.bahn)this.uF+=v*dt;else this.busBewegung(dt);
     this.uF=clamp(this.uF,F.L*.3,this.uE-1);
-    this.komfort(dt);this.signale(dt);this.haltLogik(dt,zu);this.fahrgaeste(dt);this.verkehr(dt);this.ueberwachung(dt);this.blitz+=dt;
+    this.komfort(dt);this.signale(dt);this.haltLogik(dt,zu);this.fahrgaeste(dt);this.verkehr(dt);this.ueberwachung(dt);this.blitz+=dt;this.blinkerUp();
   }
   busBewegung(dt){const F=this.F,R=this.R;const V=abs(this.v);const ma=min(.80,atan2(F.wb*4.2,max(4,this.v*this.v)));const z=clamp(this.steer,-1,1)*ma;const rate=(this.autopilot?1.6:.95)*(V>12?.7:1);this.lw=(this.lw||0);this.lw+=clamp(z-this.lw,-rate*dt,rate*dt);const l0=this.latH;const om=this.v/F.wb*tan(this.lw);this.h+=om*dt;this.x+=sin(this.h)*this.v*dt;this.z-=cos(this.h)*this.v*dt;this.ay=this.v*om;
     if(F.gelenk){// Nachläufer
@@ -110,7 +114,7 @@ export class Fahrt{
       if(!q.vorbei&&this.uF>q.u+.6){q.vorbei=true;if(q.ph==='rot'&&this.v>.2){if(q.art==='block'){this.zwang={t:5};this.abzug(20,'signal','Haltsignal überfahren: Zwangsbremsung')}else this.abzug(15,'signal',q.bue?'Bahnübergang nicht gesichert':'Rotes Signal überfahren')}if(q.art==='block'){q.ph='rot';q.t=1e9}}}}
   vorSignal(){for(const q of this.sig)if(!q.vorbei&&q.u>this.uF-1)return q;return null}
   haltLogik(dt,zu){const H=this.halte,h=H[this.idx];if(!h)return;const d=h.u-this.uF,last=this.idx===H.length-1;const tol=this.bahn?h.tol||2:7;
-    if(!this.amHalt){if(!h.gesagt&&d<(this.bahn?330:260)&&d<(h.m||999)*.8){this.ansage();this.entscheid(h)}
+    if(!this.amHalt){if(!h.gesagt&&d<(this.bahn?330:260)&&d<(h.m||999)*.8){if(this.ansAus)h.gesagt=true;else this.ansage();this.entscheid(h)}
       const seit=this.bahn||(this.haltOff(this.i0)-this.lat<1.25);if(abs(d)<tol&&abs(this.v)<.05){if(seit){this.amHalt=true;this.bedient=false;this.e('steht',{h,d})}else this.strafe('rand',7,()=>this.msg('Näher an den Bordstein heranfahren','warn'))}
       if(d<-tol&&!h.ohne&&!h.zw){h.zw=1;if(!this.autopilot)this.msg('Zu weit gefahren: mit R zurücksetzen oder weiterfahren','warn')}if(d<-(this.bahn?tol+14:20)){if(h.ohne){this.e('durch',{h})}else{this.pkt.halt.push(0);this.pkt.puenkt.push(40);this.abzug(8,'halt',`${h.name} nicht bedient`)}h.aus??=0;if(last)this.beenden();else{this.idx++;this.wunsch=false}}}
     else{if(this.uF>h.u+(this.bahn?1.5:3)+max(0,-d)*0&&zu&&this.v>.4&&(this.uF-this._ab0)>1.5){this.abfahrt(h)}if(abs(this.v)<.05)this._ab0=this.uF;
