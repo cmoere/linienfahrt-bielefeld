@@ -165,9 +165,9 @@ export class Fzg{
     const reihe=(z,w,n=2)=>{for(const s of[1,-1])for(let k=0;k<n;k++)sitz(s*(hw-.31-k*.46),z,w)};
     if(q.w==='M8D'){const p=m.reihe;if(cab){[[zA+.45,PI],[zA+.45+p*1.55,0],[zA+.45+p*2.45,PI]].forEach(([z,w])=>{if(!D(z))reihe(z,w)});reihe(4.74,0);[[7.05,PI],[7.05+p*1.55,0],[7.05+p*2.45,PI]].forEach(([z,w])=>reihe(z,w))}
       else if(heck){const e=L-.80;for(const s of[1,-1])sitz(s*.60,e,0);[[e-p*1.6,PI],[e-p*2.5,0],[e-p*4.05,PI]].forEach(([z,w])=>{if(!D(z)&&z>4.9)reihe(z,w)});for(const s of[1,-1])sitz(s*(hw-.31),5.22,0);[[.62,PI],[.62+p*1.55,0],[.62+p*2.45,PI]].forEach(([z,w])=>{if(!D(z))reihe(z,w)});}
-      else{for(const z of[.42,.90,1.38])sitz(hw-.31,z,PI/2);for(const z of[3.95,4.43,4.91])sitz(-hw+.31,z,-PI/2);sitz(-hw+.31,.42,-PI/2)}}
+      else{for(const z of[.42,.90,1.38])sitz(hw-.42,z,PI/2);for(const z of[3.95,4.43,4.91])sitz(-hw+.42,z,-PI/2);sitz(-hw+.42,.42,-PI/2)}}
     else{ // MB4: 22 feste Sitze längs, 4 Klappsitze an der Mitteltür
-      const r=(s,z,n)=>{for(let k=0;k<n;k++)sitz(s*(hw-.31),z+k*m.reihe,s*PI/2)};r(1,2.55,6);r(-1,2.55,5);r(1,8.55,5);r(-1,8.55,6);for(const s of[1,-1])for(const z of[5.72,7.82])if(!T.some(x=>abs(x.t-z)<x.w/2+.2))sitz(s*(hw-.25),z,s*PI/2,1)}
+      const r=(s,z,n)=>{for(let k=0;k<n;k++)sitz(s*(hw-.42),z+k*m.reihe,s*PI/2)};r(1,2.55,6);r(-1,2.55,5);r(1,8.55,5);r(-1,8.55,6);for(const s of[1,-1])for(const z of[5.72,7.82])if(!T.some(x=>abs(x.t-z)<x.w/2+.2))sitz(s*(hw-.25),z,s*PI/2,1)}
     // Haltestangen an den Türen und im Gang, Trennscheiben, Entwerter
     const S=I('stange'),st=(x,z)=>{S.rohr([x,f,z],[x,3.12,z],.017,10,W);S.scheibe([x,f+.004,z],[0,1,0],.04,12,W);S.scheibe([x,3.115,z],[0,-1,0],.04,12,W)};
     for(const t of T)for(const s of[1,-1])for(const e of[-1,1]){const z=t.t+e*(t.w/2+.16);if(z<zA+.1||z>zE-.1)continue;st(s*(hw-.62),z);const g=b('glas');g.box(s*(hw-.36),f+.35,z,.46,1.35,.012,0,W);S.rohr([s*(hw-.62),f+.95,z],[s*(hw-.10),f+.95,z],.013,8,W)}

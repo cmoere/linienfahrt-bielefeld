@@ -1,20 +1,55 @@
+// Fahrgäste und Passanten: Figuren aus der Microsoft Rocketbox Avatar Library (MIT), instanziert mit Skelettbewegung in der Grafikkarte
 import * as THREE from 'three';
-import {GB,C,W} from './geo.js';
-const N=380,{sin,cos,random:rd,floor,min,max,abs,hypot,PI,atan2}=Math;
-const JACKE=['#23405f','#7a2f2b','#33373c','#5c6b52','#b8a88a','#8c4a63','#2c5d5a','#c7772f','#4a4a66','#94979b','#1d1f22','#a33a35'],HOSE=['#23262c','#2f3c55','#4a4238','#3a3d42','#6a6256'],HAAR=['#2a1d14','#4b3422','#1a1a1a','#8a6a3f','#9b9b98','#5d2f1c'],HAUT=['#e8bd9c','#d9a581','#b98360','#8a5a3c','#f0cdb2'];
-const kaps=(r,h,sx=1,sz=1)=>{const g=new THREE.CapsuleGeometry(r,h,3,9);g.scale(sx,1,sz);return g};
+const {sin,cos,random:rd,floor,min,max,abs,hypot,PI,atan2,round}=Math;const NB=25;
+const bytes=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const KOPF=`attribute vec4 si,sw,iA,iB;uniform sampler2D tK;
+mat4 kn(float b,float r){int x=int(b+.5)*3,y=int(r+.5);vec4 a=texelFetch(tK,ivec2(x,y),0),c=texelFetch(tK,ivec2(x+1,y),0),d=texelFetch(tK,ivec2(x+2,y),0);return mat4(a.x,c.x,d.x,0.,a.y,c.y,d.y,0.,a.z,c.z,d.z,0.,a.w,c.w,d.w,1.);}
+mat4 reihe(float r){mat4 m=kn(si.x,r)*sw.x;if(sw.y>.004)m+=kn(si.y,r)*sw.y;if(sw.z>.004)m+=kn(si.z,r)*sw.z;if(sw.w>.004)m+=kn(si.w,r)*sw.w;return m;}
+mat4 haltung(){mat4 m=reihe(iA.x);
+#ifdef FEIN
+m=m*(1.-iA.z)+reihe(iA.y)*iA.z;if(iA.w>.01){mat4 q=reihe(iB.x);m=m*(1.-iA.w)+q*iA.w;}
+#endif
+return m;}`;
+const bau=(m,tK,fein)=>{m.onBeforeCompile=s=>{s.uniforms.tK={value:tK};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+(fein?'#define FEIN\n':'')+KOPF+'\nvarying vec2 vTon;').replace('#include <uv_vertex>','#include <uv_vertex>\nmat4 hM=haltung();vTon=iB.zw;').replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(mat3(hM)*normal);').replace('#include <begin_vertex>','vec3 transformed=(hM*vec4(position,1.)).xyz;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vTon;').replace('#include <map_fragment>',`#include <map_fragment>
+  #ifdef USE_MAP
+  if(vMapUv.x<.667){vec3 q=diffuseColor.rgb;float l=dot(q,vec3(.3,.59,.11));float haut=smoothstep(.02,.09,q.r-q.g)*smoothstep(.0,.05,q.g-q.b)*smoothstep(.18,.32,l);q=mix(vec3(l),q,mix(vTon.x,1.,haut))*mix(vTon.y,1.,haut);diffuseColor.rgb=q;}
+  #endif`)};m.customProgramCacheKey=()=>'leute'+(fein?1:0)+m.type;return m};
+let KA=null;
+// Knochenmatrizen je Figur aus gemeinsamer Bewegung berechnen
+function clips(){if(KA)return KA;KA={};const D=window.MODELLE.leute;for(const s of['f','m']){let r=0;const C={};const L=[];for(const a of D.an)if(a.s===s){C[a.k]={r,N:a.N,weg:a.weg/100};L.push({q:new Int16Array(bytes(a.q)),pos:a.pos,N:a.N,r});r+=a.N}KA[s]={C,L,R:r}}return KA}
+const GEL=new Map();
+export function figur(i){let f=GEL.get(i);if(f)return f;const D=window.MODELLE.leute,A=D.av[i],K=clips()[A.s];const T=new Float32Array(NB*3*4*K.R);const inv=[];for(let b=0;b<NB;b++)inv.push(new THREE.Matrix4().fromArray(A.inv,b*16));const W=Array.from({length:NB},()=>new THREE.Matrix4()),q=new THREE.Quaternion(),v=new THREE.Vector3(),o=new THREE.Vector3(1,1,1),M=new THREE.Matrix4();const hy=A.loc[1]/(A.s==='f'?91.9:89.6);
+  for(const c of K.L)for(let n=0;n<c.N;n++){for(let b=0;b<NB;b++){const k=(n*NB+b)*4;q.set(c.q[k]/32767,c.q[k+1]/32767,c.q[k+2]/32767,c.q[k+3]/32767).normalize();if(b===0)v.set(c.pos[n*3],c.pos[n*3+1],c.pos[n*3+2]).multiplyScalar(hy);else v.fromArray(A.loc,b*3);W[b].compose(v,q,o);if(A.par[b]>=0)W[b].premultiply(W[A.par[b]]);M.multiplyMatrices(W[b],inv[b]);const e=M.elements,z=((c.r+n)*NB+b)*12;/* cm nach m */T[z]=e[0];T[z+1]=e[4];T[z+2]=e[8];T[z+3]=e[12]/100;T[z+4]=e[1];T[z+5]=e[5];T[z+6]=e[9];T[z+7]=e[13]/100;T[z+8]=e[2];T[z+9]=e[6];T[z+10]=e[10];T[z+11]=e[14]/100}}
+  const tK=new THREE.DataTexture(T,NB*3,K.R,THREE.RGBAFormat,THREE.FloatType);tK.needsUpdate=true;
+  const geo=A.L.map(l=>{const g=new THREE.BufferGeometry();const p=new Int16Array(bytes(l.p)),P=new Float32Array(p.length);for(let k=0;k<p.length;k++)P[k]=p[k]/1e4;g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(bytes(l.n)),3,true));g.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(bytes(l.u)),2,true));g.setAttribute('si',new THREE.BufferAttribute(new Uint8Array(bytes(l.i)),4));g.setAttribute('sw',new THREE.BufferAttribute(new Uint8Array(bytes(l.w)),4,true));g.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(l.x)),1));return g});
+  const map=new THREE.Texture();map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;const im=new Image();const fertig=new Promise(r=>{im.onload=()=>{map.image=im;map.needsUpdate=true;r()};im.onerror=r});im.src='data:image/webp;base64,'+A.tex;
+  const mat=[1,1,0].map(fein=>bau(new THREE.MeshStandardMaterial({map,alphaTest:.42,side:THREE.DoubleSide,roughness:.82,metalness:0,envMapIntensity:.8}),tK,fein)),tiefe=bau(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}),tK,0);
+  f={A,K,C:K.C,geo,map,mat,tiefe,fertig,i,h:A.loc[1]/92};GEL.set(i,f);return f}
+const STEH=['steh','steh','wart','schau','tel','hoer'],GEH=['geh','geh','geh2'],SITZ=['sitz','sitz2','sitz3'];
+const MAX=[64,110,260];
 export class Leute{
-  constructor(scene){this.s=scene;const m=()=>new THREE.MeshStandardMaterial({roughness:.85});const T=kaps(.17,.36,1.12,.72);const K=new THREE.SphereGeometry(.108,12,9);const H=new THREE.SphereGeometry(.119,12,8,0,6.3,0,1.75);H.rotateX(.42);const L=kaps(.072,.68);L.translate(0,-.41,0);const A=kaps(.052,.5);A.translate(0,-.28,0);
-    this.p={};for(const[k,g]of[['t',T],['k',K],['h',H],['l',L],['r',L],['a',A],['b',A]]){const i=new THREE.InstancedMesh(g,m(),N);i.castShadow=true;i.frustumCulled=false;i.count=0;scene.add(i);this.p[k]=i}this.l=[];this.M=new THREE.Matrix4();this.B=new THREE.Matrix4();this.q=new THREE.Quaternion();this.e=new THREE.Euler();this.v=new THREE.Vector3();this.sc=new THREE.Vector3()}
-  neu(o){const w=a=>a[floor(rd()*a.length)];const p={x:0,y:0,z:0,h:0,ph:rd()*6,g:.92+rd()*.14,v:0,j:new THREE.Color(w(JACKE)),ho:new THREE.Color(w(HOSE)),ha:new THREE.Color(w(HAAR)),hu:new THREE.Color(w(HAUT)),...o};this.l.push(p);return p}
-  update(dt){for(const p of this.l){if(p.ziel){const dx=p.ziel[0]-p.x,dz=p.ziel[2]-p.z,d=hypot(dx,dz);const v=p.tempo||1.35;if(d<.12){p.y=p.ziel[1];p.ziel=p.weg&&p.weg.shift();if(!p.ziel){p.v=0;if(p.fort)p.tot=1}}else{p.v=v;p.x+=dx/d*min(d,v*dt);p.z+=dz/d*min(d,v*dt);p.y+=(p.ziel[1]-p.y)*min(1,dt*3);const zh=atan2(-dx,-dz);let q=zh-p.h;q=atan2(sin(q),cos(q));p.h+=q*min(1,dt*8)}}else p.v=0;p.ph+=p.v*dt*4.2;if(p.leben!==undefined){p.leben-=dt;if(p.leben<0)p.tot=1}}
-    this.l=this.l.filter(p=>!p.tot);const n=min(N,this.l.length);const{M,B,q,e,v,sc}=this;const set=(k,i,x,y,z,rx,p)=>{e.set(rx,0,0);q.setFromEuler(e);sc.setScalar(1);M.compose(v.set(x,y,z),q,sc);M.premultiply(B);this.p[k].setMatrixAt(i,M)};
-    for(let i=0;i<n;i++){const p=this.l[i];e.set(0,p.h,0);q.setFromEuler(e);sc.setScalar(p.g);const bob=p.v?abs(sin(p.ph))*.03:0;B.compose(v.set(p.x,p.y+bob,p.z),q,sc);const s=p.v?sin(p.ph)*.55:0;const id=p.v?0:sin(p.ph+performance.now()*.0008)*.02;set('t',i,0,1.12,0,id,p);set('k',i,0,1.565,-.01,0,p);set('h',i,0,1.585,.01,0,p);set('l',i,-.085,.83,0,s,p);set('r',i,.085,.83,0,-s,p);set('a',i,-.225,1.34,0,-s*.8+.05,p);set('b',i,.225,1.34,0,s*.8+.05,p);
-      this.p.t.setColorAt(i,p.j);this.p.a.setColorAt(i,p.j);this.p.b.setColorAt(i,p.j);this.p.l.setColorAt(i,p.ho);this.p.r.setColorAt(i,p.ho);this.p.k.setColorAt(i,p.hu);this.p.h.setColorAt(i,p.ha)}
-    for(const k in this.p){const m=this.p[k];m.count=n;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}
-  ende(){for(const k in this.p){this.s.remove(this.p[k]);this.p[k].dispose()}}
+  // o: {anzahl verschiedener Figuren, jz Jahreszeit}
+  constructor(scene,o={}){this.s=scene;this.l=[];this.o=o;const D=window.MODELLE.leute.av;const idx=D.map((a,i)=>i).filter(i=>!(D[i].warm&&o.jz&&o.jz!=='sommer'));const mi=idx.map(i=>[rd(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);const f=mi.filter(i=>D[i].s==='f'&&!D[i].kind),m=mi.filter(i=>D[i].s==='m'&&!D[i].kind),k=mi.filter(i=>D[i].kind);const n=o.arten||20;const W=[];for(let i=0;W.length<n-2&&(f[i]!==undefined||m[i]!==undefined);i++){if(f[i]!==undefined)W.push(f[i]);if(m[i]!==undefined)W.push(m[i])}W.push(...k.slice(0,2));
+    this.F=W.map(figur);this.G=this.F.map(F=>F.geo.map((g0,j)=>{const g=g0.clone();const N=MAX[j];const A=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4),B=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);A.setUsage(THREE.DynamicDrawUsage);B.setUsage(THREE.DynamicDrawUsage);g.setAttribute('iA',A);g.setAttribute('iB',B);const i=new THREE.InstancedMesh(g,F.mat[j],N);i.instanceMatrix.setUsage(THREE.DynamicDrawUsage);i.count=0;i.frustumCulled=false;i.castShadow=j<2;i.receiveShadow=true;i.customDepthMaterial=F.tiefe;scene.add(i);return{i,A,B,n:0}}));
+    this.M=new THREE.Matrix4();this.q=new THREE.Quaternion();this.e=new THREE.Euler();this.v=new THREE.Vector3();this.sc=new THREE.Vector3();this.sitz=[];this.fertig=Promise.all(this.F.map(f=>f.fertig))}
+  wahl(kind){if(!this.beu||!this.beu.length){const n=this.F.length;this.beu=[];for(let k=0;k<2;k++)for(let i=0;i<n;i++)if(!this.F[i].A.kind||k===0)this.beu.push(i);for(let i=this.beu.length-1;i>0;i--){const j=floor(rd()*(i+1));[this.beu[i],this.beu[j]]=[this.beu[j],this.beu[i]]}}let i=this.beu.pop();if(kind===0&&this.F[i].A.kind)i=floor(rd()*(this.F.length-2));return i}
+  neu(o){const f=this.wahl(),F=this.F[f];const p={x:0,y:0,z:0,h:0,f,ph:rd()*40,g:(F.A.kind?1:.96+rd()*.09),v:0,st:STEH[floor(rd()*STEH.length)],ge:GEH[floor(rd()*GEH.length)],ton:[.55+rd()*.5,.7+rd()*.42],u:0,...o};this.l.push(p);return p}
+  // Gehtempo → Schrittfolge, weicher Übergang zwischen Gehen und Stehen
+  update(dt,cam){for(const p of this.l){if(p.ziel){const dx=p.ziel[0]-p.x,dz=p.ziel[2]-p.z,d=hypot(dx,dz);const v=p.tempo||1.35;if(d<.12){p.y=p.ziel[1];p.ziel=p.weg&&p.weg.shift();if(!p.ziel){p.v=0;if(p.fort)p.tot=1}}else{p.v=v;p.x+=dx/d*min(d,v*dt);p.z+=dz/d*min(d,v*dt);p.y+=(p.ziel[1]-p.y)*min(1,dt*3);const zh=atan2(-dx,-dz);let q=zh-p.h;q=atan2(sin(q),cos(q));p.h+=q*min(1,dt*8)}}else p.v=0;if(p.leben!==undefined){p.leben-=dt;if(p.leben<0)p.tot=1}p.u+=((p.v>0?1:0)-p.u)*min(1,dt*5);p.ph+=dt}
+    this.l=this.l.filter(p=>!p.tot);for(const G of this.G)for(const L of G)L.n=0;const{M,q,e,v,sc}=this;const c=cam?cam.position:null;
+    for(const p of this.l){const d=c?hypot(p.x-c.x,p.y+1-c.y,p.z-c.z):20;e.set(0,p.h+PI,0);q.setFromEuler(e);sc.setScalar(p.g);M.compose(v.set(p.x,p.y,p.z),q,sc);this.setz(p,d,M,dt)}
+    for(const s of this.sitz)if(s.an!==false)for(const p of s.l){if(p.n>=s.zahl)continue;M.multiplyMatrices(p.t.matrixWorld,p.m);v.setFromMatrixPosition(M);p.ph+=dt;this.setz(p,c?hypot(v.x-c.x,v.y-c.y,v.z-c.z)*(s.fern||1):20,M,dt)}
+    for(const G of this.G)for(const L of G){L.i.count=L.n;if(L.n){L.i.instanceMatrix.needsUpdate=L.A.needsUpdate=L.B.needsUpdate=true}}}
+  setz(p,d,M,dt){const F=this.F[p.f],g=this.G[p.f];let j=d<this.nah0?0:d<this.nah1?1:2;if(d>this.weit)return;while(j<2&&g[j].n>=MAX[j])j++;const L=g[j];if(L.n>=MAX[j])return;const n=L.n++;L.i.setMatrixAt(n,M);const C=F.C,gk=p.v>1.75?'eil':p.ge;const cg=C[gk],cs=C[p.st];const a=(k,t)=>{const x=((t%k.N)+k.N)%k.N,i=floor(x);return[k.r+i,k.r+(i+1)%k.N,x-i]};
+    p.sch=(p.sch||p.ph*9)+dt*(p.v||.6*p.u)/(cg.weg*F.h*p.g)*cg.N;const G=p.u>.01?a(cg,p.sch):null,S=p.u<.99?a(cs,p.ph*15):null;const x=G||S,y=G&&S?S:x;L.A.setXYZW(n,x[0],x[1],x[2],G&&S?1-p.u:0);L.B.setXYZW(n,y[0],0,p.ton[0],p.ton[1])}
+  nah0=9;nah1=34;weit=260;
+  guete(q){[this.nah0,this.nah1,this.weit]=[[0,0,0],[4,14,110],[8,30,190],[14,45,260]][q]}
+  ende(){for(const G of this.G)for(const L of G){this.s.remove(L.i);L.i.geometry.dispose();L.i.dispose()}}
 }
-// Sitzende Fahrgäste als Instanzen im Wagen
-export function sitzende(fzg){const b=new THREE.CapsuleGeometry(.17,.34,3,8);b.scale(1.1,1,.75);b.translate(0,.36,.06);const be=new THREE.CapsuleGeometry(.08,.34,2,7);be.rotateX(PI/2);be.translate(-.1,.06,-.16);const b2=be.clone();b2.translate(.2,0,0);const k=new THREE.SphereGeometry(.108,10,8);k.translate(0,.80,.05);const h=new THREE.SphereGeometry(.12,10,7,0,6.3,0,1.75);h.rotateX(.42);h.translate(0,.82,.07);const out=[];const M=new THREE.Matrix4(),q=new THREE.Quaternion(),U=new THREE.Vector3(0,1,0),O=new THREE.Vector3(1,1,1),c=new THREE.Color();const w=a=>a[floor(rd()*a.length)];
-  for(const t of fzg.teile){const pl=t.plaetze.filter(p=>!p[4]).sort(()=>rd()-.5);if(!pl.length)continue;const ms=[];for(const[g,F]of[[b,JACKE],[be,HOSE],[b2,HOSE],[k,HAUT],[h,HAAR]]){const i=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({roughness:.85}),pl.length);pl.forEach((p,n)=>{M.compose(new THREE.Vector3(p[0],p[1],p[2]),q.setFromAxisAngle(U,p[3]),O);i.setMatrixAt(n,M);i.setColorAt(n,c.set(F===HOSE?HOSE[n%HOSE.length]:w(F)))});i.count=0;i.frustumCulled=false;t.g.add(i);ms.push(i)}out.push({ms,n:pl.length})}
-  return a=>{const sum=out.reduce((s,o)=>s+o.n,0)||1;const f=min(1,a/sum*.92);for(const o of out)for(const m of o.ms)m.count=floor(o.n*f)}}
+// Sitzende und stehende Fahrgäste in einem Zug
+export function sitzende(fzg,L,stehplaetze=true){const l=[];const P=[];for(const t of fzg.teile)for(const p of t.plaetze||[])if(!p[4])P.push([t.g,p,1]);P.sort(()=>rd()-.5);
+  const E=new THREE.Euler(),q=new THREE.Quaternion();const neu=(g,x,y,z,r,st)=>{const f=L.wahl(0),F=L.F[f],s=(F.A.kind?1:.97+rd()*.06);l.push({f,t:g,n:l.length,m:new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),q.setFromEuler(E.set(0,r+PI,0)),new THREE.Vector3(s,s,s)),ph:rd()*40,u:0,v:0,g:s,st,ge:'geh',ton:[.55+rd()*.5,.7+rd()*.42]})};
+  for(const[g,p]of P)neu(g,p[0],p[1]-.47,p[2],p[3],SITZ[floor(rd()*3)]);const ns=l.length;
+  if(stehplaetze)for(const t of fzg.teile){if(!t.len)continue;for(let k=0;k<floor(t.len*.9);k++){const z=(t.steh0??1.2)+rd()*(t.len-1.6);neu(t.g,(rd()-.5)*.55,.93,z,rd()*6.28,['steh','tel','wart','hoer'][floor(rd()*4)])}}
+  const s={l,zahl:0,ns};L.sitz.push(s);const f=a=>{s.zahl=min(l.length,a)};f.s=s;return f}

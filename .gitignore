@@ -6,3 +6,4 @@ app/strecke.js
 app/fahrzeuge.js
 app/fahrplan.js
 app/teile.json
+app/modelle.js

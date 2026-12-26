@@ -1,5 +1,5 @@
 // Übrige Züge der Linie 1 nach Fahrplan: jede Fahrt des Tages hat Umlauf, Zugverband, Wagennummern und eine Position zu jeder Uhrzeit
-import {PLAN} from './fahrplan.js';import {WENDEN} from './wege.js';
+import {PLAN,ANDERE} from './fahrplan.js';import {WENDEN} from './wege.js';
 const {sqrt,min,max,abs,floor}=Math;
 const M8=[560,595],MB=[511,515];
 // Weg-Zeit-Kurve zwischen zwei Halten: anfahren, fahren, bremsen
@@ -25,7 +25,9 @@ export class Betrieb{
   aktiv(t,ohne){const o=[];for(const f of this.F){if(ohne&&f.uml===ohne.uml)continue;if(t<f.ab-1200||t>f.an+1500+(f.v||0))continue;const l=this.lage(f,t);if(l)o.push({f,...l})}return o}
   finde(d,ab){return this.F.find(f=>f.d===d&&(f.ab0??f.ab)===ab)}
   naechste(d,t){let m=null;for(const f of this.F)if(f.d===d&&f.ab>=t&&(!m||f.ab<m.ab))m=f;return m}
-  // Fahrten der Linien 2, 3 und 4 im gemeinsamen Abschnitt. Zeiten sind angenommen: gleichmäßig zwischen zwei Zügen der Linie 1.
-  andereFahrten(W,R){if(this._an)return this._an;const o=[];for(const[k,w]of Object.entries(W)){const li=w.linie,an={2:.5,3:.25,4:.75}[li],F=this.F.filter(f=>f.d===w.d).sort((a,b)=>a.T[0]-b.T[0]);const st=w.d>0?R.stops:[...R.stops].reverse(),ix=w.halte.map(n=>st.findIndex(s=>s.name===n)),L=53.78;F.forEach((f,i)=>{const n=F[i+1],g=n?min(1200,n.T[0]-f.T[0]):600;if(g<240)return;const H=ix.map((q,j)=>({u:R.haltU(st[q],w.d,L),t:f.T[q]+g*an,n:w.halte[j]}));const t0=H[0].t-(H[0].u-w.G.ua)/8.5-34;o.push({id:li+(w.d>0?'S':'N')+i,linie:li,ziel:w.ziel,pfad:k,d:w.d,H,ab:H[0].t,an:H[H.length-1].t,t0,zug:'m8d2',nr:[M8[0]+(i*2+li*9)%36,M8[0]+(i*2+1+li*9)%36],uml:li*1000+i,v:0,ende:w.G.ue})})}return this._an=o}
+  // Fahrten der Linien 2, 3 und 4 im gemeinsamen Abschnitt nach den Tabellen von moBiel. Fahrten nur an Vorlesungstagen bleiben weg.
+  andereFahrten(W,R){if(this._an)return this._an;const o=[],P=ANDERE[this.tag],L=53.78,wo=[];for(const[k,w]of Object.entries(W)){const st=w.d>0?R.stops:[...R.stops].reverse(),ix=w.halte.map(n=>st.findIndex(s=>s.name===n));(P[k]||[]).forEach(([t0,m,z,nur],i)=>{if(nur===2)return;const[li,ziel]=ANDERE.ziele[z].split('|'),M=ANDERE.muster[m].slice(-ix.length);const H=ix.map((q,j)=>({u:R.haltU(st[q],w.d,L),t:(t0+M[j])*60+(j?20:0),n:w.halte[j]}));const ta=H[0].t-(H[0].u-w.G.ua)/8.5-34;o.push({id:li+(w.d>0?'S':'N')+k[0]+i,linie:li,ziel,pfad:k,d:w.d,H,ab:H[0].t,an:H[H.length-1].t,t0:ta,zug:'m8d2',uml:+li*1000+i,v:0,ende:w.G.ue})})}
+    // Wagennummern ohne Doppelung zur selben Zeit
+    o.sort((a,b)=>a.t0-b.t0).forEach((f,i)=>{f.nr=[M8[0]+(i*2+7)%36,M8[0]+(i*2+8)%36]});return this._an=o}
   lageAndere(f,t){const H=f.H,n=H.length;if(t<H[0].t-30||t>H[n-1].t-4)return null;let i=0;while(i<n-1&&t>=H[i].t)i++;if(i===0)return{u:H[0].u,v:0,halt:true,i:0};const a=H[i-1],b=H[i],T=max(20,b.t-a.t-22),D=b.u-a.u,x=t-a.t,q=weg(D,T,x);if(x>=T)return{u:b.u,v:0,halt:true,i};return{u:a.u+q,v:(weg(D,T,x+.5)-q)*2,halt:false,i}}
 }

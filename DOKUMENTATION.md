@@ -1,29 +1,23 @@
-# Dokumentation zu Version 1.5.0
+# Dokumentation zu Version 1.6.0
 
 ## Neu
 
-- Virtuelles Stellwerk für die ganze Linie: Gleisabschnitte, Belegung über die volle Zuglänge, Fahrstraßen mit Verriegelung und Auflösung hinter dem Zug
-- 68 belegte Signale an ihrem Standort, 53 davon nach dem Stadtbahn-Wiki Bielefeld, der Rest nach OpenStreetMap: Hauptsignale H 0 bis H 4, Fahrsignale, Weichen- und Überwegsignale
-- Eigene Signalmodelle für Tunnel, Rampe und Straße, mit Mastschild, Namensschild und Schaltkasten
-- Weichen mit sieben Zuständen und sichtbar laufenden Zungen
-- Zugsicherung im Tunnel und am Niederwall: Bremskurve, Warnung, Zwangsbremsung
-- Bremswege nach Masse, Fahrgästen, Neigung und Wetter
-- Ampeln mit Anmeldung, Räumzeit und Autostau, an manchen Kreuzungen musst du warten
-- Züge der Linien 2, 3 und 4 im gemeinsamen Abschnitt, alle Züge halten sich an Signale, Weichen und Tempo
-- Acht Wendestellen und acht Betriebslagen mit Pendelbetrieb, Kurzwenden und Ersatzverkehr
-- Neue Störungen: Freimeldung, Ampel, Gleisschaden, gesperrter Bahnsteig
-- Stellwerksansicht im Menü und während der Fahrt mit Eingriffen in den laufenden Betrieb
-- Signallexikon, Liste aller Signale und Weichen mit Quelle und Datenstand, Ausgabe als CSV und JSON
-- Ausbildung mit neun Übungen, als Spielsimulation
-- Fahrhilfen: nächstes Signal, Tempo, Bremspunkt, Weiche, Halt, einzeln abschaltbar
-- Streckeneditor: Signale setzen, verschieben, Bilder ändern, Langsamfahrstellen, Test im Stellwerk
-- Deutlich mehr Fahrgäste an den Halten und Passanten am Straßenrand, Fahrgastwechsel auch bei den anderen Zügen
+- Fahrgäste und Passanten neu: 42 verschiedene Menschen mit Gesicht, Kleidung und echten Bewegungen, sie gehen, warten, tippen am Telefon, reden und sitzen
+- Im Wagen sitzen und stehen so viele Fahrgäste, wie an Bord sind
+- Neue Bildberechnung mit weichen Schatten in Ecken, Lichtschein, Filmfarben und feinerer Kantenglättung
+- Bäume und Büsche mit echten Blättern, Rinde und leichtem Wind, Farben je nach Jahreszeit, im Winter mit kahlen Zweigen
+- Autos mit runder Karosserie, Scheiben, Felgen, Kennzeichen, Scheinwerfern und Bremslicht
+- Fassaden mit Mauerwerk, Putz, tiefen Fensterlaibungen, Vorhängen und Schaufenstern
+- Asphalt, Schotter, Pflaster, Platten, Beton und Dächer mit fühlbarer Struktur
+- Straßenlaternen und Bahnsteigleuchten beleuchten nachts Menschen, Wagen und Boden
+- Hänge des Teutoburger Waldes mit Baumkronen, Hecken und Grasbüschel mit Blättern und Halmen
+- Züge der Linien 2, 3 und 4 fahren zwischen Landgericht und Hauptbahnhof nach dem echten Fahrplan von moBiel, mit Ziel und Fahrten an Schultagen
 
 ## Behobene Fehler
 
-- Einige Weichen waren mit falscher Befahrungsrichtung und falschem Abzweig hinterlegt
-- Signale standen teils vor statt hinter dem Bahnsteigende
-- Tempo stieg schon an, bevor der ganze Zug aus der Langsamfahrstelle war
+- Längssitze ragten durch die Seitenwand
+- Regentropfen und Beschlag auf der Frontscheibe leuchteten nachts zu hell
+- Mehrere Fahrten nacheinander belegten immer mehr Grafikspeicher
 
 ## Offen oder nicht belegt
 
@@ -46,7 +40,10 @@
 - Die Form der MB4-Wagenenden, die Geräte unter dem Boden und die Sitzaufteilung im M8D sind ergänzt.
 - Leistungskurve, Bremswerte, Heizung und Beschlag sind angenähert.
 - Die Klappstufen bleiben im Fahrbetrieb eingeklappt, weil die Linie 1 im Spiel nur Hochbahnsteige hat. In der Fahrzeughalle lassen sie sich ausklappen.
-- Die Linien 2, 3 und 4 fahren nur als andere Züge im gemeinsamen Abschnitt. Ihre Zeiten sind angenommen, fahrbar sind sie nicht.
+- Die Linien 2, 3 und 4 fahren nur als andere Züge im gemeinsamen Abschnitt, fahrbar sind sie nicht. Fahrten, die es nur an Vorlesungstagen gibt, fehlen. Wagennummern sind errechnet.
+- Züge, die laut Tabelle als Linie 1 von oder nach Sieker ein- und ausrücken, fehlen.
+- Gesichter, Kleidung und Automodelle sind frei gewählt. Fassaden, Läden und Bäume zeigen nicht die echten Gebäude und Pflanzen am Standort.
+- Die neue Grafik braucht mehr Leistung. Auf schwächeren Rechnern hilft die niedrige Stufe in den Einstellungen.
 - Das Spiel ist noch nicht auf einem Windows-Rechner mit echter Grafikkarte getestet.
 
 ## Herkunft der Daten
@@ -55,7 +52,10 @@
 |---|---|---|
 | Signalstandorte, Signalnamen, Signalbilder | Stadtbahn-Wiki Bielefeld (stadtbahn-bi.wiki), CC BY-SA 4.0 | geprüft auf Lage am Gleis |
 | Bedeutung der Signale | BOStrab, Anlage 4 (gesetze-im-internet.de) | geprüft |
-| Phasen, Bremskurven, Zeiten der Linien 2 bis 4 | keine Quelle | angenommen |
+| Phasen, Bremskurven | keine Quelle | angenommen |
+| Fahrpläne der Linien 2, 3 und 4 | moBiel, gültig ab 20.07.2026 | geprüft |
+| Menschen und Bewegungen | Microsoft Rocketbox Avatar Library, MIT-Lizenz | übernommen |
+| Blätter, Rinde, Gras, Erde | ez-tree von Daniel Greenheck, MIT-Lizenz | übernommen |
 | Gleise, Weichen, Signale, Tempo | OpenStreetMap, ODbL, Stand 26.12.2026 | geprüft |
 | Straßen, Grundrisse, Grünflächen | Stadt Bielefeld, CC BY 4.0 | geprüft |
 | Geschosse, Dächer, Bäume, Zäune | OpenStreetMap, ODbL | teilweise vorhanden |
@@ -80,6 +80,10 @@
 | `src/leitstand.js`, `src/stellbild.js`, `src/lexikon.js`, `src/schulung.js` | Stelltisch, Signallexikon, Ausbildung, Fahrhilfen |
 | `src/ki.js` | Züge nach Fahrplan, Umläufe |
 | `src/world.js`, `src/world1.js` | Landschaft, Haltestellen, Tunnel, Brücken |
+| `src/people.js`, `src/baeume.js`, `src/autos.js` | Menschen, Bäume, Autos |
+| `src/bild.js`, `src/textures.js` | Bildberechnung, Oberflächen |
+| `modelle/`, `build/modelle/` | Figuren und Bilder, Werkzeuge dafür |
+| `src/andereplan.js`, `build/fahrplan/` | Fahrpläne der Linien 2 bis 4 |
 | `src/fahrzeugdaten.js` | Maße, Daten und Belegstand von M8D und MB4 |
 | `src/wagen.js`, `src/fzmat.js` | Modelle und Materialien |
 | `src/fuehrerstand.js`, `src/anlagen.js` | Pult, Schalter, Bordanlagen |

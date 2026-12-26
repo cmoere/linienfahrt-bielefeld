@@ -8,7 +8,7 @@ Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährs
 2. Doppelklick. Administratorrechte sind nicht nötig.
 3. Windows warnt beim ersten Start, weil das Programm nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
 
-Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wunsch bei jedem Start. Spielmechanik, Strecke, Fahrzeuge und Fahrplan haben eigene Versionen und kommen einzeln aus dem Ordner `pakete`, geprüft über die Prüfsummen in `version.json`.
+Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wunsch bei jedem Start. Spielmechanik, Strecke, Fahrzeuge, Fahrplan und Modelle haben eigene Versionen und kommen einzeln aus dem Ordner `pakete`, geprüft über die Prüfsummen in `version.json`.
 
 ## Was drin ist
 
@@ -19,16 +19,21 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 - Alle Züge der Linie 1 fahren nach dem Fahrplan des gewählten Tages, gültig ab 20.07.2026
 - Virtuelles Stellwerk mit Gleisabschnitten, Fahrstraßen, Weichenlauf und Belegung über die ganze Zuglänge, sichtbar und bedienbar als Stelltisch
 - 68 belegte Signale an ihrem Standort, Zugsicherung im Tunnel, Ampeln mit Anmeldung, Langsamfahrstellen, elf Störungen und Funk zur Leitstelle
-- Acht Wendestellen und acht Betriebslagen neben dem Regelbetrieb, Züge der Linien 2 bis 4 im gemeinsamen Abschnitt
+- Acht Wendestellen und acht Betriebslagen neben dem Regelbetrieb, Züge der Linien 2 bis 4 nach ihrem echten Fahrplan im gemeinsamen Abschnitt
 - Signallexikon, Infrastrukturliste mit Quelle und Datenstand, neun Übungen und abschaltbare Fahrhilfen. Spielsimulation, kein Ersatz für eine Ausbildung
 - M8D und MB4 mit beweglichen Drehgestellen, Faltenbälgen, Stromabnehmern, Innenräumen und einem Führerstand, in dem jede Taste wirkt
 - Fahrzeughalle mit Galerie, Zugbildung nach Wagennummern und Fahrzeugeditor
 - Dienst mit mehreren Fahrten: Wendeschleife, Pause, nächste planmäßige Abfahrt
 - Entwicklungsmodus mit Streckeneditor, Profil aller 42 Abschnitte, Kollisionsprüfung und Geodatenimport
 - Streckenkarte, Gleisplan, Fahrzeuglexikon, zehn Ansichten, freie Tastenbelegung, Fahrt fortsetzen
+- 42 verschiedene Fahrgäste und Passanten mit eigenen Bewegungen, Autos, Bäume mit Blättern, Fassaden mit Tiefe, weiche Schatten und Lichtschein
 - Tag und Nacht nach Datum, drei Jahreszeiten, Regen, Nebel und Schnee
 
 Was geschätzt oder nicht belegt ist, steht in [DOKUMENTATION.md](DOKUMENTATION.md).
+
+## Leistung
+
+Die Grafik braucht eine eigene oder aktuelle eingebaute Grafikkarte. Wenn das Bild ruckelt, stell in den Einstellungen die Grafik auf die niedrige Stufe.
 
 ## Steuerung
 
@@ -74,6 +79,9 @@ Setup: `npx electron-builder --win dir --x64`, danach `makensis -INPUTCHARSET UT
 - Signalstandorte, Signalnamen und Signalbilder: [Stadtbahn-Wiki Bielefeld](https://stadtbahn-bi.wiki), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), auf die Gleislage umgerechnet. Die Daten in `src/signaldaten.js` und `docs/signale-linie-1.csv` stehen unter derselben Lizenz.
 - Bedeutung der Signale: BOStrab, Anlage 4
 - Haltestellen: moBiel GmbH und Stadt Bielefeld, Open Data, CC BY 4.0
-- Fahrplan und Fahrzeugdaten: moBiel GmbH
+- Fahrpläne der Linien 1 bis 4 und Fahrzeugdaten: moBiel GmbH, gültig ab 20.07.2026
+- Menschen und Bewegungen: [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), MIT-Lizenz, © 2020 Microsoft
+- Blätter, Rinde, Gras und Erde: [ez-tree](https://github.com/dgreenheck/ez-tree), MIT-Lizenz, © 2024 Daniel Greenheck
+- Alle übrigen Oberflächen, Häuser und Autos sind für das Spiel erzeugt. Lizenztexte: `app/lizenzen.txt`
 
 Fanprojekt ohne Verbindung zur moBiel GmbH oder zur Stadt Bielefeld.

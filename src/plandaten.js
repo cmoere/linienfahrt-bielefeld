@@ -4,6 +4,7 @@ const B_TAG=[0,1,2,3,5,7,8,10,12,13,14,16,19,20,21,23,25,27,29,30,31,32], B_RAND
 const m=t=>{const[h,q]=t.split('.').map(Number);return (h<4?h+24:h)*60+q};
 const folge=(a,b,d,p)=>{const o=[];for(let t=m(a);t<=m(b);t+=d)o.push([t,p]);return o};
 const sort=l=>l.sort((x,y)=>x[0]-y[0]);
+export {ANDERE} from './andereplan.js';
 export const PLAN={ // Richtung 1: Schildesche → Senne, -1: Senne → Schildesche
  1:{mf:sort([...folge('4.58','5.28',15,A_RAND),...folge('5.41','19.41',10,A_TAG),[m('7.14'),A_TAG,'S'],[m('13.35'),A_TAG,'S'],...folge('19.58','0.28',15,A_RAND)]),
     sa:sort([...folge('6.43','10.28',15,A_RAND),...folge('10.41','19.41',10,A_TAG),...folge('19.58','0.28',15,A_RAND)]),

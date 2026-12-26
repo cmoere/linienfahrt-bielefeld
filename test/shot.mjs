@@ -1,6 +1,6 @@
 import p from 'puppeteer-core';import fs from 'fs';
 // node shot.mjs name '{opts}' '[[advanceSec,kam,extraJS,file],...]'
-const [,,opts,shots]=process.argv;const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files'],headless:'new',protocolTimeout:600000});
+const [,,opts,shots]=process.argv;const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files'],headless:'new',protocolTimeout:900000});
 const pg=await b.newPage();await pg.setViewport({width:1280,height:720});pg.on('console',m=>{if(['error','warn'].includes(m.type())&&!/GPU stall|swiftshader/i.test(m.text()))console.log('LOG',m.text().slice(0,600))});pg.on('pageerror',e=>console.log('ERR',e.message,e.stack?.slice(0,500)));
 await pg.evaluateOnNewDocument(()=>{window.__test=1});await pg.goto('file:///home/claude/spiel/app/index.html');await pg.waitForFunction('window.APP',{timeout:60000});
 if(opts==='menu'){await new Promise(r=>setTimeout(r,2500));await pg.screenshot({path:'/tmp/s/menu.png'})}

@@ -1,4 +1,4 @@
-export {PLAN} from './plandaten.js';
+export {PLAN,ANDERE} from './plandaten.js';
 export const TAGE={mf:'Montag bis Freitag',sa:'Samstag',so:'Sonn- und Feiertag'};
 export const zeitText=t=>{t%=1440;return Math.floor(t/60)+'.'+String(t%60).padStart(2,'0')};
 // Ostersonntag nach Gauß, dazu die Feiertage in Nordrhein-Westfalen
