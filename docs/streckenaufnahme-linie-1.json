@@ -321,6 +321,16 @@
     "bei": 339,
     "art": "Bahnübergang",
     "name": "Deciusstraße"
+   },
+   {
+    "bei": 57,
+    "art": "Kreuzung mit Ampel",
+    "name": "Kattenkamp"
+   },
+   {
+    "bei": 233,
+    "art": "Bahnübergang",
+    "name": "Am Poggenbrink"
    }
   ],
   "fusswege": 3,
@@ -337,9 +347,21 @@
   ],
   "signale": [
    {
-    "bei": 332,
+    "bei": 40,
+    "art": "Fahrsignal",
+    "ref": "KAT 11",
+    "daten": "r"
+   },
+   {
+    "bei": 226,
     "art": "Bahnübergang",
-    "ref": "",
+    "ref": "POG 11",
+    "daten": "r"
+   },
+   {
+    "bei": 330,
+    "art": "Bahnübergang",
+    "ref": "DEC 11",
     "daten": "r"
    }
   ],
@@ -484,6 +506,11 @@
     "bei": 307,
     "art": "Einmündung",
     "name": ""
+   },
+   {
+    "bei": 342,
+    "art": "Bahnübergang",
+    "name": "Engersche Straße"
    }
   ],
   "fusswege": 3,
@@ -514,15 +541,21 @@
     "daten": "r"
    },
    {
-    "bei": 76,
+    "bei": 59,
     "art": "Bahnübergang",
-    "ref": "",
+    "ref": "HAM 11",
     "daten": "r"
    },
    {
-    "bei": 183,
+    "bei": 182,
     "art": "Bahnübergang",
-    "ref": "",
+    "ref": "MEI 11",
+    "daten": "r"
+   },
+   {
+    "bei": 332,
+    "art": "Bahnübergang",
+    "ref": "ENG 11",
     "daten": "r"
    }
   ],
@@ -666,7 +699,7 @@
    {
     "nr": "151",
     "bei": 574,
-    "art": "spitz",
+    "art": "stumpf",
     "ziel": "Gleiswechsel"
    }
   ],
@@ -1045,7 +1078,7 @@
     "nr": "o. Nr.",
     "bei": 613,
     "art": "stumpf",
-    "ziel": "Linie 3"
+    "ziel": "Linie 2"
    }
   ],
   "oberbau": {
@@ -1094,10 +1127,22 @@
   ],
   "signale": [
    {
-    "bei": 48,
+    "bei": 53,
     "art": "Hauptsignal",
     "ref": "SUB A1",
     "daten": "b"
+   },
+   {
+    "bei": 291,
+    "art": "Hauptsignal",
+    "ref": "SUB S2",
+    "daten": "r"
+   },
+   {
+    "bei": 766,
+    "art": "Hauptsignal",
+    "ref": "HBF E5",
+    "daten": "r"
    }
   ],
   "halt": {
@@ -1119,7 +1164,7 @@
    "Oberleitung": "r",
    "Kreuzungen": "b",
    "Tempo": "r",
-   "Signale": "b",
+   "Signale": "r",
    "Bahnsteigseite": "b",
    "Gebäudehöhen": "r",
    "Überhöhung": "n",
@@ -1257,10 +1302,16 @@
   ],
   "signale": [
    {
-    "bei": 32,
+    "bei": 35,
     "art": "Hauptsignal",
     "ref": "HBF A5",
     "daten": "b"
+   },
+   {
+    "bei": 455,
+    "art": "Hauptsignal",
+    "ref": "JPL E1",
+    "daten": "r"
    }
   ],
   "halt": {
@@ -1282,7 +1333,7 @@
    "Oberleitung": "r",
    "Kreuzungen": "b",
    "Tempo": "b",
-   "Signale": "b",
+   "Signale": "r",
    "Bahnsteigseite": "b",
    "Gebäudehöhen": "r",
    "Überhöhung": "n",
@@ -1410,7 +1461,20 @@
     "kmh": 30
    }
   ],
-  "signale": [],
+  "signale": [
+   {
+    "bei": 57,
+    "art": "Hauptsignal",
+    "ref": "JPL A1",
+    "daten": "r"
+   },
+   {
+    "bei": 308,
+    "art": "Hauptsignal",
+    "ref": "RTH E1",
+    "daten": "r"
+   }
+  ],
   "halt": {
    "bahnsteig": 65,
    "seite": "rechts",
@@ -1430,7 +1494,7 @@
    "Oberleitung": "r",
    "Kreuzungen": "b",
    "Tempo": "b",
-   "Signale": "b",
+   "Signale": "r",
    "Bahnsteigseite": "b",
    "Gebäudehöhen": "r",
    "Überhöhung": "n",
@@ -1517,7 +1581,7 @@
     "nr": "100",
     "bei": 37,
     "art": "spitz",
-    "ziel": "Linie 2"
+    "ziel": "Linien 3 und 4"
    },
    {
     "nr": "102",
@@ -1568,10 +1632,22 @@
   ],
   "signale": [
    {
-    "bei": 50,
+    "bei": 36,
     "art": "Fahrstraßensignal",
     "ref": "RTH A1",
     "daten": "b"
+   },
+   {
+    "bei": 112,
+    "art": "Hauptsignal",
+    "ref": "LAG S1",
+    "daten": "r"
+   },
+   {
+    "bei": 205,
+    "art": "Hauptsignal",
+    "ref": "LAG S11",
+    "daten": "r"
    },
    {
     "bei": 245,
@@ -1599,7 +1675,7 @@
    "Oberleitung": "r",
    "Kreuzungen": "b",
    "Tempo": "b",
-   "Signale": "b",
+   "Signale": "r",
    "Bahnsteigseite": "b",
    "Gebäudehöhen": "r",
    "Überhöhung": "n",
@@ -1712,7 +1788,7 @@
     "nr": "110",
     "bei": 197,
     "art": "spitz",
-    "ziel": "Linie 3"
+    "ziel": "Linie 2"
    },
    {
     "nr": "112",
@@ -1755,7 +1831,7 @@
   ],
   "signale": [
    {
-    "bei": 198,
+    "bei": 196,
     "art": "Fahrstraßensignal",
     "ref": "",
     "daten": "b"
@@ -2326,7 +2402,7 @@
    {
     "nr": "120",
     "bei": 926,
-    "art": "spitz",
+    "art": "stumpf",
     "ziel": "Gleiswechsel"
    }
   ],
@@ -2962,7 +3038,7 @@
    {
     "nr": "123",
     "bei": 95,
-    "art": "stumpf",
+    "art": "spitz",
     "ziel": "Nebengleis"
    }
   ],
@@ -3014,6 +3090,12 @@
    }
   ],
   "signale": [
+   {
+    "bei": 35,
+    "art": "Fahrstraßensignal",
+    "ref": "BRW B1",
+    "daten": "r"
+   },
    {
     "bei": 36,
     "art": "Fahrstraßensignal",
@@ -3421,7 +3503,7 @@
    {
     "bei": 307,
     "art": "Hauptsignal",
-    "ref": "",
+    "ref": "WAT 11",
     "daten": "b"
    }
   ],
@@ -3558,7 +3640,14 @@
     "kmh": 60
    }
   ],
-  "signale": [],
+  "signale": [
+   {
+    "bei": 47,
+    "art": "Hauptsignal",
+    "ref": "WAT 12",
+    "daten": "r"
+   }
+  ],
   "halt": {
    "bahnsteig": 58,
    "seite": "rechts",
@@ -3578,7 +3667,7 @@
    "Oberleitung": "r",
    "Kreuzungen": "b",
    "Tempo": "b",
-   "Signale": "b",
+   "Signale": "r",
    "Bahnsteigseite": "b",
    "Gebäudehöhen": "r",
    "Überhöhung": "n",
@@ -3935,7 +4024,7 @@
    {
     "nr": "121",
     "bei": 413,
-    "art": "spitz",
+    "art": "stumpf",
     "ziel": "Gleiswechsel"
    }
   ],
@@ -5258,7 +5347,7 @@
     "nr": "111",
     "bei": 495,
     "art": "stumpf",
-    "ziel": "Linie 3"
+    "ziel": "Linie 2"
    }
   ],
   "oberbau": {
@@ -5438,7 +5527,7 @@
     "nr": "101",
     "bei": 299,
     "art": "stumpf",
-    "ziel": "Linie 2"
+    "ziel": "Linien 3 und 4"
    }
   ],
   "oberbau": {
@@ -5471,20 +5560,20 @@
   ],
   "signale": [
    {
+    "bei": 44,
+    "art": "Hauptsignal",
+    "ref": "LAG S2",
+    "daten": "b"
+   },
+   {
     "bei": 64,
     "art": "Fahrsignal",
     "ref": "",
     "daten": "r"
    },
    {
-    "bei": 90,
-    "art": "Fahrstraßensignal",
-    "ref": "LAG S2",
-    "daten": "b"
-   },
-   {
-    "bei": 183,
-    "art": "Fahrstraßensignal",
+    "bei": 196,
+    "art": "Hauptsignal",
     "ref": "LAG S12",
     "daten": "b"
    }
@@ -5630,10 +5719,16 @@
   ],
   "signale": [
    {
-    "bei": 39,
+    "bei": 36,
     "art": "Hauptsignal",
     "ref": "RTH A2",
     "daten": "b"
+   },
+   {
+    "bei": 251,
+    "art": "Hauptsignal",
+    "ref": "JPL E2",
+    "daten": "r"
    }
   ],
   "halt": {
@@ -5655,7 +5750,7 @@
    "Oberleitung": "r",
    "Kreuzungen": "b",
    "Tempo": "r",
-   "Signale": "b",
+   "Signale": "r",
    "Bahnsteigseite": "b",
    "Gebäudehöhen": "r",
    "Überhöhung": "n",
@@ -5789,13 +5884,13 @@
    {
     "nr": "o. Nr.",
     "bei": 217,
-    "art": "stumpf",
+    "art": "spitz",
     "ziel": "Gleiswechsel"
    },
    {
     "nr": "o. Nr.",
     "bei": 318,
-    "art": "spitz",
+    "art": "stumpf",
     "ziel": "Gleiswechsel"
    }
   ],
@@ -5816,7 +5911,26 @@
     "kmh": 60
    }
   ],
-  "signale": [],
+  "signale": [
+   {
+    "bei": 48,
+    "art": "Hauptsignal",
+    "ref": "JPL A2",
+    "daten": "r"
+   },
+   {
+    "bei": 209,
+    "art": "Hauptsignal",
+    "ref": "JPL S2",
+    "daten": "r"
+   },
+   {
+    "bei": 434,
+    "art": "Hauptsignal",
+    "ref": "HBF E2",
+    "daten": "r"
+   }
+  ],
   "halt": {
    "bahnsteig": 48,
    "seite": "rechts",
@@ -5836,7 +5950,7 @@
    "Oberleitung": "r",
    "Kreuzungen": "b",
    "Tempo": "b",
-   "Signale": "b",
+   "Signale": "r",
    "Bahnsteigseite": "b",
    "Gebäudehöhen": "r",
    "Überhöhung": "n",
@@ -6113,13 +6227,13 @@
     "nr": "o. Nr.",
     "bei": 47,
     "art": "spitz",
-    "ziel": "Linie 2"
+    "ziel": "Linien 3 und 4"
    },
    {
     "nr": "o. Nr.",
     "bei": 344,
     "art": "spitz",
-    "ziel": "Linie 3"
+    "ziel": "Linie 2"
    }
   ],
   "oberbau": {
@@ -6176,10 +6290,28 @@
   ],
   "signale": [
    {
-    "bei": 22,
+    "bei": 38,
     "art": "Hauptsignal",
     "ref": "HBF A2",
     "daten": "b"
+   },
+   {
+    "bei": 215,
+    "art": "Hauptsignal",
+    "ref": "HBF S4",
+    "daten": "r"
+   },
+   {
+    "bei": 655,
+    "art": "Hauptsignal",
+    "ref": "HBF S8",
+    "daten": "r"
+   },
+   {
+    "bei": 750,
+    "art": "Hauptsignal",
+    "ref": "SUB E2",
+    "daten": "r"
    }
   ],
   "halt": {
@@ -6201,7 +6333,7 @@
    "Oberleitung": "r",
    "Kreuzungen": "b",
    "Tempo": "b",
-   "Signale": "b",
+   "Signale": "r",
    "Bahnsteigseite": "b",
    "Gebäudehöhen": "r",
    "Überhöhung": "n",
@@ -6490,6 +6622,11 @@
     "bei": 289,
     "art": "Einmündung",
     "name": ""
+   },
+   {
+    "bei": 254,
+    "art": "Bahnübergang",
+    "name": "Engersche Straße"
    }
   ],
   "fusswege": 3,
@@ -6514,15 +6651,21 @@
   ],
   "signale": [
    {
-    "bei": 402,
+    "bei": 254,
     "art": "Bahnübergang",
-    "ref": "",
+    "ref": "ENG 12",
     "daten": "r"
    },
    {
-    "bei": 509,
+    "bei": 396,
     "art": "Bahnübergang",
-    "ref": "",
+    "ref": "MEI 12",
+    "daten": "r"
+   },
+   {
+    "bei": 507,
+    "art": "Bahnübergang",
+    "ref": "HAM 12",
     "daten": "r"
    },
    {
@@ -6657,6 +6800,16 @@
     "bei": 72,
     "art": "Bahnübergang",
     "name": "Deciusstraße"
+   },
+   {
+    "bei": 354,
+    "art": "Kreuzung mit Ampel",
+    "name": "Kattenkamp"
+   },
+   {
+    "bei": 178,
+    "art": "Bahnübergang",
+    "name": "Am Poggenbrink"
    }
   ],
   "fusswege": 3,
@@ -6681,9 +6834,21 @@
   ],
   "signale": [
    {
-    "bei": 65,
+    "bei": 66,
     "art": "Bahnübergang",
-    "ref": "",
+    "ref": "DEC 12",
+    "daten": "r"
+   },
+   {
+    "bei": 170,
+    "art": "Bahnübergang",
+    "ref": "POG 12",
+    "daten": "r"
+   },
+   {
+    "bei": 293,
+    "art": "Fahrsignal",
+    "ref": "KAT 12",
     "daten": "r"
    }
   ],

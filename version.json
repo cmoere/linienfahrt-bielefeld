@@ -1,32 +1,32 @@
 {
- "version": "1.4.0",
+ "version": "1.5.0",
  "datum": "2026-12-26",
  "schnitt": 1,
- "infrastruktur": "2026.12.2",
+ "infrastruktur": "2026.12.3",
  "geodaten": "2026.12.26",
  "teile": {
   "spiel": {
-   "v": "1.4.0",
+   "v": "1.5.0",
    "dateien": [
     {
      "n": "game.js",
-     "groesse": 1196064,
-     "sha256": "4e54754a485013fdb2a2ee4768851a79c3760a1c5476cf75e8317954f67d10ea"
+     "groesse": 1302893,
+     "sha256": "f0a19f70736bfddd5d3de8436002dd003f8b4aaec73ded25f77714d109d1077d"
     },
     {
      "n": "stil.css",
-     "groesse": 19540,
-     "sha256": "8222795d2caf0e0159a33809d0ed6b908d803998ee5cc8339a298ae61a98a274"
+     "groesse": 22986,
+     "sha256": "3112e01a250878f847c544ecefdab79ded7f375d8e76fcd4fb1b9e9a8794e9ff"
     }
    ]
   },
   "strecke": {
-   "v": "2026.12.2",
+   "v": "2026.12.3",
    "dateien": [
     {
      "n": "strecke.js",
      "groesse": 1366369,
-     "sha256": "46483b4a04ce970fb275f73d77581188f6c22f47569b550a799e3e4960498a96"
+     "sha256": "334cc8d5b50c55569be4fd6fc0cadc52ed4d5c046874aa9fc8a36e677dc19bc9"
     }
    ]
   },

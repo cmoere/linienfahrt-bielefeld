@@ -1,13 +1,13 @@
 ﻿Richtung;Von;Nach;Länge m;Breite von;Länge von;Breite nach;Länge nach;Kurven;Engster Radius m;Steigung ‰;Gefälle ‰;Gleisabstand min;Gleisabstand max;Weichen;Kreuzungen;Signale;Tempo;Bahnsteig m;Türseite
 Senne;Schildesche;Heidegärten;282;52,055397;8,544996;52,052907;8,545166;1;51;13;0;3,1;3,81;;0;0;10/40/50;57;rechts
 Senne;Heidegärten;Kattenkamp;354;52,052907;8,545166;52,049811;8,544016;1;190;13;-4;3,11;5,6;;0;0;50;72;links
-Senne;Kattenkamp;Deciusstraße;413;52,049811;8,544016;52,046198;8,543902;3;127;1;-17;2,71;6,2;153;2;1;50;56;links
-Senne;Deciusstraße;Johannesstift;596;52,046198;8,543902;52,040971;8,543256;3;40;9;-10;2,7;7,09;;5;3;50/20;56;links
+Senne;Kattenkamp;Deciusstraße;413;52,049811;8,544016;52,046198;8,543902;3;127;1;-17;2,71;6,2;153;4;3;50;56;links
+Senne;Deciusstraße;Johannesstift;596;52,046198;8,543902;52,040971;8,543256;3;40;9;-10;2,7;7,09;;6;4;50/20;56;links
 Senne;Johannesstift;Sudbrackstraße;615;52,040971;8,543256;52,036306;8,538985;5;75;16;-14;2,77;7,03;151;1;1;50/30/20;65;rechts
-Senne;Sudbrackstraße;Hauptbahnhof;983;52,036306;8,538985;52,028562;8,534776;9;86;15;-32;0,09;34,48;o, Nr.;0;1;20/60/50/40;52;links
-Senne;Hauptbahnhof;Jahnplatz;504;52,028562;8,534776;52,024134;8,534118;3;258;24;-5;8,27;19,18;o, Nr.;0;1;60;90;links
-Senne;Jahnplatz;Rathaus;422;52,024134;8,534118;52,020485;8,534544;2;126;50;-3;3,55;13,54;;0;0;60/50/30;65;rechts
-Senne;Rathaus;Landgericht;335;52,020485;8,534544;52,017583;8,533342;3;167;16;-1;3,18;7,17;100 102 104 109;1;2;30/50;71;links
+Senne;Sudbrackstraße;Hauptbahnhof;983;52,036306;8,538985;52,028562;8,534776;9;86;15;-32;0,09;34,48;o, Nr.;0;3;20/60/50/40;52;links
+Senne;Hauptbahnhof;Jahnplatz;504;52,028562;8,534776;52,024134;8,534118;3;258;24;-5;8,27;19,18;o, Nr.;0;2;60;90;links
+Senne;Jahnplatz;Rathaus;422;52,024134;8,534118;52,020485;8,534544;2;126;50;-3;3,55;13,54;;0;2;60/50/30;65;rechts
+Senne;Rathaus;Landgericht;335;52,020485;8,534544;52,017583;8,533342;3;167;16;-1;3,18;7,17;100 102 104 109;1;4;30/50;71;links
 Senne;Landgericht;Adenauerplatz;686;52,017583;8,533342;52,017265;8,525531;5;22;48;-14;2,89;7,44;110 112;1;2;50/15;67;links
 Senne;Adenauerplatz;Bethel;585;52,017265;8,525531;52,013383;8,521271;2;32;17;-7;2,7;9,92;114 118;3;1;50/15/30;70;links
 Senne;Bethel;Friedrich-List-Straße;518;52,013383;8,521271;52,009686;8,516909;2;302;20;-3;3,08;6,9;;2;2;50/60;71;links
@@ -16,11 +16,11 @@ Senne;Eggeweg;Brackwede Bahnhof;981;52,005845;8,510642;51,998683;8,502557;3;316;
 Senne;Brackwede Bahnhof;Gaswerkstraße;684;51,998683;8,502557;51,993769;8,506944;3;30;26;-13;2,72;7,66;;5;3;60/15/50/30;78;links
 Senne;Gaswerkstraße;Normannenstraße;341;51,993769;8,506944;51,991353;8,510002;0;;12;-1;2,86;8,2;;1;1;30;63;links
 Senne;Normannenstraße;Brackwede Kirche;599;51,991353;8,510002;51,987268;8,515567;3;78;17;-7;2,68;8,06;;2;2;30;66;links
-Senne;Brackwede Kirche;Brackwede Friedhof;472;51,987268;8,515567;51,984963;8,520945;4;79;40;-11;3,09;6,69;122 123;5;3;30/50;68;links
+Senne;Brackwede Kirche;Brackwede Friedhof;472;51,987268;8,515567;51,984963;8,520945;4;79;40;-11;3,09;6,69;122 123;5;4;30/50;68;links
 Senne;Brackwede Friedhof;Rosenhöhe;387;51,984963;8,520945;51,983556;8,526045;2;88;43;0;3,08;6,17;;3;1;50/40/60;55;rechts
 Senne;Rosenhöhe;Sennefriedhof;385;51,983556;8,526045;51,981037;8,529861;2;478;13;-20;3,43;3,84;;1;1;60;56;rechts
 Senne;Sennefriedhof;Senne;417;51,981037;8,529861;51,979357;8,535262;1;389;10;-17;3,08;3,74;127;0;1;60/20;55;rechts
-Schildesche;Senne;Sennefriedhof;503;51,979029;8,534951;51,981525;8,528954;3;130;17;-6;3,08;3,76;130;0;0;20/60;58;rechts
+Schildesche;Senne;Sennefriedhof;503;51,979029;8,534951;51,981525;8,528954;3;130;17;-6;3,08;3,76;130;0;1;20/60;58;rechts
 Schildesche;Sennefriedhof;Rosenhöhe;289;51,981525;8,528954;51,983488;8,526203;2;502;20;-12;3,43;3,83;;1;1;60;69;rechts
 Schildesche;Rosenhöhe;Brackwede Friedhof;402;51,983488;8,526203;51,985017;8,52097;2;115;0;-43;3,08;6,17;;3;1;60/40/50;68;links
 Schildesche;Brackwede Friedhof;Brackwede Kirche;471;51,985017;8,52097;51,987312;8,515634;2;88;10;-41;3,09;6,69;121;5;3;50/40/30;66;links
@@ -33,11 +33,11 @@ Schildesche;Friedrich-List-Straße;Bethel;520;52,009647;8,516974;52,013368;8,521
 Schildesche;Bethel;Adenauerplatz;575;52,013368;8,521362;52,017197;8,525501;3;49;8;-17;2,7;9,92;131 115;3;1;50/30/15;68;links
 Schildesche;Adenauerplatz;Landgericht;692;52,017197;8,525501;52,01756;8,533421;4;23;14;-48;2,89;7,78;113 111;1;2;50/15;71;links
 Schildesche;Landgericht;Rathaus;336;52,01756;8,533421;52,02048;8,534595;4;239;1;-13;3,15;7,18;108 105 103 101;1;3;50/30;66;rechts
-Schildesche;Rathaus;Jahnplatz;416;52,02048;8,534595;52,024103;8,534301;2;151;5;-50;3,55;13,55;;0;1;30/60;90;links
-Schildesche;Jahnplatz;Hauptbahnhof;510;52,024103;8,534301;52,028574;8,534895;5;202;13;-7;8,27;19,18;o, Nr. o. Nr.;0;0;60;48;rechts
-Schildesche;Hauptbahnhof;Sudbrackstraße;1002;52,028574;8,534895;52,036302;8,539033;6;79;32;-29;0,74;34,49;o, Nr. o. Nr.;0;1;60/40/50/20;66;rechts
+Schildesche;Rathaus;Jahnplatz;416;52,02048;8,534595;52,024103;8,534301;2;151;5;-50;3,55;13,55;;0;2;30/60;90;links
+Schildesche;Jahnplatz;Hauptbahnhof;510;52,024103;8,534301;52,028574;8,534895;5;202;13;-7;8,27;19,18;o, Nr. o. Nr.;0;3;60;48;rechts
+Schildesche;Hauptbahnhof;Sudbrackstraße;1002;52,028574;8,534895;52,036302;8,539033;6;79;32;-29;0,74;34,49;o, Nr. o. Nr.;0;4;60/40/50/20;66;rechts
 Schildesche;Sudbrackstraße;Johannesstift;612;52,036302;8,539033;52,040926;8,543328;4;86;14;-14;2,77;7,03;152;1;2;20/50;57;links
-Schildesche;Johannesstift;Deciusstraße;599;52,040926;8,543328;52,046191;8,543992;2;39;9;-9;2,7;7,08;;5;3;50/20;55;links
-Schildesche;Deciusstraße;Kattenkamp;412;52,046191;8,543992;52,049801;8,544097;3;95;18;-1;2,71;6,2;154;2;1;50/40;72;links
+Schildesche;Johannesstift;Deciusstraße;599;52,040926;8,543328;52,046191;8,543992;2;39;9;-9;2,7;7,08;;6;4;50/20;55;links
+Schildesche;Deciusstraße;Kattenkamp;412;52,046191;8,543992;52,049801;8,544097;3;95;18;-1;2,71;6,2;154;4;3;50/40;72;links
 Schildesche;Kattenkamp;Heidegärten;279;52,049801;8,544097;52,052237;8,545056;0;;2;-13;3,4;5,63;;0;0;50;57;rechts
 Schildesche;Heidegärten;Schildesche;364;52,052237;8,545056;52,055482;8,545583;2;134;0;-13;3,1;3,81;;0;0;50/40/10;72;links

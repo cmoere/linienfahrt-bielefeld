@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {GB,C,W} from './geo.js';
-const N=150,{sin,cos,random:rd,floor,min,max,abs,hypot,PI,atan2}=Math;
+const N=380,{sin,cos,random:rd,floor,min,max,abs,hypot,PI,atan2}=Math;
 const JACKE=['#23405f','#7a2f2b','#33373c','#5c6b52','#b8a88a','#8c4a63','#2c5d5a','#c7772f','#4a4a66','#94979b','#1d1f22','#a33a35'],HOSE=['#23262c','#2f3c55','#4a4238','#3a3d42','#6a6256'],HAAR=['#2a1d14','#4b3422','#1a1a1a','#8a6a3f','#9b9b98','#5d2f1c'],HAUT=['#e8bd9c','#d9a581','#b98360','#8a5a3c','#f0cdb2'];
 const kaps=(r,h,sx=1,sz=1)=>{const g=new THREE.CapsuleGeometry(r,h,3,9);g.scale(sx,1,sz);return g};
 export class Leute{

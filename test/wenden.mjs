@@ -1,0 +1,11 @@
+// Fahrten in allen Betriebslagen: letzter Halt, Wendeanlage, Führerstandswechsel, Rückfahrt. node test/wenden.mjs
+import {LINIEN} from '../src/data.js';import {baueRoute} from '../src/route.js';import {Fahrt1} from '../src/sim1.js';import {Betrieb} from '../src/ki.js';import {wende,SZENEN} from '../src/wege.js';
+const R=baueRoute(LINIEN.find(l=>l.id==='1'));let f0=0;const soll=(t,ok)=>{if(!ok)f0++;console.log(ok?'ok   ':'FEHLT',t)};
+for(const S of SZENEN.filter(s=>s.w))for(const fz of['m8d2','m8dmb4']){const B=new Betrieb(R,'mf',68.02,S.w),W=wende(R,S.w,fz==='m8d2'?53.78:68.02),an=W.anRichtung;const st=an>0?R.stops:[...R.stops].reverse();const bis=st.findIndex(s=>s.name===W.halt),von=Math.max(0,bis-2);const fa=B.F.filter(f=>f.d===an&&f.H[0].t>14*3600).sort((a,b)=>a.H[0].t-b.H[0].t)[0],M=fa.H.map(h=>h.t/60);
+  const lauf=(f,ende,max=1500)=>{let t=0;const m=[];while(!ende(f)&&t<max){f.step(1/30);t+=1/30;for(const e of f.ev)if(e.t==='msg'&&(e.art==='fehler'||e.art==='warn'))m.push(e.text);f.ev.length=0}return[t,m]};
+  const f=new Fahrt1(R,{dir:an,fzg:fz,von,bis,zeit:fa.H[von].t,minuten:M.map(m=>m-M[von]),seed:4,stoer:'aus',autopilot:true,betrieb:B,fahrt:fa,wendeId:S.w});const[t,m]=lauf(f,f=>f.fertig);
+  soll(`${S.name}, ${fz}: Wendeanlage erreicht nach ${(t/60).toFixed(1)} min, Abstand ${Math.abs(f.uF-W.uHalt).toFixed(1)} m, alle ausgestiegen (${f.anBord})${m.length?' '+m.join('; ').slice(0,140):''}`,!!f.fertig&&Math.abs(f.uF-W.uHalt)<5.2&&f.anBord===0);
+  const ab=-an,s2=ab>0?R.stops:[...R.stops].reverse(),v2=s2.findIndex(s=>s.name===W.ab);const g=B.F.filter(q=>q.d===ab&&q.H[0].t>f.zeit+100).sort((a,b)=>a.H[0].t-b.H[0].t)[0],N=g.H.map(h=>h.t/60);
+  const n=new Fahrt1(R,{dir:ab,fzg:fz,von:v2,zeit:g.H[0].t,minuten:[...Array(v2).fill(N[0]),...N].map(m=>m-N[0]),seed:5,stoer:'aus',autopilot:true,betrieb:B,fahrt:g,stw:f.stw,anfahrt:W.uStart,jetzt:f.zeit+20,wegId:S.w});const[t2,m2]=lauf(n,f=>f.idx>1);
+  soll(`   Rückfahrt ab ${W.ab}: ${(t2/60).toFixed(1)} min bis zum zweiten Halt, Regelgleis ${n.G===n.G0?'ja':'nein'}, ${n.anBord} Fahrgäste${m2.length?' '+m2.join('; ').slice(0,200):''}`,n.idx>1&&n.G===n.G0&&!m2.some(x=>/Halt|Unfall|Zwang/.test(x)));if(n.stw.kontrolle().length)soll('   '+n.stw.kontrolle()[0],false)}
+console.log(f0?`${f0} Fehler`:'alles bestanden');process.exit(f0?1:0)

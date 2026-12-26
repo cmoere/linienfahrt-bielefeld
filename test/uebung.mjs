@@ -1,0 +1,10 @@
+// Spielt alle Übungen der Ausbildung durch: einmal richtig, einmal mit Fehler
+import p from 'puppeteer-core';
+const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files'],headless:'new',protocolTimeout:600000});
+const pg=await b.newPage();await pg.setViewport({width:1366,height:800});let fehler=0;pg.on('pageerror',e=>{fehler++;console.log('ERR',e.message,e.stack?.slice(0,500))});
+await pg.evaluateOnNewDocument(()=>{window.__test=1;window.__ende=1});await pg.goto(new URL('../app/index.html',import.meta.url).href);await pg.waitForFunction('window.APP');await new Promise(r=>setTimeout(r,2500));await pg.evaluate(()=>APP.setOpt('q',1));
+const nur=process.argv[2];
+for(let i=1;i<9;i++){if(nur&&+nur!==i)continue;await pg.evaluate(()=>{window.__ende=0});await pg.evaluate(i=>APP.ui.uebungStart(i),i);await pg.waitForFunction('APP.faehrt&&APP.uebung',{timeout:120000});
+  const r=await pg.evaluate(()=>new Promise(R=>{const f=APP.spiel.f,A=APP,L=[];f.autopilot=true;let t=0;const lauf=()=>{for(let j=0;j<1200;j++){const U=A.uebung;if(!U||U.aus)break;const F=APP.spiel.f;F.autopilot=true;F.step(1/60);t+=1/60;if(U.m.s&&U.m.s.akt&&!U.m.s.ok&&Math.abs(F.v)<.05&&U.k===1)F.melde?.();A.ui.uebungUp(F)}const U=A.uebung;if(!U||U.aus||t>900)return R({t:Math.round(t),k:U?.k,n:U?.u.z.length,id:U?.u.id,u:Math.round(APP.spiel.f.uF),h:APP.spiel.f.halte[APP.spiel.f.idx]?.name,d:document.querySelector('#dlg').open?document.querySelector('#dlg').innerText.slice(0,120):''});setTimeout(lauf)};lauf()}));
+  await new Promise(r=>setTimeout(r,1500));const d=await pg.$eval('#dlg',e=>e.open?e.innerText.split('\n').slice(0,3).join(' | '):'');const ok=/bestanden/.test(d);if(!ok)fehler++;console.log(ok?'ok   ':'FEHLT',JSON.stringify(r),d);await pg.screenshot({path:`/tmp/s/u${i}.png`});await pg.evaluate(()=>{APP.uebung=null;APP.ui.uebMal();APP.menu();APP.ui.zu()})}
+console.log(fehler?fehler+' Fehler':'alles bestanden');await b.close();process.exit(fehler?1:0);

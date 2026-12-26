@@ -1,0 +1,14 @@
+// Infrastruktur-Datenbank: jedes Signal, jede Weiche und jede Fahrstraße mit Lage, Verknüpfung, Quelle und Prüfstatus
+import {inZS} from './stellwerk.js';
+const f1=x=>Math.round(x*10)/10;
+export const STUFE={b:'Bestätigte Originaldaten',n:'Näherungsweise rekonstruiert',v:'Vereinfachte Simulationsdaten',o:'Noch nicht recherchiert'};
+export const QU={w:'Stadtbahn-Wiki Bielefeld','w+o':'Stadtbahn-Wiki und OpenStreetMap',o:'OpenStreetMap',r:'Aus der Lage der Kreuzung errechnet',e:'Streckeneditor'};
+const typ=q=>q.art==='block'?'Hauptsignal':q.art==='wsig'?'Weichensignal':q.art==='weiche'?'Weichenlageanzeiger':q.bue&&q.b[0][0]!=='F'?'Überwegsignal':'Fahrsignal';
+const gps=(x,z)=>[(52.0235-z/111320).toFixed(6),(8.5335+x/68504).toFixed(6)];
+export function halt(R,d,u){let m=null;for(const s of R.stops){const p=s.p[d],e=u<p.a?p.a-u:u>p.e?u-p.e:0;if(!m||e<m.e)m={e,n:s.name}}return m.n}
+export function register(R,S){const o=[];const fuer=(q,st)=>{const G=R.gl[q.dir],p=G.at(q.u),g=gps(p.x,p.z),fs=q.weis?`${q.id} bis ${q.nach?q.nach.id:q.sperr?'Ende des Stellwerksbereichs':'hinter die Weichen'}`:'';return{id:q.id,typ:typ(q),bei:halt(R,q.dir,q.u),gleis:q.dir>0?'Richtung Senne':'Richtung Schildesche',richtung:q.gegen?'entgegen der Regelrichtung':'Regelrichtung',meter:f1(q.u),breite:g[0],laenge:g[1],bilder:(q.b||[]).join(' '),weichen:(q.weis||[]).map(w=>w.nr).join(' '),fahrstrasse:fs,tempo:G.lim[Math.min(G.n-1,Math.round(q.u+4))],abschnitt:S?S.abschnitt(q.dir,q.u+1).id:'',bereich:inZS(q.dir,q.u)?'Zugsicherung':'Fahren auf Sicht',zustand:q.ph||'',quelle:QU[q.qu]||'Lage der Weiche aus OpenStreetMap',status:st,hinweis:q.hin||''}};
+  const L=S?S.sig:R.sig;for(const q of L)o.push(fuer(q,q.ref==='SUB S2'?'n':q.qu==='r'||q.qu==='e'?'n':'b'));for(const q of R.sigG)o.push(fuer({...q,id:q.ref,gegen:1},'b'));for(const q of R.sigZ){const g=gps(q.x,q.z);o.push({id:q.ref,typ:typ(q),bei:halt(R,1,R.nahG(q.x,q.z,false,4)?.u||0),gleis:'Nebengleis oder andere Linie',richtung:'',meter:'',breite:g[0],laenge:g[1],bilder:q.b.join(' '),weichen:'',fahrstrasse:'',tempo:'',abschnitt:'',bereich:'Zugsicherung',zustand:'',quelle:QU.w,status:'b',hinweis:/^HBF/.test(q.ref)?'Nicht dargestellt, liegt an den Gleisen der Linien 3 und 4 oder 2':''})}
+  if(S)for(const d of[1,-1])for(const q of S.zug[d])if(q.art==='weiche')o.push(fuer(q,'v'));return o}
+export function weichen(R,S){return(S?S.wei:R.weichen).map(w=>{const g=gps(w.x,w.z);return{id:w.id,nummer:w.nr,gleis:w.d>0?'Richtung Senne':'Richtung Schildesche',bei:halt(R,w.d,w.u),meter:f1(w.u),befahren:w.spitz?'spitz':'stumpf',abzweig:w.seite>0?'rechts':'links',ziel:w.ziel,breite:g[0],laenge:g[1],quelle:'OpenStreetMap',status:'b'}})}
+const zelle=v=>/[;"\n]/.test(v=String(v??''))?`"${v.replace(/"/g,'""')}"`:v;
+export const csv=L=>L.length?[Object.keys(L[0]).join(';'),...L.map(o=>Object.values(o).map(zelle).join(';'))].join('\r\n'):'';

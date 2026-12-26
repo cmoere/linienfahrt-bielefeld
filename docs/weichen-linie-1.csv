@@ -1,0 +1,36 @@
+﻿id;nummer;gleis;bei;meter;befahren;abzweig;ziel;breite;laenge;quelle;status
+W153;153;Richtung Senne;Kattenkamp;1039.2;stumpf;rechts;Nebengleis;52.048973;8.543881;OpenStreetMap;b
+W151;151;Richtung Senne;Sudbrackstraße;2527.5;stumpf;rechts;Gleiswechsel;52.036671;8.539037;OpenStreetMap;b
+W-S3181;o. Nr.;Richtung Senne;Hauptbahnhof;3181;stumpf;rechts;Linie 2;52.031520;8.536468;OpenStreetMap;b
+W-S3961;o. Nr.;Richtung Senne;Jahnplatz;3961.1;stumpf;rechts;Verbindungsgleis;52.024942;8.534530;OpenStreetMap;b
+W100;100;Richtung Senne;Rathaus;4513.7;spitz;links;Linien 3 und 4;52.020161;8.534494;OpenStreetMap;b
+W102;102;Richtung Senne;Rathaus;4585.8;stumpf;rechts;Verbindungsgleis;52.019536;8.534218;OpenStreetMap;b
+W104;104;Richtung Senne;Rathaus;4590.7;spitz;links;Nebengleis;52.019496;8.534191;OpenStreetMap;b
+W109;109;Richtung Senne;Landgericht;4720.4;stumpf;rechts;Nebengleis;52.018364;8.533779;OpenStreetMap;b
+W110;110;Richtung Senne;Landgericht;5008.7;spitz;links;Linie 2;52.015987;8.532125;OpenStreetMap;b
+W112;112;Richtung Senne;Landgericht;5064.9;stumpf;rechts;Verbindungsgleis;52.015957;8.531437;OpenStreetMap;b
+W114;114;Richtung Senne;Adenauerplatz;5539.5;spitz;rechts;Nebengleis;52.017369;8.524957;OpenStreetMap;b
+W118;118;Richtung Senne;Adenauerplatz;5627.7;stumpf;links;Nebengleis;52.017119;8.523859;OpenStreetMap;b
+W120;120;Richtung Senne;Brackwede Bahnhof;8133.1;stumpf;rechts;Gleiswechsel;51.999064;8.503062;OpenStreetMap;b
+W122;122;Richtung Senne;Brackwede Kirche;9891.9;stumpf;rechts;Gleiswechsel;51.986720;8.516326;OpenStreetMap;b
+W123;123;Richtung Senne;Brackwede Kirche;9906.9;spitz;rechts;Nebengleis;51.986594;8.516401;OpenStreetMap;b
+W127;127;Richtung Senne;Senne;11430.3;spitz;links;Nebengleis;51.979483;8.534685;OpenStreetMap;b
+W128;128;Richtung Senne;Senne;11520;stumpf;rechts;Nebengleis;51.979160;8.535871;OpenStreetMap;b
+W129;129;Richtung Schildesche;Senne;218.2;spitz;links;Nebengleis;51.978719;8.535482;OpenStreetMap;b
+W130;130;Richtung Schildesche;Senne;312.4;stumpf;rechts;Nebengleis;51.979345;8.534624;OpenStreetMap;b
+W121;121;Richtung Schildesche;Brackwede Kirche;1877.1;stumpf;rechts;Gleiswechsel;51.986924;8.516208;OpenStreetMap;b
+W119;119;Richtung Schildesche;Brackwede Bahnhof;3637.5;stumpf;rechts;Gleiswechsel;51.999249;8.503412;OpenStreetMap;b
+W131;131;Richtung Schildesche;Adenauerplatz;6107.5;spitz;links;Nebengleis;52.017067;8.523850;OpenStreetMap;b
+W115;115;Richtung Schildesche;Adenauerplatz;6189.1;stumpf;rechts;Nebengleis;52.017296;8.524888;OpenStreetMap;b
+W113;113;Richtung Schildesche;Landgericht;6665.8;spitz;rechts;Verbindungsgleis;52.015935;8.531415;OpenStreetMap;b
+W111;111;Richtung Schildesche;Landgericht;6728;stumpf;links;Linie 2;52.015971;8.532167;OpenStreetMap;b
+W108;108;Richtung Schildesche;Landgericht;7015.7;spitz;links;Nebengleis;52.018335;8.533840;OpenStreetMap;b
+W105;105;Richtung Schildesche;Rathaus;7147.4;stumpf;rechts;Nebengleis;52.019485;8.534268;OpenStreetMap;b
+W103;103;Richtung Schildesche;Rathaus;7157.3;spitz;rechts;Verbindungsgleis;52.019571;8.534309;OpenStreetMap;b
+W101;101;Richtung Schildesche;Rathaus;7224.3;stumpf;links;Linien 3 und 4;52.020156;8.534540;OpenStreetMap;b
+W-N7894;o. Nr.;Richtung Schildesche;Jahnplatz;7894.2;spitz;links;Gleiswechsel;52.025988;8.535149;OpenStreetMap;b
+W-N7995;o. Nr.;Richtung Schildesche;Hauptbahnhof;7995.2;stumpf;rechts;Gleiswechsel;52.026883;8.535354;OpenStreetMap;b
+W-N8234;o. Nr.;Richtung Schildesche;Hauptbahnhof;8234;spitz;links;Linien 3 und 4;52.028984;8.534700;OpenStreetMap;b
+W-N8531;o. Nr.;Richtung Schildesche;Hauptbahnhof;8531.5;spitz;links;Linie 2;52.031298;8.536266;OpenStreetMap;b
+W152;152;Richtung Schildesche;Sudbrackstraße;9270.6;stumpf;rechts;Gleiswechsel;52.037037;8.539073;OpenStreetMap;b
+W154;154;Richtung Schildesche;Deciusstraße;10540.6;spitz;rechts;Nebengleis;52.047432;8.544392;OpenStreetMap;b

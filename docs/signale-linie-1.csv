@@ -1,0 +1,101 @@
+﻿id;typ;bei;gleis;richtung;meter;breite;laenge;bilder;weichen;fahrstrasse;tempo;abschnitt;bereich;zustand;quelle;status;hinweis
+WAT 12;Hauptsignal;Senne;Richtung Schildesche;Regelrichtung;317;51.979380;8.534572;H0 H1;;WAT 12 bis Ende des Stellwerksbereichs;20;N006;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+KAT 11;Fahrsignal;Kattenkamp;Richtung Senne;Regelrichtung;984;52.049462;8.543879;F0 F1;;;50;S007;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA An der Rosenhöhe N;Überwegsignal;Rosenhöhe;Richtung Schildesche;Regelrichtung;1010.3;51.983121;8.526666;Bü0 Bü1;;;60;N010;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+POG 11;Überwegsignal;Deciusstraße;Richtung Senne;Regelrichtung;1170;52.047840;8.544399;So10;;;50;S009;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA Am Rosenberg N;Fahrsignal;Rosenhöhe;Richtung Schildesche;Regelrichtung;1216.1;51.984277;8.524383;F0 F1 F4;;;50;N012;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+DEC 11;Überwegsignal;Deciusstraße;Richtung Senne;Regelrichtung;1274;52.046929;8.544114;So10;;;50;S009;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA km 1.50 S;Fahrsignal;Deciusstraße;Richtung Senne;Regelrichtung;1392.1;52.045883;8.543914;F0 F1 F4;;;50;S010;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+HAM 11;Überwegsignal;Deciusstraße;Richtung Senne;Regelrichtung;1416;52.045669;8.543942;So10;;;50;S011;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA Brackweder Straße N;Fahrsignal;Brackwede Friedhof;Richtung Schildesche;Regelrichtung;1534.3;51.985224;8.520001;F0 F1 F4;;;50;N015;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+MEI 11;Überwegsignal;Deciusstraße;Richtung Senne;Regelrichtung;1539;52.044566;8.544036;So10;;;50;S011;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+ENG 11;Überwegsignal;Johannesstift;Richtung Senne;Regelrichtung;1689;52.043220;8.543970;So10;;;50;S012;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA Cansteinstraße N;Fahrsignal;Brackwede Kirche;Richtung Schildesche;Regelrichtung;1717.2;51.985782;8.517490;F0 F1 F4;;;50;N016;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+Signal km 9.96 N;Fahrsignal;Brackwede Kirche;Richtung Schildesche;Regelrichtung;1892.9;51.987037;8.516055;F0 F1 F4;;Signal km 9.96 N bis hinter die Weichen;30;N018;Fahren auf Sicht;rot;OpenStreetMap;b;
+LSA km 9.87 N;Fahrsignal;Brackwede Kirche;Richtung Schildesche;Regelrichtung;1979.7;51.987600;8.515179;F0 F1 F4;;;30;N020;Fahren auf Sicht;rot;OpenStreetMap;b;
+LSA Kollostraße N;Fahrsignal;Brackwede Kirche;Richtung Schildesche;Regelrichtung;2210.1;51.989046;8.512872;F0 F1 F4;;;30;N020;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+LSA Brüggemannstraße S;Fahrsignal;Sudbrackstraße;Richtung Senne;Regelrichtung;2372.3;52.037987;8.539594;F0 F1 F4;;;50;S015;Fahren auf Sicht;rot;OpenStreetMap;b;
+LSA Mackebenstraße N;Fahrsignal;Normannenstraße;Richtung Schildesche;Regelrichtung;2615.9;51.991965;8.509326;F0 F1 F4;;;30;N023;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+SUB A1;Hauptsignal;Sudbrackstraße;Richtung Senne;Regelrichtung;2621;52.035837;8.538855;H0 H1 H2 H3 H4;;SUB A1 bis SUB S2;20;S019;Zugsicherung;rot;Stadtbahn-Wiki und OpenStreetMap;b;
+SUB S2;Hauptsignal;Sudbrackstraße;Richtung Senne;Regelrichtung;2859;52.033742;8.539134;H0 H1 H2 H3 H4;o. Nr.;SUB S2 bis HBF E5;60;S020;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;n;Gerade Nummer, die Koordinate liegt aber auf dem Gleis Richtung Senne. Nach Koordinate eingebaut
+LSA Gaswerkstraße N;Fahrsignal;Gaswerkstraße;Richtung Schildesche;Regelrichtung;2945.6;51.994307;8.506383;F0 F1 F4;;;30;N025;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+LSA Salierstraße N;Fahrsignal;Gaswerkstraße;Richtung Schildesche;Regelrichtung;3160;51.995824;8.504455;F0 F1 F4;;;30;N025;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+HBF E5;Hauptsignal;Hauptbahnhof;Richtung Senne;Regelrichtung;3334;52.030495;8.535000;H0 H1 H2 H3 H4;;HBF E5 bis HBF A5;40;S023;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA Artur-Ladebeck-Straße N;Fahrsignal;Brackwede Bahnhof;Richtung Schildesche;Regelrichtung;3451.4;51.997907;8.501888;F0 F1 F4;;;15;N026;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+HBF A5;Hauptsignal;Hauptbahnhof;Richtung Senne;Regelrichtung;3586;52.028248;8.534806;H0 H1 H2 H3 H4;o. Nr.;HBF A5 bis JPL E1;60;S025;Zugsicherung;rot;Stadtbahn-Wiki und OpenStreetMap;b;Wiki und OpenStreetMap liegen rund 80 m auseinander, übernommen ist die Lage am Bahnsteigende (OpenStreetMap)
+Signal km 8.24 N;Fahrsignal;Brackwede Bahnhof;Richtung Schildesche;Regelrichtung;3605;51.999023;8.503119;F0 F1;119;Signal km 8.24 N bis hinter die Weichen;60;N029;Fahren auf Sicht;rot;OpenStreetMap;b;
+JPL E1;Hauptsignal;Jahnplatz;Richtung Senne;Regelrichtung;4006;52.024552;8.534341;H0 H1 H2 H3 H4;;JPL E1 bis JPL A1;60;S029;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA Artur-Ladebeck-Straße N 2;Fahrsignal;Eggeweg;Richtung Schildesche;Regelrichtung;4089.2;52.002787;8.506604;F0 F1 F4;;;60;N032;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+JPL A1;Hauptsignal;Jahnplatz;Richtung Senne;Regelrichtung;4112;52.023648;8.533857;H0 H1 H2 H3 H4;;JPL A1 bis RTH E1;60;S031;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+RTH E1;Hauptsignal;Rathaus;Richtung Senne;Regelrichtung;4363;52.021501;8.534408;H0 H1 H2 H3 H4;;RTH E1 bis RTH A1;60;S032;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+RTH A1;Fahrsignal;Rathaus;Richtung Senne;Regelrichtung;4512.6;52.020167;8.534492;F0 F1 F3 F5;100 102;RTH A1 bis LAG S1;30;S034;Zugsicherung;rot;Stadtbahn-Wiki und OpenStreetMap;b;Wiki nennt F 5, OpenStreetMap F 4. Beide Bilder sind hinterlegt
+LAG S1;Hauptsignal;Rathaus;Richtung Senne;Regelrichtung;4589;52.019506;8.534198;H0 H1 H2 H3 H4;104;LAG S1 bis LAG S11;30;S037;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+LAG S11;Hauptsignal;Landgericht;Richtung Senne;Regelrichtung;4682;52.018702;8.533842;H0 H1 H2 H3 H4;109;LAG S11 bis Signal km 5.12 S;30;S039;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA Niederwall S;Fahrsignal;Landgericht;Richtung Senne;Regelrichtung;4722.3;52.018343;8.533769;F0 F1 F4;;;50;S040;Zugsicherung;rot;OpenStreetMap;b;
+Signal km 5.12 S;Fahrsignal;Landgericht;Richtung Senne;Regelrichtung;5008.3;52.015988;8.532125;F0 F1 F4;110 112;Signal km 5.12 S bis hinter die Weichen;15;S044;Zugsicherung;rot;OpenStreetMap;b;
+LSA Artur-Ladebeck-Straße N 3;Fahrsignal;Friedrich-List-Straße;Richtung Schildesche;Regelrichtung;5196.2;52.010023;8.517563;F0 F1 F4;;;60;N038;Fahren auf Sicht;rot;OpenStreetMap;b;
+Signal km 5.47 S;Fahrsignal;Adenauerplatz;Richtung Senne;Regelrichtung;5356.1;52.017041;8.527564;F0 F1 F4;;Signal km 5.47 S bis hinter die Weichen;50;S048;Fahren auf Sicht;rot;OpenStreetMap;b;
+LSA Adenauerplatz S;Fahrsignal;Adenauerplatz;Richtung Senne;Regelrichtung;5547.9;52.017392;8.524833;F0 F3 F4;;;15;S050;Fahren auf Sicht;rot;OpenStreetMap;b;
+LSA Gadderbaumer Straße N;Fahrsignal;Bethel;Richtung Schildesche;Regelrichtung;5577.6;52.012679;8.521014;F0 F1 F4;;;60;N039;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+LSA Gadderbaumer Straße S;Fahrsignal;Bethel;Richtung Senne;Regelrichtung;6140.7;52.012883;8.521051;F0 F1 F4;;;50;S056;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+LSA Adenauerplatz N;Fahrsignal;Adenauerplatz;Richtung Schildesche;Regelrichtung;6148.4;52.017296;8.524301;F0 F1 F4;;;15;N044;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+Signal km 5.47 N;Fahrsignal;Adenauerplatz;Richtung Schildesche;Regelrichtung;6373.6;52.017017;8.527527;F0 F1 F4;;Signal km 5.47 N bis hinter die Weichen;50;N049;Fahren auf Sicht;rot;OpenStreetMap;b;
+LSA Artur-Ladebeck-Straße S;Fahrsignal;Friedrich-List-Straße;Richtung Senne;Regelrichtung;6520.8;52.010189;8.517747;F0 F1 F4;;;60;S057;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+Signal km 5.16 N;Fahrsignal;Landgericht;Richtung Schildesche;Regelrichtung;6681.1;52.015864;8.531598;F0 F1 F4;111;Signal km 5.16 N bis hinter die Weichen;15;N051;Zugsicherung;rot;OpenStreetMap;b;
+LAG S2;Hauptsignal;Landgericht;Richtung Schildesche;Regelrichtung;6969;52.017926;8.533662;H0 H1 H2 H3 H4;108;LAG S2 bis LAG S12;50;N056;Zugsicherung;rot;Stadtbahn-Wiki und OpenStreetMap;b;
+LSA Niederwall N;Fahrsignal;Landgericht;Richtung Schildesche;Regelrichtung;6989.3;52.018100;8.533748;F0 F1 F4;;;50;N056;Zugsicherung;rot;Aus der Lage der Kreuzung errechnet;n;
+LAG S12;Hauptsignal;Rathaus;Richtung Schildesche;Regelrichtung;7121;52.019255;8.534157;H0 H1 H2 H3 H4;105 103 101;LAG S12 bis RTH A2;30;N059;Zugsicherung;rot;Stadtbahn-Wiki und OpenStreetMap;b;
+RTH A2;Hauptsignal;Rathaus;Richtung Schildesche;Regelrichtung;7297;52.020803;8.534606;H0 H1 H2 H3 H4 So1 So3 G4;;RTH A2 bis JPL E2;30;N066;Zugsicherung;rot;Stadtbahn-Wiki und OpenStreetMap;b;
+JPL E2;Hauptsignal;Jahnplatz;Richtung Schildesche;Regelrichtung;7512;52.022660;8.533840;H0 H1 H2 H3 H4;;JPL E2 bis JPL A2;60;N067;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA Artur-Ladebeck-Straße S 2;Fahrsignal;Eggeweg;Richtung Senne;Regelrichtung;7636.5;52.002922;8.506631;F0 F1 F4;;;60;S063;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+JPL A2;Hauptsignal;Jahnplatz;Richtung Schildesche;Regelrichtung;7725;52.024516;8.534506;H0 H1 H2 H3 H4;;JPL A2 bis JPL S2;60;N069;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+JPL S2;Hauptsignal;Jahnplatz;Richtung Schildesche;Regelrichtung;7886;52.025913;8.535115;H0 H1 H2 H3 H4;o. Nr. o. Nr.;JPL S2 bis HBF E2;60;N070;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+HBF E2;Hauptsignal;Hauptbahnhof;Richtung Schildesche;Regelrichtung;8111;52.027911;8.535165;H0 H1 H2 H3 H4;;HBF E2 bis HBF A2;60;N074;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+HBF A2;Hauptsignal;Hauptbahnhof;Richtung Schildesche;Regelrichtung;8225;52.028904;8.534755;H0 H1 H2 H3 H4;o. Nr.;HBF A2 bis HBF S4;60;N076;Zugsicherung;rot;Stadtbahn-Wiki und OpenStreetMap;b;
+LSA Artur-Ladebeck-Straße S 3;Fahrsignal;Brackwede Bahnhof;Richtung Senne;Regelrichtung;8271.2;51.998092;8.501816;F0 F1 F4;;;15;S068;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+HBF S4;Hauptsignal;Hauptbahnhof;Richtung Schildesche;Regelrichtung;8402;52.030426;8.535016;H0 H1 H2 H3 H4;o. Nr.;HBF S4 bis HBF S8;60;N078;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA Salierstraße S;Fahrsignal;Gaswerkstraße;Richtung Senne;Regelrichtung;8571.9;51.995912;8.504288;F0 F1 F4;;;30;S069;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+LSA Gaswerkstraße S;Fahrsignal;Gaswerkstraße;Richtung Senne;Regelrichtung;8786.3;51.994389;8.506206;F0 F1 F4;;;30;S069;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+HBF S8;Hauptsignal;Sudbrackstraße;Richtung Schildesche;Regelrichtung;8842;52.033239;8.539226;H0 H1 H2 H3 H4;;HBF S8 bis SUB E2;60;N081;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+SUB E2;Hauptsignal;Sudbrackstraße;Richtung Schildesche;Regelrichtung;8937;52.034085;8.539141;H0 H1 H2 H3 H4;;SUB E2 bis Signal km 2.61 N;60;N082;Zugsicherung;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA Mackebenstraße S;Fahrsignal;Normannenstraße;Richtung Senne;Regelrichtung;9116.2;51.992048;8.509152;F0 F1 F4;;;30;S071;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+Signal km 2.61 N;Fahrsignal;Sudbrackstraße;Richtung Schildesche;Regelrichtung;9249.2;52.036842;8.539077;F0 F1 F4;152;Signal km 2.61 N bis hinter die Weichen;20;N085;Fahren auf Sicht;rot;OpenStreetMap;b;
+LSA Brüggemannstraße N;Fahrsignal;Sudbrackstraße;Richtung Schildesche;Regelrichtung;9348;52.037684;8.539448;F0 F1 F4;;;50;N087;Fahren auf Sicht;rot;OpenStreetMap;b;
+LSA Kollostraße S;Fahrsignal;Brackwede Kirche;Richtung Senne;Regelrichtung;9521.6;51.989144;8.512720;F0 F1 F4;;;30;S074;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+LSA km 9.82 S;Fahrsignal;Brackwede Kirche;Richtung Senne;Regelrichtung;9718.2;51.987864;8.514601;F0 F1 F4;;;30;S074;Fahren auf Sicht;rot;OpenStreetMap;b;
+BRW B1;Weichensignal;Brackwede Kirche;Richtung Senne;Regelrichtung;9847.1;51.987041;8.515922;W11 W12 So12;;;30;S076;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+JEN S1;Fahrsignal;Brackwede Kirche;Richtung Senne;Regelrichtung;9847.7;51.987037;8.515929;F0 F1 F2;122 123;JEN S1 bis hinter die Weichen;30;S076;Fahren auf Sicht;rot;OpenStreetMap;b;Aus OpenStreetMap
+LSA Cansteinstraße S;Fahrsignal;Brackwede Kirche;Richtung Senne;Regelrichtung;10015.2;51.985818;8.517278;F0 F1 F4;;;50;S080;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+ENG 12;Überwegsignal;Johannesstift;Richtung Schildesche;Regelrichtung;10055.2;52.043098;8.543995;So10;;;50;N090;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA Brackweder Straße S;Fahrsignal;Brackwede Friedhof;Richtung Senne;Regelrichtung;10187.1;51.985265;8.519619;F0 F1 F4;;;50;S080;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+MEI 12;Überwegsignal;Deciusstraße;Richtung Schildesche;Regelrichtung;10197;52.044369;8.544092;Bü0 Bü1;;;50;N091;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+HAM 12;Überwegsignal;Deciusstraße;Richtung Schildesche;Regelrichtung;10308;52.045365;8.544012;So10;;;50;N091;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA km 1.51 N;Fahrsignal;Deciusstraße;Richtung Schildesche;Regelrichtung;10355.2;52.045789;8.543990;F0 F1 F4;;;50;N091;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+DEC 12;Überwegsignal;Deciusstraße;Richtung Schildesche;Regelrichtung;10466;52.046778;8.544113;So10;;;50;N093;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA Am Rosenberg S;Fahrsignal;Rosenhöhe;Richtung Senne;Regelrichtung;10516.7;51.984297;8.524165;F0 F1 F4;;;50;S082;Fahren auf Sicht;rot;Aus der Lage der Kreuzung errechnet;n;
+POG 12;Überwegsignal;Deciusstraße;Richtung Schildesche;Regelrichtung;10570;52.047688;8.544448;So10;;;50;N095;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+KAT 12;Fahrsignal;Kattenkamp;Richtung Schildesche;Regelrichtung;10693;52.048752;8.544008;F0 F1;;;50;N095;Fahren auf Sicht;rot;Stadtbahn-Wiki Bielefeld;b;
+LSA An der Rosenhöhe S;Fahrsignal;Rosenhöhe;Richtung Senne;Regelrichtung;10714.7;51.983247;8.526439;F0 F1 F4;;;60;S084;Fahren auf Sicht;rot;OpenStreetMap;b;
+WAT 11;Hauptsignal;Senne;Richtung Senne;Regelrichtung;11363.2;51.979703;8.533761;H0 H1;127;WAT 11 bis Ende des Stellwerksbereichs;60;S087;Fahren auf Sicht;rot;Stadtbahn-Wiki und OpenStreetMap;b;
+SUB F2;Hauptsignal;Sudbrackstraße;Richtung Schildesche;entgegen der Regelrichtung;9136;52.035833;8.538905;H0 H1 H2 H3 H4;;;20;N082;Fahren auf Sicht;;Stadtbahn-Wiki Bielefeld;b;
+HBF F5;Hauptsignal;Hauptbahnhof;Richtung Senne;entgegen der Regelrichtung;3460;52.029379;8.534786;H0 H1 H2 H3 H4;;;60;S023;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;
+HBF F2;Hauptsignal;Hauptbahnhof;Richtung Schildesche;entgegen der Regelrichtung;8159;52.028330;8.534998;H0 H1 H2 H3 H4;;;60;N075;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;
+JPL F1;Hauptsignal;Jahnplatz;Richtung Senne;entgegen der Regelrichtung;4000;52.024603;8.534368;H0 H1 H2 H3 H4;;;60;S028;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;
+JPL F2;Hauptsignal;Jahnplatz;Richtung Schildesche;entgegen der Regelrichtung;7592;52.023373;8.533941;H0 H1 H2 H3 H4;;;60;N067;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;
+RTH F1;Hauptsignal;Rathaus;Richtung Senne;entgegen der Regelrichtung;4442;52.020800;8.534553;H0 H1 H2 H3 H4;;;30;S033;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;
+RTH F2;Fahrsignal;Rathaus;Richtung Schildesche;entgegen der Regelrichtung;7219;52.020106;8.534519;F0 F1 F5;;;30;N064;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;
+HBF S6;Hauptsignal;Hauptbahnhof;Nebengleis oder andere Linie;;;52.031969;8.537631;H0 H1 H2 H3 H4;;;;;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;Nicht dargestellt, liegt an den Gleisen der Linien 3 und 4 oder 2
+HBF A1;Hauptsignal;Hauptbahnhof;Nebengleis oder andere Linie;;;52.028339;8.534861;H0 H1 H2 H3 H4;;;;;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;Nicht dargestellt, liegt an den Gleisen der Linien 3 und 4 oder 2
+HBF A3;Hauptsignal;Hauptbahnhof;Nebengleis oder andere Linie;;;52.028319;8.534861;H0 H1 H2 H3 H4;;;;;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;Nicht dargestellt, liegt an den Gleisen der Linien 3 und 4 oder 2
+HBF F1;Hauptsignal;Brackwede Bahnhof;Nebengleis oder andere Linie;;;52.028989;8.534631;H0 H1 H2 H3 H4;;;;;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;Nicht dargestellt, liegt an den Gleisen der Linien 3 und 4 oder 2
+HBF F3;Hauptsignal;Hauptbahnhof;Nebengleis oder andere Linie;;;52.028839;8.534569;H0 H1 H2 H3 H4;;;;;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;Nicht dargestellt, liegt an den Gleisen der Linien 3 und 4 oder 2
+HBF S1;Hauptsignal;Brackwede Bahnhof;Nebengleis oder andere Linie;;;52.027161;8.535250;H0 H1 H2 H3 H4;;;;;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;Nicht dargestellt, liegt an den Gleisen der Linien 3 und 4 oder 2
+HBF S3;Hauptsignal;Hauptbahnhof;Nebengleis oder andere Linie;;;52.026469;8.535200;H0 H1 H2 H3 H4;;;;;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;Nicht dargestellt, liegt an den Gleisen der Linien 3 und 4 oder 2
+RTH E2;Fahrsignal;Eggeweg;Nebengleis oder andere Linie;;;52.019731;8.534969;F0 F2 F3 F5;;;;;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;
+LAG K13;Hauptsignal;Rathaus;Nebengleis oder andere Linie;;;52.019289;8.534119;H0 H1 H2 H3 H4;;;;;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;
+LAG K23;Fahrsignal;Eggeweg;Nebengleis oder andere Linie;;;52.018600;8.533881;F0 F2 F5;;;;;Zugsicherung;;Stadtbahn-Wiki Bielefeld;b;
+Weiche 114;Weichenlageanzeiger;Adenauerplatz;Richtung Senne;Regelrichtung;5533.4;52.017356;8.525036;W11 W12 W13;114;Weiche 114 bis hinter die Weichen;50;S050;Fahren auf Sicht;rot;Lage der Weiche aus OpenStreetMap;v;
+Weiche 129;Weichenlageanzeiger;Senne;Richtung Schildesche;Regelrichtung;205.2;51.978737;8.535661;W11 W12 W13;129;Weiche 129 bis hinter die Weichen;20;N001;Fahren auf Sicht;rot;Lage der Weiche aus OpenStreetMap;v;
+Weiche 131;Weichenlageanzeiger;Adenauerplatz;Richtung Schildesche;Regelrichtung;6094.5;52.016972;8.523725;W11 W12 W13;131;Weiche 131 bis hinter die Weichen;30;N042;Fahren auf Sicht;rot;Lage der Weiche aus OpenStreetMap;v;
+Weiche 113;Weichenlageanzeiger;Landgericht;Richtung Schildesche;Regelrichtung;6652.8;52.015998;8.531247;W11 W12 W13;113;Weiche 113 bis hinter die Weichen;50;N049;Zugsicherung;rot;Lage der Weiche aus OpenStreetMap;v;
+Weiche 154;Weichenlageanzeiger;Deciusstraße;Richtung Schildesche;Regelrichtung;10527.6;52.047314;8.544339;W11 W12 W13;154;Weiche 154 bis hinter die Weichen;50;N093;Fahren auf Sicht;rot;Lage der Weiche aus OpenStreetMap;v;

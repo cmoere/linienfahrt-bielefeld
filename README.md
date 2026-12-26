@@ -17,7 +17,10 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 - 22 Haltestellen mit eigener Bahnsteiglänge und Türseite, gesperrte Tür an kurzen Bahnsteigen
 - Zwei Züge: M8D + MB4 + M8D und M8D + M8D, der hintere M8D gedreht
 - Alle Züge der Linie 1 fahren nach dem Fahrplan des gewählten Tages, gültig ab 20.07.2026
-- Weichen, Fahrstraßen, Zugfolge, sieben Störungen und Funk zur Leitstelle
+- Virtuelles Stellwerk mit Gleisabschnitten, Fahrstraßen, Weichenlauf und Belegung über die ganze Zuglänge, sichtbar und bedienbar als Stelltisch
+- 68 belegte Signale an ihrem Standort, Zugsicherung im Tunnel, Ampeln mit Anmeldung, Langsamfahrstellen, elf Störungen und Funk zur Leitstelle
+- Acht Wendestellen und acht Betriebslagen neben dem Regelbetrieb, Züge der Linien 2 bis 4 im gemeinsamen Abschnitt
+- Signallexikon, Infrastrukturliste mit Quelle und Datenstand, neun Übungen und abschaltbare Fahrhilfen. Spielsimulation, kein Ersatz für eine Ausbildung
 - M8D und MB4 mit beweglichen Drehgestellen, Faltenbälgen, Stromabnehmern, Innenräumen und einem Führerstand, in dem jede Taste wirkt
 - Fahrzeughalle mit Galerie, Zugbildung nach Wagennummern und Fahrzeugeditor
 - Dienst mit mehreren Fahrten: Wendeschleife, Pause, nächste planmäßige Abfahrt
@@ -55,7 +58,7 @@ npm run build
 npx electron .
 ```
 
-Prüfen: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
+Prüfen: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/stellwerk.mjs` (ganzer Betriebstag ohne Konflikt), `node test/wenden.mjs` (Wendestellen), `node test/betrieb.mjs` (Betriebslagen, Stelltisch, Signaleditor), `node test/uebung.mjs` (Ausbildung), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
 
 Höhen des Landes NRW laden: im Spiel unter Einstellungen den Entwicklungsmodus einschalten, dann „Geodaten“, oder `node app/geoimport.js <Ordner>`.
 
@@ -68,6 +71,8 @@ Setup: `npx electron-builder --win dir --x64`, danach `makensis -INPUTCHARSET UT
 - Optional nachladbar: Gelände- und Oberflächenhöhen DGM1 und DOM1, Land NRW, [Datenlizenz Deutschland Zero 2.0](https://www.govdata.de/dl-de/zero-2-0)
 - Geländehöhen: EU-DEM v1.1, erzeugt mit Mitteln der Europäischen Union, Copernicus Land Monitoring Service, bezogen über Open Topo Data
 - Bahnsteiglage und Türsperrung: Angaben aus stadtbahn-bi.wiki
+- Signalstandorte, Signalnamen und Signalbilder: [Stadtbahn-Wiki Bielefeld](https://stadtbahn-bi.wiki), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), auf die Gleislage umgerechnet. Die Daten in `src/signaldaten.js` und `docs/signale-linie-1.csv` stehen unter derselben Lizenz.
+- Bedeutung der Signale: BOStrab, Anlage 4
 - Haltestellen: moBiel GmbH und Stadt Bielefeld, Open Data, CC BY 4.0
 - Fahrplan und Fahrzeugdaten: moBiel GmbH
 

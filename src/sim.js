@@ -7,7 +7,7 @@ const wahl=(r,a)=>a[floor(r()*a.length)];
 export class Fahrt{
   constructor(R,o){this.R=R;this.vorab(o);this.L=R.L;this.o=o;this.F=FZG[o.fzg];this.dir=o.dir;this.bahn=R.bahn;this.r=rng(o.seed||(Date.now()&0xffffff));this.ev=[];this.t=0;this.zeit=o.zeit;
     const st=o.dir>0?R.stops:[...R.stops].reverse();const a=o.von??0,b=o.bis??st.length-1;
-    const w=(o.nass?.78:1)*(o.wetter==='schnee'?.7:1);this.mu=w;
+    const w=(o.nass?.78:1)*(o.wetter==='schnee'?.72:1)*(o.jz==='herbst'&&o.nass?.92:1);this.mu=w;
     this.halte=st.slice(a,b+1).map((q,i)=>({name:q.name,st:q,u:this.haltU(q),env:q.env,i,mitte:q.p?q.p[this.dir].seite<0:!!q.mitte}));
     this.ziel=this.halte[this.halte.length-1].name;this.plan();
     const H0=this.halte[0];this.uF=H0.u;this.v=0;this.a=0;this.lever=0;this.gas=0;this.brems=0;this.steer=0;this.gang=1;this.feder=true;this.not=0;this.zwang=null;this.sand=0;
@@ -27,6 +27,7 @@ export class Fahrt{
   Hang(){const R=this.R,i=R.ix(this.S(this.uF-this.F.L/2));return (R.Y[min(R.N-1,i+3)]-R.Y[max(0,i-3)])/(6*DS)*this.dir}
   zugkraft(V){return min(this.F.a,this.F.P/max(1.5,V))}
   widerstand(V){return this.bahn?.02+.00006*V*V*3:.07+.00035*V*V}
+  get bmax(){return 1.35}
   get T(){const h=this.halte[this.idx];return h&&h.mitte?this.tL:this.tR}
   get offen(){return max(this.tR.auf,this.tL.auf)}
   e(t,d={}){this.ev.push({t,...d})}
@@ -39,8 +40,8 @@ export class Fahrt{
     for(let k=1;k<H.length;k++){const a=H[k-1].u,b=H[k].u,n=max(2,round((b-a)/4)),V=new Float64Array(n+1),d=(b-a)/n;for(let i=0;i<=n;i++)V[i]=min(this.F.vmax,this.grenze(a+i*d))/3.6;V[0]=0;V[n]=0;for(let i=1;i<=n;i++)V[i]=min(V[i],sqrt(V[i-1]**2+2*.85*d));for(let i=n-1;i>=0;i--)V[i]=min(V[i],sqrt(V[i+1]**2+2*.8*d));let q=0;for(let i=0;i<n;i++)q+=d/max(.6,(V[i]+V[i+1])/2);t+=q*f+4;H[k].an=t;H[k].ab=t+=k<H.length-1?dw:0;H[k].m=b-a}}
   grenze(u){let v=this.Li(u);if(!this.bahn){const r=1/max(1e-5,abs(this.Kr(u)));v=min(v,sqrt(1.5*r)*3.6)}return v}
   limit(){let v=this.Li(this.uF);if(this.bahn)for(let q=4;q<this.F.L;q+=4)v=min(v,this.Li(this.uF-q));return v}
-  naechstesLimit(){const c=this.Li(this.uF);for(let d=4;d<260;d+=4){const l=this.Li(this.uF+d);if(l!==c)return{l,d}}return null}
-  leute(){const h=(this.zeit/3600)%24;const tf=h<5?.35:h<6.5?.7:h<9?1.5:h<12?.9:h<15?1.1:h<18.5?1.5:h<21?.8:.5;const n=this.halte.length;this.halte.forEach((q,i)=>{const b={c:12,m:7,w:4,g:5,p:3,f:1.6,l:1.4}[q.env]||4;let w=round(b*tf*(this.bahn?1.35:.8)*(.35+1.3*this.r()));if(/Hauptbahnhof|Jahnplatz|Universität|ZOB/.test(q.name))w=round(w*1.7+3);w=min(w,this.bahn?40:26);const rest=(n-1-i)/(n-1);q.warten=i===n-1?0:round(w*min(1,rest*1.6+.2));q.aus=i===0?0:null})}
+  naechstesLimit(){const c=this.Li(this.uF);for(let d=4;d<420;d+=4){const l=this.Li(this.uF+d);if(l!==c)return{l,d}}return null}
+  leute(){const h=(this.zeit/3600)%24;const tf=h<5?.35:h<6.5?.7:h<9?1.5:h<12?.9:h<15?1.1:h<18.5?1.5:h<21?.8:.5;const n=this.halte.length;this.halte.forEach((q,i)=>{const b={c:12,m:7,w:4,g:5,p:3,f:1.6,l:1.4}[q.env]||4;let w=round(b*tf*(this.bahn?2.3:.8)*(.4+1.2*this.r()));if(/Hauptbahnhof|Jahnplatz|Universität|ZOB/.test(q.name))w=round(w*1.7+3);w=min(w,this.bahn?90:26);const rest=(n-1-i)/(n-1);q.warten=i===n-1||this.halte[i+1]?.betr||q.betr?0:round(w*min(1,rest*1.6+.2));q.aus=i===0?0:null})}
   // ---- Bus frei im Raum
   busStart(){const h=this.halte[0],s=this.S(h.u);const i=this.R.ix(s);const off=this.haltOff(i);const F=this.F;const p=this.R.at(this.S(h.u-F.ax-F.wb),this.dir*off);this.x=p.x;this.z=p.z;this.h=this.dir>0?p.h:p.h+PI;this.h2=this.h;this.i0=i;this.lat=off;this.kurs=0}
   haltOff(i){return this.R.rw[i]-.42-1.275}
@@ -62,7 +63,7 @@ export class Fahrt{
     if(k==='blL')this.bl=this.bl===-1?0:-1;if(k==='blR')this.bl=this.bl===1?0:1;if(k==='warnb')this.bl=this.bl===2?0:2;
     if(k==='gang'){if(st){this.gang=this.gang===1?-1:1;this.msg(this.gang>0?'Fahrtrichtung vorwärts':'Rückwärtsfahrt, höchstens 10 km/h')}else this.msg('Richtungswechsel nur im Stand','warn')}
     if(k==='ansage')this.ansage(true)}
-  tueroffen(){this.T.ziel=1;this.e('ton',{n:'tuerauf'});const h=this.halte[this.idx];this.lever=min(this.lever,0);if(h&&h.aus===null){const n=this.halte.length,last=this.idx===n-1;h.aus=last?this.anBord:min(this.anBord,round(this.anBord*(.10+.22*this.r())*(/Hauptbahnhof|Jahnplatz/.test(h.name)?1.7:1)))}if(h&&!h.ang){h.ang=1;this.bedient=true;const d=this.zeit-h.an;if(this.idx>0){h.ist=this.zeit;const e=abs(this.uF-h.u);h.fehler=e;const q=clamp(100-max(0,e-.4)*22,0,100);this.pkt.halt.push(q);const p=clamp(100-max(0,d-60)*.45-max(0,-d-90)*.3,0,100);this.pkt.puenkt.push(p);h.pp=p;this.e('halt',{h,e,d});if(this.idx===n1(this))this.ende1=1}}}
+  tueroffen(){this.T.ziel=1;this.e('ton',{n:'tuerauf'});const h=this.halte[this.idx];this.lever=min(this.lever,0);if(h&&h.aus===null){const n=this.halte.length,last=this.idx===n-1||!!this.halte[this.idx+1]?.betr;h.aus=last?this.anBord:min(this.anBord,round(this.anBord*(.10+.22*this.r())*(/Hauptbahnhof|Jahnplatz/.test(h.name)?1.7:1)))}if(h&&!h.ang){h.ang=1;this.bedient=true;const d=this.zeit-h.an;if(this.idx>0){h.ist=this.zeit;const e=abs(this.uF-h.u);h.fehler=e;const q=clamp(100-max(0,e-.4)*22,0,100);this.pkt.halt.push(q);const p=clamp(100-max(0,d-60)*.45-max(0,-d-90)*.3,0,100);this.pkt.puenkt.push(p);h.pp=p;this.e('halt',{h,e,d});if(this.idx===n1(this))this.ende1=1}}}
   schliessen(){for(const T of[this.tR,this.tL])if(T.ziel){T.ziel=0;T.warnt=1.3;this.e('ton',{n:'tuerzu'})}}
   ansage(manuell){const h=this.halte[this.idx];if(!h)return;h.gesagt=true;const letzte=this.idx===this.halte.length-1;const um=h.name==='Jahnplatz'?' Umsteigemöglichkeit zu allen Stadtbahnlinien und Stadtbussen.':h.name==='Hauptbahnhof'?' Umsteigemöglichkeit zum Regional- und Fernverkehr.':'';this.e('ansage',{text:`Nächster Halt: ${sprich(h.name)}.${um}${letzte?' Endstation. Bitte alle aussteigen.':''}`,name:h.name})}
   abzug(n,art,text){this.pkt.sicher=max(0,this.pkt.sicher-n);this.log.push({zeit:this.zeit,text,n});this.msg(text,'fehler')}
@@ -73,7 +74,7 @@ export class Fahrt{
     for(const T of[this.tR,this.tL]){if(T.ziel)T.auf=min(1,T.auf+dt/1.6);else if(T.warnt>0)T.warnt-=dt;else if(T.auf>0){T.auf=max(0,T.auf-dt/1.9);if(T.auf===0)this.e('ton',{n:'tuerdicht'})}}
     // Beschleunigung
     const V=abs(this.v);let soll;const lim=F.vmax/3.6;const fr=this.zugkraft(V);
-    if(this.bahn){if(this.not||this.zwang)soll=-2.7;else if(this.lever>0&&zu&&!this.feder)soll=this.lever*fr*(V>lim?0:1);else if(this.lever<0)soll=this.lever*1.35;else soll=0;if(this.lever>0&&!zu&&V<.2&&!this._tz){this._tz=1;this.msg('Fahrsperre: erst Türen schließen (T)','warn')}if(this.lever<=0)this._tz=0;}
+    if(this.bahn){if(this.not||this.zwang)soll=-2.7;else if(this.lever>0&&zu&&!this.feder)soll=this.lever*fr*(V>lim?0:1);else if(this.lever<0)soll=this.lever*this.bmax;else soll=0;if(this.lever>0&&!zu&&V<.2&&!this._tz){this._tz=1;this.msg('Fahrsperre: erst Türen schließen (T)','warn')}if(this.lever<=0)this._tz=0;}
     else{if(this.not||this.zwang)soll=-5.5;else{soll=(zu&&!this.feder?this.gas*fr*(V>lim?0:1):0)-(this.brems>0?.4+3.8*this.brems**1.5:0)-(this.gas<.02&&V>.5?.22:0)}if(this.gas>.1&&!zu&&V<.2&&!this._tz){this._tz=1;this.msg('Haltestellenbremse aktiv: erst Türen schließen (T)','warn')}if(this.gas<.05)this._tz=0}
     // Haftwert
     const gr=(this.bahn?1.5:4.6)*this.mu*(this.sand>0?1.35:1)+(this.bahn&&this.not?1.4:0);this.schleu=0;if(abs(soll)>gr&&V>.3){this.schleu=1;soll=sign(soll)*gr*(this.bahn?.8:.9)}if(this.sand>0)this.sand-=dt;
@@ -124,15 +125,15 @@ export class Fahrt{
       if(!this.bahn&&dirc>0){const im=R.lane[this.i0]-this.lat>-1.6||abs(this.kurs)>.12;const steht=this.lat>R.lane[this.i0]+1.6&&this.amHalt&&this.bl!==-1;const d=(this.uF-this.F.L)-(q.u+q.L/2);if(d>-1.6&&d<gap&&!steht){gap=max(0,d);vl=max(0,this.v)}}
       if(!this.bahn&&dirc<0)for(const c of this.ecken){const d=q.u-q.L/2-c-17;if(d>-3&&d<gap&&me>c-34&&me<c+24+this.F.L){gap=max(0,d);vl=0}}
       if(!this.bahn&&dirc<0&&this.lat<.2){const d=(q.u-q.L/2)-this.uF;if(d>-3&&d<gap){gap=max(0,d);vl=0}}
-      for(const s of this.sig){if(s.art!=='ampel'||s.bue)continue;const line=dirc>0?s.u:2*s.uk-s.u;const d=(line-q.u)*dirc-q.L/2;const rot=this.bahn?s.ph!=='rot'&&false||s.ph==='rot':s.ph!=='gruen';if(d>-1.5&&d<gap&&rot&&(d>q.v*1.2||q.v<3)){gap=d;vl=0}}
+      for(const s of this.sig){if(s.art!=='ampel'||s.bue)continue;const line=dirc>0?s.u:2*s.uk-s.u;const d=(line-q.u)*dirc-q.L/2;const rot=s.anl?s.anl.quer==='gruen'||s.anl.quer==='rotgelb':this.bahn?s.ph==='rot':s.ph!=='gruen';if(d>-1.5&&d<gap&&rot&&(d>q.v*1.2||q.v<3)){gap=d;vl=0}}
       const i=R.ix(this.S(q.u));const lm=(this.bahn?50:R.lim[i])*q.f/3.6,rad=1/max(1e-5,abs(this.Kr(q.u)));const v0=max(3,min(lm,sqrt(2.6*rad)));const ds=2.2+max(0,q.v*1.25+q.v*(q.v-vl)/(2*sqrt(1.6*2)));let a=1.6*(1-(q.v/v0)**4-(ds/max(.3,gap))**2);a=clamp(a,-6,1.6);q.a=a;q.v=max(0,q.v+a*dt);q.u+=q.v*dt*dirc}
     this.autos=A.filter(q=>q.u>me-230&&q.u<me+640&&q.u>5&&q.u<this.uE-5&&R.spur(R.ix(this.S(q.u)),this.dir*q.dir)!=null&&!q.weg);
     // Zusammenstoß
     if(!this.bahn)for(const q of this.autos){const off=q.dir>0?R.lane[R.ix(this.S(q.u))]:-R.lane[R.ix(this.S(q.u))];if(abs(off-this.lat)<(q.dir>0?2.1:1.25)){const d=q.u-q.L/2-this.uF;if(d<0&&d>-q.L-1.5&&(this.v-q.v*q.dir)>.4){this.v=0;this.kraft=0;q.v+=2;q.u+=1.2;this.strafe('x',6,()=>{this.e('ton',{n:'unfall'});this.abzug(20,'unfall','Zusammenstoß mit einem Auto')})}}}
     // Querverkehr
-    for(const s of this.sig){if(s.art!=='ampel')continue;const d=s.uk-me;if(d<-90||d>330){this.quer.delete(s.k);continue}const K=R.kreuz[s.k];if(K.ecke||(K.l1&&(K.lr<26||K.ll<26)))continue;const Lm=m=>K.l1?(m>0?[K.ll,K.lr]:[K.lr,K.ll]):[108,112];let Q=this.quer.get(s.k);if(!Q){Q=[];const n=s.bue?2:floor(1+this.r()*4*tf);for(let k=0;k<n;k++){const m=k%2?1:-1;Q.push({p:-Lm(m)[0]*(.3+.7*this.r()),m,v:8,typ:floor(this.r()*2.4),col:floor(this.r()*9),L:4.6})}this.quer.set(s.k,Q)}
-      const rw=(R.rw[R.ix(K.s)]||6)+(s.bue?4:5),frei=s.ph==='rot'&&!(s.bue&&s.req&&s.t<3);for(const q of Q){let gap=200,vl=9;for(const o of Q)if(o!==q&&o.m===q.m){const d=o.p-q.p-4.8;if(d>-1&&d<gap){gap=d;vl=o.v}}const d=-rw-q.p-2.4;if(d>-1&&!frei&&d<gap){gap=d;vl=0}const ds=2+max(0,q.v*1.2+q.v*(q.v-vl)/3.6);q.v=max(0,q.v+clamp(1.7*(1-(q.v/10)**4-(ds/max(.3,gap))**2),-7,1.7)*dt);q.p+=q.v*dt;if(q.p>Lm(q.m)[1])q.p=-Lm(q.m)[0]-this.r()*60
-        if(!frei||s.ph!=='rot')continue;}}
+    for(const s of this.sig){if(s.art!=='ampel')continue;const d=s.uk-me;if(d<-90||d>330){this.quer.delete(s.k);continue}const K=R.kreuz[s.k];if(K.weg||K.ecke||(K.l1&&(K.lr<26||K.ll<26)))continue;const Lm=m=>K.l1?(m>0?[K.ll,K.lr]:[K.lr,K.ll]):[108,112];let Q=this.quer.get(s.k);if(!Q){Q=[];const n=s.bue?2:floor(1+this.r()*4*tf);for(let k=0;k<n;k++){const m=k%2?1:-1;Q.push({p:-Lm(m)[0]*(.3+.7*this.r()),m,v:8,typ:floor(this.r()*2.4),col:floor(this.r()*9),L:4.6})}this.quer.set(s.k,Q)}
+      const rw=(R.rw[R.ix(K.s)]||6)+(s.bue?4:5),frei=s.anl?s.anl.quer==='gruen'||s.anl.quer==='aus':s.ph==='rot'&&!(s.bue&&s.req&&s.t<3);for(const q of Q){let gap=200,vl=9;for(const o of Q)if(o!==q&&o.m===q.m){const d=o.p-q.p-4.8;if(d>-1&&d<gap){gap=d;vl=o.v}}const d=-rw-q.p-2.4;if(d>-1&&!frei&&d<gap){gap=d;vl=0}const ds=2+max(0,q.v*1.2+q.v*(q.v-vl)/3.6);q.v=max(0,q.v+clamp(1.7*(1-(q.v/10)**4-(ds/max(.3,gap))**2),-7,1.7)*dt);q.p+=q.v*dt;if(q.p>Lm(q.m)[1])q.p=-Lm(q.m)[0]-this.r()*60
+      }if(s.anl&&s.anl.quer!=='gruen')s.anl.stau=max(s.anl.stau,Q.filter(q=>q.v<.3&&q.p<0).length)}
     // Hindernisse im Gleis
     if(this.bahn){if(!this._ht||this.t-this._ht>1){this._ht=this.t;const u=me+300,i=R.ix(this.S(u));if(R.typ[i]==='S'&&R.stopD[i]>75&&R.spur(i,1)!=null&&this.stoer.length===0&&this.v>4&&this.r()<.028&&!this.sig.some(s=>abs(s.uk-u)<30))this.stoer.push({u,typ:floor(this.r()*2.9),col:floor(this.r()*9),lat:this.R.tz[i]-1.0,seit:this.t,L:4.7,v:0})}
       for(const q of this.stoer){const d=q.u-q.L/2-this.uF;if((q.geklingelt&&this.t-q.geklingelt>1.4)||(d<45&&this.t-q.seit>75))q.los=1;if(q.los){const i=R.ix(this.S(q.u));q.lat=min(R.lane[i],q.lat+dt*.8);q.v=min(9,q.v+1.6*dt);q.u+=q.v*dt}if(d<0&&d>-3&&this.v>q.v+.3&&q.lat<R.tz[R.ix(this.S(q.u))]+.55){this.v=0;this.kraft=0;q.los=1;q.v=4;q.u+=2;this.strafe('x',6,()=>{this.e('ton',{n:'unfall'});this.abzug(25,'unfall','Zusammenstoß mit einem Auto im Gleis')})}}
@@ -146,7 +147,7 @@ export class Fahrt{
     if(!this.bahn&&!this.amHalt){if(this.bl===-1&&this.uF-this._bz>22)this.bl=0;if(h&&!h.ohne&&h.u-this.uF<70)this.bl=1;}else if(!this.bahn&&this.amHalt&&this.T.ziel)this.bl=0;
     if(h&&!this.amHalt&&this.v<.05&&h.u-this.uF<-.3&&!h.ohne&&this.t-(this._ueb||0)>20){this._ueb=this.t;h.ohne=true}
     const B=this.bahn?.85:1.15;let vz=99;const hs=h._zu?this.halte[this.idx+1]:h;const vis=max(60,this.v*this.v/(2*B)+45);for(let d=0;d<vis;d+=4){const l=(this.bahn&&d===0?this.limit():this.grenze(this.uF+d))/3.6-.6;vz=min(vz,sqrt(l*l+2*B*max(0,d-3)))}
-    const halt=(d,e=.15)=>{d-=this.bahn?min(1.6,this.v*.42):.0;vz=min(vz,d<=e?0:sqrt(2*B*.8*max(0,d-e)))};if(hs&&!hs.ohne)halt(hs.u-this.uF);for(const q of this.sig){if(q.vorbei)continue;const d=q.u-this.uF-1.5;if(d>-1&&d<250&&q.ph!=='gruen'&&!(q.ph==='gelb'&&d<this.v*1.5))halt(d,.6)}
+    const halt=(d,e=.15)=>{d-=this.bahn?min(1.6,this.v*.42):.0;vz=min(vz,d<=e?0:sqrt(2*B*.8*max(0,d-e)))};if(hs&&!hs.ohne)halt(hs.u-this.uF);for(const q of this.sig){if(q.vorbei||q.okd)continue;const d=q.u-this.uF-1.5;if(d>-1&&d<290&&q.ph!=='gruen'&&!(q.ph==='gelb'&&d<this.v*1.5))halt(d,.6)}
     if(this.bahn){for(const q of this.stoer){const d=q.u-q.L/2-this.uF-4;if(d>0&&d<200&&q.lat<R.tz[R.ix(this.S(q.u))]+.6){halt(d);if(d<70&&!q.geklingelt)this.taste('klingel')}}}
     else for(const q of this.autos)if(q.dir>0&&abs(R.lane[R.ix(this.S(q.u))]-this.lat)<2.2){const d=q.u-q.L/2-this.uF-3;if(d>-3&&d<120)vz=min(vz,sqrt(max(0,q.v*q.v+2*B*d)))}
     const e=vz-this.v;if(this.bahn){const z=clamp(e*.9,-1,1);this.lever=vz===0?-.8:z;if(this.v<.3&&vz>.3)this.lever=max(.35,z);if(this.lever>0)this.feder=false}

@@ -1,24 +1,31 @@
 // Übrige Züge der Linie 1 nach Fahrplan: jede Fahrt des Tages hat Umlauf, Zugverband, Wagennummern und eine Position zu jeder Uhrzeit
-import {PLAN} from './fahrplan.js';
+import {PLAN} from './fahrplan.js';import {WENDEN} from './wege.js';
 const {sqrt,min,max,abs,floor}=Math;
 const M8=[560,595],MB=[511,515];
 // Weg-Zeit-Kurve zwischen zwei Halten: anfahren, fahren, bremsen
 export function weg(D,T,t,a=.85){if(t<=0)return 0;if(t>=T)return D;const q=T*T-4*D/a;if(q<=0){const b=4*D/(T*T);return t<T/2?b*t*t/2:D-b*(T-t)**2/2}const v=a*(T-sqrt(q))/2,ta=v/a;return t<ta?a*t*t/2:t>T-ta?D-a*(T-t)**2/2:v*(t-ta/2)}
 export class Betrieb{
-  constructor(R,tag,L=68.02){this.R=R;this.tag=tag;this.F=[];const n=R.stops.length;
-    for(const d of[1,-1]){const st=d>0?R.stops:[...R.stops].reverse();for(const[ab,mu,sch]of PLAN[d][tag]){const H=st.map((s,i)=>({u:R.haltU(s,d,L),t:(ab+mu[i])*60}));this.F.push({d,ab:ab*60,an:(ab+mu[n-1])*60,H,sch:!!sch,v:0})}}
+  constructor(R,tag,L=68.02,wendeId){this.R=R;this.tag=tag;this.F=[];const n=R.stops.length,WE=this.we=wendeId?WENDEN.find(w=>w.id===wendeId):null;
+    for(const d of[1,-1]){const st=d>0?R.stops:[...R.stops].reverse();for(const[ab,mu,sch]of PLAN[d][tag]){const H=st.map((s,i)=>({u:R.haltU(s,d,L),t:(ab+mu[i])*60,n:s.name}));this.F.push({d,ab:ab*60,an:(ab+mu[n-1])*60,H,sch:!!sch,v:0,T:H.map(h=>h.t)})}}
+    // Verkürzter Betrieb: Ankunftsrichtung endet am letzten Halt vor der Wendestelle, die Gegenrichtung beginnt dahinter
+    if(WE)for(const f of this.F){const i=f.H.findIndex(h=>h.n===(f.d===WE.an?WE.halt:WE.ab));if(f.d===WE.an){f.H=f.H.slice(0,i+1);f.wEnd=WE.id;f.an=f.H[i].t}else{f.H=f.H.slice(i);f.wAnf=WE.id;f.ab0=f.ab;f.ab=f.H[0].t}}
+    // Notfahrplan: die Gegenrichtung rückt so vor, dass an der Wendestelle rund vier Minuten bleiben
+    if(WE){const A=this.F.filter(f=>f.d===WE.an).map(f=>f.an),B=this.F.filter(f=>f.d!==WE.an).map(f=>f.ab).sort((a,b)=>a-b),g=[];for(const a of A){const b=B.find(b=>b>=a+255);if(b&&b-a<900)g.push(b-a-255)}g.sort((a,b)=>a-b);const v=g.length?g[floor(g.length*.35)]:0;this.schub=v;if(v>20)for(const f of this.F)if(f.d!==WE.an){for(const h of f.H)h.t-=v;f.ab-=v;f.an-=v}}
     // Umläufe: ankommender Zug übernimmt die nächste freie Abfahrt nach der Mindestwendezeit
-    const an=[...this.F].sort((a,b)=>a.an-b.an),ab=[...this.F].sort((a,b)=>a.ab-b.ab);const frei=new Set(ab);let nr=0;const kette=f=>{let k=f,u=++nr;while(k){k.uml=u;frei.delete(k);let m=null;for(const x of ab)if(frei.has(x)&&x.d===-k.d&&x.ab>=k.an+180){m=x;break}if(m&&m.ab-k.an<3000){k.nach=m;m.vor=k}else m=null;k=m}};for(const f of ab)if(frei.has(f))kette(f);this.nUml=nr;
+    const an=[...this.F].sort((a,b)=>a.an-b.an),ab=[...this.F].sort((a,b)=>a.ab-b.ab);const frei=new Set(ab);let nr=0;const kette=f=>{let k=f,u=++nr;while(k){k.uml=u;frei.delete(k);let m=null;for(const x of ab)if(frei.has(x)&&x.d===-k.d&&x.ab>=k.an+(k.wEnd?200:180)){m=x;break}if(m&&m.ab-k.an<(k.wEnd?4200:3000)){k.nach=m;m.vor=k}else m=null;k=m}};for(const f of ab)if(frei.has(f))kette(f);this.nUml=nr;
     // Verbände: überwiegend mit Beiwagen; Nummern je Umlauf ohne Doppelung zur selben Zeit
     for(const f of this.F){const u=f.uml-1;f.zug=u%5<4&&u<MB[1]-MB[0]+1?'m8dmb4':'m8d2';const a=M8[0]+(u*2)%36,b=M8[0]+(u*2+1)%36;f.nr=f.zug==='m8dmb4'?[a,MB[0]+u%5,b]:[a,b]}
     for(const f of this.F){const W=R.wende[-f.d];f.off=W;}
     an.length=0}
   // Lage einer Fahrt zur Zeit t: {u (Zugspitze auf Gleis d), v, halt, i} oder null
   lage(f,t){const v=f.v||0,R=this.R,H=f.H,n=H.length;t-=v;const w=f.vor?R.wende[-f.d]:0;
-    if(t<H[0].t-20){if(!f.vor)return t>H[0].t-90?{u:H[0].u,v:0,halt:1,i:0}:null;const t0=max(f.vor.an+50+(f.vor.v||0)-v,min(H[0].t-150,f.vor.an+400));if(t<t0)return null;const u0=f.vor.H[n-1].u-w,D=H[0].u-u0,T=D/4.2;const q=weg(D,T,t-t0,.6);return{u:u0+q,v:q<D&&q>0?4:0,halt:q>=D,i:0}}
-    if(t>H[n-1].t){const g=f.nach;const nt=t+v;if(g){const t0=max(f.an+50+v,min(g.H[0].t-150,f.an+400));if(nt>=t0)return null}else if(t>H[n-1].t+70)return null;return{u:H[n-1].u,v:0,halt:1,i:n-1}}
+    if(t<H[0].t-20){if(!f.vor||f.wAnf)return t>H[0].t-90?{u:H[0].u,v:0,halt:1,i:0}:null;const t0=max(f.vor.an+50+(f.vor.v||0)-v,min(H[0].t-150,f.vor.an+400));if(t<t0)return null;const u0=f.vor.H[n-1].u-w,D=H[0].u-u0,T=D/4.2;const q=weg(D,T,t-t0,.6);return{u:u0+q,v:q<D&&q>0?4:0,halt:q>=D,i:0}}
+    if(t>H[n-1].t){const g=f.wEnd?null:f.nach;const nt=t+v;if(g){const t0=max(f.an+50+v,min(g.H[0].t-150,f.an+400));if(nt>=t0)return null}else if(t>H[n-1].t+70)return null;return{u:H[n-1].u,v:0,halt:1,i:n-1}}
     let i=0;while(i<n-2&&t>=H[i+1].t)i++;const ab=H[i].t,dw=i<n-2?20:0,T=max(20,H[i+1].t-dw-ab),D=H[i+1].u-H[i].u,x=t-ab,q=weg(D,T,x);if(x>=T)return{u:H[i+1].u,v:0,halt:1,i:i+1};const e=weg(D,T,x+.5);return{u:H[i].u+q,v:(e-q)*2,halt:0,i:i+1}}
   aktiv(t,ohne){const o=[];for(const f of this.F){if(ohne&&f.uml===ohne.uml)continue;if(t<f.ab-1200||t>f.an+1500+(f.v||0))continue;const l=this.lage(f,t);if(l)o.push({f,...l})}return o}
-  finde(d,ab){return this.F.find(f=>f.d===d&&f.ab===ab)}
+  finde(d,ab){return this.F.find(f=>f.d===d&&(f.ab0??f.ab)===ab)}
   naechste(d,t){let m=null;for(const f of this.F)if(f.d===d&&f.ab>=t&&(!m||f.ab<m.ab))m=f;return m}
+  // Fahrten der Linien 2, 3 und 4 im gemeinsamen Abschnitt. Zeiten sind angenommen: gleichmäßig zwischen zwei Zügen der Linie 1.
+  andereFahrten(W,R){if(this._an)return this._an;const o=[];for(const[k,w]of Object.entries(W)){const li=w.linie,an={2:.5,3:.25,4:.75}[li],F=this.F.filter(f=>f.d===w.d).sort((a,b)=>a.T[0]-b.T[0]);const st=w.d>0?R.stops:[...R.stops].reverse(),ix=w.halte.map(n=>st.findIndex(s=>s.name===n)),L=53.78;F.forEach((f,i)=>{const n=F[i+1],g=n?min(1200,n.T[0]-f.T[0]):600;if(g<240)return;const H=ix.map((q,j)=>({u:R.haltU(st[q],w.d,L),t:f.T[q]+g*an,n:w.halte[j]}));const t0=H[0].t-(H[0].u-w.G.ua)/8.5-34;o.push({id:li+(w.d>0?'S':'N')+i,linie:li,ziel:w.ziel,pfad:k,d:w.d,H,ab:H[0].t,an:H[H.length-1].t,t0,zug:'m8d2',nr:[M8[0]+(i*2+li*9)%36,M8[0]+(i*2+1+li*9)%36],uml:li*1000+i,v:0,ende:w.G.ue})})}return this._an=o}
+  lageAndere(f,t){const H=f.H,n=H.length;if(t<H[0].t-30||t>H[n-1].t-4)return null;let i=0;while(i<n-1&&t>=H[i].t)i++;if(i===0)return{u:H[0].u,v:0,halt:true,i:0};const a=H[i-1],b=H[i],T=max(20,b.t-a.t-22),D=b.u-a.u,x=t-a.t,q=weg(D,T,x);if(x>=T)return{u:b.u,v:0,halt:true,i};return{u:a.u+q,v:(weg(D,T,x+.5)-q)*2,halt:false,i}}
 }
