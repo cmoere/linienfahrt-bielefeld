@@ -1,0 +1,7 @@
+import p from 'puppeteer-core';
+// node test/halle.mjs '[["js","datei"],...]' ; H ist die Halle, V der Ansichtszustand
+const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files'],headless:'new',protocolTimeout:600000});
+const pg=await b.newPage();await pg.setViewport({width:1500,height:800});pg.on('console',m=>{if(['error','warn'].includes(m.type())&&!/GPU stall|swiftshader/i.test(m.text()))console.log('LOG',m.text().slice(0,1500))});pg.on('pageerror',e=>console.log('ERR',e.message,e.stack?.slice(0,700)));
+await pg.evaluateOnNewDocument(()=>{window.__test=1;window.__halt=1});await pg.goto('file:///home/claude/spiel/app/index.html');await pg.waitForFunction('window.APP',{timeout:60000});
+for(const[js,file]of JSON.parse(process.argv[2])){const t=Date.now();const r=await pg.evaluate(js=>{const A=APP;if(!A.ui.halle||A.ui.halle.el.hidden)A.ui.halleAuf();const H=A.ui.halle,V=H.v;let n=3;const r=eval('(()=>{'+js+'})()');for(let i=0;i<n;i++)H.bild(.05);for(let i=0;i<30;i++){H._tR=V.tR;H._tL=V.tL}for(const P of H.fz.pante)P.h=V.panto?5.4:P.y+.14;H.fr=0;H.bild(.01);H.bild(.01);const I=H.r.info.render;return [r,I.calls,I.triangles]},js);await pg.screenshot({path:'/tmp/s/'+file+'.jpg',type:'jpeg',quality:86});console.log(file,JSON.stringify(r),Date.now()-t)}
+await b.close();

@@ -1,22 +1,22 @@
 {
- "version": "1.3.0",
+ "version": "1.4.0",
  "datum": "2026-12-26",
  "schnitt": 1,
  "infrastruktur": "2026.12.2",
  "geodaten": "2026.12.26",
  "teile": {
   "spiel": {
-   "v": "1.3.0",
+   "v": "1.4.0",
    "dateien": [
     {
      "n": "game.js",
-     "groesse": 1076288,
-     "sha256": "a98a039a3ede0d40c796aea4027dc34f5e96292a86092a522c8abf4c51ed6e0e"
+     "groesse": 1196064,
+     "sha256": "4e54754a485013fdb2a2ee4768851a79c3760a1c5476cf75e8317954f67d10ea"
     },
     {
      "n": "stil.css",
-     "groesse": 16810,
-     "sha256": "3f7cb6ba6309fc8917ea9755d1142b9c29983e1e06a0f60bc64781563abbc421"
+     "groesse": 19540,
+     "sha256": "8222795d2caf0e0159a33809d0ed6b908d803998ee5cc8339a298ae61a98a274"
     }
    ]
   },
@@ -31,12 +31,12 @@
    ]
   },
   "fahrzeuge": {
-   "v": "1.1.0",
+   "v": "2.0.0",
    "dateien": [
     {
      "n": "fahrzeuge.js",
-     "groesse": 660,
-     "sha256": "9a2efb0cfb6d58146bc5807d1ec6b1321e385ae991462ecbc39b65dc391c8860"
+     "groesse": 4506,
+     "sha256": "8fac9700757f464209f91613bb96a3637daeb8164eb9fb3b112f7bb64f2be5eb"
     }
    ]
   },

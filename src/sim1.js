@@ -1,11 +1,12 @@
 // Fahrsimulation Linie 1: Zug auf dem echten Richtungsgleis, Weichen, Fahrstraßen, Zugsicherung, Zugfolge, Störungen, Leitstelle
 import {Fahrt,FZG} from './sim.js';
-import {TUEREN} from './fahrzeugdaten.js';
+import {TUEREN,WL} from './masse.js';
 import {zweigweg} from './route1.js';
+import {AKTIONEN,BEHALTEN,anlagenAn,anlagenTaste,anlagenUp} from './anlagen.js';
 import {clamp,lerp} from './route.js';
 const {abs,max,min,sqrt,sign,round,floor}=Math;
 // Türmitten je Wagen, gemessen von der Zugspitze; gedrehte Wagen gespiegelt
-const TM=TUEREN;const WL={M8D:26.89,M8Dr:26.89,MB4:14.24};
+const TM=TUEREN;
 export function tuerlagen(zug){const o=[];let a=0;zug.forEach((w,k)=>{const L=WL[w],T=TM[w==='M8Dr'?'M8D':w];(w==='M8Dr'?T.map(t=>L-t).reverse():T).forEach(t=>o.push({z:a+t,w:k}));a+=L});return o}
 export const STOER={weiche:'Weichenstörung',signal:'Signalstörung',tuer:'Türstörung',langsam:'Langsamfahrstelle',strom:'Ausfall der Fahrspannung',vorzug:'Zug voraus bleibt stehen',fahrgast:'Fahrgast blockiert die Tür'};
 export class Fahrt1 extends Fahrt{
@@ -18,10 +19,10 @@ export class Fahrt1 extends Fahrt{
   Kr(u){return this.G.k[this.ix1(u)]} Tu(u){return this.G.t[this.ix1(u)]===1}
   Hang(){const L=this.F.L,G=this.G;return(G.steig(this.uF-4)+G.steig(this.uF-L*.35)+G.steig(this.uF-L*.65)+G.steig(this.uF-L+4))/4}
   get masse(){return this.F.leer+this.anBord*.07}
-  zugkraft(V){if(!this.strom)return 0;const m=this.masse*1.1;return min(this.F.a*(this.F.leer+8)/this.masse,.88*this.F.kw/m/max(1.5,V),1.25)}
+  zugkraft(V){if(!this.strom||this.pantoH<1)return 0;const m=this.masse*1.1;return min(this.F.a*(this.F.leer+8)/this.masse,.88*this.F.kw/m/max(1.5,V),1.25)}
   widerstand(V){ // Grundwiderstand je Oberbau, Luft, Bogen (400/R Promille), Weichen
     const L=this.F.L;let k=0;for(const q of[3,L*.33,L*.66,L-3])k+=abs(this.Kr(this.uF-q))/4;const t=this.R.typ[this.R.ix(this.S(this.uF-L/2))];const w0=t==='S'?.045:t==='E'?.036:.03;let w=w0+.00016*V*V*(this.Tu(this.uF)?1.7:1)+3.9*max(0,k-.0008);for(const q of this.wei)if(this.uF>q.u&&this.uF-L<q.u)w+=.004;return w+(this.o.wetter==='schnee'?.012:0)}
-  initLinie(){const o=this.o;this.nr=o.nr||(this.F.zug.length===3?[571,513,584]:[571,584]);this.TL=tuerlagen(this.F.zug);for(const h of this.halte){const p=h.st.p[this.dir];h.p=p;h.tol=this.F.L>p.L-1?2.2:clamp((p.L-this.F.L)/2-.6,1.8,7);h.sperr=this.sperre(h,h.u)}
+  initLinie(){const o=this.o;this.nr=o.nr||(this.F.zug.length===3?[571,513,584]:[571,584]);this.TL=tuerlagen(this.F.zug);if(o.anlagen)for(const k of BEHALTEN)if(o.anlagen[k]!==undefined)this[k]=o.anlagen[k];anlagenAn(this);for(const h of this.halte){const p=h.st.p[this.dir];h.p=p;h.tol=this.F.L>p.L-1?2.2:clamp((p.L-this.F.L)/2-.6,1.8,7);h.sperr=this.sperre(h,h.u)}
     // Weichen: Ausgangslage zufällig, weil hier auch andere Fahrten und das Stellwerk stellen
     for(const w of this.wei)if(w.spitz&&zweigweg(this.R,w.ref)&&this.r()<.4)w.lage=1;
     for(const w of this.wei)if(w.spitz&&w.u<this.uF)w.lage=0;
@@ -30,7 +31,7 @@ export class Fahrt1 extends Fahrt{
     if(this.bt)this.eigene=o.fahrt||null;this.kiUp(0,true);this.planStoer()}
   sperre(h,u){return this.TL.map(t=>{const x=u-t.z;return x<h.p.a+.45||x>h.p.e-.45})}
   // ---- Bedienung
-  taste(k){if(k==='weiche')return this.stelle();if(k==='isol')return this.isolieren();if(k==='vor')return this.pauseVor();if(k==='funk')return this.e('funk');if((k==='tuerR'||k==='tuerL')&&this.G!==this.G0)return this.msg('Kein Bahnsteig an diesem Gleis','warn');super.taste(k)}
+  taste(k){if(AKTIONEN.includes(k))return anlagenTaste(this,k);if(k==='klingel')this._kl=.5;if(k==='ansage')this._an=2;if(k==='weiche')return this.stelle();if(k==='isol')return this.isolieren();if(k==='vor')return this.pauseVor();if(k==='funk')return this.e('funk');if((k==='tuerR'||k==='tuerL')&&this.G!==this.G0)return this.msg('Kein Bahnsteig an diesem Gleis','warn');super.taste(k)}
   tueroffen(){const h=this.halte[this.idx];if(h&&h.p){h.sperr=this.sperre(h,this.uF);const n=h.sperr.filter(Boolean).length;if(n&&this.idx>=0&&!h._sp){h._sp=1;this.msg(n===1?'Bahnsteig kürzer als der Zug: eine Tür bleibt gesperrt':`Bahnsteig kürzer als der Zug: ${n} Türen bleiben gesperrt`)}}super.tueroffen();
     const s=this.st.find(q=>q.art==='tuer'&&!q.akt&&this.idx===q.halt);if(s){s.akt=1;this.stMeld(s,`Türstörung: Tür ${s.tuer+1} schließt nicht. Tür sperren (${this.tn('isol')}) oder Leitstelle rufen.`)}}
   sn(q){return q.ref||(q.w?'vor Weiche '+q.w.nr:'voraus')}
@@ -42,7 +43,7 @@ export class Fahrt1 extends Fahrt{
   stelle(){const w=this.wei.find(q=>q.spitz&&q.u>this.uF+2&&q.u<this.uF+420);if(!w)return this.msg('Keine spitz befahrene Weiche in Reichweite','warn');const Z=zweigweg(this.R,w.ref);if(!Z)return this.msg(`Weiche ${w.nr}: Fahrstraße stellt das Stellwerk, keine Anforderung vom Zug`,'warn');if(w.st==='gestoert')return this.msg(`Weiche ${w.nr} gestört. Leitstelle rufen (${this.tn('funk')}).`,'warn');if(w.st==='laeuft')return this.msg(`Weiche ${w.nr} läuft noch`);if(w.u-this.uF<14)return this.msg(`Weiche ${w.nr} ist verriegelt`,'warn');
     w.hand=w.hand===null?1-w.lage:w.hand===1?0:1;w.st='laeuft';w.t=2.6;this.e('ton',{n:'weiche'});const s=this.sig.find(q=>q.w===w);if(s){s.ph='rot'}this.msg(`Weiche ${w.nr} läuft: ${w.hand?w.ziel:'Linie 1'}`)}
   // ---- Schritt
-  step(dt){if(this.fertig)return;super.step(dt);if(this.fertig)return;this.weichen(dt);this.kiUp(dt);this.stoerUp(dt);this.wegPruefen()}
+  step(dt){if(this.fertig)return;super.step(dt);if(this.fertig)return;anlagenUp(this,dt);if(this.lever>.05&&this.pantoH<1&&!this._ps){this._ps=1;this.msg(`Kein Fahrstrom: Stromabnehmer heben (${this.tn('panto')})`,'warn')}if(this.lever<=0)this._ps=0;this.weichen(dt);this.kiUp(dt);this.stoerUp(dt);this.wegPruefen()}
   weichen(dt){for(const w of this.wei){if(!w.spitz)continue;const d=w.u-this.uF;if(d<-this.F.L-5){if(w.st==='verriegelt'){w.st='frei';w.hand=null}continue}if(d>320)continue;
       if(w.st==='laeuft'){w.t-=dt;if(w.t<=0){w.lage=w.hand??0;w.st='verriegelt';this.e('ton',{n:'weiche2'})}continue}
       if(w.st==='gestoert')continue;
@@ -84,7 +85,7 @@ export class Fahrt1 extends Fahrt{
       if(s.art==='langsam'){if(!s.akt&&s.l.a-this.uF<450){s.akt=1;this.stMeld(s,'Langsamfahrstelle voraus: 20 km/h auf dem beschilderten Abschnitt.')}if(this.uF-this.F.L>s.l.e)s.ok=1}
       if(s.art==='strom'){if(!s.akt&&this.uF>s.u){s.akt=1;this.strom=0;s.d=35+this.r()*35;this.e('ton',{n:'relais'});this.stMeld(s,'Fahrspannung ausgefallen. Ausrollen lassen, möglichst bis zum nächsten Bahnsteig.')}else if(s.akt&&(s.d-=dt)<0){this.strom=1;this.stEnde(s,'Fahrspannung ist wieder da, bitte normal weiterfahren.')}}
       if(s.art==='vorzug'&&this.bt){if(!s.akt){s.t-=dt;if(s.t<0&&this.vorzug){s.akt=1;s.f=this.vorzug.k.f;s.d=25+this.r()*30;s.f.v=(s.f.v||0);this.stMeld(s,`Zug ${s.f.nr[0]} voraus steht mit einer Fahrzeugstörung. Auf Sicht fahren.`)}}else if((!this.vorzug||this.vorzug.k.f!==s.f)||(this.vorzug.heck-this.uF<320&&(s.d-=dt)<0))this.stEnde(s,`Zug ${s.f.nr[0]} fährt weiter.`)}
-      if(s.art==='fahrgast'&&!s.akt&&this.idx===s.halt&&this.amHalt&&this.T.warnt>0&&!this.T.ziel){s.akt=1;this.T.ziel=1;this.e('ton',{n:'tuerauf'});this.stMeld(s,`Lichtgitter an Tür ${s.tuer+1} belegt, die Türen öffnen wieder. Kurz warten und erneut schließen.`);s.ok=1}
+      if(s.art==='fahrgast'&&!s.akt&&this.idx===s.halt&&this.amHalt&&this.T.warnt>0&&!this.T.ziel){s.akt=1;this._nurTuer=s.tuer;this.T.ziel=1;this.e('ton',{n:'tuerauf'});this.stMeld(s,`Lichtgitter an Tür ${s.tuer+1} belegt, die Türen öffnen wieder. Kurz warten und erneut schließen.`);s.ok=1}
       if(s.art==='tuer'&&s.akt&&this.T.auf>0&&!this.T.ziel)this.T.auf=max(.03,this.T.auf)}}
   // Auswahl im Funkgespräch: [Schlüssel, Text]
   funkWahl(){const o=[];const w=this.st.find(s=>s.art==='weiche'&&s.akt&&!s.ok),q=this.st.find(s=>s.art==='signal'&&s.akt&&!s.ok),t=this.st.find(s=>s.art==='tuer'&&s.akt&&!s.ok);if(w)o.push(['weiche',`Weiche ${w.w.nr} gestört melden`]);if(q)o.push(['signal',`Halt zeigendes Signal ${this.sn(q.sig)} melden`]);if(t)o.push(['tuer',`Türstörung an Tür ${t.tuer+1} melden`]);if(this.G!==this.G0)o.push(['weg','Falschen Fahrweg melden']);const s=this.vorSignal();if(!q&&s&&s.art!=='ampel'&&s.ph==='rot'&&s.u-this.uF<60)o.push(['frage',`Signal ${this.sn(s)} zeigt Halt, warum?`]);if(this.delay>120)o.push(['spaet','Verspätung melden']);o.push(['lage','Betriebslage erfragen']);return o}
@@ -98,7 +99,9 @@ export class Fahrt1 extends Fahrt{
     else{const v=this.vorzug,h=this.bt?this.bt.aktiv(this.zeit).length:0;L(`${h} Züge auf der Linie 1 unterwegs.`+(v?` Der Zug vor dir ist ${round((v.heck-this.uF)/10)*10} Meter entfernt.`:' Vor dir ist die Strecke frei.')+(this.st.some(s=>s.akt&&!s.ok)?' Deine Störung ist bekannt.':''))}}
   auto(dt){super.auto(dt);const hg=this.Hang();if(hg<-.015&&this.lever>.6)this.lever=max(.6,1+hg*9);const f=this.st.find(s=>s.akt&&!s.ok&&(s.art==='weiche'||s.art==='signal'));if(f&&abs(this.v)<.05&&!this.amHalt){this._fa=(this._fa||0)+dt;if(this._fa>4){this._fa=0;this.funkAn(f.art)}}const t=this.st.find(s=>s.art==='tuer'&&s.akt&&!s.ok);if(t&&!this.T.ziel)this.isolieren();
     const v=this.vorzug;if(v&&!this.amHalt){const d=v.heck-this.uF-18,B=.75;const vz=sqrt(max(0,v.v*v.v*.7+2*B*max(0,d)));if(this.v>vz-.4)this.lever=min(this.lever,clamp((vz-this.v)*.9,-1,1));if(d<0)this.lever=-1}}
+  // eigener Zustand der Bordanlagen für die nächste Fahrt
+  get anlagen(){return Object.fromEntries(BEHALTEN.map(k=>[k,this[k]]))}
   // ---- Speichern und fortsetzen
-  sichern(){return{u:this.uF,idx:this.idx,amHalt:this.amHalt,zeit:this.zeit,anBord:this.anBord,bef:this.bef,km:this.km,t:this.t,pkt:this.pkt,log:this.log,h:this.halte.map(h=>({w:h.warten,a:h.aus,g:h.ang,i:h.ist,f:h.fehler,b:h.abIst}))}}
-  laden(q){this.uF=q.u;this.idx=q.idx;this.amHalt=q.amHalt;this.zeit=q.zeit;this.anBord=q.anBord;this.bef=q.bef;this.km=q.km;this.t=q.t;this.pkt=q.pkt;this.log=q.log;this.v=0;this.kraft=0;this.lever=0;this.feder=true;this.tR.ziel=this.tL.ziel=0;this.tR.auf=this.tL.auf=0;q.h.forEach((x,i)=>{const h=this.halte[i];if(h){h.warten=x.w;h.aus=x.a;h.ang=x.g;h.ist=x.i;h.fehler=x.f;h.abIst=x.b}});this.sig.forEach(s=>{s.vorbei=this.uF>s.u});this.wei.forEach(w=>{w.durch=this.uF>=w.u;if(w.durch)w.lage=0});this.kiUp(0,true);this.ev.length=0}
+  sichern(){return{an:this.anlagen,u:this.uF,idx:this.idx,amHalt:this.amHalt,zeit:this.zeit,anBord:this.anBord,bef:this.bef,km:this.km,t:this.t,pkt:this.pkt,log:this.log,h:this.halte.map(h=>({w:h.warten,a:h.aus,g:h.ang,i:h.ist,f:h.fehler,b:h.abIst}))}}
+  laden(q){if(q.an)for(const k of BEHALTEN)if(q.an[k]!==undefined)this[k]=q.an[k];this.uF=q.u;this.idx=q.idx;this.amHalt=q.amHalt;this.zeit=q.zeit;this.anBord=q.anBord;this.bef=q.bef;this.km=q.km;this.t=q.t;this.pkt=q.pkt;this.log=q.log;this.v=0;this.kraft=0;this.lever=0;this.feder=true;this.tR.ziel=this.tL.ziel=0;this.tR.auf=this.tL.auf=0;q.h.forEach((x,i)=>{const h=this.halte[i];if(h){h.warten=x.w;h.aus=x.a;h.ang=x.g;h.ist=x.i;h.fehler=x.f;h.abIst=x.b}});this.sig.forEach(s=>{s.vorbei=this.uF>s.u});this.wei.forEach(w=>{w.durch=this.uF>=w.u;if(w.durch)w.lage=0});this.kiUp(0,true);this.ev.length=0}
 }

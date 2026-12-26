@@ -15,7 +15,7 @@ export class Ton{
   pause(p){if(this.b)this.b.gain.value=p?0:1;if(p&&window.speechSynthesis)speechSynthesis.cancel()}
   update(f,o,dt){if(!this.q)return;const t=this.c.currentTime,v=Math.abs(f.v),S=(p,x,k=.08)=>p.setTargetAtTime(x,t,k);const inn=o.innen?1:0,tun=o.tunnel;const kr=f.kraft;
     S(this.wind.g.gain,Math.min(.10,v*v*.00016)*(1-inn*.4));S(this.regen.g.gain,o.regen*(1-tun)*(inn?.05:.035));S(this.stadt.g.gain,(1-tun)*(inn?.02:.06));
-    if(this.art==='bahn'){const ob={S:[1.15,1.5,150],E:[.9,.7,120],R:[1,1,120],Q:[1.1,1.1,130],T:[1.75,1.9,135]}[o.oberbau]||[1,1,120];S(this.roll.g.gain,Math.min(.6,v*.022*ob[0]),.25);S(this.roll.f.frequency,ob[2]+v*16);S(this.roll2.g.gain,Math.min(.16,v*.004*ob[1]),.25);S(this.luf.g.gain,.022+(v<.1?.012:0));
+    if(this.art==='bahn'){const ob={S:[1.15,1.5,150],E:[.9,.7,120],R:[1,1,120],Q:[1.1,1.1,130],T:[1.75,1.9,135]}[o.oberbau]||[1,1,120];S(this.roll.g.gain,Math.min(.6,v*.022*ob[0]),.25);S(this.roll.f.frequency,ob[2]+v*16);S(this.roll2.g.gain,Math.min(.16,v*.004*ob[1]),.25);S(this.luf.g.gain,.008+.011*(f.lueft??1)+(v<.1?.010:0));S(this.luf.f.frequency,260+70*(f.lueft??1));
       const last=Math.min(1,Math.abs(kr)/1.2);const fr=v*41+45,mod=v<3.3?430:v<7?430+ (v-3.3)*70:688;S(this.w1.o.frequency,fr*2,.03);S(this.w2.o.frequency,mod,.05);S(this.w3.o.frequency,fr,.03);const a=v>.05||kr>.05?1:0;S(this.w1.g.gain,a*(.012+.05*last)*Math.min(1,v/4));S(this.w2.g.gain,a*.028*last*(v<9?1:.25));S(this.w3.g.gain,a*.03*last);
       const k=Math.abs(o.K);S(this.qu.g.gain,k>1/75&&v>2?Math.min(.030,(k-1/75)*2.2+.006)*(.6+.4*Math.sin(t*3.1)):0,.2);S(this.qu.o.frequency,2050+160*Math.sin(t*1.7));
       this.klick+=v*dt;if(this.klick>(o.oberbau==='R'?36:120)&&v>1){this.klick=0;if(1){this.tick(90,.06*Math.min(1,v/8));setTimeout(()=>this.q&&this.tick(85,.05*Math.min(1,v/8)),1800/Math.max(3,v))}}}
@@ -34,7 +34,7 @@ export class Ton{
     case'tuerauf':this.zisch(1800,.5,.12);H(220,'triangle',.05,1.1,.03,.1,190);H(880,'sine',.01,.25,.06);H(1175,'sine',.01,.35,.06,.14);break;
     case'tuerzu':for(let i=0;i<5;i++)H(1560,'square',.005,.12,.035,i*.25,null,3500);this.zisch(1500,.6,.10,1.4);break;
     case'tuerdicht':H(120,'sine',.002,.12,.25);this.zisch(700,.12,.15);break;
-    case'luft':this.zisch(2600,.7,.16);break;case'sand':this.zisch(3200,1.6,.06);break;case'relais':H(1900,'square',.001,.03,.03);break;
+    case'wasch':this.zisch(3600,1.1,.07);H(95,'sawtooth',.02,1.4,.02,0,null,400);break;case'panto':this.zisch(1400,.5,.10);H(82,'sawtooth',.05,2.3,.035,.1,112,420);this.tick(140,.12);break;case'luft':this.zisch(2600,.7,.16);break;case'sand':this.zisch(3200,1.6,.06);break;case'relais':H(1900,'square',.001,.03,.03);break;
     case'blink':H(1500,'square',.001,.018,.035);break;case'blink2':H(1150,'square',.001,.018,.03);break;
     case'wunsch':H(988,'sine',.005,.5,.12);H(1318,'sine',.005,.4,.05);break;
     case'totmann':for(let i=0;i<12;i++)H(740,'square',.01,.16,.07,i*.3,null,2500);break;

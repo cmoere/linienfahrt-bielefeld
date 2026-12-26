@@ -18,6 +18,8 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 - Zwei Züge: M8D + MB4 + M8D und M8D + M8D, der hintere M8D gedreht
 - Alle Züge der Linie 1 fahren nach dem Fahrplan des gewählten Tages, gültig ab 20.07.2026
 - Weichen, Fahrstraßen, Zugfolge, sieben Störungen und Funk zur Leitstelle
+- M8D und MB4 mit beweglichen Drehgestellen, Faltenbälgen, Stromabnehmern, Innenräumen und einem Führerstand, in dem jede Taste wirkt
+- Fahrzeughalle mit Galerie, Zugbildung nach Wagennummern und Fahrzeugeditor
 - Dienst mit mehreren Fahrten: Wendeschleife, Pause, nächste planmäßige Abfahrt
 - Entwicklungsmodus mit Streckeneditor, Profil aller 42 Abschnitte, Kollisionsprüfung und Geodatenimport
 - Streckenkarte, Gleisplan, Fahrzeuglexikon, zehn Ansichten, freie Tastenbelegung, Fahrt fortsetzen
@@ -38,6 +40,9 @@ Was geschätzt oder nicht belegt ist, steht in [DOKUMENTATION.md](DOKUMENTATION.
 | V | Nächste Weiche umstellen |
 | P | Leitstelle rufen |
 | M | Karte und Gleisplan |
+| D | Fernlicht |
+| F6 | Stromabnehmer heben und senken |
+| F2 | Bedienhinweise am Pult |
 | 1 bis 0, C | Ansichten |
 
 Alle Tasten stehen im Spiel unter „Steuerung“ und lassen sich dort ändern.
@@ -50,7 +55,7 @@ npm run build
 npx electron .
 ```
 
-Prüfen: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
+Prüfen: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
 
 Höhen des Landes NRW laden: im Spiel unter Einstellungen den Entwicklungsmodus einschalten, dann „Geodaten“, oder `node app/geoimport.js <Ordner>`.
 
