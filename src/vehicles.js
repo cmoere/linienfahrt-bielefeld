@@ -17,7 +17,7 @@ export class Fzg{
         this.sek({z0:o,len:10,kopf:'cab',drehs:[2.35,10.2],gest:[2.35,10.2],wag:'M8D'});this.sek({z0:o+10.4,len:5.39,kopf:null,drehs:[-.2,5.59],gest:[5.59],wag:'M8D',mitte:1});this.sek({z0:o+16.19,len:10,kopf:'heck',drehs:[-.2,7.65],gest:[7.65],wag:'M8D'});o+=26.89}
       else if(w==='M8Dr'){ // gedreht: Heck voraus gekuppelt, Führerstand am Zugende
         const e=o+26.19;this.sek({z0:e-26.19,len:10,kopf:'heck',drehs:[-.2,7.65],gest:[7.65],wag:'M8D',rev:1});this.sek({z0:e-15.79,len:5.39,kopf:null,drehs:[-.2,5.59],gest:[5.59],wag:'M8D',mitte:1,rev:1});this.sek({z0:e-10,len:10,kopf:'cab',drehs:[2.35,10.2],gest:[2.35,10.2],wag:'M8D',rev:1});o+=26.89}
-      else{this.sek({z0:o,len:13.54,kopf:'mb',drehs:[2.7,10.84],gest:[2.7,10.84],wag:'MB4'});o+=14.24}});this.L=o-.35}
+      else{this.sek({z0:o,len:13.54,kopf:'mb',drehs:[2.7,10.84],gest:[2.7,10.84],wag:'MB4'});o+=14.24}});this.L=o-.35;this.kupplungen()}
     else if(art==='bahn'){const n=opt.einheiten||1;this.L=34*n+(n>1?.6:0);this.B=2.65;for(let u=0;u<n;u++){const o=u*34.6;this.sek({z0:o,len:12.9,kopf:u===0?'cab':'cab',spiegel:0,drehs:[2.4,9.9]});this.sek({z0:o+13.3,len:7.4,kopf:null,drehs:[1.2,6.2]});this.sek({z0:o+21.1,len:12.9,kopf:'heck',drehs:[3,10.5]})}}
     else{this.B=2.55;if(opt.gelenk){this.L=18;this.sek({z0:0,len:10.4,kopf:'cab',drehs:[2.75,8.6]});this.sek({z0:11,len:7,kopf:'heck',drehs:[-1.2,3.9]})}else{this.L=12;this.sek({z0:0,len:12,kopf:'cab+heck',drehs:[2.7,8.7]})}}
   }
@@ -65,7 +65,7 @@ export class Fzg{
       // Zielanzeige
       const dz=new THREE.Mesh(new THREE.PlaneGeometry(hinten?1.0:1.9,hinten?.22:.24),hinten?this.seiteM:this.vornM);const yy=(Y.h+Y.r)/2+(bahn?-.02:.0);dz.position.set(0,bahn?Y.h+.13:Y.h+.12,ring(3)-dir*.012+dir*(rake[4]-rake[3])*.5);dz.rotation.y=dir>0?Math.PI:0;dz.scale.setScalar(bahn?1:1.0);if(!(m8&&hinten)&&!q.rev)g.add(dz)};
     if(mb){for(const[z,dir]of[[0,1],[L,-1]]){const P=prof(hw),u=[[0,0],[1,0],[1,1],[0,1]];for(let k=0;k<6;k++){const a=[P[k][0],P[k][1],z],e=[-P[k][0],P[k][1],z],f=[-P[k+1][0],P[k+1][1],z],h=[P[k+1][0],P[k+1][1],z],m=k===2?(d?'glas':'dglas'):'lack',c=k<2?LB:LW;dir>0?b(m).quad(a,e,f,h,...u,c):b(m).quad(e,a,h,f,...u,c)}for(const s of[1,-1])b('dunkel').box(s*(hw-.12),Y.s,z,.2,Y.h-Y.s,.05,0,DK)}}
-    if(m8&&q.kopf){for(const z of cab?[-.18]:heck?[L+.18]:[-.18,L+.18])b('gummi').box(0,.42,z,.22,.2,.5,0,W)}
+    if(m8&&cab){for(const z of[-.18])b('gummi').box(0,.42,z,.22,.2,.5,0,W)}
     if(cab)nase(0,1,false);if(heck)nase(L,-1,true);
     // Boden, Decke, Unterbau
     const zf0=cab?.25:-.0,zf1=heck?L-.2:L;b('dunkel').box(0,Y.f-.06,(zf0+zf1)/2,this.B-.1,.06,zf1-zf0,0,C('#4a4e52'),{boden:1});b('dunkel').box(0,Y.b+.08,(zf0+zf1)/2,this.B-.35,Y.f-.2-Y.b,zf1-zf0-1,0,DK,{boden:1});
@@ -92,8 +92,10 @@ export class Fzg{
     for(const k in B)if(B[k].i.length){const o=mesh(B[k],M[k],!['glas','scheibe','innen','sitz','stange'].includes(k));if(k==='glas'||k==='scheibe')o.renderOrder=8;o.name=k;g.add(o)}
     this.teile.push({g,z0:q.z0,len:L,drehs:q.drehs,plaetze,Y,T,rev:!!q.rev,wagen:this.wagen||0,kopf:q.kopf,wag:q.wag});if(m8&&q.kopf)this.nummer(g,q,Y,hw,L);
     // Faltenbalg
-    if(!(cab&&heck)&&!heck&&!mb){const f=new GB();f.box(0,Y.b+.35,0,this.B-.3,Y.r-Y.b-.2,(bahn?.42:.62)+.3,0,C('#24262a'),{boden:1,ohneDach:0});const m=new THREE.Mesh(f.geo(),M.gummi.clone());m.material.side=THREE.DoubleSide;m.position.z=L+(bahn?.2:.3);g.add(m);if(d){m.scale.set(1,1,1);const inn=new THREE.Mesh(new THREE.PlaneGeometry(.8,1.95),M.dunkel);}}
+    if(!(cab&&heck)&&!heck&&!mb){const f=new GB();f.box(0,Y.b+.35,0,this.B-.3,Y.r-Y.b-.2,(bahn?.42:.62)+.3,0,C('#24262a'),{boden:1,ohneDach:0});const m=new THREE.Mesh(f.geo(),M.gummi.clone());m.material.side=THREE.DoubleSide;m.position.z=L+(bahn?.2:.3);g.add(m);this.teile[this.teile.length-1].balg=m;if(d){m.scale.set(1,1,1);const inn=new THREE.Mesh(new THREE.PlaneGeometry(.8,1.95),M.dunkel);}}
   }
+  // Kupplungen zwischen den Wagen, stellen sich nach beiden Wagenenden
+  kupplungen(){this.kupp=[];for(let i=0;i<this.teile.length-1;i++){const a=this.teile[i],e=this.teile[i+1];if(a.wagen===e.wagen)continue;const b=new GB();b.box(0,-.08,0,.17,.17,1.05,0,C('#4a4d50'),{boden:1});b.box(0,-.15,0,.34,.3,.26,0,C('#3a3d40'),{boden:1});const m=mesh(b,this.M.metall);this.g.add(m);this.kupp.push({m,a,e})}}
   // Wagennummer an Stirn und Seiten; der Text folgt mit nummern()
   nummer(g,q,Y,hw,L){const w=this.wagen||0;this.nrT=this.nrT||{};if(!this.nrT[w]){const[c,x]=cv(128,48);const t=tex(c,{rep:false});this.nrT[w]={x,t,m:new THREE.MeshBasicMaterial({map:t,transparent:true,fog:true})}}const m=this.nrT[w].m,P=(x,y,z,ry,s=.42)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(s,s*.375),m);o.position.set(x,y,z);o.rotation.y=ry;g.add(o)};for(const s of[1,-1])P(s*(hw+.006),1.2,q.kopf==='mb'?4.4:q.kopf==='cab'?2.2:L-2.2,s*Math.PI/2);if(q.kopf==='cab')P(0,1.28,.02,Math.PI,.5)}
   nummern(n){this.nr=n;n.forEach((z,w)=>{const T=this.nrT&&this.nrT[w];if(!T)return;T.x.clearRect(0,0,128,48);T.x.fillStyle='#20262b';T.x.font='700 44px Barlow,sans-serif';T.x.textAlign='center';T.x.textBaseline='middle';T.x.fillText(z,64,26);T.t.needsUpdate=true})}
@@ -103,7 +105,9 @@ export class Fzg{
   ordnen(){for(const s of[1,-1])this.tueren.filter(t=>(t.seite??t.side)===s).sort((a,b)=>this.zugZ(a)-this.zugZ(b)).forEach((t,i)=>{t.i=i})}
   zugZ(t){const q=this.teile[t.sek];return q.rev?q.z0+q.len-t.t:q.z0+t.t}
   setTuer(side,f0,sperr,nur){for(const T of this.tueren){if((T.seite??T.side)!==side)continue;const f=sperr&&sperr[T.i]?0:nur&&nur[T.i]!==undefined?nur[T.i]:f0;T.auf=f;for(const[o,k,z,x]of T.grp){const a=Math.min(1,f*4),s=Math.max(0,(f-.15)/.85);o.position.x=x+Math.sign(x)*.075*a;o.position.z=z+k*T.w/2*.96*s}}}
-  pan(g,z,y){const b=new GB(),m=C('#5b6166');const p=[[0,.3,z+.6],[0,1.05,z-.35],[0,1.92,z+.35]];const G=new THREE.Group();const seg=(a,e,x)=>{const l=Math.hypot(e[1]-a[1],e[2]-a[2]);const o=new THREE.Mesh(new THREE.BoxGeometry(.05,l,.05),this.M.metall);o.position.set(x,(a[1]+e[1])/2+y-.2,(a[2]+e[2])/2);o.rotation.x=Math.atan2(e[2]-a[2],e[1]-a[1]);G.add(o)};for(const x of[-.35,.35]){seg(p[0],p[1],x*.8);seg(p[1],p[2],x)}const s=new THREE.Mesh(new THREE.BoxGeometry(1.5,.05,.28),this.M.dunkel);s.position.set(0,y+1.73,z+.35);G.add(s);g.add(G)}
+  pan(g,z,y){const b=new GB(),m=C('#5b6166');const p=[[0,.3,z+.6],[0,1.05,z-.35],[0,1.92,z+.35]];const G=new THREE.Group();const seg=(a,e,x)=>{const l=Math.hypot(e[1]-a[1],e[2]-a[2]);const o=new THREE.Mesh(new THREE.BoxGeometry(.05,l,.05),this.M.metall);o.position.set(x,(a[1]+e[1])/2+y-.2,(a[2]+e[2])/2);o.rotation.x=Math.atan2(e[2]-a[2],e[1]-a[1]);G.add(o)};for(const x of[-.35,.35]){seg(p[0],p[1],x*.8);seg(p[1],p[2],x)}const s=new THREE.Mesh(new THREE.BoxGeometry(1.5,.05,.28),this.M.dunkel);s.position.set(0,y+1.73,z+.35);G.add(s);g.add(G);(this.panto=this.panto||[]).push({G,y,h:5.42,ph:Math.random()*6,teil:this.teile.length})}
+  // Stromabnehmer folgt dem Fahrdraht; bei Tempo schwingt er leicht
+  setPan(hoehe,v,dt,t){(this.panto||[]).forEach((p,i)=>{const z=hoehe(this.teile[p.teil])+Math.sin(t*7+p.ph)*Math.min(.018,v*.0012);p.h+=(z-p.h)*Math.min(1,dt*5);const s=(p.h-.03-p.y)/1.755;p.G.scale.y=s;p.G.position.y=p.y*(1-s)})}
   cabBau(g,b,Y,hw,bahn){const M=this.M;const P=C('#33383d'),P2=C('#24282c');this.instr=[];
     const scr=(w,h,cw,ch)=>{const[c,x]=cv(cw,ch);const t=tex(c,{rep:false});const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));return{o,x,t,w:cw,h:ch}};
     if(bahn){const z=.98;b('dunkel').box(0,Y.f,.78,1.95,.70,.55,0,P);b('dunkel').box(0,Y.f+.70,.74,2.0,.045,.68,0,P2);

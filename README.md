@@ -8,7 +8,7 @@ Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährs
 2. Doppelklick. Administratorrechte sind nicht nötig.
 3. Windows warnt beim ersten Start, weil das Programm nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
 
-Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wunsch bei jedem Start.
+Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wunsch bei jedem Start. Spielmechanik, Strecke, Fahrzeuge und Fahrplan haben eigene Versionen und kommen einzeln aus dem Ordner `pakete`, geprüft über die Prüfsummen in `version.json`.
 
 ## Was drin ist
 
@@ -18,6 +18,8 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 - Zwei Züge: M8D + MB4 + M8D und M8D + M8D, der hintere M8D gedreht
 - Alle Züge der Linie 1 fahren nach dem Fahrplan des gewählten Tages, gültig ab 20.07.2026
 - Weichen, Fahrstraßen, Zugfolge, sieben Störungen und Funk zur Leitstelle
+- Dienst mit mehreren Fahrten: Wendeschleife, Pause, nächste planmäßige Abfahrt
+- Entwicklungsmodus mit Streckeneditor, Profil aller 42 Abschnitte, Kollisionsprüfung und Geodatenimport
 - Streckenkarte, Gleisplan, Fahrzeuglexikon, zehn Ansichten, freie Tastenbelegung, Fahrt fortsetzen
 - Tag und Nacht nach Datum, drei Jahreszeiten, Regen, Nebel und Schnee
 
@@ -48,7 +50,9 @@ npm run build
 npx electron .
 ```
 
-Prüfen: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/update.mjs` (Update-Logik).
+Prüfen: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
+
+Höhen des Landes NRW laden: im Spiel unter Einstellungen den Entwicklungsmodus einschalten, dann „Geodaten“, oder `node app/geoimport.js <Ordner>`.
 
 Setup: `npx electron-builder --win dir --x64`, danach `makensis -INPUTCHARSET UTF8 build/setup.nsi`.
 
@@ -56,6 +60,7 @@ Setup: `npx electron-builder --win dir --x64`, danach `makensis -INPUTCHARSET UT
 
 - Karte: Stadt Bielefeld, Amt für Geoinformation und Kataster, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), und © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL. Für das Spiel in Flächenklassen, Grundrisse und Gleisachsen umgewandelt (`src/linie1.js`). Diese abgeleiteten Daten stehen unter der [ODbL](https://opendatacommons.org/licenses/odbl/).
 - Gleise, Weichen, Signale, Tempo, Geschosse, Bäume und Zäune: © OpenStreetMap-Mitwirkende, ODbL, Stand 26.12.2026
+- Optional nachladbar: Gelände- und Oberflächenhöhen DGM1 und DOM1, Land NRW, [Datenlizenz Deutschland Zero 2.0](https://www.govdata.de/dl-de/zero-2-0)
 - Geländehöhen: EU-DEM v1.1, erzeugt mit Mitteln der Europäischen Union, Copernicus Land Monitoring Service, bezogen über Open Topo Data
 - Bahnsteiglage und Türsperrung: Angaben aus stadtbahn-bi.wiki
 - Haltestellen: moBiel GmbH und Stadt Bielefeld, Open Data, CC BY 4.0

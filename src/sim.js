@@ -1,15 +1,7 @@
 // Fahrsimulation ohne Darstellung: Fahrdynamik, Signale, Verkehr, Fahrplan, Bewertung
 import {DS,clamp,lerp,smooth,rng} from './route.js';
 const {abs,max,min,sqrt,sign,floor,round,sin,cos,tan,atan2,PI,hypot}=Math;
-export const FZG={
-  // Daten: moBiel, Fahrzeugdaten StadtBahn-Wagen M8D und MB4
-  m8d2:{name:'M8D + M8D',info:'53,78 m, 126 Sitz- und 182 Stehplätze',art:'bahn',typ:'M8D',zug:['M8D','M8Dr'],leer:68,kw:760,L:53.78,B:2.3,P:380/42,a:1.12,vmax:70,cap:308,tueren:8},
-  m8dmb4:{name:'M8D + MB4 + M8D',info:'68,02 m, 152 Sitz- und 237 Stehplätze',art:'bahn',typ:'M8D',zug:['M8D','MB4','M8Dr'],leer:84.1,kw:760,L:68.02,B:2.3,P:760/104,a:.95,vmax:70,cap:389,tueren:11},
-  bahn1:{name:'Stadtbahnwagen',info:'34 m, 8 Achsen, 178 Plätze',art:'bahn',L:34,einheiten:1,P:12.5,a:1.2,vmax:80,cap:178,tueren:5},
-  bahn2:{name:'Doppelzug',info:'69 m, zwei gekuppelte Wagen',art:'bahn',L:68.6,einheiten:2,P:12.5,a:1.15,vmax:80,cap:356,tueren:10},
-  solo:{name:'Solobus',info:'12 m, Diesel mit Automatik',art:'bus',L:12,ax:2.7,wb:6.0,P:9.5,a:1.25,vmax:85,cap:78,tueren:3,motor:'diesel'},
-  gelenk:{name:'Gelenkbus',info:'18 m, Diesel mit Automatik',art:'bus',L:18,ax:2.75,wb:5.85,gelenk:1,P:8,a:1.1,vmax:85,cap:120,tueren:4,motor:'diesel'},
-  ebus:{name:'Elektrobus',info:'12 m, batterieelektrisch',art:'bus',L:12,ax:2.7,wb:6.0,P:12,a:1.35,vmax:80,cap:74,tueren:3,motor:'elektro'}};
+import {FZG} from './fahrzeugdaten.js';export {FZG};
 export const uhr=(t,s=0)=>{t=((t%86400)+86400)%86400;const h=floor(t/3600),m=floor(t%3600/60),q=floor(t%60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+(s?':'+String(q).padStart(2,'0'):'')};
 const wahl=(r,a)=>a[floor(r()*a.length)];
 export class Fahrt{
@@ -19,7 +11,7 @@ export class Fahrt{
     this.halte=st.slice(a,b+1).map((q,i)=>({name:q.name,st:q,u:this.haltU(q),env:q.env,i,mitte:q.p?q.p[this.dir].seite<0:!!q.mitte}));
     this.ziel=this.halte[this.halte.length-1].name;this.plan();
     const H0=this.halte[0];this.uF=H0.u;this.v=0;this.a=0;this.lever=0;this.gas=0;this.brems=0;this.steer=0;this.gang=1;this.feder=true;this.not=0;this.zwang=null;this.sand=0;
-    this.wartezeit=0;this.tR={auf:0,ziel:0};this.tL={auf:0,ziel:0};this.licht=o.dunkel;this.innen=o.dunkel;this.wisch=o.nass?1:0;this.bl=0;this.km=0;this.wach=0;this.warn=0;this.hz=this.bahn?0:0;
+    this.wartezeit=0;this.tR={auf:0,ziel:0};this.tL={auf:0,ziel:0};this.licht=true;this.innen=true;this.wisch=o.nass?1:0;this.bl=0;this.km=0;this.wach=0;this.warn=0;this.hz=this.bahn?0:0;
     this.idx=0;this.amHalt=true;this.bedient=true;this.zeit=H0.ab-(o.vorlauf??35);this.anBord=0;this.wunsch=false;this.ausst=0;
     this.pkt={puenkt:[],halt:[],komfort:100,sicher:100};this.log=[];this.fertig=null;this.bef=0;this.autopilot=!!o.autopilot;this.blitz=0;this.schleu=0;this.rel=0;
     this.autos=[];this.quer=new Map();this.stoer=[];

@@ -1,3 +1,8 @@
 node_modules/
 dist/
 app/game.js
+
+app/strecke.js
+app/fahrzeuge.js
+app/fahrplan.js
+app/teile.json

@@ -18,7 +18,7 @@ export class Betrieb{
     if(t<H[0].t-20){if(!f.vor)return t>H[0].t-90?{u:H[0].u,v:0,halt:1,i:0}:null;const t0=max(f.vor.an+50+(f.vor.v||0)-v,min(H[0].t-150,f.vor.an+400));if(t<t0)return null;const u0=f.vor.H[n-1].u-w,D=H[0].u-u0,T=D/4.2;const q=weg(D,T,t-t0,.6);return{u:u0+q,v:q<D&&q>0?4:0,halt:q>=D,i:0}}
     if(t>H[n-1].t){const g=f.nach;const nt=t+v;if(g){const t0=max(f.an+50+v,min(g.H[0].t-150,f.an+400));if(nt>=t0)return null}else if(t>H[n-1].t+70)return null;return{u:H[n-1].u,v:0,halt:1,i:n-1}}
     let i=0;while(i<n-2&&t>=H[i+1].t)i++;const ab=H[i].t,dw=i<n-2?20:0,T=max(20,H[i+1].t-dw-ab),D=H[i+1].u-H[i].u,x=t-ab,q=weg(D,T,x);if(x>=T)return{u:H[i+1].u,v:0,halt:1,i:i+1};const e=weg(D,T,x+.5);return{u:H[i].u+q,v:(e-q)*2,halt:0,i:i+1}}
-  aktiv(t,ohne){const o=[];for(const f of this.F){if(f===ohne)continue;if(t<f.ab-1200||t>f.an+1500+(f.v||0))continue;const l=this.lage(f,t);if(l)o.push({f,...l})}return o}
+  aktiv(t,ohne){const o=[];for(const f of this.F){if(ohne&&f.uml===ohne.uml)continue;if(t<f.ab-1200||t>f.an+1500+(f.v||0))continue;const l=this.lage(f,t);if(l)o.push({f,...l})}return o}
   finde(d,ab){return this.F.find(f=>f.d===d&&f.ab===ab)}
   naechste(d,t){let m=null;for(const f of this.F)if(f.d===d&&f.ab>=t&&(!m||f.ab<m.ab))m=f;return m}
 }

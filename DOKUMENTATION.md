@@ -1,30 +1,23 @@
-# Dokumentation zu Version 1.2.0
+# Dokumentation zu Version 1.3.0
 
 ## Neu
 
-- Beide Richtungsgleise mit eigener Lage, eigener Höhe und eigenem Tempo nach OpenStreetMap, dazu Weichen, Abstell- und Verbindungsgleise
-- Wendeschleifen Schildesche und Senne vollständig durchfahrbar, danach beginnt die Rückfahrt
-- Hauptbahnhof mit Gleis 3 und 4 auf zwei Ebenen, eigene Tunnelröhren, Tunnel unter der Martin-Niemöller-Gesamtschule
-- Heidegärten im Einschnitt mit Fußgängerbrücke und Treppen
-- Geländehöhen aus dem Höhenmodell EU-DEM
-- Bahnsteige mit eigener Länge, Breite und Türseite; an drei kurzen Bahnsteigen bleibt beim Dreiwagenzug eine Tür gesperrt
-- Züge nur noch als M8D + M8D und M8D + MB4 + M8D, der hintere M8D fährt gedreht
-- Beiwagen MB4 mit drei Türen je Seite und Längssitzen
-- Alle Züge der Linie 1 fahren nach dem Fahrplan des gewählten Tages mit Umläufen und Wagennummern
-- Weichen stellen, Fahrstraßensignale, Blocksignale mit Zugfolge, Zugsicherung
-- Sieben Störungen mit Folgen für die Fahrt und Funk zur Leitstelle
-- Fahrphysik mit Zugmasse, Fahrgästen, Neigung, Bogenwiderstand und Oberbau
-- Streckenkarte und Gleisplan mit fahrenden Zügen, kleine Karte, Fahrzeuglexikon, Prüfmodus
-- Zehn Ansichten, freie Tastenbelegung, Führerstand mit der Maus bedienbar
-- Fahrt fortsetzen nach dem Beenden
-- Update-Seite mit Veröffentlichungsdatum, letzter Suche und Sicherung der Spielstände
+- Tunnel ohne Dauerlicht: nur Bahnhöfe, Tunnelmünder und dein Scheinwerfer sind hell
+- Prüfung der ganzen 3D-Welt gegen den Platzbedarf des ausschwenkenden Dreiwagenzugs
+- Wagen mit beweglichen Kupplungen, Faltenbälgen und Stromabnehmern, dazu Wanken und Überhöhung
+- Dienst mit mehreren Fahrten: Wendeschleife, Pause, nächste planmäßige Fahrt
+- Geparkte Autos, Schaltkästen, Verkehrszeichen, Gullys, Kanaldeckel, Asphaltflicken und Bewuchs am Gleis
+- Profil und Datenstatus für alle 42 Abschnitte, Ausgabe als CSV und JSON
+- Entwicklungsmodus mit Streckeneditor, Rückgängig, Export und Import
+- Import der Höhen des Landes NRW und Gleisvergleich mit OpenStreetMap
+- Eigene Versionen für Spielmechanik, Strecke, Fahrzeuge und Fahrplan mit kleinen Teil-Updates
 
 ## Behobene Fehler
 
-- Bahnsteigseite in Kattenkamp, Brackwede Bahnhof und Schildesche war falsch
-- Eckige Gleisbögen und Rasengleis an Stellen ohne Nachweis entfernt
-- M8D ließ sich als Einzelwagen fahren
-- Signale im Tunnel schalteten zufällig statt nach Zugfolge
+- Häuser, Bäume, Mauern, Bahnsteigdächer, Schilder und Masten ragten in den Fahrweg
+- Am Hauptbahnhof schnitt die Decke der unteren Ebene das obere Gleis
+- Bahnsteigkanten in Kurven standen im Weg ausschwenkender Wagen
+- Gleis und Tunnel lagen in Schildesche stellenweise auf zwei Höhen
 
 ## Offen oder nicht belegt
 
@@ -35,6 +28,8 @@
 - Tempo ohne Angabe in OpenStreetMap ist ergänzt, enge Bögen sind rechnerisch begrenzt.
 - Blocksignale stehen nur dort, wo OpenStreetMap sie enthält. Weitere Signale im Tunnel fehlen.
 - Wagennummern, Umläufe und Zugbildung der anderen Züge sind errechnet, nicht aus dem echten Dienstplan.
+- Überhöhung in Kurven ist errechnet, eine Quelle dafür fehlt.
+- Der Import der Landesdaten ist nur mit einem nachgebildeten Dienst getestet.
 - Führerstand, Leistungskurve und Bremswerte sind angenähert.
 - Die Linien 2, 3 und 4 fahren nicht, ihre Gleise sind nur an den Abzweigen zu sehen.
 - Auf einem echten Windows-Rechner ist diese Version noch nicht getestet.

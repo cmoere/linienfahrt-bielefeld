@@ -1,1 +1,54 @@
-{"version":"1.2.0","datum":"2026-12-26"}
+{
+ "version": "1.3.0",
+ "datum": "2026-12-26",
+ "schnitt": 1,
+ "infrastruktur": "2026.12.2",
+ "geodaten": "2026.12.26",
+ "teile": {
+  "spiel": {
+   "v": "1.3.0",
+   "dateien": [
+    {
+     "n": "game.js",
+     "groesse": 1076288,
+     "sha256": "a98a039a3ede0d40c796aea4027dc34f5e96292a86092a522c8abf4c51ed6e0e"
+    },
+    {
+     "n": "stil.css",
+     "groesse": 16810,
+     "sha256": "3f7cb6ba6309fc8917ea9755d1142b9c29983e1e06a0f60bc64781563abbc421"
+    }
+   ]
+  },
+  "strecke": {
+   "v": "2026.12.2",
+   "dateien": [
+    {
+     "n": "strecke.js",
+     "groesse": 1366369,
+     "sha256": "46483b4a04ce970fb275f73d77581188f6c22f47569b550a799e3e4960498a96"
+    }
+   ]
+  },
+  "fahrzeuge": {
+   "v": "1.1.0",
+   "dateien": [
+    {
+     "n": "fahrzeuge.js",
+     "groesse": 660,
+     "sha256": "9a2efb0cfb6d58146bc5807d1ec6b1321e385ae991462ecbc39b65dc391c8860"
+    }
+   ]
+  },
+  "fahrplan": {
+   "v": "2026.07.20",
+   "dateien": [
+    {
+     "n": "fahrplan.js",
+     "groesse": 1097,
+     "sha256": "bd8af4a890c6ff3c8b312caf6c3bdb5a4ea148140804884d87947287ff5e3772"
+    }
+   ]
+  }
+ }
+}

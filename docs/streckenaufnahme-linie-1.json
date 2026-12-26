@@ -1,0 +1,6954 @@
+[
+ {
+  "von": "Schildesche",
+  "nach": "Heidegärten",
+  "richtung": "Senne",
+  "laenge": 282,
+  "gps": [
+   [
+    52.055397,
+    8.544996
+   ],
+   [
+    52.052907,
+    8.545166
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 23,
+    "laenge": 59,
+    "radius": 51,
+    "richtung": "rechts",
+    "winkel": 26
+   }
+  ],
+  "neigung": [
+   4.6,
+   13.4,
+   13.4,
+   13.4,
+   13.4,
+   13.4
+  ],
+  "steigung": 13,
+  "gefaelle": 0,
+  "hoehe": [
+   102.2,
+   105.5
+  ],
+  "gleisabstand": [
+   3.1,
+   3.81
+  ],
+  "verschwenkungen": [],
+  "weichen": [],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 176,
+   "Tunnel, Schotter": 106
+  },
+  "nebengleise": 0,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [
+   {
+    "art": "Tunnelmund",
+    "bei": 33
+   },
+   {
+    "art": "Tunnelende",
+    "bei": 139
+   }
+  ],
+  "oberleitung": {
+   "maste": 5,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 10
+   },
+   {
+    "ab": 66,
+    "kmh": 40
+   },
+   {
+    "ab": 206,
+    "kmh": 50
+   }
+  ],
+  "signale": [],
+  "halt": {
+   "bahnsteig": 57,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 320,
+   "kurzzug": 309,
+   "tuerGesperrt": true
+  },
+  "gebaeude": 51,
+  "baeume": 32,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "n",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "r",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Heidegärten",
+  "nach": "Kattenkamp",
+  "richtung": "Senne",
+  "laenge": 354,
+  "gps": [
+   [
+    52.052907,
+    8.545166
+   ],
+   [
+    52.049811,
+    8.544016
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 15,
+    "laenge": 55,
+    "radius": 190,
+    "richtung": "rechts",
+    "winkel": 10
+   }
+  ],
+  "neigung": [
+   13.5,
+   13.5,
+   13.4,
+   13.4,
+   13.4,
+   13.3,
+   -1.1,
+   -3.9
+  ],
+  "steigung": 13,
+  "gefaelle": -4,
+  "hoehe": [
+   105.5,
+   109.5
+  ],
+  "gleisabstand": [
+   3.11,
+   5.6
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 320,
+    "von": 3.2,
+    "auf": 5.2
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 354
+  },
+  "nebengleise": 0,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [
+   {
+    "art": "Fußgängerbrücke Heidegärten",
+    "bei": 32
+   }
+  ],
+  "oberleitung": {
+   "maste": 10,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   }
+  ],
+  "signale": [],
+  "halt": {
+   "bahnsteig": 72,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 388,
+   "kurzzug": 381,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 211,
+  "baeume": 25,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Kattenkamp",
+  "nach": "Deciusstraße",
+  "richtung": "Senne",
+  "laenge": 413,
+  "gps": [
+   [
+    52.049811,
+    8.544016
+   ],
+   [
+    52.046198,
+    8.543902
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 19,
+    "laenge": 133,
+    "radius": 133,
+    "richtung": "links",
+    "winkel": 33
+   },
+   {
+    "bei": 177,
+    "laenge": 120,
+    "radius": 127,
+    "richtung": "rechts",
+    "winkel": 35
+   },
+   {
+    "bei": 338,
+    "laenge": 75,
+    "radius": 234,
+    "richtung": "links",
+    "winkel": 14
+   }
+  ],
+  "neigung": [
+   -3,
+   -0.5,
+   1,
+   -1,
+   -6.9,
+   -13.7,
+   -17.5,
+   -15.4,
+   -11
+  ],
+  "steigung": 1,
+  "gefaelle": -17,
+  "hoehe": [
+   109.5,
+   106.5
+  ],
+  "gleisabstand": [
+   2.71,
+   6.2
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 70,
+    "von": 5.6,
+    "auf": 3.6
+   },
+   {
+    "bei": 380,
+    "von": 3.6,
+    "auf": 5.9
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "153",
+    "bei": 95,
+    "art": "stumpf",
+    "ziel": "Nebengleis"
+   }
+  ],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 413
+  },
+  "nebengleise": 1,
+  "kreuzungen": [
+   {
+    "bei": 258,
+    "art": "Einmündung",
+    "name": ""
+   },
+   {
+    "bei": 339,
+    "art": "Bahnübergang",
+    "name": "Deciusstraße"
+   }
+  ],
+  "fusswege": 3,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 11,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 332,
+    "art": "Bahnübergang",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 56,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 447,
+   "kurzzug": 440,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 173,
+  "baeume": 2,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Deciusstraße",
+  "nach": "Johannesstift",
+  "richtung": "Senne",
+  "laenge": 596,
+  "gps": [
+   [
+    52.046198,
+    8.543902
+   ],
+   [
+    52.040971,
+    8.543256
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 0,
+    "laenge": 43,
+    "radius": 327,
+    "richtung": "links",
+    "winkel": 6
+   },
+   {
+    "bei": 212,
+    "laenge": 57,
+    "radius": 446,
+    "richtung": "rechts",
+    "winkel": 6
+   },
+   {
+    "bei": 526,
+    "laenge": 70,
+    "radius": 40,
+    "richtung": "rechts",
+    "winkel": 45
+   }
+  ],
+  "neigung": [
+   -4.7,
+   4.6,
+   8.7,
+   7,
+   2.9,
+   -0.1,
+   -2.2,
+   -3.3,
+   -3.5,
+   -3.7,
+   -5.8,
+   -10.3
+  ],
+  "steigung": 9,
+  "gefaelle": -10,
+  "hoehe": [
+   106.5,
+   106
+  ],
+  "gleisabstand": [
+   2.7,
+   7.09
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 50,
+    "von": 6.2,
+    "auf": 4.1
+   },
+   {
+    "bei": 570,
+    "von": 4.1,
+    "auf": 6.8
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 596
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 38,
+    "art": "Kreuzung mit Ampel",
+    "name": ""
+   },
+   {
+    "bei": 83,
+    "art": "Bahnübergang",
+    "name": "Hamfeldstraße"
+   },
+   {
+    "bei": 122,
+    "art": "Einmündung",
+    "name": ""
+   },
+   {
+    "bei": 190,
+    "art": "Bahnübergang",
+    "name": "Meierfeld"
+   },
+   {
+    "bei": 307,
+    "art": "Einmündung",
+    "name": ""
+   }
+  ],
+  "fusswege": 3,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 17,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 537,
+    "kmh": 20
+   },
+   {
+    "ab": 573,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 35,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 76,
+    "art": "Bahnübergang",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 183,
+    "art": "Bahnübergang",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 56,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 630,
+   "kurzzug": 623,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 150,
+  "baeume": 14,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Johannesstift",
+  "nach": "Sudbrackstraße",
+  "richtung": "Senne",
+  "laenge": 615,
+  "gps": [
+   [
+    52.040971,
+    8.543256
+   ],
+   [
+    52.036306,
+    8.538985
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 17,
+    "laenge": 38,
+    "radius": 602,
+    "richtung": "links",
+    "winkel": 3
+   },
+   {
+    "bei": 74,
+    "laenge": 61,
+    "radius": 399,
+    "richtung": "links",
+    "winkel": 6
+   },
+   {
+    "bei": 242,
+    "laenge": 103,
+    "radius": 432,
+    "richtung": "links",
+    "winkel": 9
+   },
+   {
+    "bei": 484,
+    "laenge": 60,
+    "radius": 75,
+    "richtung": "links",
+    "winkel": 28
+   },
+   {
+    "bei": 549,
+    "laenge": 66,
+    "radius": 206,
+    "richtung": "rechts",
+    "winkel": 10
+   }
+  ],
+  "neigung": [
+   -13.7,
+   -14.3,
+   -12.1,
+   -9.4,
+   -8,
+   -7.9,
+   -9.1,
+   -10.5,
+   -9.5,
+   -3.9,
+   4.9,
+   12.7,
+   15.7
+  ],
+  "steigung": 16,
+  "gefaelle": -14,
+  "hoehe": [
+   106,
+   102.2
+  ],
+  "gleisabstand": [
+   2.77,
+   7.03
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 50,
+    "von": 7,
+    "auf": 4.8
+   },
+   {
+    "bei": 210,
+    "von": 4.8,
+    "auf": 2.8
+   },
+   {
+    "bei": 380,
+    "von": 2.8,
+    "auf": 5.2
+   },
+   {
+    "bei": 550,
+    "von": 5.2,
+    "auf": 3.1
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "151",
+    "bei": 574,
+    "art": "spitz",
+    "ziel": "Gleiswechsel"
+   }
+  ],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 65,
+   "Rillenschiene in Asphalt": 550
+  },
+  "nebengleise": 1,
+  "kreuzungen": [
+   {
+    "bei": 437,
+    "art": "Kreuzung mit Ampel",
+    "name": "Brüggemannstraße"
+   }
+  ],
+  "fusswege": 4,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 19,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 503,
+    "kmh": 30
+   },
+   {
+    "ab": 530,
+    "kmh": 50
+   },
+   {
+    "ab": 564,
+    "kmh": 20
+   }
+  ],
+  "signale": [
+   {
+    "bei": 419,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 65,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 649,
+   "kurzzug": 642,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 120,
+  "baeume": 34,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Sudbrackstraße",
+  "nach": "Hauptbahnhof",
+  "richtung": "Senne",
+  "laenge": 983,
+  "gps": [
+   [
+    52.036306,
+    8.538985
+   ],
+   [
+    52.028562,
+    8.534776
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 0,
+    "laenge": 51,
+    "radius": 512,
+    "richtung": "rechts",
+    "winkel": 5
+   },
+   {
+    "bei": 77,
+    "laenge": 125,
+    "radius": 166,
+    "richtung": "links",
+    "winkel": 28
+   },
+   {
+    "bei": 233,
+    "laenge": 240,
+    "radius": 141,
+    "richtung": "rechts",
+    "winkel": 68
+   },
+   {
+    "bei": 523,
+    "laenge": 62,
+    "radius": 525,
+    "richtung": "links",
+    "winkel": 5
+   },
+   {
+    "bei": 604,
+    "laenge": 24,
+    "radius": 631,
+    "richtung": "rechts",
+    "winkel": 2
+   },
+   {
+    "bei": 652,
+    "laenge": 171,
+    "radius": 86,
+    "richtung": "links",
+    "winkel": 44
+   },
+   {
+    "bei": 830,
+    "laenge": 36,
+    "radius": 257,
+    "richtung": "links",
+    "winkel": 5
+   },
+   {
+    "bei": 889,
+    "laenge": 35,
+    "radius": 365,
+    "richtung": "rechts",
+    "winkel": 4
+   },
+   {
+    "bei": 932,
+    "laenge": 47,
+    "radius": 296,
+    "richtung": "links",
+    "winkel": 7
+   }
+  ],
+  "neigung": [
+   -8,
+   -32.4,
+   -17.4,
+   0,
+   9.7,
+   11.4,
+   7.7,
+   -5.7,
+   15.2,
+   13.7,
+   6.9,
+   1.4,
+   0.5,
+   3.5,
+   7.8,
+   10.3,
+   11.7,
+   13.7,
+   12.2,
+   9.6
+  ],
+  "steigung": 15,
+  "gefaelle": -32,
+  "hoehe": [
+   102.2,
+   105.6
+  ],
+  "gleisabstand": [
+   0.09,
+   34.48
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 160,
+    "von": 3.3,
+    "auf": 5.4
+   },
+   {
+    "bei": 290,
+    "von": 5.4,
+    "auf": 7.4
+   },
+   {
+    "bei": 320,
+    "von": 7.4,
+    "auf": 9.5
+   },
+   {
+    "bei": 340,
+    "von": 9.5,
+    "auf": 11.6
+   },
+   {
+    "bei": 360,
+    "von": 11.6,
+    "auf": 13.7
+   },
+   {
+    "bei": 380,
+    "von": 13.7,
+    "auf": 16.1
+   },
+   {
+    "bei": 400,
+    "von": 16.1,
+    "auf": 18.9
+   },
+   {
+    "bei": 420,
+    "von": 18.9,
+    "auf": 21.9
+   },
+   {
+    "bei": 440,
+    "von": 21.9,
+    "auf": 25.9
+   },
+   {
+    "bei": 460,
+    "von": 25.9,
+    "auf": 29.7
+   },
+   {
+    "bei": 470,
+    "von": 29.7,
+    "auf": 31.7
+   },
+   {
+    "bei": 490,
+    "von": 31.7,
+    "auf": 34.1
+   },
+   {
+    "bei": 540,
+    "von": 34.1,
+    "auf": 30.8
+   },
+   {
+    "bei": 560,
+    "von": 30.8,
+    "auf": 26.9
+   },
+   {
+    "bei": 570,
+    "von": 26.9,
+    "auf": 24.6
+   },
+   {
+    "bei": 590,
+    "von": 24.6,
+    "auf": 20
+   },
+   {
+    "bei": 600,
+    "von": 20,
+    "auf": 17.5
+   },
+   {
+    "bei": 610,
+    "von": 17.5,
+    "auf": 15.2
+   },
+   {
+    "bei": 620,
+    "von": 15.2,
+    "auf": 13.1
+   },
+   {
+    "bei": 640,
+    "von": 13.1,
+    "auf": 9.7
+   },
+   {
+    "bei": 750,
+    "von": 9.7,
+    "auf": 7.1
+   },
+   {
+    "bei": 770,
+    "von": 7.1,
+    "auf": 4.1
+   },
+   {
+    "bei": 780,
+    "von": 4.1,
+    "auf": 2.1
+   },
+   {
+    "bei": 790,
+    "von": 2.1,
+    "auf": 0.1
+   },
+   {
+    "bei": 810,
+    "von": 0.1,
+    "auf": 3.8
+   },
+   {
+    "bei": 820,
+    "von": 3.8,
+    "auf": 6.4
+   },
+   {
+    "bei": 830,
+    "von": 6.4,
+    "auf": 8.5
+   },
+   {
+    "bei": 850,
+    "von": 8.5,
+    "auf": 11.5
+   },
+   {
+    "bei": 870,
+    "von": 11.5,
+    "auf": 14
+   },
+   {
+    "bei": 910,
+    "von": 14,
+    "auf": 11.1
+   },
+   {
+    "bei": 920,
+    "von": 11.1,
+    "auf": 8
+   },
+   {
+    "bei": 930,
+    "von": 8,
+    "auf": 4.7
+   },
+   {
+    "bei": 940,
+    "von": 4.7,
+    "auf": 1.4
+   },
+   {
+    "bei": 960,
+    "von": 1.4,
+    "auf": 4.2
+   },
+   {
+    "bei": 970,
+    "von": 4.2,
+    "auf": 6.3
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "o. Nr.",
+    "bei": 613,
+    "art": "stumpf",
+    "ziel": "Linie 3"
+   }
+  ],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 27,
+   "Rampe, Schotter": 94,
+   "Tunnel, Schotter": 862
+  },
+  "nebengleise": 0,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [
+   {
+    "art": "Tunnelmund",
+    "bei": 121
+   }
+  ],
+  "oberleitung": {
+   "maste": 1,
+   "hoehe": 4.66
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 20
+   },
+   {
+    "ab": 130,
+    "kmh": 60
+   },
+   {
+    "ab": 411,
+    "kmh": 50
+   },
+   {
+    "ab": 435,
+    "kmh": 60
+   },
+   {
+    "ab": 735,
+    "kmh": 40
+   },
+   {
+    "ab": 817,
+    "kmh": 60
+   }
+  ],
+  "signale": [
+   {
+    "bei": 48,
+    "art": "Hauptsignal",
+    "ref": "SUB A1",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 52,
+   "seite": "links",
+   "lage": "Außenbahnsteig",
+   "langzug": 1017,
+   "kurzzug": 1009,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 180,
+  "baeume": 72,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "n",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "r",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Hauptbahnhof",
+  "nach": "Jahnplatz",
+  "richtung": "Senne",
+  "laenge": 504,
+  "gps": [
+   [
+    52.028562,
+    8.534776
+   ],
+   [
+    52.024134,
+    8.534118
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 26,
+    "laenge": 59,
+    "radius": 279,
+    "richtung": "links",
+    "winkel": 8
+   },
+   {
+    "bei": 128,
+    "laenge": 126,
+    "radius": 258,
+    "richtung": "rechts",
+    "winkel": 21
+   },
+   {
+    "bei": 279,
+    "laenge": 34,
+    "radius": 618,
+    "richtung": "rechts",
+    "winkel": 3
+   }
+  ],
+  "neigung": [
+   4.1,
+   -4,
+   5.6,
+   5.8,
+   7.3,
+   13.4,
+   20.9,
+   23.6,
+   17.4,
+   -4.4,
+   -5
+  ],
+  "steigung": 24,
+  "gefaelle": -5,
+  "hoehe": [
+   105.6,
+   110.1
+  ],
+  "gleisabstand": [
+   8.27,
+   19.18
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 20,
+    "von": 8.3,
+    "auf": 12
+   },
+   {
+    "bei": 30,
+    "von": 12,
+    "auf": 14.2
+   },
+   {
+    "bei": 50,
+    "von": 14.2,
+    "auf": 17.8
+   },
+   {
+    "bei": 140,
+    "von": 17.8,
+    "auf": 15.5
+   },
+   {
+    "bei": 260,
+    "von": 15.5,
+    "auf": 13.5
+   },
+   {
+    "bei": 340,
+    "von": 13.5,
+    "auf": 11.3
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "o. Nr.",
+    "bei": 410,
+    "art": "stumpf",
+    "ziel": "Verbindungsgleis"
+   }
+  ],
+  "oberbau": {
+   "Tunnel, Schotter": 504
+  },
+  "nebengleise": 0,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 0,
+   "hoehe": 4.66
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   }
+  ],
+  "signale": [
+   {
+    "bei": 32,
+    "art": "Hauptsignal",
+    "ref": "HBF A5",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 90,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 538,
+   "kurzzug": 530,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 177,
+  "baeume": 81,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "n",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Jahnplatz",
+  "nach": "Rathaus",
+  "richtung": "Senne",
+  "laenge": 422,
+  "gps": [
+   [
+    52.024134,
+    8.534118
+   ],
+   [
+    52.020485,
+    8.534544
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 46,
+    "laenge": 195,
+    "radius": 126,
+    "richtung": "links",
+    "winkel": 46
+   },
+   {
+    "bei": 256,
+    "laenge": 166,
+    "radius": 164,
+    "richtung": "rechts",
+    "winkel": 31
+   }
+  ],
+  "neigung": [
+   -2.8,
+   16.8,
+   24.4,
+   23,
+   17.2,
+   10.3,
+   10.7,
+   49.2,
+   50.4
+  ],
+  "steigung": 50,
+  "gefaelle": -3,
+  "hoehe": [
+   110.1,
+   118.7
+  ],
+  "gleisabstand": [
+   3.55,
+   13.54
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 210,
+    "von": 13,
+    "auf": 10.9
+   },
+   {
+    "bei": 230,
+    "von": 10.9,
+    "auf": 8.8
+   },
+   {
+    "bei": 250,
+    "von": 8.8,
+    "auf": 6.4
+   },
+   {
+    "bei": 280,
+    "von": 6.4,
+    "auf": 4.2
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Tunnel, Schotter": 346,
+   "Rampe, Schotter": 76
+  },
+  "nebengleise": 0,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [
+   {
+    "art": "Tunnelende",
+    "bei": 346
+   }
+  ],
+  "oberleitung": {
+   "maste": 0,
+   "hoehe": 4.66
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   },
+   {
+    "ab": 178,
+    "kmh": 50
+   },
+   {
+    "ab": 213,
+    "kmh": 60
+   },
+   {
+    "ab": 346,
+    "kmh": 30
+   }
+  ],
+  "signale": [],
+  "halt": {
+   "bahnsteig": 65,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 456,
+   "kurzzug": 449,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 151,
+  "baeume": 59,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "n",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Rathaus",
+  "nach": "Landgericht",
+  "richtung": "Senne",
+  "laenge": 335,
+  "gps": [
+   [
+    52.020485,
+    8.534544
+   ],
+   [
+    52.017583,
+    8.533342
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 0,
+    "laenge": 112,
+    "radius": 167,
+    "richtung": "rechts",
+    "winkel": 16
+   },
+   {
+    "bei": 142,
+    "laenge": 70,
+    "radius": 220,
+    "richtung": "links",
+    "winkel": 13
+   },
+   {
+    "bei": 221,
+    "laenge": 106,
+    "radius": 210,
+    "richtung": "rechts",
+    "winkel": 17
+   }
+  ],
+  "neigung": [
+   4,
+   3.4,
+   3.9,
+   0.9,
+   -1.1,
+   3.5,
+   15.7
+  ],
+  "steigung": 16,
+  "gefaelle": -1,
+  "hoehe": [
+   118.7,
+   119.9
+  ],
+  "gleisabstand": [
+   3.18,
+   7.17
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 120,
+    "von": 3.5,
+    "auf": 5.7
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "100",
+    "bei": 37,
+    "art": "spitz",
+    "ziel": "Linie 2"
+   },
+   {
+    "nr": "102",
+    "bei": 109,
+    "art": "stumpf",
+    "ziel": "Verbindungsgleis"
+   },
+   {
+    "nr": "104",
+    "bei": 114,
+    "art": "spitz",
+    "ziel": "Nebengleis"
+   },
+   {
+    "nr": "109",
+    "bei": 243,
+    "art": "stumpf",
+    "ziel": "Nebengleis"
+   }
+  ],
+  "oberbau": {
+   "Rampe, Schotter": 4,
+   "Rillenschiene in Asphalt": 331
+  },
+  "nebengleise": 11,
+  "kreuzungen": [
+   {
+    "bei": 264,
+    "art": "Kreuzung mit Ampel",
+    "name": "Niederwall"
+   }
+  ],
+  "fusswege": 3,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 10,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 30
+   },
+   {
+    "ab": 246,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 50,
+    "art": "Fahrstraßensignal",
+    "ref": "RTH A1",
+    "daten": "b"
+   },
+   {
+    "bei": 245,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 71,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 369,
+   "kurzzug": 362,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 153,
+  "baeume": 88,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Landgericht",
+  "nach": "Adenauerplatz",
+  "richtung": "Senne",
+  "laenge": 686,
+  "gps": [
+   [
+    52.017583,
+    8.533342
+   ],
+   [
+    52.017265,
+    8.525531
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 109,
+    "laenge": 25,
+    "radius": 680,
+    "richtung": "rechts",
+    "winkel": 2
+   },
+   {
+    "bei": 185,
+    "laenge": 68,
+    "radius": 22,
+    "richtung": "rechts",
+    "winkel": 95
+   },
+   {
+    "bei": 257,
+    "laenge": 49,
+    "radius": 204,
+    "richtung": "links",
+    "winkel": 6
+   },
+   {
+    "bei": 526,
+    "laenge": 83,
+    "radius": 198,
+    "richtung": "links",
+    "winkel": 16
+   },
+   {
+    "bei": 621,
+    "laenge": 65,
+    "radius": 225,
+    "richtung": "rechts",
+    "winkel": 12
+   }
+  ],
+  "neigung": [
+   33.1,
+   46.8,
+   48,
+   48.2,
+   31.5,
+   -6.2,
+   -13.9,
+   -8.8,
+   -2.8,
+   -0.9,
+   -2.1,
+   -6.2,
+   -11.2,
+   -11.5
+  ],
+  "steigung": 48,
+  "gefaelle": -14,
+  "hoehe": [
+   119.9,
+   127.3
+  ],
+  "gleisabstand": [
+   2.89,
+   7.44
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 110,
+    "von": 6.1,
+    "auf": 3.8
+   },
+   {
+    "bei": 670,
+    "von": 3.8,
+    "auf": 6.5
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "110",
+    "bei": 197,
+    "art": "spitz",
+    "ziel": "Linie 3"
+   },
+   {
+    "nr": "112",
+    "bei": 253,
+    "art": "stumpf",
+    "ziel": "Verbindungsgleis"
+   }
+  ],
+  "oberbau": {
+   "Rillenschiene in Asphalt": 174,
+   "Schotter in Straßenmitte": 512
+  },
+  "nebengleise": 6,
+  "kreuzungen": [
+   {
+    "bei": 219,
+    "art": "Einmündung",
+    "name": ""
+   }
+  ],
+  "fusswege": 4,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 20,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 194,
+    "kmh": 15
+   },
+   {
+    "ab": 268,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 198,
+    "art": "Fahrstraßensignal",
+    "ref": "",
+    "daten": "b"
+   },
+   {
+    "bei": 544,
+    "art": "Fahrstraßensignal",
+    "ref": "",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 67,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 720,
+   "kurzzug": 713,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 210,
+  "baeume": 131,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Adenauerplatz",
+  "nach": "Bethel",
+  "richtung": "Senne",
+  "laenge": 585,
+  "gps": [
+   [
+    52.017265,
+    8.525531
+   ],
+   [
+    52.013383,
+    8.521271
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 44,
+    "laenge": 263,
+    "radius": 32,
+    "richtung": "links",
+    "winkel": 83
+   },
+   {
+    "bei": 382,
+    "laenge": 73,
+    "radius": 529,
+    "richtung": "links",
+    "winkel": 6
+   }
+  ],
+  "neigung": [
+   -4.8,
+   6.4,
+   15.1,
+   16.8,
+   12.9,
+   9.2,
+   5.2,
+   1.5,
+   -3.2,
+   -6.4,
+   -7.3,
+   -5.8
+  ],
+  "steigung": 17,
+  "gefaelle": -7,
+  "hoehe": [
+   127.3,
+   129.4
+  ],
+  "gleisabstand": [
+   2.7,
+   9.92
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 100,
+    "von": 7.9,
+    "auf": 4.8
+   },
+   {
+    "bei": 230,
+    "von": 4.8,
+    "auf": 2.7
+   },
+   {
+    "bei": 520,
+    "von": 2.7,
+    "auf": 4.9
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "114",
+    "bei": 41,
+    "art": "spitz",
+    "ziel": "Nebengleis"
+   },
+   {
+    "nr": "118",
+    "bei": 130,
+    "art": "stumpf",
+    "ziel": "Nebengleis"
+   }
+  ],
+  "oberbau": {
+   "Schotter in Straßenmitte": 585
+  },
+  "nebengleise": 6,
+  "kreuzungen": [
+   {
+    "bei": 73,
+    "art": "Kreuzung mit Ampel",
+    "name": "Adenauerplatz"
+   },
+   {
+    "bei": 102,
+    "art": "Einmündung",
+    "name": "Adenauerplatz"
+   },
+   {
+    "bei": 211,
+    "art": "Einmündung",
+    "name": "Adenauerplatz"
+   }
+  ],
+  "fusswege": 2,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 16,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 44,
+    "kmh": 15
+   },
+   {
+    "ab": 159,
+    "kmh": 30
+   },
+   {
+    "ab": 242,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 50,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 70,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 619,
+   "kurzzug": 612,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 88,
+  "baeume": 34,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Bethel",
+  "nach": "Friedrich-List-Straße",
+  "richtung": "Senne",
+  "laenge": 518,
+  "gps": [
+   [
+    52.013383,
+    8.521271
+   ],
+   [
+    52.009686,
+    8.516909
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 52,
+    "laenge": 153,
+    "radius": 302,
+    "richtung": "rechts",
+    "winkel": 23
+   },
+   {
+    "bei": 455,
+    "laenge": 27,
+    "radius": 637,
+    "richtung": "links",
+    "winkel": 2
+   }
+  ],
+  "neigung": [
+   -2.7,
+   1.1,
+   3.7,
+   5.6,
+   8.4,
+   13.3,
+   18.3,
+   19.6,
+   17.5,
+   15.2,
+   15.5
+  ],
+  "steigung": 20,
+  "gefaelle": -3,
+  "hoehe": [
+   129.4,
+   134.6
+  ],
+  "gleisabstand": [
+   3.08,
+   6.9
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 80,
+    "von": 6.5,
+    "auf": 4.3
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Schotter in Straßenmitte": 518
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 69,
+    "art": "Kreuzung mit Ampel",
+    "name": "Gadderbaumer Straße"
+   },
+   {
+    "bei": 446,
+    "art": "Kreuzung mit Ampel",
+    "name": "Artur-Ladebeck-Straße"
+   }
+  ],
+  "fusswege": 3,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 15,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 87,
+    "kmh": 60
+   }
+  ],
+  "signale": [
+   {
+    "bei": 58,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 438,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 71,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 552,
+   "kurzzug": 545,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 142,
+  "baeume": 9,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Friedrich-List-Straße",
+  "nach": "Eggeweg",
+  "richtung": "Senne",
+  "laenge": 606,
+  "gps": [
+   [
+    52.009686,
+    8.516909
+   ],
+   [
+    52.005845,
+    8.510642
+   ]
+  ],
+  "kurven": [],
+  "neigung": [
+   17.7,
+   20.9,
+   20.4,
+   17.5,
+   17.3,
+   24.4,
+   33.3,
+   35.2,
+   26.2,
+   12.8,
+   3.9,
+   2.7,
+   4.1
+  ],
+  "steigung": 35,
+  "gefaelle": 0,
+  "hoehe": [
+   134.6,
+   146.3
+  ],
+  "gleisabstand": [
+   2.98,
+   6.3
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 80,
+    "von": 6.3,
+    "auf": 4
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Schotter in Straßenmitte": 606
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 156,
+    "art": "Einmündung",
+    "name": ""
+   },
+   {
+    "bei": 334,
+    "art": "Einmündung",
+    "name": ""
+   }
+  ],
+  "fusswege": 2,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 17,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   }
+  ],
+  "signale": [],
+  "halt": {
+   "bahnsteig": 70,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 640,
+   "kurzzug": 633,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 82,
+  "baeume": 28,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Eggeweg",
+  "nach": "Brackwede Bahnhof",
+  "richtung": "Senne",
+  "laenge": 981,
+  "gps": [
+   [
+    52.005845,
+    8.510642
+   ],
+   [
+    51.998683,
+    8.502557
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 277,
+    "laenge": 154,
+    "radius": 316,
+    "richtung": "links",
+    "winkel": 23
+   },
+   {
+    "bei": 487,
+    "laenge": 73,
+    "radius": 395,
+    "richtung": "rechts",
+    "winkel": 8
+   },
+   {
+    "bei": 757,
+    "laenge": 123,
+    "radius": 593,
+    "richtung": "rechts",
+    "winkel": 10
+   }
+  ],
+  "neigung": [
+   5.8,
+   9.3,
+   12.1,
+   13.9,
+   13.3,
+   9.4,
+   5.8,
+   5.8,
+   11.6,
+   20.2,
+   23.5,
+   13.7,
+   -3.9,
+   -19.6,
+   -22.3,
+   -16.2,
+   -7.1,
+   -2.9,
+   -5.3,
+   -9.3
+  ],
+  "steigung": 24,
+  "gefaelle": -22,
+  "hoehe": [
+   146.3,
+   149.3
+  ],
+  "gleisabstand": [
+   2.91,
+   5.99
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 190,
+    "von": 5.8,
+    "auf": 3.8
+   },
+   {
+    "bei": 930,
+    "von": 3.8,
+    "auf": 5.9
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "120",
+    "bei": 926,
+    "art": "spitz",
+    "ziel": "Gleiswechsel"
+   }
+  ],
+  "oberbau": {
+   "Schotter in Straßenmitte": 981
+  },
+  "nebengleise": 1,
+  "kreuzungen": [
+   {
+    "bei": 66,
+    "art": "Einmündung",
+    "name": "Artur-Ladebeck-Straße"
+   },
+   {
+    "bei": 436,
+    "art": "Kreuzung mit Ampel",
+    "name": "Artur-Ladebeck-Straße"
+   }
+  ],
+  "fusswege": 5,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 27,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   }
+  ],
+  "signale": [
+   {
+    "bei": 430,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 75,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 1015,
+   "kurzzug": 1008,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 233,
+  "baeume": 13,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Brackwede Bahnhof",
+  "nach": "Gaswerkstraße",
+  "richtung": "Senne",
+  "laenge": 684,
+  "gps": [
+   [
+    51.998683,
+    8.502557
+   ],
+   [
+    51.993769,
+    8.506944
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 60,
+    "laenge": 68,
+    "radius": 30,
+    "richtung": "links",
+    "winkel": 77
+   },
+   {
+    "bei": 594,
+    "laenge": 23,
+    "radius": 136,
+    "richtung": "rechts",
+    "winkel": 6
+   },
+   {
+    "bei": 619,
+    "laenge": 23,
+    "radius": 126,
+    "richtung": "links",
+    "winkel": 7
+   }
+  ],
+  "neigung": [
+   -12.6,
+   -9,
+   -2.8,
+   5.4,
+   11.4,
+   17.8,
+   22.2,
+   25,
+   24.6,
+   25.9,
+   24.1,
+   18.5,
+   7.2,
+   0.8
+  ],
+  "steigung": 26,
+  "gefaelle": -13,
+  "hoehe": [
+   149.3,
+   157.2
+  ],
+  "gleisabstand": [
+   2.72,
+   7.66
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 120,
+    "von": 5.9,
+    "auf": 3
+   },
+   {
+    "bei": 620,
+    "von": 3,
+    "auf": 6.3
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Schotter in Straßenmitte": 63,
+   "Rillenschiene in Asphalt": 621
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 91,
+    "art": "Kreuzung mit Ampel",
+    "name": "Artur-Ladebeck-Straße"
+   },
+   {
+    "bei": 298,
+    "art": "Einmündung",
+    "name": "Lönkert"
+   },
+   {
+    "bei": 337,
+    "art": "Einmündung",
+    "name": ""
+   },
+   {
+    "bei": 386,
+    "art": "Kreuzung mit Ampel",
+    "name": "Salierstraße"
+   },
+   {
+    "bei": 600,
+    "art": "Kreuzung mit Ampel",
+    "name": "Gaswerkstraße"
+   }
+  ],
+  "fusswege": 6,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 21,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   },
+   {
+    "ab": 67,
+    "kmh": 15
+   },
+   {
+    "ab": 121,
+    "kmh": 50
+   },
+   {
+    "ab": 339,
+    "kmh": 30
+   }
+  ],
+  "signale": [
+   {
+    "bei": 83,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 384,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 598,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 78,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 718,
+   "kurzzug": 711,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 324,
+  "baeume": 11,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Gaswerkstraße",
+  "nach": "Normannenstraße",
+  "richtung": "Senne",
+  "laenge": 341,
+  "gps": [
+   [
+    51.993769,
+    8.506944
+   ],
+   [
+    51.991353,
+    8.510002
+   ]
+  ],
+  "kurven": [],
+  "neigung": [
+   -1.2,
+   4.2,
+   8.9,
+   10.2,
+   7.6,
+   8.5,
+   12
+  ],
+  "steigung": 12,
+  "gefaelle": -1,
+  "hoehe": [
+   157.2,
+   159.7
+  ],
+  "gleisabstand": [
+   2.86,
+   8.2
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 70,
+    "von": 7.2,
+    "auf": 5
+   },
+   {
+    "bei": 110,
+    "von": 5,
+    "auf": 2.9
+   },
+   {
+    "bei": 270,
+    "von": 2.9,
+    "auf": 5.1
+   },
+   {
+    "bei": 300,
+    "von": 5.1,
+    "auf": 7.7
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Rillenschiene in Asphalt": 341
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 251,
+    "art": "Kreuzung mit Ampel",
+    "name": "Mackebenstraße"
+   }
+  ],
+  "fusswege": 1,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 11,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 30
+   }
+  ],
+  "signale": [
+   {
+    "bei": 244,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 63,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 375,
+   "kurzzug": 368,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 172,
+  "baeume": 15,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Normannenstraße",
+  "nach": "Brackwede Kirche",
+  "richtung": "Senne",
+  "laenge": 599,
+  "gps": [
+   [
+    51.991353,
+    8.510002
+   ],
+   [
+    51.987268,
+    8.515567
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 286,
+    "laenge": 34,
+    "radius": 728,
+    "richtung": "rechts",
+    "winkel": 2
+   },
+   {
+    "bei": 386,
+    "laenge": 77,
+    "radius": 78,
+    "richtung": "links",
+    "winkel": 31
+   },
+   {
+    "bei": 466,
+    "laenge": 75,
+    "radius": 161,
+    "richtung": "rechts",
+    "winkel": 17
+   }
+  ],
+  "neigung": [
+   16.6,
+   16.5,
+   10.7,
+   1.5,
+   -5.1,
+   -7.4,
+   -5.5,
+   -2.4,
+   -0.2,
+   0.7,
+   -0.4,
+   -3.4
+  ],
+  "steigung": 17,
+  "gefaelle": -7,
+  "hoehe": [
+   159.7,
+   160.7
+  ],
+  "gleisabstand": [
+   2.68,
+   8.06
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 100,
+    "von": 8.1,
+    "auf": 5.6
+   },
+   {
+    "bei": 160,
+    "von": 5.6,
+    "auf": 3.5
+   },
+   {
+    "bei": 520,
+    "von": 3.5,
+    "auf": 5.7
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Rillenschiene in Asphalt": 599
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 315,
+    "art": "Kreuzung mit Ampel",
+    "name": "Kollostraße"
+   },
+   {
+    "bei": 534,
+    "art": "Kreuzung mit Ampel",
+    "name": ""
+   }
+  ],
+  "fusswege": 5,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 18,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 30
+   }
+  ],
+  "signale": [
+   {
+    "bei": 309,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 505,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 66,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 633,
+   "kurzzug": 626,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 155,
+  "baeume": 30,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Brackwede Kirche",
+  "nach": "Brackwede Friedhof",
+  "richtung": "Senne",
+  "laenge": 472,
+  "gps": [
+   [
+    51.987268,
+    8.515567
+   ],
+   [
+    51.984963,
+    8.520945
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 32,
+    "laenge": 64,
+    "radius": 79,
+    "richtung": "rechts",
+    "winkel": 24
+   },
+   {
+    "bei": 111,
+    "laenge": 138,
+    "radius": 107,
+    "richtung": "links",
+    "winkel": 50
+   },
+   {
+    "bei": 343,
+    "laenge": 26,
+    "radius": 635,
+    "richtung": "rechts",
+    "winkel": 2
+   },
+   {
+    "bei": 387,
+    "laenge": 30,
+    "radius": 590,
+    "richtung": "links",
+    "winkel": 2
+   }
+  ],
+  "neigung": [
+   -8.2,
+   -11,
+   -6.9,
+   4.8,
+   20.7,
+   34.1,
+   40.4,
+   39.2,
+   34.4,
+   30.6
+  ],
+  "steigung": 40,
+  "gefaelle": -11,
+  "hoehe": [
+   160.7,
+   168.8
+  ],
+  "gleisabstand": [
+   3.09,
+   6.69
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 70,
+    "von": 6.7,
+    "auf": 4.5
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "122",
+    "bei": 80,
+    "art": "stumpf",
+    "ziel": "Gleiswechsel"
+   },
+   {
+    "nr": "123",
+    "bei": 95,
+    "art": "stumpf",
+    "ziel": "Nebengleis"
+   }
+  ],
+  "oberbau": {
+   "Rillenschiene in Asphalt": 472
+  },
+  "nebengleise": 4,
+  "kreuzungen": [
+   {
+    "bei": 29,
+    "art": "Einmündung",
+    "name": "Hauptstraße"
+   },
+   {
+    "bei": 82,
+    "art": "Einmündung",
+    "name": "Hauptstraße"
+   },
+   {
+    "bei": 176,
+    "art": "Einmündung",
+    "name": ""
+   },
+   {
+    "bei": 210,
+    "art": "Kreuzung mit Ampel",
+    "name": "Cansteinstraße"
+   },
+   {
+    "bei": 387,
+    "art": "Kreuzung mit Ampel",
+    "name": "Brackweder Straße"
+   }
+  ],
+  "fusswege": 2,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 15,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 30
+   },
+   {
+    "ab": 84,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 36,
+    "art": "Fahrstraßensignal",
+    "ref": "JEN S1",
+    "daten": "b"
+   },
+   {
+    "bei": 203,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 375,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 68,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 506,
+   "kurzzug": 498,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 216,
+  "baeume": 21,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "r",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Brackwede Friedhof",
+  "nach": "Rosenhöhe",
+  "richtung": "Senne",
+  "laenge": 387,
+  "gps": [
+   [
+    51.984963,
+    8.520945
+   ],
+   [
+    51.983556,
+    8.526045
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 227,
+    "laenge": 65,
+    "radius": 171,
+    "richtung": "rechts",
+    "winkel": 12
+   },
+   {
+    "bei": 333,
+    "laenge": 54,
+    "radius": 88,
+    "richtung": "rechts",
+    "winkel": 19
+   }
+  ],
+  "neigung": [
+   28.3,
+   28.7,
+   33.5,
+   39.7,
+   42.8,
+   39.3,
+   30,
+   21.3
+  ],
+  "steigung": 43,
+  "gefaelle": 0,
+  "hoehe": [
+   168.8,
+   181.7
+  ],
+  "gleisabstand": [
+   3.08,
+   6.17
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 90,
+    "von": 6.2,
+    "auf": 4
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Rillenschiene in Asphalt": 299,
+   "Schotter, eigener Gleiskörper": 88
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 62,
+    "art": "Einmündung",
+    "name": "Leharstraße"
+   },
+   {
+    "bei": 240,
+    "art": "Kreuzung mit Ampel",
+    "name": "Am Rosenberg"
+   },
+   {
+    "bei": 313,
+    "art": "Einmündung",
+    "name": "Millöckerstraße"
+   }
+  ],
+  "fusswege": 2,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 12,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 351,
+    "kmh": 40
+   },
+   {
+    "ab": 377,
+    "kmh": 60
+   }
+  ],
+  "signale": [
+   {
+    "bei": 233,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 55,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 425,
+   "kurzzug": 414,
+   "tuerGesperrt": true
+  },
+  "gebaeude": 100,
+  "baeume": 3,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Rosenhöhe",
+  "nach": "Sennefriedhof",
+  "richtung": "Senne",
+  "laenge": 385,
+  "gps": [
+   [
+    51.983556,
+    8.526045
+   ],
+   [
+    51.981037,
+    8.529861
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 179,
+    "laenge": 76,
+    "radius": 579,
+    "richtung": "links",
+    "winkel": 6
+   },
+   {
+    "bei": 311,
+    "laenge": 46,
+    "radius": 478,
+    "richtung": "links",
+    "winkel": 4
+   }
+  ],
+  "neigung": [
+   12.7,
+   4.5,
+   -5.1,
+   -14.4,
+   -19.6,
+   -18.5,
+   -12.3,
+   -10.7
+  ],
+  "steigung": 13,
+  "gefaelle": -20,
+  "hoehe": [
+   181.7,
+   178.7
+  ],
+  "gleisabstand": [
+   3.43,
+   3.84
+  ],
+  "verschwenkungen": [],
+  "weichen": [],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 385
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 57,
+    "art": "Bahnübergang",
+    "name": "An der Rosenhöhe"
+   }
+  ],
+  "fusswege": 2,
+  "bauwerke": [
+   {
+    "art": "Fußgängerbrücke Sennefriedhof",
+    "bei": 351
+   }
+  ],
+  "oberleitung": {
+   "maste": 10,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   }
+  ],
+  "signale": [
+   {
+    "bei": 44,
+    "art": "Bahnübergang",
+    "ref": "",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 56,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 424,
+   "kurzzug": 412,
+   "tuerGesperrt": true
+  },
+  "gebaeude": 33,
+  "baeume": 13,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Sennefriedhof",
+  "nach": "Senne",
+  "richtung": "Senne",
+  "laenge": 417,
+  "gps": [
+   [
+    51.981037,
+    8.529861
+   ],
+   [
+    51.979357,
+    8.535262
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 110,
+    "laenge": 128,
+    "radius": 389,
+    "richtung": "links",
+    "winkel": 11
+   }
+  ],
+  "neigung": [
+   -11,
+   -16,
+   -16.7,
+   -11.1,
+   -1.1,
+   9.6,
+   0.1,
+   0,
+   0
+  ],
+  "steigung": 10,
+  "gefaelle": -17,
+  "hoehe": [
+   178.7,
+   176.4
+  ],
+  "gleisabstand": [
+   3.08,
+   3.74
+  ],
+  "verschwenkungen": [],
+  "weichen": [
+   {
+    "nr": "127",
+    "bei": 374,
+    "art": "spitz",
+    "ziel": "Nebengleis"
+   }
+  ],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 417
+  },
+  "nebengleise": 2,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 12,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   },
+   {
+    "ab": 335,
+    "kmh": 20
+   }
+  ],
+  "signale": [
+   {
+    "bei": 307,
+    "art": "Hauptsignal",
+    "ref": "",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 55,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 451,
+   "kurzzug": 444,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 25,
+  "baeume": 1,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Senne",
+  "nach": "Sennefriedhof",
+  "richtung": "Schildesche",
+  "laenge": 503,
+  "gps": [
+   [
+    51.979029,
+    8.534951
+   ],
+   [
+    51.981525,
+    8.528954
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 12,
+    "laenge": 121,
+    "radius": 130,
+    "richtung": "links",
+    "winkel": 39
+   },
+   {
+    "bei": 165,
+    "laenge": 149,
+    "radius": 468,
+    "richtung": "rechts",
+    "winkel": 12
+   },
+   {
+    "bei": 454,
+    "laenge": 49,
+    "radius": 654,
+    "richtung": "rechts",
+    "winkel": 4
+   }
+  ],
+  "neigung": [
+   0,
+   0,
+   -6.2,
+   -4.4,
+   7.8,
+   14.8,
+   17.5,
+   12.4,
+   10.6,
+   12,
+   14.8
+  ],
+  "steigung": 17,
+  "gefaelle": -6,
+  "hoehe": [
+   176.4,
+   179.6
+  ],
+  "gleisabstand": [
+   3.08,
+   3.76
+  ],
+  "verschwenkungen": [],
+  "weichen": [
+   {
+    "nr": "130",
+    "bei": 42,
+    "art": "stumpf",
+    "ziel": "Nebengleis"
+   }
+  ],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 503
+  },
+  "nebengleise": 2,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [
+   {
+    "art": "Fußgängerbrücke Sennefriedhof",
+    "bei": 454
+   }
+  ],
+  "oberleitung": {
+   "maste": 14,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 20
+   },
+   {
+    "ab": 118,
+    "kmh": 60
+   }
+  ],
+  "signale": [],
+  "halt": {
+   "bahnsteig": 58,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 541,
+   "kurzzug": 530,
+   "tuerGesperrt": true
+  },
+  "gebaeude": 30,
+  "baeume": 1,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Sennefriedhof",
+  "nach": "Rosenhöhe",
+  "richtung": "Schildesche",
+  "laenge": 289,
+  "gps": [
+   [
+    51.981525,
+    8.528954
+   ],
+   [
+    51.983488,
+    8.526203
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 0,
+    "laenge": 35,
+    "radius": 567,
+    "richtung": "rechts",
+    "winkel": 3
+   },
+   {
+    "bei": 88,
+    "laenge": 41,
+    "radius": 502,
+    "richtung": "rechts",
+    "winkel": 4
+   }
+  ],
+  "neigung": [
+   18.4,
+   19.7,
+   14.6,
+   5.2,
+   -4.4,
+   -11.6
+  ],
+  "steigung": 20,
+  "gefaelle": -12,
+  "hoehe": [
+   179.6,
+   181.9
+  ],
+  "gleisabstand": [
+   3.43,
+   3.83
+  ],
+  "verschwenkungen": [],
+  "weichen": [],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 289
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 245,
+    "art": "Bahnübergang",
+    "name": "An der Rosenhöhe"
+   }
+  ],
+  "fusswege": 2,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 8,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   }
+  ],
+  "signale": [
+   {
+    "bei": 237,
+    "art": "Bahnübergang",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 69,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 322,
+   "kurzzug": 316,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 27,
+  "baeume": 11,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Rosenhöhe",
+  "nach": "Brackwede Friedhof",
+  "richtung": "Schildesche",
+  "laenge": 402,
+  "gps": [
+   [
+    51.983488,
+    8.526203
+   ],
+   [
+    51.985017,
+    8.52097
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 0,
+    "laenge": 70,
+    "radius": 115,
+    "richtung": "links",
+    "winkel": 20
+   },
+   {
+    "bei": 112,
+    "laenge": 68,
+    "radius": 190,
+    "richtung": "links",
+    "winkel": 13
+   }
+  ],
+  "neigung": [
+   -19.8,
+   -29.9,
+   -38.9,
+   -42.6,
+   -39.8,
+   -33.6,
+   -28.7,
+   -28.3,
+   -29.6
+  ],
+  "steigung": 0,
+  "gefaelle": -43,
+  "hoehe": [
+   181.9,
+   168.7
+  ],
+  "gleisabstand": [
+   3.08,
+   6.17
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 350,
+    "von": 3.7,
+    "auf": 5.8
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 102,
+   "Rillenschiene in Asphalt": 300
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 338,
+    "art": "Einmündung",
+    "name": "Leharstraße"
+   },
+   {
+    "bei": 160,
+    "art": "Kreuzung mit Ampel",
+    "name": "Am Rosenberg"
+   },
+   {
+    "bei": 87,
+    "art": "Einmündung",
+    "name": "Millöckerstraße"
+   }
+  ],
+  "fusswege": 2,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 12,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   },
+   {
+    "ab": 23,
+    "kmh": 40
+   },
+   {
+    "ab": 52,
+    "kmh": 60
+   },
+   {
+    "ab": 88,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 154,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 68,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 436,
+   "kurzzug": 429,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 101,
+  "baeume": 5,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Brackwede Friedhof",
+  "nach": "Brackwede Kirche",
+  "richtung": "Schildesche",
+  "laenge": 471,
+  "gps": [
+   [
+    51.985017,
+    8.52097
+   ],
+   [
+    51.987312,
+    8.515634
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 224,
+    "laenge": 141,
+    "radius": 103,
+    "richtung": "rechts",
+    "winkel": 51
+   },
+   {
+    "bei": 378,
+    "laenge": 73,
+    "radius": 88,
+    "richtung": "links",
+    "winkel": 24
+   }
+  ],
+  "neigung": [
+   -32.1,
+   -37.6,
+   -40.6,
+   -37.6,
+   -27,
+   -11.2,
+   3.5,
+   10.3,
+   9.6,
+   6.5
+  ],
+  "steigung": 10,
+  "gefaelle": -41,
+  "hoehe": [
+   168.7,
+   160.7
+  ],
+  "gleisabstand": [
+   3.09,
+   6.69
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 110,
+    "von": 6.2,
+    "auf": 3.9
+   },
+   {
+    "bei": 420,
+    "von": 3.9,
+    "auf": 6
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "121",
+    "bei": 413,
+    "art": "spitz",
+    "ziel": "Gleiswechsel"
+   }
+  ],
+  "oberbau": {
+   "Rillenschiene in Asphalt": 471
+  },
+  "nebengleise": 4,
+  "kreuzungen": [
+   {
+    "bei": 440,
+    "art": "Einmündung",
+    "name": "Hauptstraße"
+   },
+   {
+    "bei": 388,
+    "art": "Einmündung",
+    "name": "Hauptstraße"
+   },
+   {
+    "bei": 294,
+    "art": "Einmündung",
+    "name": ""
+   },
+   {
+    "bei": 260,
+    "art": "Kreuzung mit Ampel",
+    "name": "Cansteinstraße"
+   },
+   {
+    "bei": 83,
+    "art": "Kreuzung mit Ampel",
+    "name": "Brackweder Straße"
+   }
+  ],
+  "fusswege": 2,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 15,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 314,
+    "kmh": 40
+   },
+   {
+    "ab": 319,
+    "kmh": 50
+   },
+   {
+    "ab": 395,
+    "kmh": 30
+   }
+  ],
+  "signale": [
+   {
+    "bei": 70,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 253,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 429,
+    "art": "Fahrstraßensignal",
+    "ref": "",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 66,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 505,
+   "kurzzug": 498,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 216,
+  "baeume": 21,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Brackwede Kirche",
+  "nach": "Normannenstraße",
+  "richtung": "Schildesche",
+  "laenge": 598,
+  "gps": [
+   [
+    51.987312,
+    8.515634
+   ],
+   [
+    51.991393,
+    8.510101
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 49,
+    "laenge": 82,
+    "radius": 211,
+    "richtung": "links",
+    "winkel": 16
+   },
+   {
+    "bei": 141,
+    "laenge": 58,
+    "radius": 74,
+    "richtung": "rechts",
+    "winkel": 29
+   }
+  ],
+  "neigung": [
+   3.2,
+   0.4,
+   -0.7,
+   0.3,
+   2.6,
+   5.7,
+   7.4,
+   4.9,
+   -2,
+   -11.1,
+   -16.7,
+   -16.5
+  ],
+  "steigung": 7,
+  "gefaelle": -17,
+  "hoehe": [
+   160.7,
+   159.6
+  ],
+  "gleisabstand": [
+   2.67,
+   7.98
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 100,
+    "von": 6.7,
+    "auf": 4.1
+   },
+   {
+    "bei": 510,
+    "von": 4.1,
+    "auf": 6.4
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Rillenschiene in Asphalt": 598
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 282,
+    "art": "Kreuzung mit Ampel",
+    "name": "Kollostraße"
+   },
+   {
+    "bei": 63,
+    "art": "Kreuzung mit Ampel",
+    "name": ""
+   }
+  ],
+  "fusswege": 5,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 18,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 30
+   }
+  ],
+  "signale": [
+   {
+    "bei": 45,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "b"
+   },
+   {
+    "bei": 275,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 63,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 632,
+   "kurzzug": 625,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 156,
+  "baeume": 30,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Normannenstraße",
+  "nach": "Gaswerkstraße",
+  "richtung": "Schildesche",
+  "laenge": 342,
+  "gps": [
+   [
+    51.991393,
+    8.510101
+   ],
+   [
+    51.993811,
+    8.507025
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 21,
+    "laenge": 36,
+    "radius": 496,
+    "richtung": "links",
+    "winkel": 3
+   },
+   {
+    "bei": 76,
+    "laenge": 34,
+    "radius": 494,
+    "richtung": "rechts",
+    "winkel": 3
+   }
+  ],
+  "neigung": [
+   -11.5,
+   -8,
+   -8.1,
+   -10.4,
+   -8.2,
+   -2.9,
+   1.5
+  ],
+  "steigung": 1,
+  "gefaelle": -11,
+  "hoehe": [
+   159.6,
+   157.3
+  ],
+  "gleisabstand": [
+   2.86,
+   8.2
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 70,
+    "von": 8.1,
+    "auf": 5.1
+   },
+   {
+    "bei": 110,
+    "von": 5.1,
+    "auf": 3
+   },
+   {
+    "bei": 280,
+    "von": 3,
+    "auf": 5.8
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Rillenschiene in Asphalt": 342
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 89,
+    "art": "Kreuzung mit Ampel",
+    "name": "Mackebenstraße"
+   }
+  ],
+  "fusswege": 1,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 11,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 30
+   }
+  ],
+  "signale": [
+   {
+    "bei": 83,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 78,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 376,
+   "kurzzug": 369,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 171,
+  "baeume": 15,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Gaswerkstraße",
+  "nach": "Brackwede Bahnhof",
+  "richtung": "Schildesche",
+  "laenge": 677,
+  "gps": [
+   [
+    51.993811,
+    8.507025
+   ],
+   [
+    51.998654,
+    8.50263
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 42,
+    "laenge": 22,
+    "radius": 412,
+    "richtung": "links",
+    "winkel": 2
+   },
+   {
+    "bei": 72,
+    "laenge": 22,
+    "radius": 553,
+    "richtung": "rechts",
+    "winkel": 2
+   },
+   {
+    "bei": 549,
+    "laenge": 73,
+    "radius": 30,
+    "richtung": "rechts",
+    "winkel": 76
+   }
+  ],
+  "neigung": [
+   -2,
+   -11,
+   -21.4,
+   -24.9,
+   -25.7,
+   -24.4,
+   -24.7,
+   -20.5,
+   -15.9,
+   -9.1,
+   -2.9,
+   6.3,
+   11.7,
+   12.6
+  ],
+  "steigung": 13,
+  "gefaelle": -26,
+  "hoehe": [
+   157.3,
+   149.4
+  ],
+  "gleisabstand": [
+   2.7,
+   7.66
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 70,
+    "von": 7.2,
+    "auf": 4.9
+   },
+   {
+    "bei": 460,
+    "von": 4.9,
+    "auf": 2.8
+   },
+   {
+    "bei": 580,
+    "von": 2.8,
+    "auf": 5.3
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Rillenschiene in Asphalt": 614,
+   "Schotter in Straßenmitte": 63
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 587,
+    "art": "Kreuzung mit Ampel",
+    "name": "Artur-Ladebeck-Straße"
+   },
+   {
+    "bei": 379,
+    "art": "Einmündung",
+    "name": "Lönkert"
+   },
+   {
+    "bei": 341,
+    "art": "Einmündung",
+    "name": ""
+   },
+   {
+    "bei": 292,
+    "art": "Kreuzung mit Ampel",
+    "name": "Salierstraße"
+   },
+   {
+    "bei": 77,
+    "art": "Kreuzung mit Ampel",
+    "name": "Gaswerkstraße"
+   }
+  ],
+  "fusswege": 6,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 21,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 30
+   },
+   {
+    "ab": 380,
+    "kmh": 50
+   },
+   {
+    "ab": 560,
+    "kmh": 15
+   },
+   {
+    "ab": 619,
+    "kmh": 60
+   }
+  ],
+  "signale": [
+   {
+    "bei": 71,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 285,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 576,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 74,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 711,
+   "kurzzug": 704,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 324,
+  "baeume": 11,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Brackwede Bahnhof",
+  "nach": "Eggeweg",
+  "richtung": "Schildesche",
+  "laenge": 980,
+  "gps": [
+   [
+    51.998654,
+    8.50263
+   ],
+   [
+    52.005809,
+    8.510702
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 176,
+    "laenge": 52,
+    "radius": 618,
+    "richtung": "links",
+    "winkel": 4
+   },
+   {
+    "bei": 421,
+    "laenge": 78,
+    "radius": 484,
+    "richtung": "links",
+    "winkel": 7
+   },
+   {
+    "bei": 558,
+    "laenge": 148,
+    "radius": 298,
+    "richtung": "rechts",
+    "winkel": 23
+   }
+  ],
+  "neigung": [
+   7.9,
+   4.2,
+   3.2,
+   11,
+   19,
+   23,
+   14.4,
+   -3.8,
+   -18.8,
+   -23.7,
+   -16.8,
+   -8.9,
+   -5.1,
+   -7.1,
+   -11.4,
+   -13.9,
+   -13.4,
+   -11,
+   -7.8,
+   -5
+  ],
+  "steigung": 23,
+  "gefaelle": -24,
+  "hoehe": [
+   149.4,
+   146.3
+  ],
+  "gleisabstand": [
+   2.91,
+   5.99
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 120,
+    "von": 5.9,
+    "auf": 3.9
+   },
+   {
+    "bei": 940,
+    "von": 3.9,
+    "auf": 5.9
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "119",
+    "bei": 86,
+    "art": "stumpf",
+    "ziel": "Gleiswechsel"
+   }
+  ],
+  "oberbau": {
+   "Schotter in Straßenmitte": 980
+  },
+  "nebengleise": 1,
+  "kreuzungen": [
+   {
+    "bei": 913,
+    "art": "Einmündung",
+    "name": "Artur-Ladebeck-Straße"
+   },
+   {
+    "bei": 544,
+    "art": "Kreuzung mit Ampel",
+    "name": "Artur-Ladebeck-Straße"
+   }
+  ],
+  "fusswege": 5,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 27,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   }
+  ],
+  "signale": [
+   {
+    "bei": 53,
+    "art": "Fahrstraßensignal",
+    "ref": "",
+    "daten": "b"
+   },
+   {
+    "bei": 537,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 70,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 1014,
+   "kurzzug": 1007,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 233,
+  "baeume": 13,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Eggeweg",
+  "nach": "Friedrich-List-Straße",
+  "richtung": "Schildesche",
+  "laenge": 606,
+  "gps": [
+   [
+    52.005809,
+    8.510702
+   ],
+   [
+    52.009647,
+    8.516974
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 560,
+    "laenge": 28,
+    "radius": 649,
+    "richtung": "links",
+    "winkel": 2
+   }
+  ],
+  "neigung": [
+   -2.9,
+   -3.4,
+   -11.7,
+   -24.9,
+   -34.8,
+   -33.9,
+   -25.3,
+   -17.7,
+   -17.2,
+   -20.1,
+   -21,
+   -18,
+   -16
+  ],
+  "steigung": 0,
+  "gefaelle": -35,
+  "hoehe": [
+   146.3,
+   134.6
+  ],
+  "gleisabstand": [
+   2.98,
+   6.3
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 90,
+    "von": 5.8,
+    "auf": 3.6
+   },
+   {
+    "bei": 560,
+    "von": 3.6,
+    "auf": 5.7
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Schotter in Straßenmitte": 606
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 449,
+    "art": "Einmündung",
+    "name": ""
+   },
+   {
+    "bei": 271,
+    "art": "Einmündung",
+    "name": ""
+   }
+  ],
+  "fusswege": 2,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 17,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   }
+  ],
+  "signale": [],
+  "halt": {
+   "bahnsteig": 71,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 640,
+   "kurzzug": 633,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 82,
+  "baeume": 28,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Friedrich-List-Straße",
+  "nach": "Bethel",
+  "richtung": "Schildesche",
+  "laenge": 520,
+  "gps": [
+   [
+    52.009647,
+    8.516974
+   ],
+   [
+    52.013368,
+    8.521362
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 320,
+    "laenge": 106,
+    "radius": 299,
+    "richtung": "links",
+    "winkel": 15
+   },
+   {
+    "bei": 437,
+    "laenge": 69,
+    "radius": 349,
+    "richtung": "links",
+    "winkel": 8
+   }
+  ],
+  "neigung": [
+   -15.2,
+   -16.6,
+   -19.2,
+   -19.2,
+   -15.1,
+   -9.9,
+   -6.3,
+   -4.3,
+   -2.1,
+   1.2,
+   3.9
+  ],
+  "steigung": 4,
+  "gefaelle": -19,
+  "hoehe": [
+   134.6,
+   129.4
+  ],
+  "gleisabstand": [
+   3.07,
+   6.9
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 80,
+    "von": 6.3,
+    "auf": 3.9
+   },
+   {
+    "bei": 470,
+    "von": 3.9,
+    "auf": 6.3
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Schotter in Straßenmitte": 520
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 449,
+    "art": "Kreuzung mit Ampel",
+    "name": "Gadderbaumer Straße"
+   },
+   {
+    "bei": 72,
+    "art": "Kreuzung mit Ampel",
+    "name": "Artur-Ladebeck-Straße"
+   }
+  ],
+  "fusswege": 3,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 15,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   },
+   {
+    "ab": 448,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 58,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "b"
+   },
+   {
+    "bei": 440,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 70,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 554,
+   "kurzzug": 547,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 142,
+  "baeume": 9,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Bethel",
+  "nach": "Adenauerplatz",
+  "richtung": "Schildesche",
+  "laenge": 575,
+  "gps": [
+   [
+    52.013368,
+    8.521362
+   ],
+   [
+    52.017197,
+    8.525501
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 131,
+    "laenge": 78,
+    "radius": 489,
+    "richtung": "rechts",
+    "winkel": 8
+   },
+   {
+    "bei": 280,
+    "laenge": 256,
+    "radius": 49,
+    "richtung": "rechts",
+    "winkel": 82
+   },
+   {
+    "bei": 551,
+    "laenge": 24,
+    "radius": 316,
+    "richtung": "links",
+    "winkel": 3
+   }
+  ],
+  "neigung": [
+   6.3,
+   7.2,
+   5.7,
+   1.6,
+   -2.8,
+   -6.5,
+   -10.5,
+   -14.3,
+   -17.3,
+   -13.1,
+   -1.4,
+   7.8
+  ],
+  "steigung": 8,
+  "gefaelle": -17,
+  "hoehe": [
+   129.4,
+   127.3
+  ],
+  "gleisabstand": [
+   2.7,
+   9.92
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 80,
+    "von": 6.5,
+    "auf": 4.5
+   },
+   {
+    "bei": 490,
+    "von": 4.5,
+    "auf": 6.6
+   },
+   {
+    "bei": 500,
+    "von": 6.6,
+    "auf": 9.1
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "131",
+    "bei": 449,
+    "art": "spitz",
+    "ziel": "Nebengleis"
+   },
+   {
+    "nr": "115",
+    "bei": 531,
+    "art": "stumpf",
+    "ziel": "Nebengleis"
+   }
+  ],
+  "oberbau": {
+   "Schotter in Straßenmitte": 575
+  },
+  "nebengleise": 6,
+  "kreuzungen": [
+   {
+    "bei": 505,
+    "art": "Kreuzung mit Ampel",
+    "name": "Adenauerplatz"
+   },
+   {
+    "bei": 475,
+    "art": "Einmündung",
+    "name": "Adenauerplatz"
+   },
+   {
+    "bei": 366,
+    "art": "Einmündung",
+    "name": "Adenauerplatz"
+   }
+  ],
+  "fusswege": 2,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 16,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 368,
+    "kmh": 30
+   },
+   {
+    "ab": 465,
+    "kmh": 15
+   },
+   {
+    "ab": 532,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 490,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 68,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 609,
+   "kurzzug": 602,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 88,
+  "baeume": 34,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Adenauerplatz",
+  "nach": "Landgericht",
+  "richtung": "Schildesche",
+  "laenge": 692,
+  "gps": [
+   [
+    52.017197,
+    8.525501
+   ],
+   [
+    52.01756,
+    8.533421
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 0,
+    "laenge": 56,
+    "radius": 311,
+    "richtung": "links",
+    "winkel": 8
+   },
+   {
+    "bei": 75,
+    "laenge": 90,
+    "radius": 205,
+    "richtung": "rechts",
+    "winkel": 17
+   },
+   {
+    "bei": 386,
+    "laenge": 48,
+    "radius": 225,
+    "richtung": "rechts",
+    "winkel": 6
+   },
+   {
+    "bei": 439,
+    "laenge": 68,
+    "radius": 23,
+    "richtung": "links",
+    "winkel": 95
+   }
+  ],
+  "neigung": [
+   11.6,
+   10.1,
+   4.8,
+   1.5,
+   1.1,
+   4.2,
+   11,
+   13.6,
+   -1.9,
+   -36.3,
+   -47.7,
+   -47.9,
+   -45.6,
+   -31.1
+  ],
+  "steigung": 14,
+  "gefaelle": -48,
+  "hoehe": [
+   127.3,
+   119.9
+  ],
+  "gleisabstand": [
+   2.89,
+   7.78
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 30,
+    "von": 7.8,
+    "auf": 5.2
+   },
+   {
+    "bei": 170,
+    "von": 5.2,
+    "auf": 3.2
+   },
+   {
+    "bei": 610,
+    "von": 3.2,
+    "auf": 5.2
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "113",
+    "bei": 433,
+    "art": "spitz",
+    "ziel": "Verbindungsgleis"
+   },
+   {
+    "nr": "111",
+    "bei": 495,
+    "art": "stumpf",
+    "ziel": "Linie 3"
+   }
+  ],
+  "oberbau": {
+   "Schotter in Straßenmitte": 517,
+   "Rillenschiene in Asphalt": 175
+  },
+  "nebengleise": 6,
+  "kreuzungen": [
+   {
+    "bei": 466,
+    "art": "Einmündung",
+    "name": ""
+   }
+  ],
+  "fusswege": 4,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 20,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 446,
+    "kmh": 15
+   },
+   {
+    "ab": 531,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 141,
+    "art": "Fahrstraßensignal",
+    "ref": "",
+    "daten": "b"
+   },
+   {
+    "bei": 448,
+    "art": "Fahrstraßensignal",
+    "ref": "",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 71,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 726,
+   "kurzzug": 719,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 211,
+  "baeume": 131,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Landgericht",
+  "nach": "Rathaus",
+  "richtung": "Schildesche",
+  "laenge": 336,
+  "gps": [
+   [
+    52.01756,
+    8.533421
+   ],
+   [
+    52.02048,
+    8.534595
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 9,
+    "laenge": 117,
+    "radius": 307,
+    "richtung": "links",
+    "winkel": 15
+   },
+   {
+    "bei": 136,
+    "laenge": 51,
+    "radius": 247,
+    "richtung": "rechts",
+    "winkel": 9
+   },
+   {
+    "bei": 211,
+    "laenge": 31,
+    "radius": 811,
+    "richtung": "links",
+    "winkel": 2
+   },
+   {
+    "bei": 280,
+    "laenge": 56,
+    "radius": 239,
+    "richtung": "links",
+    "winkel": 10
+   }
+  ],
+  "neigung": [
+   -12.8,
+   -1.1,
+   0.9,
+   -2,
+   -4.2,
+   -2.3,
+   -6
+  ],
+  "steigung": 1,
+  "gefaelle": -13,
+  "hoehe": [
+   119.9,
+   118.6
+  ],
+  "gleisabstand": [
+   3.15,
+   7.18
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 250,
+    "von": 6.1,
+    "auf": 3.7
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "108",
+    "bei": 91,
+    "art": "spitz",
+    "ziel": "Nebengleis"
+   },
+   {
+    "nr": "105",
+    "bei": 222,
+    "art": "stumpf",
+    "ziel": "Nebengleis"
+   },
+   {
+    "nr": "103",
+    "bei": 232,
+    "art": "spitz",
+    "ziel": "Verbindungsgleis"
+   },
+   {
+    "nr": "101",
+    "bei": 299,
+    "art": "stumpf",
+    "ziel": "Linie 2"
+   }
+  ],
+  "oberbau": {
+   "Rillenschiene in Asphalt": 332,
+   "Rampe, Schotter": 4
+  },
+  "nebengleise": 11,
+  "kreuzungen": [
+   {
+    "bei": 70,
+    "art": "Kreuzung mit Ampel",
+    "name": "Niederwall"
+   }
+  ],
+  "fusswege": 3,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 10,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 103,
+    "kmh": 30
+   }
+  ],
+  "signale": [
+   {
+    "bei": 64,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 90,
+    "art": "Fahrstraßensignal",
+    "ref": "LAG S2",
+    "daten": "b"
+   },
+   {
+    "bei": 183,
+    "art": "Fahrstraßensignal",
+    "ref": "LAG S12",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 66,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 370,
+   "kurzzug": 363,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 152,
+  "baeume": 88,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Rathaus",
+  "nach": "Jahnplatz",
+  "richtung": "Schildesche",
+  "laenge": 416,
+  "gps": [
+   [
+    52.02048,
+    8.534595
+   ],
+   [
+    52.024103,
+    8.534301
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 0,
+    "laenge": 143,
+    "radius": 151,
+    "richtung": "links",
+    "winkel": 26
+   },
+   {
+    "bei": 161,
+    "laenge": 210,
+    "radius": 161,
+    "richtung": "rechts",
+    "winkel": 40
+   }
+  ],
+  "neigung": [
+   -50.5,
+   -28.1,
+   -7.8,
+   -14.1,
+   -22.2,
+   -25.9,
+   -22.4,
+   -0.8,
+   4.6
+  ],
+  "steigung": 5,
+  "gefaelle": -50,
+  "hoehe": [
+   118.6,
+   110.1
+  ],
+  "gleisabstand": [
+   3.55,
+   13.55
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 170,
+    "von": 3.6,
+    "auf": 6
+   },
+   {
+    "bei": 190,
+    "von": 6,
+    "auf": 8.3
+   },
+   {
+    "bei": 210,
+    "von": 8.3,
+    "auf": 10.7
+   },
+   {
+    "bei": 320,
+    "von": 10.7,
+    "auf": 12.8
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Rampe, Schotter": 77,
+   "Tunnel, Schotter": 339
+  },
+  "nebengleise": 0,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [
+   {
+    "art": "Tunnelmund",
+    "bei": 78
+   }
+  ],
+  "oberleitung": {
+   "maste": 0,
+   "hoehe": 4.66
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 30
+   },
+   {
+    "ab": 113,
+    "kmh": 60
+   }
+  ],
+  "signale": [
+   {
+    "bei": 39,
+    "art": "Hauptsignal",
+    "ref": "RTH A2",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 90,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 450,
+   "kurzzug": 443,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 151,
+  "baeume": 59,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "n",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "r",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Jahnplatz",
+  "nach": "Hauptbahnhof",
+  "richtung": "Schildesche",
+  "laenge": 510,
+  "gps": [
+   [
+    52.024103,
+    8.534301
+   ],
+   [
+    52.028574,
+    8.534895
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 24,
+    "laenge": 32,
+    "radius": 670,
+    "richtung": "links",
+    "winkel": 2
+   },
+   {
+    "bei": 210,
+    "laenge": 26,
+    "radius": 742,
+    "richtung": "links",
+    "winkel": 2
+   },
+   {
+    "bei": 250,
+    "laenge": 102,
+    "radius": 202,
+    "richtung": "links",
+    "winkel": 17
+   },
+   {
+    "bei": 383,
+    "laenge": 91,
+    "radius": 410,
+    "richtung": "links",
+    "winkel": 9
+   },
+   {
+    "bei": 488,
+    "laenge": 20,
+    "radius": 517,
+    "richtung": "rechts",
+    "winkel": 2
+   }
+  ],
+  "neigung": [
+   4.6,
+   -0.7,
+   -4.5,
+   -2.2,
+   5.1,
+   11.2,
+   13.2,
+   10.3,
+   5.4,
+   -2.7,
+   -7.4
+  ],
+  "steigung": 13,
+  "gefaelle": -7,
+  "hoehe": [
+   110.1,
+   112
+  ],
+  "gleisabstand": [
+   8.27,
+   19.18
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 80,
+    "von": 13,
+    "auf": 10.7
+   },
+   {
+    "bei": 230,
+    "von": 10.7,
+    "auf": 13
+   },
+   {
+    "bei": 370,
+    "von": 13,
+    "auf": 15.7
+   },
+   {
+    "bei": 400,
+    "von": 15.7,
+    "auf": 18.1
+   },
+   {
+    "bei": 480,
+    "von": 18.1,
+    "auf": 14.2
+   },
+   {
+    "bei": 490,
+    "von": 14.2,
+    "auf": 12
+   },
+   {
+    "bei": 500,
+    "von": 12,
+    "auf": 9.9
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "o. Nr.",
+    "bei": 217,
+    "art": "stumpf",
+    "ziel": "Gleiswechsel"
+   },
+   {
+    "nr": "o. Nr.",
+    "bei": 318,
+    "art": "spitz",
+    "ziel": "Gleiswechsel"
+   }
+  ],
+  "oberbau": {
+   "Tunnel, Schotter": 510
+  },
+  "nebengleise": 0,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 0,
+   "hoehe": 4.66
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   }
+  ],
+  "signale": [],
+  "halt": {
+   "bahnsteig": 48,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 544,
+   "kurzzug": 537,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 177,
+  "baeume": 81,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "n",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Hauptbahnhof",
+  "nach": "Sudbrackstraße",
+  "richtung": "Schildesche",
+  "laenge": 1002,
+  "gps": [
+   [
+    52.028574,
+    8.534895
+   ],
+   [
+    52.036302,
+    8.539033
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 8,
+    "laenge": 24,
+    "radius": 605,
+    "richtung": "links",
+    "winkel": 2
+   },
+   {
+    "bei": 52,
+    "laenge": 216,
+    "radius": 121,
+    "richtung": "rechts",
+    "winkel": 58
+   },
+   {
+    "bei": 300,
+    "laenge": 60,
+    "radius": 79,
+    "richtung": "rechts",
+    "winkel": 16
+   },
+   {
+    "bei": 437,
+    "laenge": 339,
+    "radius": 166,
+    "richtung": "links",
+    "winkel": 77
+   },
+   {
+    "bei": 811,
+    "laenge": 121,
+    "radius": 175,
+    "richtung": "rechts",
+    "winkel": 28
+   },
+   {
+    "bei": 951,
+    "laenge": 51,
+    "radius": 511,
+    "richtung": "links",
+    "winkel": 5
+   }
+  ],
+  "neigung": [
+   -10.3,
+   -12.6,
+   -13.2,
+   -12.1,
+   -11.7,
+   -8.3,
+   -4,
+   -1.8,
+   -4.6,
+   -10.1,
+   -15.5,
+   -20.7,
+   -29.3,
+   -29.3,
+   -24.5,
+   -23.5,
+   -14.4,
+   8.5,
+   32.5,
+   8.7,
+   -16
+  ],
+  "steigung": 32,
+  "gefaelle": -29,
+  "hoehe": [
+   112,
+   102.2
+  ],
+  "gleisabstand": [
+   0.74,
+   34.49
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 20,
+    "von": 8.3,
+    "auf": 4.7
+   },
+   {
+    "bei": 30,
+    "von": 4.7,
+    "auf": 2.2
+   },
+   {
+    "bei": 60,
+    "von": 2.2,
+    "auf": 7.4
+   },
+   {
+    "bei": 70,
+    "von": 7.4,
+    "auf": 10.6
+   },
+   {
+    "bei": 80,
+    "von": 10.6,
+    "auf": 12.8
+   },
+   {
+    "bei": 150,
+    "von": 12.8,
+    "auf": 9.5
+   },
+   {
+    "bei": 170,
+    "von": 9.5,
+    "auf": 5.4
+   },
+   {
+    "bei": 180,
+    "von": 5.4,
+    "auf": 3
+   },
+   {
+    "bei": 200,
+    "von": 3,
+    "auf": 0.9
+   },
+   {
+    "bei": 210,
+    "von": 0.9,
+    "auf": 2.9
+   },
+   {
+    "bei": 230,
+    "von": 2.9,
+    "auf": 6.4
+   },
+   {
+    "bei": 250,
+    "von": 6.4,
+    "auf": 8.8
+   },
+   {
+    "bei": 280,
+    "von": 8.8,
+    "auf": 11.1
+   },
+   {
+    "bei": 370,
+    "von": 11.1,
+    "auf": 14.8
+   },
+   {
+    "bei": 390,
+    "von": 14.8,
+    "auf": 19
+   },
+   {
+    "bei": 400,
+    "von": 19,
+    "auf": 21.5
+   },
+   {
+    "bei": 410,
+    "von": 21.5,
+    "auf": 24.1
+   },
+   {
+    "bei": 420,
+    "von": 24.1,
+    "auf": 26.4
+   },
+   {
+    "bei": 430,
+    "von": 26.4,
+    "auf": 28.5
+   },
+   {
+    "bei": 450,
+    "von": 28.5,
+    "auf": 32.1
+   },
+   {
+    "bei": 470,
+    "von": 32.1,
+    "auf": 34.2
+   },
+   {
+    "bei": 520,
+    "von": 34.2,
+    "auf": 31
+   },
+   {
+    "bei": 540,
+    "von": 31,
+    "auf": 27.3
+   },
+   {
+    "bei": 560,
+    "von": 27.3,
+    "auf": 23.9
+   },
+   {
+    "bei": 580,
+    "von": 23.9,
+    "auf": 20.9
+   },
+   {
+    "bei": 600,
+    "von": 20.9,
+    "auf": 18.1
+   },
+   {
+    "bei": 620,
+    "von": 18.1,
+    "auf": 15.9
+   },
+   {
+    "bei": 640,
+    "von": 15.9,
+    "auf": 13.6
+   },
+   {
+    "bei": 660,
+    "von": 13.6,
+    "auf": 11.4
+   },
+   {
+    "bei": 690,
+    "von": 11.4,
+    "auf": 8.8
+   },
+   {
+    "bei": 730,
+    "von": 8.8,
+    "auf": 6.5
+   },
+   {
+    "bei": 870,
+    "von": 6.5,
+    "auf": 4.4
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "o. Nr.",
+    "bei": 47,
+    "art": "spitz",
+    "ziel": "Linie 2"
+   },
+   {
+    "nr": "o. Nr.",
+    "bei": 344,
+    "art": "spitz",
+    "ziel": "Linie 3"
+   }
+  ],
+  "oberbau": {
+   "Tunnel, Schotter": 883,
+   "Rampe, Schotter": 92,
+   "Schotter, eigener Gleiskörper": 27
+  },
+  "nebengleise": 0,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [
+   {
+    "art": "Tunnelende",
+    "bei": 883
+   }
+  ],
+  "oberleitung": {
+   "maste": 1,
+   "hoehe": 4.66
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 60
+   },
+   {
+    "ab": 79,
+    "kmh": 40
+   },
+   {
+    "ab": 103,
+    "kmh": 60
+   },
+   {
+    "ab": 160,
+    "kmh": 50
+   },
+   {
+    "ab": 184,
+    "kmh": 60
+   },
+   {
+    "ab": 337,
+    "kmh": 40
+   },
+   {
+    "ab": 354,
+    "kmh": 60
+   },
+   {
+    "ab": 883,
+    "kmh": 20
+   }
+  ],
+  "signale": [
+   {
+    "bei": 22,
+    "art": "Hauptsignal",
+    "ref": "HBF A2",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 66,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 1036,
+   "kurzzug": 1029,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 180,
+  "baeume": 72,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "n",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Sudbrackstraße",
+  "nach": "Johannesstift",
+  "richtung": "Schildesche",
+  "laenge": 612,
+  "gps": [
+   [
+    52.036302,
+    8.539033
+   ],
+   [
+    52.040926,
+    8.543328
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 0,
+    "laenge": 59,
+    "radius": 307,
+    "richtung": "links",
+    "winkel": 8
+   },
+   {
+    "bei": 64,
+    "laenge": 75,
+    "radius": 86,
+    "richtung": "rechts",
+    "winkel": 26
+   },
+   {
+    "bei": 254,
+    "laenge": 120,
+    "radius": 444,
+    "richtung": "rechts",
+    "winkel": 12
+   },
+   {
+    "bei": 486,
+    "laenge": 96,
+    "radius": 358,
+    "richtung": "rechts",
+    "winkel": 12
+   }
+  ],
+  "neigung": [
+   -14.1,
+   -7.5,
+   1.8,
+   8.7,
+   10.5,
+   9.6,
+   8,
+   8,
+   8.9,
+   11.6,
+   14.1,
+   14.2,
+   12.4
+  ],
+  "steigung": 14,
+  "gefaelle": -14,
+  "hoehe": [
+   102.2,
+   106
+  ],
+  "gleisabstand": [
+   2.77,
+   7.03
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 100,
+    "von": 3.3,
+    "auf": 5.4
+   },
+   {
+    "bei": 280,
+    "von": 5.4,
+    "auf": 3.3
+   },
+   {
+    "bei": 570,
+    "von": 3.3,
+    "auf": 5.4
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "152",
+    "bei": 82,
+    "art": "stumpf",
+    "ziel": "Gleiswechsel"
+   }
+  ],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 66,
+   "Rillenschiene in Asphalt": 546
+  },
+  "nebengleise": 1,
+  "kreuzungen": [
+   {
+    "bei": 175,
+    "art": "Kreuzung mit Ampel",
+    "name": "Brüggemannstraße"
+   }
+  ],
+  "fusswege": 4,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 19,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 20
+   },
+   {
+    "ab": 111,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 60,
+    "art": "Fahrstraßensignal",
+    "ref": "",
+    "daten": "b"
+   },
+   {
+    "bei": 159,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "b"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 57,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 646,
+   "kurzzug": 639,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 122,
+  "baeume": 34,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Johannesstift",
+  "nach": "Deciusstraße",
+  "richtung": "Schildesche",
+  "laenge": 599,
+  "gps": [
+   [
+    52.040926,
+    8.543328
+   ],
+   [
+    52.046191,
+    8.543992
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 0,
+    "laenge": 78,
+    "radius": 39,
+    "richtung": "links",
+    "winkel": 46
+   },
+   {
+    "bei": 333,
+    "laenge": 60,
+    "radius": 482,
+    "richtung": "links",
+    "winkel": 5
+   }
+  ],
+  "neigung": [
+   9.5,
+   5.6,
+   3.7,
+   3.6,
+   3.3,
+   2.2,
+   0.1,
+   -3,
+   -7.1,
+   -8.7,
+   -4.4,
+   5
+  ],
+  "steigung": 9,
+  "gefaelle": -9,
+  "hoehe": [
+   106,
+   106.5
+  ],
+  "gleisabstand": [
+   2.7,
+   7.08
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 50,
+    "von": 7.1,
+    "auf": 4
+   },
+   {
+    "bei": 580,
+    "von": 4,
+    "auf": 6
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 599
+  },
+  "nebengleise": 0,
+  "kreuzungen": [
+   {
+    "bei": 557,
+    "art": "Kreuzung mit Ampel",
+    "name": ""
+   },
+   {
+    "bei": 513,
+    "art": "Bahnübergang",
+    "name": "Hamfeldstraße"
+   },
+   {
+    "bei": 474,
+    "art": "Einmündung",
+    "name": ""
+   },
+   {
+    "bei": 406,
+    "art": "Bahnübergang",
+    "name": "Meierfeld"
+   },
+   {
+    "bei": 289,
+    "art": "Einmündung",
+    "name": ""
+   }
+  ],
+  "fusswege": 3,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 17,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 23,
+    "kmh": 20
+   },
+   {
+    "ab": 256,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 402,
+    "art": "Bahnübergang",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 509,
+    "art": "Bahnübergang",
+    "ref": "",
+    "daten": "r"
+   },
+   {
+    "bei": 554,
+    "art": "Fahrsignal",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 55,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 633,
+   "kurzzug": 626,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 148,
+  "baeume": 14,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Deciusstraße",
+  "nach": "Kattenkamp",
+  "richtung": "Schildesche",
+  "laenge": 412,
+  "gps": [
+   [
+    52.046191,
+    8.543992
+   ],
+   [
+    52.049801,
+    8.544097
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 0,
+    "laenge": 108,
+    "radius": 279,
+    "richtung": "rechts",
+    "winkel": 14
+   },
+   {
+    "bei": 126,
+    "laenge": 113,
+    "radius": 130,
+    "richtung": "links",
+    "winkel": 35
+   },
+   {
+    "bei": 265,
+    "laenge": 122,
+    "radius": 95,
+    "richtung": "rechts",
+    "winkel": 33
+   }
+  ],
+  "neigung": [
+   14.2,
+   17.7,
+   14.9,
+   8.4,
+   2.2,
+   -0.9,
+   -0.1,
+   2.6,
+   3.7
+  ],
+  "steigung": 18,
+  "gefaelle": -1,
+  "hoehe": [
+   106.5,
+   109.5
+  ],
+  "gleisabstand": [
+   2.71,
+   6.2
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 80,
+    "von": 6.2,
+    "auf": 3.8
+   }
+  ],
+  "weichen": [
+   {
+    "nr": "154",
+    "bei": 141,
+    "art": "spitz",
+    "ziel": "Nebengleis"
+   }
+  ],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 412
+  },
+  "nebengleise": 1,
+  "kreuzungen": [
+   {
+    "bei": 154,
+    "art": "Einmündung",
+    "name": ""
+   },
+   {
+    "bei": 72,
+    "art": "Bahnübergang",
+    "name": "Deciusstraße"
+   }
+  ],
+  "fusswege": 3,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 11,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 341,
+    "kmh": 40
+   },
+   {
+    "ab": 354,
+    "kmh": 50
+   }
+  ],
+  "signale": [
+   {
+    "bei": 65,
+    "art": "Bahnübergang",
+    "ref": "",
+    "daten": "r"
+   }
+  ],
+  "halt": {
+   "bahnsteig": 72,
+   "seite": "links",
+   "lage": "Mittelbahnsteig",
+   "langzug": 446,
+   "kurzzug": 439,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 173,
+  "baeume": 2,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "r",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Kattenkamp",
+  "nach": "Heidegärten",
+  "richtung": "Schildesche",
+  "laenge": 279,
+  "gps": [
+   [
+    52.049801,
+    8.544097
+   ],
+   [
+    52.052237,
+    8.545056
+   ]
+  ],
+  "kurven": [],
+  "neigung": [
+   1.9,
+   -13.2,
+   -13.4,
+   -13.4,
+   -13.4,
+   -13.4
+  ],
+  "steigung": 2,
+  "gefaelle": -13,
+  "hoehe": [
+   109.5,
+   106.5
+  ],
+  "gleisabstand": [
+   3.4,
+   5.63
+  ],
+  "verschwenkungen": [
+   {
+    "bei": 110,
+    "von": 5.6,
+    "auf": 3.6
+   }
+  ],
+  "weichen": [],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 279
+  },
+  "nebengleise": 0,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [],
+  "oberleitung": {
+   "maste": 8,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   }
+  ],
+  "signale": [],
+  "halt": {
+   "bahnsteig": 57,
+   "seite": "rechts",
+   "lage": "Außenbahnsteig",
+   "langzug": 317,
+   "kurzzug": 305,
+   "tuerGesperrt": true
+  },
+  "gebaeude": 168,
+  "baeume": 15,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "r",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "r",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ },
+ {
+  "von": "Heidegärten",
+  "nach": "Schildesche",
+  "richtung": "Schildesche",
+  "laenge": 364,
+  "gps": [
+   [
+    52.052237,
+    8.545056
+   ],
+   [
+    52.055482,
+    8.545583
+   ]
+  ],
+  "kurven": [
+   {
+    "bei": 5,
+    "laenge": 63,
+    "radius": 239,
+    "richtung": "links",
+    "winkel": 10
+   },
+   {
+    "bei": 289,
+    "laenge": 53,
+    "radius": 134,
+    "richtung": "rechts",
+    "winkel": 11
+   }
+  ],
+  "neigung": [
+   -13.4,
+   -13.4,
+   -13.4,
+   -13.4,
+   -13.4,
+   -13.4,
+   -6.3,
+   0
+  ],
+  "steigung": 0,
+  "gefaelle": -13,
+  "hoehe": [
+   106.5,
+   102.2
+  ],
+  "gleisabstand": [
+   3.1,
+   3.81
+  ],
+  "verschwenkungen": [],
+  "weichen": [],
+  "oberbau": {
+   "Schotter, eigener Gleiskörper": 258,
+   "Tunnel, Schotter": 106
+  },
+  "nebengleise": 0,
+  "kreuzungen": [],
+  "fusswege": 0,
+  "bauwerke": [
+   {
+    "art": "Tunnelmund",
+    "bei": 219
+   },
+   {
+    "art": "Tunnelende",
+    "bei": 318
+   },
+   {
+    "art": "Fußgängerbrücke Heidegärten",
+    "bei": 42
+   }
+  ],
+  "oberleitung": {
+   "maste": 7,
+   "hoehe": 5.45
+  },
+  "tempo": [
+   {
+    "ab": 0,
+    "kmh": 50
+   },
+   {
+    "ab": 219,
+    "kmh": 40
+   },
+   {
+    "ab": 329,
+    "kmh": 10
+   }
+  ],
+  "signale": [],
+  "halt": {
+   "bahnsteig": 72,
+   "seite": "links",
+   "lage": "Außenbahnsteig",
+   "langzug": 398,
+   "kurzzug": 391,
+   "tuerGesperrt": false
+  },
+  "gebaeude": 94,
+  "baeume": 43,
+  "daten": {
+   "Gleislage und Kurven": "b",
+   "Höhen und Neigung": "n",
+   "Gleisabstand": "b",
+   "Weichen": "b",
+   "Oberbau": "r",
+   "Oberleitung": "r",
+   "Kreuzungen": "b",
+   "Tempo": "b",
+   "Signale": "b",
+   "Bahnsteigseite": "b",
+   "Gebäudehöhen": "r",
+   "Überhöhung": "n",
+   "Ausstattung": "n"
+  },
+  "stufen": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "stand": 7
+ }
+]

@@ -1,10 +1,11 @@
 // Fahrsimulation Linie 1: Zug auf dem echten Richtungsgleis, Weichen, Fahrstraßen, Zugsicherung, Zugfolge, Störungen, Leitstelle
 import {Fahrt,FZG} from './sim.js';
+import {TUEREN} from './fahrzeugdaten.js';
 import {zweigweg} from './route1.js';
 import {clamp,lerp} from './route.js';
 const {abs,max,min,sqrt,sign,round,floor}=Math;
 // Türmitten je Wagen, gemessen von der Zugspitze; gedrehte Wagen gespiegelt
-const TM={M8D:[4.1,8.55,18.34,22.79],MB4:[1.95,7.12,12.29]};const WL={M8D:26.89,M8Dr:26.89,MB4:14.24};
+const TM=TUEREN;const WL={M8D:26.89,M8Dr:26.89,MB4:14.24};
 export function tuerlagen(zug){const o=[];let a=0;zug.forEach((w,k)=>{const L=WL[w],T=TM[w==='M8Dr'?'M8D':w];(w==='M8Dr'?T.map(t=>L-t).reverse():T).forEach(t=>o.push({z:a+t,w:k}));a+=L});return o}
 export const STOER={weiche:'Weichenstörung',signal:'Signalstörung',tuer:'Türstörung',langsam:'Langsamfahrstelle',strom:'Ausfall der Fahrspannung',vorzug:'Zug voraus bleibt stehen',fahrgast:'Fahrgast blockiert die Tür'};
 export class Fahrt1 extends Fahrt{
@@ -29,11 +30,13 @@ export class Fahrt1 extends Fahrt{
     if(this.bt)this.eigene=o.fahrt||null;this.kiUp(0,true);this.planStoer()}
   sperre(h,u){return this.TL.map(t=>{const x=u-t.z;return x<h.p.a+.45||x>h.p.e-.45})}
   // ---- Bedienung
-  taste(k){if(k==='weiche')return this.stelle();if(k==='isol')return this.isolieren();if(k==='funk')return this.e('funk');if((k==='tuerR'||k==='tuerL')&&this.G!==this.G0)return this.msg('Kein Bahnsteig an diesem Gleis','warn');super.taste(k)}
+  taste(k){if(k==='weiche')return this.stelle();if(k==='isol')return this.isolieren();if(k==='vor')return this.pauseVor();if(k==='funk')return this.e('funk');if((k==='tuerR'||k==='tuerL')&&this.G!==this.G0)return this.msg('Kein Bahnsteig an diesem Gleis','warn');super.taste(k)}
   tueroffen(){const h=this.halte[this.idx];if(h&&h.p){h.sperr=this.sperre(h,this.uF);const n=h.sperr.filter(Boolean).length;if(n&&this.idx>=0&&!h._sp){h._sp=1;this.msg(n===1?'Bahnsteig kürzer als der Zug: eine Tür bleibt gesperrt':`Bahnsteig kürzer als der Zug: ${n} Türen bleiben gesperrt`)}}super.tueroffen();
     const s=this.st.find(q=>q.art==='tuer'&&!q.akt&&this.idx===q.halt);if(s){s.akt=1;this.stMeld(s,`Türstörung: Tür ${s.tuer+1} schließt nicht. Tür sperren (${this.tn('isol')}) oder Leitstelle rufen.`)}}
   sn(q){return q.ref||(q.w?'vor Weiche '+q.w.nr:'voraus')}
   tn(k){return this.o.tasten?.(k)||{isol:'X',funk:'F',weiche:'V'}[k]}
+  // Pause am Abfahrtsbahnsteig: Uhr bis 40 Sekunden vor der Abfahrt vorstellen
+  pauseVor(){const h=this.halte[0];if(this.idx!==0||!this.amHalt||h.ab-this.zeit<60)return this.msg('Überspringen geht nur in der Pause am Abfahrtsbahnsteig');this.zeit=h.ab-40;this.kiUp(0,true);this.msg('Pause beendet, gleich geht es weiter')}
   isolieren(){const s=this.st.find(q=>q.art==='tuer'&&q.akt&&!q.ok);if(!s)return this.msg('Keine gestörte Tür');if(abs(this.v)>.1)return this.msg('Tür nur im Stand sperren','warn');s.ok=1;this.TL[s.tuer].aus=1;this.stEnde(s,`Tür ${s.tuer+1} gesperrt, der Zug darf weiterfahren.`)}
   // Weiche für die eigene Fahrt umstellen
   stelle(){const w=this.wei.find(q=>q.spitz&&q.u>this.uF+2&&q.u<this.uF+420);if(!w)return this.msg('Keine spitz befahrene Weiche in Reichweite','warn');const Z=zweigweg(this.R,w.ref);if(!Z)return this.msg(`Weiche ${w.nr}: Fahrstraße stellt das Stellwerk, keine Anforderung vom Zug`,'warn');if(w.st==='gestoert')return this.msg(`Weiche ${w.nr} gestört. Leitstelle rufen (${this.tn('funk')}).`,'warn');if(w.st==='laeuft')return this.msg(`Weiche ${w.nr} läuft noch`);if(w.u-this.uF<14)return this.msg(`Weiche ${w.nr} ist verriegelt`,'warn');

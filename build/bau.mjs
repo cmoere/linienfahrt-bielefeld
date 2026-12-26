@@ -1,0 +1,11 @@
+// Baut das Spiel in vier Paketen und schreibt Prüfsummen für getrennte Updates
+import {build} from 'esbuild';import fs from 'fs';import path from 'path';import crypto from 'crypto';import {VERSIONEN,SCHNITT} from '../src/versionen.js';
+const W=path.resolve(import.meta.dirname,'..'),q=n=>path.join(W,'src',n),z=n=>path.join(W,'app',n);
+const P={strecke:['linie1.js',['L1','L1PNG']],fahrzeuge:['fahrzeugdaten.js',['FZG','TUEREN']],fahrplan:['plandaten.js',['PLAN']]};
+const o={bundle:true,minify:true,format:'iife',logLevel:'warning',loader:{'.woff2':'dataurl'}};
+for(const k in P)await build({...o,stdin:{contents:`import * as D from './${P[k][0]}';(window.LFB=window.LFB||{}).${k}={v:${JSON.stringify(VERSIONEN[k])},...D};`,resolveDir:q('')},outfile:z(k+'.js')});
+await build({...o,entryPoints:[q('main.js')],outfile:z('game.js'),plugins:[{name:'pakete',setup(b){for(const k in P)b.onResolve({filter:new RegExp('^\\./'+P[k][0].replace('.','\\.')+'$')},()=>({path:k,namespace:'paket'}));b.onLoad({filter:/.*/,namespace:'paket'},a=>({contents:P[a.path][1].map(n=>`export const ${n}=window.LFB.${a.path}.${n};`).join('\n')}))}}]});
+const teil=(v,...n)=>({v,dateien:n.map(n=>{const b=fs.readFileSync(z(n));return{n,groesse:b.length,sha256:crypto.createHash('sha256').update(b).digest('hex')}})});
+const pk=JSON.parse(fs.readFileSync(path.join(W,'package.json')));if(pk.version!==VERSIONEN.spiel)throw new Error('Version in package.json und versionen.js verschieden');
+const j={version:pk.version,datum:new Date().toISOString().slice(0,10),schnitt:SCHNITT,infrastruktur:VERSIONEN.infrastruktur,geodaten:VERSIONEN.geodaten,teile:{spiel:teil(VERSIONEN.spiel,'game.js','stil.css'),strecke:teil(VERSIONEN.strecke,'strecke.js'),fahrzeuge:teil(VERSIONEN.fahrzeuge,'fahrzeuge.js'),fahrplan:teil(VERSIONEN.fahrplan,'fahrplan.js')}};
+fs.writeFileSync(path.join(W,'version.json'),JSON.stringify(j,null,1)+'\n');fs.writeFileSync(z('teile.json'),JSON.stringify(j));for(const k in j.teile)console.log(k,j.teile[k].v,j.teile[k].dateien.map(d=>`${d.n} ${(d.groesse/1e3).toFixed(0)} kB`).join(', '));
