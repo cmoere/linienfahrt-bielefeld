@@ -1,3 +1,4 @@
+import {baueL1} from './route1.js';
 // Streckengeometrie: aus Haltestellen wird eine befahrbare Trasse mit Bögen, Höhen, Tunneln und Tempolimits
 export const DS=2;
 const {PI,sin,cos,atan2,hypot,min,max,abs,sqrt,round,floor,tan}=Math;
@@ -39,6 +40,7 @@ function verbinde(out,A,u,B,v,bahn,tiefe=0){
     out.push([h1*A[0]+h2*m*sin(u)+h3*B[0]+h4*m*sin(v),h1*A[1]-h2*m*cos(u)+h3*B[1]-h4*m*cos(v)])}
 }
 export function baueRoute(L){
+  if(L.l1)return baueL1(L);
   const bahn=L.art==='bahn', P=L.stops, n=P.length, half=bahn?40:15, dirs=[];
   const hd=i=>atan2(P[i+1].x-P[i].x,-(P[i+1].z-P[i].z));
   for(let i=0;i<n;i++){ if(i===0)dirs.push(hd(0)); else if(i===n-1)dirs.push(hd(n-2));

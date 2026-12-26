@@ -1,6 +1,6 @@
 # Linienfahrt Bielefeld
 
-Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährst die Linie 1 zwischen Schildesche und Senne, 22 Haltestellen auf 11,2 Kilometern.
+Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährst die Linie 1 zwischen Schildesche und Senne, 22 Haltestellen, Stand Dezember 2026.
 
 ## Installieren
 
@@ -12,28 +12,33 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 
 ## Was drin ist
 
-- Gleisverlauf, Wendeschleifen, Straßen, Grünflächen und über 6.000 Hausgrundrisse entlang der Strecke aus amtlichen Kartendaten
-- Tunnel mit Hauptbahnhof und Jahnplatz, Seiten- und Mittelbahnsteige, Türen links oder rechts
-- M8D einzeln, M8D im Doppelzug und M8D + MB4 + M8D mit den technischen Daten der echten Wagen
-- Abfahrten und Fahrzeiten nach dem Fahrplan der Linie 1, gültig ab 20.07.2026
-- Tag und Nacht, drei Jahreszeiten, Regen, Nebel und Schnee
+- Beide Richtungsgleise der Linie 1 mit eigener Lage, Höhe und eigenem Tempo, 35 Weichen, Abstell- und Verbindungsgleise, beide Wendeschleifen
+- Tunnel mit Hauptbahnhof auf zwei Ebenen und Jahnplatz, kurzer Tunnel in Schildesche, Einschnitt mit Brücke in Heidegärten
+- 22 Haltestellen mit eigener Bahnsteiglänge und Türseite, gesperrte Tür an kurzen Bahnsteigen
+- Zwei Züge: M8D + MB4 + M8D und M8D + M8D, der hintere M8D gedreht
+- Alle Züge der Linie 1 fahren nach dem Fahrplan des gewählten Tages, gültig ab 20.07.2026
+- Weichen, Fahrstraßen, Zugfolge, sieben Störungen und Funk zur Leitstelle
+- Streckenkarte, Gleisplan, Fahrzeuglexikon, zehn Ansichten, freie Tastenbelegung, Fahrt fortsetzen
+- Tag und Nacht nach Datum, drei Jahreszeiten, Regen, Nebel und Schnee
 
-Nachempfunden sind Fassaden, Gebäudehöhen, Geländehöhen, Signalstandorte, Tempolimits und die Lackierung der Wagen.
+Was geschätzt oder nicht belegt ist, steht in [DOKUMENTATION.md](DOKUMENTATION.md).
 
 ## Steuerung
 
 | Taste | Wirkung |
 |---|---|
-| W / S | Fahrhebel vor und zurück |
+| W / S oder Pfeil hoch / runter | Fahrhebel vor und zurück |
 | X | Fahrhebel auf null |
 | E / Q | Türen rechts / links freigeben |
 | T | Türen schließen |
 | Umschalt | Totmann quittieren |
 | Leertaste | Gefahrbremsung |
-| G | Klingel |
-| C | Ansicht wechseln |
+| V | Nächste Weiche umstellen |
+| P | Leitstelle rufen |
+| M | Karte und Gleisplan |
+| 1 bis 0, C | Ansichten |
 
-Alle Tasten stehen im Spiel unter „Steuerung“.
+Alle Tasten stehen im Spiel unter „Steuerung“ und lassen sich dort ändern.
 
 ## Selbst bauen
 
@@ -43,11 +48,16 @@ npm run build
 npx electron .
 ```
 
+Prüfen: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/update.mjs` (Update-Logik).
+
 Setup: `npx electron-builder --win dir --x64`, danach `makensis -INPUTCHARSET UTF8 build/setup.nsi`.
 
 ## Datenquellen
 
 - Karte: Stadt Bielefeld, Amt für Geoinformation und Kataster, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), und © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL. Für das Spiel in Flächenklassen, Grundrisse und Gleisachsen umgewandelt (`src/linie1.js`). Diese abgeleiteten Daten stehen unter der [ODbL](https://opendatacommons.org/licenses/odbl/).
+- Gleise, Weichen, Signale, Tempo, Geschosse, Bäume und Zäune: © OpenStreetMap-Mitwirkende, ODbL, Stand 26.12.2026
+- Geländehöhen: EU-DEM v1.1, erzeugt mit Mitteln der Europäischen Union, Copernicus Land Monitoring Service, bezogen über Open Topo Data
+- Bahnsteiglage und Türsperrung: Angaben aus stadtbahn-bi.wiki
 - Haltestellen: moBiel GmbH und Stadt Bielefeld, Open Data, CC BY 4.0
 - Fahrplan und Fahrzeugdaten: moBiel GmbH
 

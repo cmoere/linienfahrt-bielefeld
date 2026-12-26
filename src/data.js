@@ -42,8 +42,6 @@ export const LINIEN = RAW.map(L=>{
   const stops=[],segs=[];
   L.stops.forEach((e,i)=>{ if(i%2){segs.push({typ:e[0],env:e[1]});return;}
     const [name,la,lo,u]=e.split('|'); stops.push({name,x:px(+lo),z:pz(+la),u:!!u}); });
-  if(L.id==='1'){const M=/Decius|Johannes|Hauptb|Jahnp|Landg|Adenau|Bethel|Friedrich|Eggeweg|Gaswerk|Normannen|Kirche|Brackwede Friedhof/;
-    L1.halte.forEach(([n,a,b],i)=>{const q=stops[i],k=Math.min(L1.achse.length-1,Math.max(0,Math.round((a-L1.ext)/L1.ds)));q.x=L1.achse[k][0];q.z=L1.achse[k][1];q.sd={1:a,'-1':b};q.mitte=M.test(n)});
-    ['Rw','Rw','Rw','Rm','Sg','Tm','Tc','Tc','Sc','Ec','Em','Em','Eg','Em','Sm','Sc','Sc','Sm','Sw','Rl','Rl'].forEach((v,i)=>{segs[i]={typ:v[0],env:v[1]}});return {...L,stops,segs,l1:L1}}
+  if(L.id==='1')return{...L,stops:L1.halte.map(h=>{const p=L1.gl[1][Math.round((h[1][0]+h[1][1])/4)];return{name:h.name,x:p[0],z:p[1],u:/^Hauptb|^Jahnpl/.test(h.name)}}),segs:[],l1:L1};
   return {...L,stops,segs};
 });

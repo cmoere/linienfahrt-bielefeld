@@ -1,0 +1,110 @@
+// Linie 1: Strecke aus der Streckendatenbank (linie1.js). Jedes Richtungsgleis hat eigene Geometrie, Höhe, Tempo und Haltepositionen.
+import {DS,clamp,lerp,smooth,natur} from './route.js';
+const {PI,sin,cos,atan2,hypot,min,max,abs,sqrt,round,floor,ceil}=Math;
+const wrap=a=>atan2(sin(a),cos(a));
+const glatt=(A,r,it=2)=>{const n=A.length;for(let k=0;k<it;k++){const S=new Float64Array(n+1);for(let i=0;i<n;i++)S[i+1]=S[i]+A[i];for(let i=0;i<n;i++){const q=min(r,i,n-1-i);A[i]=(S[i+q+1]-S[i-q])/(2*q+1)}}return A};
+// ---------- Gelände aus dem Höhenmodell EU-DEM (Raster 60 m), Gebäude und Kronen werden herausgefiltert
+export function gelaende(D){const Q=60;let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const[v,us]of D.hoehe){v0=min(v0,v);v1=max(v1,v);u0=min(u0,us[0]);u1=max(u1,us[us.length-1])}u0-=14;u1+=14;v0-=14;v1+=14;const w=u1-u0+1,h=v1-v0+1,A=new Float32Array(w*h).fill(NaN),E=new Float32Array(w*h);for(const[v,us,hs]of D.hoehe){let p=0;us.forEach((u,i)=>{p+=hs[i];A[(v-v0)*w+u-u0]=p/10})}
+  const f=(B,fn)=>{const o=B.slice();for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i;if(isNaN(B[k]))continue;let m=B[k];for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=w||y>=h)continue;const q=B[y*w+x];if(!isNaN(q))m=fn(m,q)}o[k]=m}return o};
+  const op=f(f(A,min),max);for(let k=0;k<A.length;k++)if(!isNaN(A[k]))A[k]=min(A[k],op[k]+1);
+  // Rand auffüllen
+  let front=[];for(let k=0;k<A.length;k++)if(!isNaN(A[k]))front.push(k);for(let d=1;front.length;d++){const neu=new Map();for(const k of front){const i=k%w,j=(k-i)/w;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=w||y>=h)continue;const q=y*w+x;if(isNaN(A[q])){const e=neu.get(q)||[0,0];e[0]+=A[k];e[1]++;neu.set(q,e)}}}front=[];for(const[q,e]of neu){A[q]=e[0]/e[1];E[q]=d;front.push(q)}}
+  const g=(B,x,z)=>{const a=clamp(x/Q-u0,0,w-1.001),b=clamp(z/Q-v0,0,h-1.001),i=floor(a),j=floor(b),s=smooth(a-i),t=smooth(b-j),k=j*w+i;return lerp(lerp(B[k],B[k+1],s),lerp(B[k+w],B[k+w+1],s),t)};
+  return(x,z)=>{const e=g(E,x,z),a=g(A,x,z);if(e<.02)return a;return lerp(a,natur(x,z)+20,smooth(e/13))}}
+export function baueL1(L){const D=L.l1,EXT=D.ext,A=D.achse,n0=A.length;
+  const v0=[A[0][0]-A[5][0],A[0][1]-A[5][1]],l0=hypot(...v0),v1=[A[n0-1][0]-A[n0-6][0],A[n0-1][1]-A[n0-6][1]],l1=hypot(...v1);
+  const raw=[[A[0][0]+v0[0]/l0*EXT,A[0][1]+v0[1]/l0*EXT],...A,[A[n0-1][0]+v1[0]/l1*EXT,A[n0-1][1]+v1[1]/l1*EXT]];const cum=[0];for(let i=1;i<raw.length;i++)cum.push(cum[i-1]+hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]));
+  const N=floor(cum[cum.length-1]/DS)+1,X=new Float64Array(N),Z=new Float64Array(N);for(let i=0,j=0;i<N;i++){const s=i*DS;while(j<raw.length-2&&cum[j+1]<s)j++;const t=(s-cum[j])/max(1e-6,cum[j+1]-cum[j]);X[i]=lerp(raw[j][0],raw[j+1][0],t);Z[i]=lerp(raw[j][1],raw[j+1][1],t)}glatt(X,1);glatt(Z,1);
+  const R={L,bahn:true,l1:true,N,X,Z,len:(N-1)*DS,V0:D.V0};const F=(n,i=0)=>R[n]=new Float64Array(N).fill(i);
+  F('H');let ph=0;for(let i=0;i<N;i++){const a=max(0,i-1),b=min(N-1,i+1);let h=atan2(X[b]-X[a],-(Z[b]-Z[a]));if(i)h=ph+wrap(h-ph);R.H[i]=ph=h}F('K');for(let i=1;i<N-1;i++)R.K[i]=(R.H[i+1]-R.H[i-1])/(2*DS);glatt(R.K,2,1);
+  R.ix=s=>clamp(round(s/DS),0,N-1);R.v=(a,s)=>{const f=clamp(s/DS,0,N-1.001),i=floor(f);return lerp(a[i],a[i+1],f-i)};
+  R.at=(s,off=0,o={})=>{const f=clamp(s/DS,0,N-1.001),i=floor(f),t=f-i,h=lerp(R.H[i],R.H[i+1],t);o.h=h;o.dx=sin(h);o.dz=-cos(h);o.x=lerp(X[i],X[i+1],t)+cos(h)*off;o.z=lerp(Z[i],Z[i+1],t)+sin(h)*off;o.y=lerp(R.Y[i],R.Y[i+1],t);o.sl=(R.Y[i+1]-R.Y[i])/DS;o.i=i;return o};
+  const CS=32,GR=new Map();for(let i=0;i<N;i+=2){const k=floor(X[i]/CS)*8192+floor(Z[i]/CS),a=GR.get(k);a?a.push(i):GR.set(k,[i])}
+  R.nah=(x,z,r=400)=>{const cx=floor(x/CS),cz=floor(z/CS),mr=ceil(r/CS);let bd=1e18,bi=-1;for(let q=0;q<=mr;q++){if(bi>=0&&(q-1)*CS>sqrt(bd))break;for(let a=-q;a<=q;a++)for(let b=-q;b<=q;b+=(abs(a)===q?1:2*q||1)){const l=GR.get((cx+a)*8192+cz+b);if(l)for(const i of l){const d=(X[i]-x)**2+(Z[i]-z)**2;if(d<bd){bd=d;bi=i}}}}return bi<0?null:{i:bi,d:sqrt(bd)}};
+  R.lokal=(x,z,i0,w=30)=>{let bd=1e18,bi=i0;for(let i=max(0,i0-w);i<=min(N-1,i0+w);i++){const d=(X[i]-x)**2+(Z[i]-z)**2;if(d<bd){bd=d;bi=i}}const h=R.H[bi],dx=x-X[bi],dz=z-Z[bi];return{i:bi,s:bi*DS+dx*sin(h)-dz*cos(h),o:dx*cos(h)+dz*sin(h)}};
+  // ---------- Richtungsgleise, 1 m Raster
+  R.gl={};for(const d of[1,-1]){const P=D.gl[d];const c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const n=floor(c[c.length-1])+1,G={d,n,x:new Float64Array(n),z:new Float64Array(n),y:new Float64Array(n),s:new Float64Array(n),h:new Float64Array(n),k:new Float64Array(n),t:new Uint8Array(n),tief:new Float32Array(n),lim:new Float32Array(n)};
+    for(let i=0,j=0;i<n;i++){while(j<P.length-2&&c[j+1]<i)j++;const t=(i-c[j])/(c[j+1]-c[j]);G.x[i]=lerp(P[j][0],P[j+1][0],t);G.z[i]=lerp(P[j][1],P[j+1][1],t);G.s[i]=lerp(P[j][2],P[j+1][2],t)}glatt(G.x,2,2);glatt(G.z,2,2);
+    G.w=c[c.length-1]/((P.length-1)*2); // Datenbank-Weg in echten Weg
+    let q=0;for(let i=0;i<n;i++){const a=max(0,i-1),b=min(n-1,i+1);let h=atan2(G.x[b]-G.x[a],-(G.z[b]-G.z[a]));if(i)h=q+wrap(h-q);G.h[i]=q=h}for(let i=1;i<n-1;i++)G.k[i]=(G.h[i+1]-G.h[i-1])/2;glatt(G.k,6,2);
+    G.at=(u,o={})=>{u=clamp(u,0,n-1.001);const i=floor(u),t=u-i;o.x=lerp(G.x[i],G.x[i+1],t);o.z=lerp(G.z[i],G.z[i+1],t);o.y=lerp(G.y[i],G.y[i+1],t);o.h=lerp(G.h[i],G.h[i+1],t);o.i=i;return o};
+    G.neben=(u,q,y=0,o={})=>{G.at(u,o);o.x+=cos(o.h)*q;o.z+=sin(o.h)*q;o.y+=y;return o};
+    G.S=u=>{u=clamp(u,0,n-1.001);const i=floor(u);return lerp(G.s[i],G.s[i+1],u-i)};
+    G.q=s=>{let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;if((G.s[m]-s)*d>0)b=m;else a=m}return a+clamp((s-G.s[a])/((G.s[b]-G.s[a])||1),0,1)};
+    G.steig=u=>{const i=clamp(round(u),4,n-5);return(G.y[i+4]-G.y[i-4])/8};
+    const T=D.tunnel[d].map(u=>u*G.w);for(let i=0;i<n;i++)G.t[i]=(i>=T[0]&&i<=T[1])||(i>=T[2]&&i<=T[3])?1:0;G.T=T;R.gl[d]=G}
+  const G1=R.gl[1],G2=R.gl[-1];
+  // Mindestabstand der Gleise: Lagefehler der Karte ausgleichen, damit sich 2,30 m breite Wagen begegnen können
+  {const MA=2.72,alt={};for(const d of[1,-1]){const G=R.gl[d];alt[d]=[G.x.slice(),G.z.slice(),G.h.slice()]}for(const d of[1,-1]){const G=R.gl[d],O=R.gl[-d],[ox,oz]=alt[-d],[gx,gz,gh]=alt[d],e=new Float64Array(G.n);for(let i=0;i<G.n;i++){const s=G.s[i];if(s<EXT+20||s>EXT+(n0-1)*4-20)continue;const j0=round(O.q(s));let m=1e9,b=j0;for(let j=max(0,j0-12);j<=min(O.n-1,j0+12);j++){const q=hypot(ox[j]-gx[i],oz[j]-gz[i]);if(q<m){m=q;b=j}}if(m<MA)e[i]=(MA-m)/2}
+      const f=e.slice();for(let i=0;i<G.n;i++)if(e[i])for(let j=max(0,i-22);j<=min(G.n-1,i+22);j++)f[j]=max(f[j],e[i]);glatt(f,11,3);for(let i=0;i<G.n;i++)if(f[i]>1e-4){G.x[i]+=cos(gh[i])*f[i];G.z[i]+=sin(gh[i])*f[i]}
+      let q=0;for(let i=0;i<G.n;i++){const a=max(0,i-1),b=min(G.n-1,i+1);let h=atan2(G.x[b]-G.x[a],-(G.z[b]-G.z[a]));if(i)h=q+wrap(h-q);G.h[i]=q=h}for(let i=1;i<G.n-1;i++)G.k[i]=(G.h[i+1]-G.h[i-1])/2;glatt(G.k,6,2)}}
+  // Abschnitt, in dem beide Gleise parallel liegen
+  R.J0=EXT;R.JE=EXT+2*floor((n0-1)*4/2)-2;R.s0=EXT-190;R.s1=R.JE+190;
+  // seitliche Lage der Gleise zur Achse
+  R.of={};for(const d of[1,-1]){const G=R.gl[d],o=R.of[d]=new Float64Array(N);let j=d>0?0:G.n-1;for(let i=0;i<N;i++){const s=clamp(i*DS,R.J0,R.JE),u=round(G.q(s)),k=R.ix(s);let bd=1e9,b=u;for(let e=max(0,u-9);e<=min(G.n-1,u+9);e++){const dx=G.x[e]-X[k],dz=G.z[e]-Z[k],l=abs(dx*sin(R.H[k])-dz*cos(R.H[k]));if(l<bd){bd=l;b=e}}o[i]=(G.x[b]-X[k])*cos(R.H[k])+(G.z[b]-Z[k])*sin(R.H[k])}}
+  F('cc');for(let i=0;i<N;i++)R.cc[i]=max(1.2,(R.of[1][i]-R.of[-1][i])/2);
+  // nächstes Gleis (auch in den Schleifen)
+  const GG=new Map();for(const G of[G1,G2])for(let i=0;i<G.n;i+=2){const k=floor(G.x[i]/16)*8192+floor(G.z[i]/16);(GG.get(k)||GG.set(k,[]).get(k)).push(G,i)}
+  R.nahG=(x,z,offen=false,r=2)=>{let m=1e9,g=null,u=0;const a=floor(x/16),b=floor(z/16);for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){const l=GG.get((a+i)*8192+b+j);if(l)for(let q=0;q<l.length;q+=2){const G=l[q],e=l[q+1];if(offen&&G.t[e])continue;const d=(G.x[e]-x)**2+(G.z[e]-z)**2;if(d<m){m=d;g=G;u=e}}}return g?{d:sqrt(m),G:g,u}:null};
+  // ---------- Abschnitte
+  const g=D.grenze,TS=[G1.S(G1.T[0]),G1.S(G1.T[1])],TM=[G1.S(G1.T[2]),G1.S(G1.T[3])],RN=94,RS=80;R.typ=new Array(N);R.env=new Array(N);F('stopD',1e9);F('plat');F('tief');F('lim',50);F('tz');F('rw');F('lane');F('swR');F('swL');F('br',70);
+  for(let i=0;i<N;i++){const s=i*DS;let t=s<g[1700]?'R':s<g[2246]?'S':s<g[2600]?'R':s<g[4700]?'S':s<g[7955]?'E':s<g[10285]?'S':'R';if((s>=TS[0]&&s<=TS[1])||(s>=TM[0]&&s<=TM[1]))t='T';else if((s>TM[0]-RN&&s<TM[0])||(s>TM[1]&&s<TM[1]+RS))t='Q';
+    const e=s<g[1600]?'w':s<g[2246]?'g':s<g[3000]?'m':s<g[5150]?'c':s<g[6350]?'m':s<g[7100]?'g':s<g[8380]?'m':s<g[9560]?'c':s<g[9950]?'m':s<g[10285]?'w':'l';R.typ[i]=t;R.env[i]=e}
+  R.tunnel=[{a:TS[0],a2:TS[0],b2:TS[1],b:TS[1]},{a:TM[0]-RN,a2:TM[0],b2:TM[1],b:TM[1]+RS}];R.TS=TS;R.TM=TM;
+  // ---------- Haltestellen: Bahnsteig je Gleis [Anfang, Ende, Seite, Breite] in Fahrtrichtung
+  R.stops=D.halte.map((h,i)=>{const p={};for(const d of[1,-1]){const q=h[d],w=R.gl[d].w;let a=q[0]*w,e=q[1]*w;const kurz=/^(Heideg|Rosenh|Sennefr)/.test(h.name),mi=kurz?60.4:69.2;if(e-a<mi){const m=(a+e)/2;a=m-mi/2;e=m+mi/2}p[d]={a,e,seite:q[2],breite:clamp(q[3]-1.2,2.4,6.2),L:e-a,kurz,roh:(q[1]-q[0])*w}}const S={1:G1.S((p[1].a+p[1].e)/2),'-1':G2.S((p[-1].a+p[-1].e)/2)};const u=h.name==='Hauptbahnhof'||h.name==='Jahnplatz';const mitte=p[1].seite<0&&p[-1].seite<0&&i>0;return{...L.stops[i],name:h.name,i,p,u,sd:S,s:(S[1]+S[-1])/2,mitte}});
+  for(const st of R.stops){const c=round(st.s/DS);for(let i=max(0,c-90);i<min(N,c+90);i++){const d=abs(i*DS-st.s);R.stopD[i]=min(R.stopD[i],d);R.plat[i]=max(R.plat[i],1-smooth((d-46)/42))}st.typ=R.typ[c];st.env=R.env[c]}
+  // ---------- Höhen
+  const nt=R.natur=gelaende(D);F('Y');F('G');for(let i=0;i<N;i++)R.G[i]=nt(X[i],Z[i]);glatt(R.G,38,2);const mg=.048;for(let k=0;k<2;k++){for(let i=1;i<N;i++)R.G[i]=clamp(R.G[i],R.G[i-1]-mg*DS,R.G[i-1]+mg*DS);for(let i=N-2;i>=0;i--)R.G[i]=clamp(R.G[i],R.G[i+1]-mg*DS,R.G[i+1]+mg*DS)}glatt(R.G,10,2);
+  const iS=R.ix(TS[0]-8),Y0=R.Y0=R.G[iS],sK=G1.S(R.stops[2].p[1].a-10),YK=R.v(R.G,sK),Y1=R.Y1=R.G[R.ix(R.JE)];
+  const lin=(s,P)=>{if(s<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(s<=P[i][0])return lerp(P[i-1][1],P[i][1],(s-P[i-1][0])/(P[i][0]-P[i-1][0]));return P[P.length-1][1]};
+  const PT=4.75,sH=R.stops[6].s,sJ=R.stops[7].s;const prof={1:[[TM[0]-RN,0],[TM[0],PT],[TM[0]+270,14.2],[sH-150,15.2],[sH+110,15.2],[sJ-60,9.6],[sJ+60,9.6],[TM[1],PT],[TM[1]+RS,0]],'-1':[[TM[0]-RN,0],[TM[0],PT],[TM[0]+210,9.6],[sH-150,10.2],[sH+110,10.2],[sJ-60,9.6],[sJ+60,9.6],[TM[1],PT],[TM[1]+RS,0]]};
+  for(let i=0;i<N;i++){const s=i*DS;let y;if(s<=TS[0]){y=Y0;R.G[i]=Y0}else if(s<sK){y=lerp(Y0,YK,(s-TS[0])/(sK-TS[0]));y=min(y,R.G[i]);if(R.typ[i]==='T')R.G[i]=max(R.G[i],y+5.4);else{R.br[i]=6+1.5*(R.G[i]-y);R.G[i]=y}}else{y=R.G[i]-lin(s,prof[1])}if(s>=R.JE){y=R.G[i]=Y1;}R.Y[i]=y;R.tief[i]=max(0,R.G[i]-y)}
+  for(const d of[1,-1]){const G=R.gl[d],yy=G.y;for(let i=0;i<G.n;i++){const s=G.s[i];if(s<=TS[0])yy[i]=Y0;else if(s>=R.JE)yy[i]=Y1;else if(s>=TM[0]-RN&&s<=TM[1]+RS)yy[i]=R.v(R.G,s)-lin(s,prof[d]);else yy[i]=R.v(R.Y,s)}
+    glatt(yy,7,2);for(let i=0;i<G.n;i++)G.tief[i]=G.t[i]?max(0,nt(G.x[i],G.z[i])-yy[i]):0}
+  for(let i=0;i<N;i++){const s=i*DS;if(s>R.J0&&s<R.JE&&R.typ[i]!=='T')R.Y[i]=(R.gl[1].y[round(G1.q(s))]+R.gl[-1].y[round(G2.q(s))])/2}
+  // Tunnelmünder
+  R.portale=[];for(const d of[1,-1]){const G=R.gl[d];G.T.forEach((u,k)=>{const o=G.at(u);R.portale.push({x:o.x,z:o.z,y:o.y,h:k%2?o.h:o.h+PI,d,u,aus:k%2,klein:k<2})})}
+  // ---------- Querschnitt
+  const cl=(a,s)=>a[clamp(round((s-EXT)/D.ds),0,a.length-1)];const sp={1:new Float64Array(N),'-1':new Float64Array(N)};
+  for(const st of R.stops)for(const d of[1,-1]){const p=st.p[d];if(p.seite<0||st.u)continue;const a=G1.d&&R.gl[d].S(p.a),e=R.gl[d].S(p.e),lo=min(a,e),hi=max(a,e);for(let i=R.ix(lo-46);i<=R.ix(hi+46);i++){const s=i*DS,q=s<lo?lo-s:s>hi?s-hi:0;sp[d][i]=max(sp[d][i],(1-smooth((q-7)/30))*(p.breite+1.35))}}
+  for(let i=0;i<N;i++){const t=R.typ[i],s=i*DS;const o=max(R.of[1][i],-R.of[-1][i]);R.tz[i]=max(o+(t==='S'?1.45:t==='Q'?2.3:1.75),o+max(sp[1][i],sp[-1][i]))}glatt(R.tz,5,2);
+  for(let i=0;i<N;i++){const t=R.typ[i],s=i*DS,k=min(cl(D.clr,s),cl(D.cll,s));const w=t==='S'?3.5:t==='E'?6.9:t==='Q'?3.7:0;R.rw[i]=w?max(R.tz[i]+2.8,min(R.tz[i]+w,k-1.3)):R.tz[i]}glatt(R.rw,8,2);
+  for(let i=0;i<N;i++){const s=i*DS,t=R.typ[i];R.lane[i]=t==='E'?R.tz[i]+1.9:R.tz[i]+min(1.8,(R.rw[i]-R.tz[i])/2);R.swR[i]=clamp(cl(D.clr,s)-R.rw[i]-.2,.7,2.6);R.swL[i]=clamp(cl(D.cll,s)-R.rw[i]-.2,.7,2.6)}
+  // ---------- Boden
+  R.boden=(x,z)=>{const y=nt(x,z),q=R.nah(x,z,340);if(!q)return y;const s=q.i*DS;if(s<TS[0]+2||s>R.JE){const e=R.nahG(x,z,true,4),d=e?e.d:99;return lerp((s<TS[0]+2?Y0:Y1)-.14,y,smooth((d-14)/42))}if(R.typ[q.i]==='T'&&s<TS[1]+1)return max(y,R.Y[q.i]+5.4);const w=R.rw[q.i]+(R.br[q.i]<40?1.2:7);return lerp(R.G[q.i],y,smooth((q.d-w)/R.br[q.i]))};
+  // ---------- Tempolimit je Gleis: Angaben aus OpenStreetMap, fehlende Abschnitte ergänzt, enge Bögen begrenzt
+  R.limQ={};for(const d of[1,-1]){const G=R.gl[d],Q=D.lim[d];for(let i=0,j=0;i<G.n;i++){while(j<Q.length-1&&Q[j+1][0]*G.w<=i)j++;let v=Q[j][1]||(G.t[i]?60:50);G.lim[i]=v}
+    const kr=new Float32Array(G.n);for(let i=0;i<G.n;i++){const r=1/max(1e-5,abs(G.k[i]));kr[i]=max(10,sqrt(1.25*r)*3.6)}for(let i=0;i<G.n;i++)if(kr[i]<G.lim[i]-9)G.lim[i]=max(10,floor(kr[i]/10+.5)*10);
+    for(let k=0;k<3;k++)for(let i=0;i<G.n;){let j=i;while(j<G.n&&G.lim[j]===G.lim[i])j++;if(j-i<34&&i>0&&j<G.n){const m=min(G.lim[i-1],G.lim[j]);if(m<G.lim[i]||j-i<14&&false)for(let q=i;q<j;q++)G.lim[q]=m}i=j}}
+  // ---------- Übergänge
+  R.kreuz=D.kreuz.map(([s,w,t,a,b,hr,lr,hl,ll,name])=>{const o=R.at(s);return{s,x:o.x,z:o.z,h:o.h,w,sig:!!t,bue:t==='b',nur:a&&b?0:a?1:b?-1:0,hr,lr:a?lr:0,hl,ll:b?ll:0,l1:1,name}}).filter(k=>!'TQ'.includes(R.typ[R.ix(k.s)]));
+  R.fuss=D.fuss.filter(([s])=>!'TQ'.includes(R.typ[R.ix(s)])).map(([s,l])=>({s,licht:l}));
+  // ---------- Signale je Gleis
+  R.sig=[];const osm=D.sig.map(([d,u,art,ref,st,pos])=>({d,u:u*R.gl[d].w,art,ref,st,pos}));const weg=new Set();
+  R.kreuz.forEach((k,i)=>{if(!k.sig)return;for(const d of[1,-1]){const G=R.gl[d],uk=G.q(k.s);let u=uk-k.w-3.5,ref='';const o=osm.find(q=>q.d===d&&q.art==='f'&&q.u<uk-k.w&&q.u>uk-70);if(o){u=o.u;ref=o.ref;weg.add(o)}const st=R.stops.find(q=>u>q.p[d].a+4&&u<q.p[d].e+1);if(st&&!o)u=max(u,st.p[d].e+1.5);u=min(u,uk-k.w-.8);R.sig.push({art:'ampel',dir:d,k:i,u,uk,s:G.S(u),bue:k.bue,ref,osm:!!o})}});
+  for(const o of osm){if(weg.has(o))continue;R.sig.push({art:o.art==='h'?'block':'fs',dir:o.d,u:o.u,uk:o.u,s:R.gl[o.d].S(o.u),ref:o.ref,st:o.st,pos:o.pos,osm:true,U:-1})}
+  R.sig.sort((a,b)=>a.u-b.u);
+  // ---------- Weichen
+  R.weichen=D.weichen.map(([nr,x,z,d,u,spitz,seite,gerade,ziel],i)=>({i,nr:nr||'o. Nr.',x,z,d,u:u*R.gl[d].w,spitz:!!spitz,seite,gerade:!!gerade,ziel}));
+  R.netz=D.netz.map(([art,t,l,v,ref,p])=>({art,t,l,v,ref,p}));
+  // Hauptgleise der Schleifen ohne Doppelung
+  R.spur=(i,c)=>{const t=R.typ[i];if(i*DS<R.J0+20||i*DS>R.JE-20)return null;if(t==='S'||t==='E')return c*R.lane[i];if(t!=='R')return null;const s=i*DS;if(s<sK)return null;const k=clamp(round((s-EXT)/D.ds),0,D.pl.length-1),p=D.pl[k]??D.pr[k];return p==null||abs(p)<R.tz[i]+3.4?null:p+c*1.7};
+  // Höhe von Nebengleisen: neben dem Hauptgleis gleich hoch, sonst auf Gelände
+  R.nebenY=(x,z)=>{const q=R.nahG(x,z,true),b=R.boden(x,z)+.12;if(!q)return b;return lerp(q.G.y[q.u],b,smooth((q.d-9)/16))};
+  // Wendeschleife: Versatz zwischen dem Ende des einen und dem Anfang des anderen Richtungsgleises
+  R.wende={};for(const d of[1,-1]){const A=R.gl[d],B=R.gl[-d];let m=1e9,b=0;for(let u=A.n-500;u<A.n;u++){const e=hypot(A.x[u]-B.x[90],A.z[u]-B.z[90]);if(e<m){m=e;b=u}}R.wende[d]=b-90}
+  // Halteposition der Zugspitze: passt der Zug nicht an den Bahnsteig, bleibt die erste Tür davor gesperrt
+  R.haltU=(st,d,Lz)=>{const p=st.p[d];return Lz>p.L-1?p.a+Lz+.3:(p.a+p.e)/2+Lz/2};
+  // Seitenbahnsteig- und Weichenzustand für Karte und Anzeigen
+  R.weichen.forEach(w=>{w.auto=true});
+  R.Rmin=1/G1.k.reduce((m,k)=>max(m,abs(k)),0);return R}
+// ---------- Fahrweg über eine abzweigende Weiche: Hauptgleis bis zur Weiche, dann das Nebengleis aus der Datenbank
+export function zweigweg(R,w){if(w._z!==undefined)return w._z;w._z=null;const G=R.gl[w.d];if(!w.spitz||G.t[clamp(round(w.u),0,G.n-1)])return null;const o=G.at(w.u),f=[sin(o.h),-cos(o.h)];let P=[[o.x,o.z]],dir=f,ende='gleis',ziel=null,L=0;const used=new Set();
+  for(let k=0;k<6;k++){const e=P[P.length-1];let b=null;R.netz.forEach((n,i)=>{if(used.has(i)||n.t)return;for(const p of[n.p,[...n.p].reverse()]){const D=hypot(p[0][0]-e[0],p[0][1]-e[1]);if(D>1.6)continue;const l=hypot(p[1][0]-p[0][0],p[1][1]-p[0][1])||1,c=((p[1][0]-p[0][0])*dir[0]+(p[1][1]-p[0][1])*dir[1])/l;if(c>.75&&(!b||D<b.D))b={D,p,i}}});if(!b)break;used.add(b.i);for(const q of b.p.slice(1)){L+=hypot(q[0]-P[P.length-1][0],q[1]-P[P.length-1][1]);P.push(q);if(L>420)break}const a=P[P.length-2],z=P[P.length-1],l=hypot(z[0]-a[0],z[1]-a[1])||1;dir=[(z[0]-a[0])/l,(z[1]-a[1])/l];if(L>420)break;
+    const q=R.nahG(z[0],z[1],true);if(q&&q.d<1.6){const h=q.G.h[q.u];ziel={d:q.G.d,u:q.u,gleich:cos(h)*-dir[1]+sin(h)*dir[0]>0};break}}
+  if(P.length<3)return null;const uw=round(w.u);const pts=[];for(let u=0;u<=uw;u++)pts.push([G.x[u],G.z[u],G.y[u],G.s[u],G.lim[u],G.t[u]]);
+  const c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const LL=c[c.length-1];for(let q=1,j=0;q<LL;q++){while(j<P.length-2&&c[j+1]<q)j++;const t=(q-c[j])/(c[j+1]-c[j]),x=lerp(P[j][0],P[j+1][0],t),z=lerp(P[j][1],P[j+1][1],t);pts.push([x,z,R.nebenY(x,z),G.s[uw]+q*w.d,20,0])}
+  const nZ=pts.length;if(ziel){const Z=R.gl[ziel.d];const m=ziel.gleich?(ziel.d===w.d?400:120):120;for(let q=1;q<m;q++){const u=ziel.gleich?ziel.u+q:ziel.u-q;if(u<0||u>=Z.n)break;pts.push([Z.x[u],Z.z[u],Z.y[u],Z.s[u],ziel.gleich&&ziel.d===w.d?Z.lim[u]:20,Z.t[u]])}}
+  const n=pts.length,N=k=>Float64Array.from(pts,p=>p[k]);const W={d:w.d,n,x:N(0),z:N(1),y:N(2),s:N(3),lim:N(4),t:N(5),h:new Float64Array(n),k:new Float64Array(n),uw,nZ,ziel,zweig:w};glatt(W.x,2,2);glatt(W.z,2,2);glatt(W.y,5,2);let ph=0;for(let i=0;i<n;i++){const a=max(0,i-1),b=min(n-1,i+1);let h=atan2(W.x[b]-W.x[a],-(W.z[b]-W.z[a]));if(i)h=ph+wrap(h-ph);W.h[i]=ph=h}for(let i=1;i<n-1;i++)W.k[i]=(W.h[i+1]-W.h[i-1])/2;glatt(W.k,6,2);
+  W.at=(u,o={})=>{u=clamp(u,0,n-1.001);const i=floor(u),t=u-i;o.x=lerp(W.x[i],W.x[i+1],t);o.z=lerp(W.z[i],W.z[i+1],t);o.y=lerp(W.y[i],W.y[i+1],t);o.h=lerp(W.h[i],W.h[i+1],t);o.i=i;return o};W.neben=G.neben&&((u,q,y=0,o={})=>{W.at(u,o);o.x+=cos(o.h)*q;o.z+=sin(o.h)*q;o.y+=y;return o});W.S=u=>{u=clamp(u,0,n-1.001);const i=floor(u);return lerp(W.s[i],W.s[i+1],u-i)};W.q=s=>G.q(s);W.steig=u=>{const i=clamp(round(u),4,n-5);return(W.y[i+4]-W.y[i-4])/8};return w._z=W}

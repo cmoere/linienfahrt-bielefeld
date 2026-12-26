@@ -1,0 +1,12 @@
+import http from 'http';import crypto from 'crypto';import {createRequire} from 'module';import fs from 'fs';const rq=createRequire(import.meta.url);const U=rq('../app/update.js');
+const datei=crypto.randomBytes(3e6),summe=crypto.createHash('sha256').update(datei).digest('hex');let R={};
+const s=http.createServer((q,a)=>{if(q.url.includes('/latest')){a.writeHead(R.status||200,{'content-type':'application/json'});a.end(JSON.stringify(R.j||{}))}else if(q.url.endsWith('/version.json')){a.writeHead(R.vj?200:404);a.end(JSON.stringify(R.vj||{}))}else{a.end(datei)}}).listen(8099);
+const j=(v,d,o={})=>({tag_name:v,body:'x',assets:[{name:'Linienfahrt.Bielefeld.Setup.exe',size:datei.length,digest:d,browser_download_url:'http://127.0.0.1:8099/x.exe',...o}]});
+const n=(o={})=>{let p=[];return Object.assign(U({version:'1.1.0',holen:fetch,ordner:'/tmp/utest',api:'http://127.0.0.1:8099',roh:'http://127.0.0.1:8099',nurGithub:false,melde:x=>p.push(x),...o}),{p})};fs.mkdirSync('/tmp/utest',{recursive:true});
+const t=(x,ok)=>console.log(ok?'ok   ':'FEHLT',x);
+t('Vergleich',U.neuer('1.10.0','1.9.9')&&!U.neuer('1.1.0','1.1.0')&&!U.neuer('1.0.9','1.1.0')&&U.neuer('v2.0','1.9.9'));
+R={j:j('v1.2.0','sha256:'+summe)};let u=n(),r=await u.suchen();t('neu',r.status==='neu'&&r.neu==='1.2.0');r=await u.laden();t('geladen',r.status==='bereit'&&fs.statSync(r.datei).size===datei.length&&u.p.at(-1)===1);
+R={j:j('v1.2.0','sha256:'+'0'.repeat(64))};u=n();await u.suchen();r=await u.laden();t('falsche Prüfsumme abgelehnt, Datei weg',r.status==='fehler'&&!fs.existsSync('/tmp/utest/linienfahrt-update'));
+R={j:j('v1.2.0',null)};t('ohne Prüfsumme abgelehnt',(await n().suchen()).status==='fehler');R={j:j('v1.2.0','sha256:'+summe)};t('fremde Adresse abgelehnt',(await n({nurGithub:true}).suchen()).status==='fehler');
+R={j:j('v1.1.0','sha256:'+summe)};t('gleiche Version',(await n().suchen()).status==='aktuell');R={status:404};t('noch keine Veröffentlichung',(await n().suchen()).status==='aktuell');R={status:403};t('Limit',(await n().suchen()).status==='fehler');
+t('offline',(await n({api:'http://127.0.0.1:1'}).suchen()).status==='fehler');u=n();t('Laden ohne Fund',(await u.laden()).status==='fehler');R={status:404,vj:{version:'1.2.0'}};r=await n().suchen();t('Ankündigung aus version.json',r.status==='angekuendigt'&&r.neu==='1.2.0');R={status:404,vj:{version:'1.1.0'}};t('version.json gleich',(await n().suchen()).status==='aktuell');R={status:404,vj:{version:'<b>'}};t('version.json ungültig',(await n().suchen()).status==='aktuell');s.close();
