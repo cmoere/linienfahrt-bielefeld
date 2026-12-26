@@ -1,23 +1,23 @@
-# Dokumentation zu Version 1.6.0
+# Dokumentation zu Version 1.7.0
 
 ## Neu
 
-- Fahrgäste und Passanten neu: 42 verschiedene Menschen mit Gesicht, Kleidung und echten Bewegungen, sie gehen, warten, tippen am Telefon, reden und sitzen
-- Im Wagen sitzen und stehen so viele Fahrgäste, wie an Bord sind
-- Neue Bildberechnung mit weichen Schatten in Ecken, Lichtschein, Filmfarben und feinerer Kantenglättung
-- Bäume und Büsche mit echten Blättern, Rinde und leichtem Wind, Farben je nach Jahreszeit, im Winter mit kahlen Zweigen
-- Autos mit runder Karosserie, Scheiben, Felgen, Kennzeichen, Scheinwerfern und Bremslicht
-- Fassaden mit Mauerwerk, Putz, tiefen Fensterlaibungen, Vorhängen und Schaufenstern
-- Asphalt, Schotter, Pflaster, Platten, Beton und Dächer mit fühlbarer Struktur
-- Straßenlaternen und Bahnsteigleuchten beleuchten nachts Menschen, Wagen und Boden
-- Hänge des Teutoburger Waldes mit Baumkronen, Hecken und Grasbüschel mit Blättern und Halmen
-- Züge der Linien 2, 3 und 4 fahren zwischen Landgericht und Hauptbahnhof nach dem echten Fahrplan von moBiel, mit Ziel und Fahrten an Schultagen
+- U-Bahnhof Hauptbahnhof nach Fotos nachgebaut: Schachbrettboden, Kacheln, Deckenlamellen, Zwischengeschoss, Treppen und Rolltreppen
+- U-Bahnhof Jahnplatz mit Gewölbe, roten Rundstützen, Lichtkanal, gelbem Leuchtenband und Uhr, die die Spielzeit zeigt
+- Haltestelle Rathaus mit Glasdächern auf Stahlträgern und Sandsteinwand
+- Anzeiger an den Haltestellen zeigen die nächsten Abfahrten mit Linie, Ziel und Minuten
+- Führerstand mit Fahrplanhalter, Funkgerät, Lüfter, Sicherungskasten und Feuerlöscher, Rückwand in Grau
+- Innenräume mit gewölbten Sitzschalen, neuen Stoffen, Entwertern, Halteschlaufen im MB4 und Aushängen
+- Linien 3 und 4 fahren auf ganzer Länge nach Fahrplan auf Karte und in der Leitstelle, hinter dem Rathaus sind ihre Züge weiter zu sehen
+- Einsätze: Verkehrsunfall im Gleis, medizinischer Notfall im Zug und Polizeieinsatz am Halt, mit Funk, Wartezeit und Freigabe
+- Streifenwagen, Rettungswagen, Notarztwagen und Löschfahrzeug mit Blaulicht und Martinshorn, dazu Polizisten, Rettungskräfte und Feuerwehrleute
+- Autos bilden eine Gasse, der Querverkehr wartet, wenn ein Einsatzfahrzeug kommt
+- Fahrgäste sehen dem Zug entgegen und treten von der Kante zurück, Passanten bleiben bei Einsätzen stehen
+- Neue Auswahl „Einsätze“ im Menü: keine, selten, normal, oft
 
 ## Behobene Fehler
 
-- Längssitze ragten durch die Seitenwand
-- Regentropfen und Beschlag auf der Frontscheibe leuchteten nachts zu hell
-- Mehrere Fahrten nacheinander belegten immer mehr Grafikspeicher
+- Am Jahnplatz standen an den Enden offene Tunnelröhren
 
 ## Offen oder nicht belegt
 
@@ -35,12 +35,15 @@
 - Wagennummern, Umläufe und Zugbildung der anderen Züge sind errechnet, nicht aus dem echten Dienstplan.
 - Überhöhung in Kurven ist errechnet, eine Quelle dafür fehlt.
 - Der Import der Landesdaten ist nur mit einem nachgebildeten Dienst getestet.
+- Hauptbahnhof, Jahnplatz und Rathaus sind nach Fotos nachgebaut. Maße, Lage der Treppen und Einbauten sind geschätzt.
+- Hinter dem Rathaus sind die Gleise der Linien 3 und 4 auf rund 180 m geradeaus ergänzt. Auf der Karte ist ihr Weg zwischen den Halten vereinfacht gezeichnet. Der Halt Marktstraße liegt dort, wo die offenen Daten August-Schroeder-Straße nennen.
+- Einsatzfahrzeuge und Uniformen sind eigene Gestaltungen ohne Wappen, Abläufe und Wartezeiten sind für das Spiel angenommen.
 - Vom Führerstand des M8D gab es kein öffentliches Foto. Belegt sind GFK-Pult, Leuchttasten, Klimaanlage und Klappsitz, die Anordnung der Tasten und Instrumente ist angenommen.
 - Lage der Drehgestelle, Achsstand, Raddurchmesser und Fußbodenhöhe sind geschätzt oder aus Fotos gemessen.
 - Die Form der MB4-Wagenenden, die Geräte unter dem Boden und die Sitzaufteilung im M8D sind ergänzt.
 - Leistungskurve, Bremswerte, Heizung und Beschlag sind angenähert.
 - Die Klappstufen bleiben im Fahrbetrieb eingeklappt, weil die Linie 1 im Spiel nur Hochbahnsteige hat. In der Fahrzeughalle lassen sie sich ausklappen.
-- Die Linien 2, 3 und 4 fahren nur als andere Züge im gemeinsamen Abschnitt, fahrbar sind sie nicht. Fahrten, die es nur an Vorlesungstagen gibt, fehlen. Wagennummern sind errechnet.
+- Die Linien 2, 3 und 4 fahren nur als andere Züge, fahrbar sind sie nicht. Fahrten, die es nur an Vorlesungstagen gibt, fehlen. Wagennummern sind errechnet.
 - Züge, die laut Tabelle als Linie 1 von oder nach Sieker ein- und ausrücken, fehlen.
 - Gesichter, Kleidung und Automodelle sind frei gewählt. Fassaden, Läden und Bäume zeigen nicht die echten Gebäude und Pflanzen am Standort.
 - Die neue Grafik braucht mehr Leistung. Auf schwächeren Rechnern hilft die niedrige Stufe in den Einstellungen.
@@ -65,7 +68,9 @@
 | Ausstattung von M8D und MB4 | stadtbahn-bi.wiki | geprüft |
 | Form, Fenster, Türen, Farben | Fotos bei Wikimedia Commons, ausgemessen, nicht übernommen | auf einige Zentimeter genau |
 | Bahnsteiglage, Türsperrung | stadtbahn-bi.wiki | geprüft |
-| Tunneltiefen, Ausstattung der Halte | keine Quelle | geschätzt |
+| Aussehen von Hauptbahnhof, Jahnplatz, Rathaus und Innenräumen | Fotos bei Wikimedia Commons, nachgebaut, nicht übernommen | Maße geschätzt |
+| Lage der Halte der Linien 3 und 4 | moBiel, Open Data Bielefeld, CC BY 4.0 | geprüft |
+| Tunneltiefen, Ausstattung der übrigen Halte | keine Quelle | geschätzt |
 
 ## Aufbau
 

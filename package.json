@@ -1,7 +1,7 @@
 {
  "name": "linienfahrt-bielefeld",
  "productName": "Linienfahrt Bielefeld",
- "version": "1.6.0",
+ "version": "1.7.0",
  "description": "Stadtbahn-Fahrsimulator für die Linie 1 in Bielefeld",
  "author": "Corbin Mörchen",
  "main": "app/main.js",

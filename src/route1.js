@@ -99,6 +99,8 @@ export function baueL1(L0){const D=anwenden(L0.l1,L0.korr),L={...L0,l1:D},EXT=D.
   // ---------- Weichen
   R.weichen=D.weichen.map(([nr,x,z,d,u,spitz,seite,gerade,ziel],i)=>({i,nr:nr||'o. Nr.',x,z,d,u:u*R.gl[d].w,spitz:!!spitz,seite,gerade:!!gerade,ziel}));
   R.netz=D.netz.map(([art,t,l,v,ref,p])=>({art,t,l,v,ref,p}));
+  // Linien 3 und 4 hinter dem Rathaus: die OpenStreetMap-Auszüge enden 110 m hinter dem Abzweig. Die Gleise laufen hier geradeaus in Richtung der nächsten Haltestelle weiter (ergänzt, nicht vermessen)
+  for(const n of R.netz){if(n.ref!=='41'&&n.ref!=='42'||n.t)continue;const e=n.p[0][0]>n.p[n.p.length-1][0]?0:1,z=e?n.p[n.p.length-1]:n.p[0];if(z[0]<195||z[0]>210)continue;const w=[];for(let x=z[0]+2.4;x<388;x+=2.4)w.push([x,z[1]-((t)=>{t=Math.min(1,t);return t*t*(3-2*t)})((x-z[0])/150)*1.2]);n.p=e?[...n.p,...w]:[...w.reverse(),...n.p];n.erg=1}
   // Spitz oder stumpf folgt aus der Lage des Nebengleises: zweigt es nach vorn ab, wird die Weiche spitz befahren
   for(const w of R.weichen){const G=R.gl[w.d],o=G.at(w.u),f=[sin(o.h),-cos(o.h)];let b=null;R.netz.forEach((n,i)=>{for(const p of[n.p,[...n.p].reverse()]){const e=hypot(p[0][0]-o.x,p[0][1]-o.z);if(e>1.8||b&&b.e<=e)continue;const q=p[min(4,p.length-1)],l=hypot(q[0]-p[0][0],q[1]-p[0][1])||1;b={e,i,c:((q[0]-p[0][0])*f[0]+(q[1]-p[0][1])*f[1])/l,n}}});w.datenSpitz=w.spitz;if(b&&abs(b.c)>.7){w.spitz=b.c>0;w.netz=b.i;if(w.spitz!==w.datenSpitz)w.seite=-w.seite}
     // Zuordnung der Zweige nach Gleisbelegung am Hauptbahnhof (Gleis 3 alle Linien nach Norden, Gleis 4 Linien 1 und 2)

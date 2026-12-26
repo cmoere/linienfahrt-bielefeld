@@ -1,5 +1,5 @@
 // Fahrsimulation Linie 1: Zug auf dem echten Richtungsgleis, Weichen, Fahrstraßen, Zugsicherung, Zugfolge, Störungen, Leitstelle
-import {Fahrt,FZG} from './sim.js';
+import {Einsaetze,EINSATZ} from './einsatz.js';import {Fahrt,FZG} from './sim.js';
 import {TUEREN,WL} from './masse.js';
 import {zweigweg} from './route1.js';
 import {Stellwerk,inZS,zustand,lageText,bild} from './stellwerk.js';
@@ -10,8 +10,9 @@ const {abs,max,min,sqrt,sign,round,floor}=Math;
 // Türmitten je Wagen, gemessen von der Zugspitze; gedrehte Wagen gespiegelt
 const TM=TUEREN;
 export function tuerlagen(zug){const o=[];let a=0;zug.forEach((w,k)=>{const L=WL[w],T=TM[w==='M8Dr'?'M8D':w];(w==='M8Dr'?T.map(t=>L-t).reverse():T).forEach(t=>o.push({z:a+t,w:k}));a+=L});return o}
-export const STOER={weiche:'Weichenstörung',signal:'Signalstörung',tuer:'Türstörung',langsam:'Langsamfahrstelle',strom:'Ausfall der Fahrspannung',vorzug:'Zug voraus bleibt stehen',fahrgast:'Fahrgast blockiert die Tür',ampel:'Ampelausfall',freimeldung:'Gleisfreimeldung gestört',gleis:'Gleisschaden',bahnsteig:'Bahnsteig gesperrt'};
+export const STOER={weiche:'Weichenstörung',signal:'Signalstörung',tuer:'Türstörung',langsam:'Langsamfahrstelle',strom:'Ausfall der Fahrspannung',vorzug:'Zug voraus bleibt stehen',fahrgast:'Fahrgast blockiert die Tür',ampel:'Ampelausfall',freimeldung:'Gleisfreimeldung gestört',gleis:'Gleisschaden',bahnsteig:'Bahnsteig gesperrt',...EINSATZ};
 export class Fahrt1 extends Fahrt{
+  schliessen(){const l=this.eins&&this.eins.arbeitet;if(l)return this.msg(l.art==='notfall'?'Rettungsdienst arbeitet noch im Zug, Türen bleiben offen':'Polizei ist noch im Zug, Türen bleiben offen','warn');super.schliessen()}
   vorab(o){this.G0=this.R.gl[o.dir];this.G=this.G0;this.uE=this.G.n;this.bt=o.betrieb;this.stw=o.stw||new Stellwerk(this.R,{betrieb:o.betrieb,seed:o.seed});this.lang=[];this.st=[];this.TL=null;this.wei=this.stw.wv[o.dir];this.strom=1;this.funk=[];this.hand=new Map();this.we=o.wendeId?wende(this.R,o.wendeId,FZG[o.fzg].L):null;this.weg2=o.wegId?wende(this.R,o.wegId,FZG[o.fzg].L):null}
   haltU(q){return this.R.haltU(q,this.dir,FZG[this.o.fzg].L)}
   sigListe(){return this.R.sig.filter(q=>q.dir===this.dir)}
@@ -85,8 +86,9 @@ export class Fahrt1 extends Fahrt{
   kiUp(dt,neu){const S=this.stw;if(neu){this.zug1();S.gast=[this.z];S.setze(this.zeit,this.eigene)}this.ki=S.ki;const v=S.vor(this.z);this.vorzug=v&&v.heck-this.uF<6000?{heck:v.heck,v:v.v,k:v.z}:null;
     if(v&&v.gleich!==undefined){const g=v.heck-this.uF;if(g<.6&&g>-30&&this.v>0&&!v.z.weg_){this.v=0;this.kraft=0;this.strafe('ki',8,()=>{this.e('ton',{n:'unfall'});this.abzug(40,'unfall','Auffahrunfall mit dem Zug voraus')})}}}
   // ---- Störungen
-  planStoer(){const p={aus:0,selten:.35,normal:.8,oft:2.6}[this.o.stoer||'normal']??.8,n=floor(p+this.r());const A=Object.keys(STOER);const L=this.halte.length;const da=new Set();for(let k=0;k<n;k++){let art=A[floor(this.r()*A.length)];if(da.has(art))continue;da.add(art);this.setStoer(art)}if(this.o.nurStoer)this.setStoer(this.o.nurStoer)}
+  planStoer(){const p={aus:0,selten:.35,normal:.8,oft:2.6}[this.o.stoer||'normal']??.8,n=floor(p+this.r());const A=Object.keys(STOER).filter(k=>!EINSATZ[k]);this.eins=this.eins||new Einsaetze(this);this.eins.plan();const L=this.halte.length;const da=new Set();for(let k=0;k<n;k++){let art=A[floor(this.r()*A.length)];if(da.has(art))continue;da.add(art);this.setStoer(art)}if(this.o.nurStoer)this.setStoer(this.o.nurStoer)}
   setStoer(art,jetzt){const L=this.halte.length,s={art,name:STOER[art],akt:0,ok:0};const v=this.idx+1,h=min(L-2,max(v,v+floor(this.r()*(L-v-1))));
+    if(EINSATZ[art]){this.eins=this.eins||new Einsaetze(this);if(!this.eins.setze(art,jetzt,s))return null;this.st.push(s);return s}
     if(art==='tuer'||art==='fahrgast'){s.halt=jetzt?v:h;s.tuer=floor(this.r()*this.TL.length);if(s.halt>=L-1)return null}
     if(art==='weiche'){const w=this.wei.filter(q=>q.spitz&&q.u>this.uF+260&&this.sig.some(z=>z.w===q));if(!w.length)return null;s.w=jetzt?w[0]:w[floor(this.r()*w.length)]}
     if(art==='signal'){const q=this.sig.filter(q=>q.sperr&&q.u>this.uF+260);if(!q.length)return null;s.sig=jetzt?q[0]:q[floor(this.r()*q.length)]}
@@ -99,7 +101,7 @@ export class Fahrt1 extends Fahrt{
     if(art==='vorzug')s.t=jetzt?0:120+this.r()*900;this.st.push(s);return s}
   stMeld(s,text){s.t0=this.t;this.funk.push({z:this.zeit,von:'Bordrechner',text});this.msg(text,'warn');this.e('stoer',{s,text})}
   stEnde(s,text){s.ok=1;this.funk.push({z:this.zeit,von:'Leitstelle',text});this.msg('Leitstelle: '+text);this.e('ansageL',{text})}
-  stoerUp(dt){for(const s of this.st){if(s.ok)continue;
+  stoerUp(dt){if(this.eins)this.eins.step(dt);for(const s of this.st){if(s.ok)continue;if(EINSATZ[s.art]){this.eins.pruefe(s);continue}
       if(s.art==='weiche'){if(!s.akt&&s.w.u-this.uF<240&&s.w.u>this.uF){s.akt=1;{const f=s.w.fs;if(f&&f.z!==this.z){s.akt=0;continue}if(f)this.stw.loese(f)}s.w.st='gestoert';this.stMeld(s,`Weiche ${s.w.nr} meldet keine Endlage. Vor dem Signal halten und Leitstelle rufen (${this.tn('funk')}).`)}}
       if(s.art==='signal'){if(!s.akt&&s.sig.u-this.uF<240&&!s.sig.vorbei){s.akt=1;s.sig.st1=1;this.stw.nimmZurueck(s.sig,this.z);this.stMeld(s,`Signal ${this.sn(s.sig)} bleibt auf Halt. Anhalten und Leitstelle rufen (${this.tn('funk')}).`)}}
       if(s.art==='langsam'){if(!s.akt&&s.l.a-this.uF<450){s.akt=1;this.stMeld(s,'Langsamfahrstelle voraus: 20 km/h auf dem beschilderten Abschnitt.')}if(this.uF-this.F.L>s.l.e)s.ok=1}

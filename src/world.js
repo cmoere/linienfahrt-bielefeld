@@ -5,6 +5,7 @@ import {DS,clamp,lerp,smooth,rng,noise,hash2,natur} from './route.js';
 import {GB,C,W} from './geo.js';
 import * as TX from './textures.js';
 const {sin,cos,abs,max,min,floor,ceil,round,PI,sqrt,hypot,atan2}=Math;
+import {bahnhofMaterial,sandstein} from './bahnhof.js';
 export const CH=100; export const SW=2.6;
 export const JZ={sommer:{gras:C('#a9c07a'),laub:['#7f9c4a','#6d8f42','#91a552','#587a3a'],feld:['#c9b469','#8aa653','#a9b562','#7c9a4c']},
  herbst:{gras:C('#a8a873'),laub:['#c98a2e','#b5622a','#d0a63a','#8f8a3c'],feld:['#9a7d56','#8d9a55','#a58a5e','#7f8d4e']},
@@ -26,7 +27,7 @@ export function baueMaterial(jz,nass){
   {const kahl=jz==='winter'||jz==='schnee';mat.laub=laubMaterial(TX.baumBild(kahl?'zweig':'laub'),kahl?{color:sn?'#ffffff':'#a89c90'}:{color:'#ffffff'},kahl);mat.nadel=laubMaterial(TX.baumBild('laub'),{color:sn?'#d6dfe6':'#ffffff'});mat.stamm=new THREE.MeshStandardMaterial({map:TX.baumBild('rinde',true,true),normalMap:TX.baumBild('rinden',false,true),color:'#b9ada0',roughness:.95})}
   // Untertage: Helligkeit steckt in der Eckfarbe (Bahnhofslicht, Tageslicht am Mund), alles andere beleuchtet nur der Scheinwerfer
   const U=o=>{const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.93,metalness:0,flatShading:true,...o});m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','float uL=max(max(vColor.r,vColor.g),max(vColor.b,.02));vec3 uE=diffuseColor.rgb*vColor.rgb;diffuseColor.rgb*=clamp(vColor.rgb/uL,0.,1.)*.62;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=uE;').replace('#include <lights_fragment_begin>',THREE.ShaderChunk.lights_fragment_begin.replace('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )','#if 0')).replace('#include <aomap_fragment>','#include <aomap_fragment>\nreflectedLight.indirectDiffuse*=0.;reflectedLight.indirectSpecular*=0.;')};m.customProgramCacheKey=()=>'untertage'+(o.map?1:0);return m};
-  mat.ub=U(F('beton'));mat.uf=U({...F('fliesen'),roughness:.45});mat.us=U(F('schotter',1.2));mat.up=U({...F('steig'),roughness:.6});mat.uw=U({});
+  mat.ub=U(F('beton'));mat.uf=U({...F('fliesen'),roughness:.45});mat.us=U(F('schotter',1.2));mat.up=U({...F('steig'),roughness:.6});mat.uw=U({});bahnhofMaterial(mat,U);mat.sandst=new THREE.MeshStandardMaterial({map:sandstein(),vertexColors:true,roughness:.9});
   mat.licht=new THREE.MeshBasicMaterial({color:'#fff3d6'});mat.lichtaus=0;
   mat.pool=new THREE.MeshBasicMaterial({map:TX.glow(),color:'#ffcf8c',transparent:true,opacity:0,fog:false,blending:THREE.AdditiveBlending,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
   mat.schein=new THREE.PointsMaterial({map:TX.glow(),color:'#ffd9a0',size:3.4,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
@@ -42,7 +43,7 @@ function fernMat(){const m=new THREE.MeshStandardMaterial({vertexColors:true,rou
 const seitTyp=t=>t==='S'||t==='E'||t==='W'||t==='Q';
 export class Welt{
   constructor(R,scene,opt){this.R=R;this.scene=scene;this.opt=opt;this.dir=opt.dir;this.J=JZ[opt.jz];this.g=new THREE.Group();scene.add(this.g);this.ch=new Map();this.atlas=new TX.Atlas(2048,2048);
-    mat.schild=new THREE.MeshStandardMaterial({map:this.atlas.t,roughness:.6,emissive:'#fff',emissiveMap:this.atlas.t,emissiveIntensity:.05,vertexColors:true});mat.uschild=new THREE.MeshBasicMaterial({map:this.atlas.t,vertexColors:true});
+    mat.schild=new THREE.MeshStandardMaterial({map:this.atlas.t,roughness:.6,emissive:'#fff',emissiveMap:this.atlas.t,emissiveIntensity:.05,vertexColors:true});{const c=TX.cv(512,270)[0];mat.dfi=new THREE.MeshBasicMaterial({map:TX.tex(c,{rep:false}),vertexColors:true});mat.dfi.userData.c=c}mat.uschild=new THREE.MeshBasicMaterial({map:this.atlas.t,vertexColors:true});
     baumGeo(opt.jz==='winter'||opt.jz==='schnee');this.nC=ceil(R.len/CH);this._pk={};this.vor&&this.vor();this.planen();this.kacheln();this.fern();this.nacht=0}
   // ---------- Planung der ganzen Strecke
   planen(){const R=this.R,r=rng(R.L.id.length*977+R.N);this.geb=Array.from({length:this.nC},()=>[]);this.baum=Array.from({length:this.nC},()=>[]);this.lamp=Array.from({length:this.nC},()=>[]);

@@ -10,7 +10,7 @@ import {fahrzeugMaterial} from './fzmat.js';
 import {baueStand,WISCH} from './fuehrerstand.js';
 const {sin,cos,PI,min,max,abs,hypot,atan2,acos,sqrt,sign,floor,round}=Math;
 const F=Object.fromEntries(Object.entries(FARBEN).map(([k,v])=>[k,C(v)]));
-const GUM=C('#1a1c1f'),IN=C('#cfd3d2'),IN2=C('#bfc5c5'),BOD=C('#5b5f62'),STAHL=[.62,.64,.66],ROST=[.36,.30,.27],DK=C('#26292d'),SW=C('#121416');
+const GUM=C('#1a1c1f'),IN=C('#cfd3d2'),IN2=C('#bfc5c5'),BOD=C('#45494c'),STAHL=[.62,.64,.66],ROST=[.36,.30,.27],DK=C('#26292d'),SW=C('#121416');
 const lerp=(a,b,t)=>a+(b-a)*t;
 const gc=new Map(); // Geometrien je Bauteil und Maßstand, von allen Zügen gemeinsam genutzt
 const netz=(b,m,sh=true)=>{const o=new THREE.Mesh(b.geo?b.geo():b,m);o.castShadow=sh;o.receiveShadow=true;return o};
@@ -31,6 +31,17 @@ const PF=[F.blau,F.weiss,F.band,F.weiss,F.orange,F.weiss,F.weiss,F.dach],PM=['la
 const RK=[[0,-.05],[.735,-.05],[.74,.015],[.86,.015],[.861,0],[1.38,0],[1.40,.02],[2.90,.37],[2.93,.375],[3.28,.455],[3.34,.50],[3.42,.62],[3.47,.85]];
 const bug=(m,y)=>{let i=0;while(i<RK.length-2&&y>RK[i+1][0])i++;const[a,b]=[RK[i],RK[i+1]],t=(y-a[0])/(b[0]-a[0]);const z=a[1]+(b[1]-a[1])*min(1,max(0,t));return z<=.02?z:.02+(z-.02)*m.rake};
 export const HEBEN={ein:.13};
+// Sitzschale aus einem Profil: Polster vorn, Kunststoffschale hinten und als Rand
+const PROF=[[.225,.425],[.205,.462],[.10,.458],[-.04,.446],[-.115,.462],[-.160,.525],[-.186,.64],[-.212,.78],[-.240,.92],[-.262,1.02],[-.272,1.055]].map(([t,y])=>[-t,y]);
+function schale3(pol,sch,P,u,c,s){const n=PROF.length,N=PROF.map((p,i)=>{const a=PROF[max(0,i-1)],b=PROF[min(n-1,i+1)],dt=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dt,dy);return[-dy/l,dt/l]});const G=C('#dcdfdd');
+  const band=(M,q,off,um,col,uv)=>{const k=M.i.length,i0=M.p.length/3;let L=0;for(let i=0;i<n;i++){if(i)L+=Math.hypot(PROF[i][0]-PROF[i-1][0],PROF[i][1]-PROF[i-1][1]);for(const e of q){const o=off(e),w=N[i],p=P(e[0],PROF[i][1]+w[1]*o,PROF[i][0]+w[0]*o);const nq=um*(e[2]||0),ny=w[1]*um*(1-abs(e[2]||0)),nt=w[0]*um*(1-abs(e[2]||0));M.v(...p,nq*c+nt*s,ny,-nq*s+nt*c,uv?e[1]:0,uv?L*2.4:0,col)}}const m=q.length;for(let i=0;i<n-1;i++)for(let j=0;j<m-1;j++){const a=i0+i*m+j;M.i.push(a,a+1,a+m+1,a,a+m+1,a+m)}M.richte(k)};
+  // Polster mit leicht gewölbter Mitte
+  band(pol,[[-u,0,-.35],[-u*.72,.13,-.12],[0,.45,0],[u*.72,.77,.12],[u,.9,.35]],e=>abs(e[0])<u*.8?(e[0]===0?.024:.028):.012,1,W,1);
+  band(sch,[[-u-.024,0],[u+.024,0]],()=>-.026,-1,G);
+  for(const z of[-1,1]){band(sch,[[z*(u+.024),0,z],[z*(u+.0241),0,z]],e=>abs(e[0])>u+.02405?.020:-.026,1,G);band(sch,[[z*u,0],[z*(u+.024),0]],()=>.020,1,G)}
+  for(const i of[0,n-1]){const w=N[i],q=(x,o)=>P(x,PROF[i][1]+w[1]*o,PROF[i][0]+w[0]*o);const k=sch.i.length;sch.q(q(-u-.024,-.026),q(u+.024,-.026),q(u+.024,.022),q(-u-.024,.022),G)}}
+// Entwerter am Rohr: gerundetes Gehäuse, Beschriftung zum Gang
+function entwerter(I,x,y,z,rot){const c=rot?C('#ab240c'):C('#d9480f'),m=x>0?-1:1;I('innen').box(x,y,z,.125,.40,.17,0,c,{boden:1});I('innen').box(x,y+.40,z,.10,.018,.145,0,c);I('innen').box(x,y-.018,z,.10,.018,.145,0,c,{boden:1});I('stange').scheibe([x+m*.064,y+.37,z],[m,0,0],.011,10,[.75,.76,.77]);const U=rot?.25:0,a=z-m*.080,e=z+m*.080,X=x+m*.0636;I('zettel').quad([X,y+.02,e],[X,y+.02,a],[X,y+.34,a],[X,y+.34,e],[U,0],[U+.25,0],[U+.25,.5],[U,.5],W);for(const q of[y+.45,y-.06])I('stange').box(x,q,z,.05,.05,.05,0,[.80,.81,.82],{boden:1})}
 export class Fzg{
   // opt: zug ['M8D','MB4','M8Dr'], stufe 2 eigener Zug mit Innenraum, 1 übrige Züge; lack; nr
   constructor(art,opt={}){this.o=opt;this.d=opt.detail!==false;this.g=new THREE.Group();this.teile=[];this.tueren=[];this.dreh=[];this.pante=[];this.kupp=[];this.balg=[];this.fein=[];this.innenG=[];this.M=fahrzeugMaterial();this.lack=opt.lack||'led';
@@ -50,7 +61,7 @@ export class Fzg{
   zeigHaelt(an){if(this._ha===an)return;this._ha=an;const g=this.haeltC;g.fillStyle='#140707';g.fillRect(0,0,160,56);g.fillStyle=an?'#ff4632':'#3a1512';g.font='600 32px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Wagen hält',80,30);this.haeltT.needsUpdate=true}
   // ---------- Wagenkasten
   kasten(q){const m=M[q.w],g=new THREE.Group(),d=this.d,mat=this.M,h=m.h;this.g.add(g);const key=`${q.w}${q.kopf}${d?1:0}`;let G=gc.get(key);if(!G){G=this.bauKasten(q,m,d);gc.set(key,G)}
-    const kein=['glas','scheibe','innen','sitz','stange','schale','decke','pult'];const inn=new THREE.Group();g.add(inn);
+    const kein=['glas','scheibe','innen','sitz','sitzmb','zettel','stange','schale','decke','pult'];const inn=new THREE.Group();g.add(inn);
     for(const k in G.b){const name=k.replace('_i','');const o=netz(G.b[k],mat[name],!kein.includes(name));if(name==='glas'||name==='scheibe'){o.renderOrder=8;o.receiveShadow=false}o.name=name;(k.endsWith('_i')?inn:g).add(o)}if(d)this.innenG.push(inn);
     const sek=this.teile.length;const von=q.von,t={g,z0:q.z0,len:q.len,drehs:null,rev:!!q.rev,wagen:q.wagen,kopf:q.kopf,wag:q.w,plaetze:G.pl,Y:{f:h.boden,h:h.fo,r:3.14},T:G.T};
     const D=m.dreh;t.drehs=q.w==='MB4'?[D[0],D[1]]:q.k===0?[D[0],D[1]]:q.k===1?[D[1]-von,D[2]-von]:[D[2]-von,D[3]-von];this.teile.push(t);
@@ -153,12 +164,17 @@ export class Fzg{
   // ---------- Innenraum
   raum(b,q,m,T,pl){const h=m.h,f=h.boden,hw=m.breite/2,L=q.len;const I=k=>b(k+'_i');const cab=q.kopf==='cab',heck=q.kopf==='heck',mb=q.kopf==='mb';const zA=cab?1.95:mb?.25:.05,zE=heck?L-.35:mb?L-.25:L-.05;const D=t=>T.some(x=>abs(x.t-t)<x.w/2+.38);
     // Decke, Leuchtenband in der Mitte, Lüftungsgitter
-    const lb=b('decke_i');{const z0=zA+.25,z1=zE-.25;lb.box(0,3.075,(z0+z1)/2,.24,.06,z1-z0,0,W,{boden:1})}for(let z=zA+.9;z<zE-.6;z+=2.1){I('innen').box(-.42,3.12,z,.2,.012,.12,0,C('#a6a392'),{boden:1});I('innen').box(.42,3.12,z+.9,.2,.012,.12,0,C('#a6a392'),{boden:1})}
+    const lb=b('decke_i');{const z0=zA+.25,z1=zE-.25;lb.q([-.11,3.035,z0],[.11,3.035,z0],[.11,3.035,z1],[-.11,3.035,z1],W);for(const s of[1,-1])lb.q([s*.11,3.035,z0],[s*.18,3.12,z0],[s*.18,3.12,z1],[s*.11,3.035,z1],[.86,.86,.84]);
+      // Rippen der Leuchtenabdeckung, Fugen der Deckenfelder
+      for(let z=z0;z<z1;z+=1.31){I('innen').box(0,3.028,z,.37,.03,.012,0,C('#b9b7ab'),{boden:1})}for(let z=z0+.8;z<z1;z+=1.6)I('pult').box(0,3.132,z,(hw-.42)*2,.004,.006,0,DK,{boden:1});for(const s of[1,-1])I('pult').box(s*(hw-.412),3.122,(z0+z1)/2,.010,.012,z1-z0,0,DK,{boden:1});
+      // Kamerakuppel
+      {const z=(z0+z1)/2+.4;I('innen').box(.30,3.09,z,.13,.04,.13,0,C('#d8dad7'),{boden:1});for(let k=0;k<4;k++){const a=k*.36,e=(k+1)*.36;I('pult').zyl(.30,3.09-Math.sin(e)*.05,z,Math.cos(e)*.052,Math.cos(a)*.052,(Math.sin(e)-Math.sin(a))*.05,12,SW)}I('pult').scheibe([.30,3.0405,z],[0,-1,0],.012,10,SW)}}for(let z=zA+.9;z<zE-.6;z+=2.1){I('innen').box(-.42,3.12,z,.2,.012,.12,0,C('#a6a392'),{boden:1});I('innen').box(.42,3.12,z+.9,.2,.012,.12,0,C('#a6a392'),{boden:1})}
     // Aushänge in der Voute
-    for(const s of[1,-1])for(let z=(mb?m.verj:zA)+.3;z<(heck||mb?L-m.verj:zE)-.7;z+=1.35){const o=(y)=>hw-.075-(y-h.fo)/(3.14-h.fo)*.33;const y0=h.fo+.05,y1=3.08;I('innen').q([s*o(y0)-s*.004,y0,z],[s*o(y0)-s*.004,y0,z+.62],[s*o(y1)-s*.004,y1,z+.62],[s*o(y1)-s*.004,y1,z],C('#e9e9e4'));I('innen').q([s*o(y0)-s*.006,y0,z+.47],[s*o(y0)-s*.006,y0,z+.62],[s*o(y1)-s*.006,y1,z+.62],[s*o(y1)-s*.006,y1,z+.47],F.orange)}
+    for(const s of[1,-1])for(let z=(mb?m.verj:zA)+.3;z<(heck||mb?L-m.verj:zE)-.7;z+=1.35){const o=(y)=>hw-.075-(y-h.fo)/(3.14-h.fo)*.33;const y0=h.fo+.05,y1=3.08;const nr=floor((z*7.3+s*2+20)*1.7);if(nr%3===2)continue;const ka=[0,1,2,3][nr%4],U=(ka%4)/4,V=.5,ym=(y0+y1)/2+.01,hy=.115,x=y=>s*(o(y)-.005),za=s>0?z+.24:z,zb=s>0?z:z+.24;const q=(a,e)=>I('zettel').quad([x(ym-hy),ym-hy,a],[x(ym-hy),ym-hy,e],[x(ym+hy),ym+hy,e],[x(ym+hy),ym+hy,a],[U,V],[U+.25,V],[U+.25,1],[U,1],W);q(za,zb);if(nr%4===1){const w=.24*1.12;const U2=.25*3;I('zettel').quad([x(ym-hy),ym-hy,za+w],[x(ym-hy),ym-hy,zb+w],[x(ym+hy),ym+hy,zb+w],[x(ym+hy),ym+hy,za+w],[U2,V],[U2+.25,V],[U2+.25,1],[U2,1],W)}}
     // Sitz: Schale hellgrau, Polster gemustert; w Blickrichtung (0 nach vorn)
-    const sitz=(x,z,w,klapp)=>{const c=cos(w),s=sin(w),P=(a,y,t)=>[x+a*c+t*s,f+y,z-a*s+t*c];const pol=I('sitz'),sch=I('schale'),u=.21;
+    const sitz=(x,z,w,klapp)=>{const c=cos(w),s=sin(w),P=(a,y,t)=>[x+a*c+t*s,f+y,z-a*s+t*c];const pol=I(q.w==='MB4'?'sitzmb':'sitz'),sch=I('schale'),u=.205;
       if(klapp){sch.platte(P(-u,.95,.14),P(u,.95,.14),P(u,.47,.14),P(-u,.47,.14),.03,C('#d8dcdb'));pol.platte(P(u,.52,.10),P(-u,.52,.10),P(-u,.90,.10),P(u,.90,.10),-.03,W,W,2);return pl.push([x,f+.5,z,w,1])}
+      if(true){schale3(pol,sch,P,u,c,s);I('stange').box(x,f,z,.045,.40,.045,w,STAHL);I('stange').box(x,f,z,.30,.012,.10,w,STAHL);return pl.push([x,f+.5,z,w])}
       pol.platte(P(-u,.45,.20),P(u,.45,.20),P(u,.47,-.20),P(-u,.47,-.20),.05,W,W,2);sch.platte(P(-u-.02,.40,.22),P(u+.02,.40,.22),P(u+.02,.42,-.21),P(-u-.02,.42,-.21),.03,C('#d8dcdb'));
       pol.platte(P(-u,.47,.17),P(u,.47,.17),P(u,1.02,.285),P(-u,1.02,.285),.03,W,W,2);sch.platte(P(u+.022,.42,.225),P(-u-.022,.42,.225),P(-u-.022,1.06,.335),P(u+.022,1.06,.335),.025,C('#d8dcdb'));sch.platte(P(-u-.022,1.02,.29),P(u+.022,1.02,.29),P(u+.022,1.06,.335),P(-u-.022,1.06,.335),.02,C('#d8dcdb'));
       I('stange').box(x,f,z,.05,.40,.05,0,STAHL);pl.push([x,f+.5,z,w])};
@@ -173,7 +189,11 @@ export class Fzg{
     for(const t of T)for(const s of[1,-1])for(const e of[-1,1]){const z=t.t+e*(t.w/2+.16);if(z<zA+.1||z>zE-.1)continue;st(s*(hw-.62),z);const g=b('glas');g.box(s*(hw-.36),f+.35,z,.46,1.35,.012,0,W);S.rohr([s*(hw-.62),f+.95,z],[s*(hw-.10),f+.95,z],.013,8,W)}
     for(let z=zA+1.4;z<zE-.8;z+=2.3)if(!T.some(t=>abs(t.t-z)<t.w/2+.5))for(const s of[1,-1])st(s*.30,z);
     for(const s of[1,-1]){S.rohr([s*.42,2.86,zA+.5],[s*.42,2.86,zE-.5],.014,8,W);for(let z=zA+.6;z<zE-.5;z+=1.6)S.rohr([s*.42,2.86,z],[s*.42,3.12,z],.010,6,W)}
-    T.forEach((t,i)=>{if(t.w>1){const z=t.t+t.w/2+.16,x=hw-.62;I('innen').box(x,f+.95,z,.13,.40,.15,0,C('#e8651f'));I('pult').box(x-.07,f+1.12,z,.012,.03,.09,0,SW)}else I('innen').box(-(hw-.62),f+.95,t.t+(t.t<L/2?1:-1)*(t.w/2+.16),.13,.40,.15,0,C('#e8651f'));for(const s of[1,-1]){I('pult').box(s*(hw-.085),f+1.05,t.t-t.w/2-.15,.03,.12,.09,0,C('#e2b11b'));I('pult').box(s*(hw-.085),f+1.45,t.t+t.w/2+.15,.03,.26,.08,0,C('#c9252b'))}});
+    T.forEach((t,i)=>{if(t.w>1){entwerter(I,hw-.62,f+.90,t.t+t.w/2+.16,q.w==='MB4')}else entwerter(I,-(hw-.62),f+.90,t.t+(t.t<L/2?1:-1)*(t.w/2+.16),q.w==='MB4');for(const s of[1,-1]){I('pult').box(s*(hw-.085),f+1.05,t.t-t.w/2-.15,.03,.12,.09,0,C('#e2b11b'));I('pult').box(s*(hw-.085),f+1.45,t.t+t.w/2+.15,.03,.26,.08,0,C('#c9252b'))}});
+    // Rohrschellen, Haltegriffe unter den Fenstern, im MB4 Halteschlaufen
+    for(let z=zA+1.4;z<zE-.8;z+=2.3)if(!T.some(t=>abs(t.t-z)<t.w/2+.5))for(const s of[1,-1])for(const y of[f+.62,f+1.05])I('stange').box(s*.33,y,z,.09,.05,.055,0,[.78,.79,.80]);
+    for(const s of[1,-1])for(let z=zA+.9;z<zE-1;z+=1.85){if(D(z)||D(z+.3))continue;const x=s*(hw-.125),y=h.fu-.13;S.zug([[s*(hw-.075),y,z-.13],[x,y,z-.11],[x,y,z+.11],[s*(hw-.075),y,z+.13]],.010,6,W)}
+    if(mb)for(const s of[1,-1])for(let z=zA+1.0;z<zE-1;z+=.62){I('pult').box(s*.42,2.60,z,.012,.26,.028,0,[.32,.33,.34]);const P=[];for(let k=0;k<=10;k++){const a=k/10*2*PI;P.push([s*.42,2.545+cos(a)*.055,z+sin(a)*.050])}I('pult').zug(P,.008,5,[.30,.31,.32])}
     // Portale an den Gelenken mit Drehscheibe im Boden
     const portal=(z,dir)=>{const o=I('innen'),w=.60,oh=2.95;for(const s of[1,-1]){o.q([s*(hw-.07),f,z],[s*w,f,z],[s*w,2.62,z],[s*(hw-.07),2.62,z],IN);o.q([s*(hw-.07),2.62,z],[s*w,2.62,z],[s*.42,oh,z],[s*(hw-.40),3.14,z],IN);o.q([s*w,f,z],[s*w,f,z-dir*.13],[s*w,2.62,z-dir*.13],[s*w,2.62,z],IN2);o.q([s*w,2.62,z],[s*w,2.62,z-dir*.13],[s*.42,oh,z-dir*.13],[s*.42,oh,z],IN2);S.rohr([s*(w+.06),f+.75,z+dir*.05],[s*(w+.06),f+1.75,z+dir*.05],.014,8,W);for(let k=0;k<3;k++)o.box(s*(w+.24),1.05+k*.05,z+dir*.004,.26,.02,.01,0,DK)}o.q([.42,oh,z],[-.42,oh,z],[-.60,3.14,z],[.60,3.14,z],IN);o.q([.42,oh,z],[-.42,oh,z],[-.42,oh,z-dir*.13],[.42,oh,z-dir*.13],IN2);o.scheibe([0,f+.006,z-dir*.18],[0,1,0],.62,36,C('#4b4f52'));I('stange').scheibe([0,f+.008,z-dir*.18],[0,1,0],.64,36,STAHL,.61)};
     if(!cab&&!mb)portal(.12,1);if(!heck&&!mb)portal(L-.12,-1);

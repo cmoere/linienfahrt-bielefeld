@@ -19,7 +19,9 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 - Alle Züge der Linie 1 fahren nach dem Fahrplan des gewählten Tages, gültig ab 20.07.2026
 - Virtuelles Stellwerk mit Gleisabschnitten, Fahrstraßen, Weichenlauf und Belegung über die ganze Zuglänge, sichtbar und bedienbar als Stelltisch
 - 68 belegte Signale an ihrem Standort, Zugsicherung im Tunnel, Ampeln mit Anmeldung, Langsamfahrstellen, elf Störungen und Funk zur Leitstelle
-- Acht Wendestellen und acht Betriebslagen neben dem Regelbetrieb, Züge der Linien 2 bis 4 nach ihrem echten Fahrplan im gemeinsamen Abschnitt
+- Einsätze mit Polizei, Rettungsdienst und Feuerwehr: Unfall im Gleis, Notfall im Zug, Polizeieinsatz am Halt, Durchfahrten mit Blaulicht und Martinshorn. Häufigkeit im Menü wählbar
+- Hauptbahnhof, Jahnplatz und Rathaus nach Fotos nachgebaut
+- Acht Wendestellen und acht Betriebslagen neben dem Regelbetrieb, Züge der Linien 2 bis 4 nach ihrem echten Fahrplan im gemeinsamen Abschnitt, Linien 3 und 4 auf Karte und Leitstelle auf ganzer Länge (nicht fahrbar)
 - Signallexikon, Infrastrukturliste mit Quelle und Datenstand, neun Übungen und abschaltbare Fahrhilfen. Spielsimulation, kein Ersatz für eine Ausbildung
 - M8D und MB4 mit beweglichen Drehgestellen, Faltenbälgen, Stromabnehmern, Innenräumen und einem Führerstand, in dem jede Taste wirkt
 - Fahrzeughalle mit Galerie, Zugbildung nach Wagennummern und Fahrzeugeditor

@@ -3,7 +3,7 @@ import subprocess,re,json,sys,glob
 D='/mnt/user-data/uploads/';F={'2N':glob.glob(D+'*l2_1_2.pdf')[0],'2S':glob.glob(D+'*l2_2.pdf')[0],'3N':glob.glob(D+'*l3_1.pdf')[0],'3S':glob.glob(D+'*l3_2.pdf')[0],'4N':glob.glob(D+'*l4_1.pdf')[0],'4S':glob.glob(D+'*l4_2.pdf')[0]}
 HA={'2':['Landgericht','Rathaus','Jahnplatz','Hauptbahnhof'],'3':['Rathaus','Jahnplatz','Hauptbahnhof'],'4':['Rathaus','Jahnplatz','Hauptbahnhof']}
 m=lambda s:(lambda h,q:(h+24 if h<4 else h)*60+q)(*map(int,s.split('.')))
-AUS={t:{} for t in('mf','sa','so')};pr={}
+AUS={t:{} for t in('mf','sa','so')};pr={};LAUF={}
 for k,f in F.items():
     txt=subprocess.run(['pdftotext','-layout',f,'-'],capture_output=True,text=True).stdout.replace('Tor 6','Tor s');Z=txt.replace('\f','\n').split('\n');bl=[];cur=None
     for z in Z:
@@ -60,6 +60,9 @@ for k,f in F.items():
                 if e.endswith('4C'): li,zi='4','Stieghorst'
                 elif e.endswith('4E'): li,zi='4','Sieker Mitte'
                 else: zi='Rathaus'
+            if L in'34':
+                for h in ab:
+                    if j in ab[h]: LAUF.setdefault(k[1]+li+'|'+zi,{}).setdefault(h.replace('Tor s','Tor 6'),[]).append(ab[h][j]-ab['Rathaus'][j])
             fahr[j]=(sp[j],li,zi,'S' if e.startswith('S') else 'U' if e=='U' else '',t)
         for j,(tg,li,zi,s,t) in fahr.items(): AUS[tg].setdefault(k,{})[(t[0],li)]=(li,zi,s,t)
         J=sorted(fahr)
@@ -82,5 +85,8 @@ for t in AUS:
             if z not in zz: zz.append(z)
             l.append([q[0],pat.index(p),zz.index(z)]+([1] if s=='S' else [2] if s=='U' else []))
         O[t][k]=l;print(t,k,len(l),'%d.%02d'%divmod(l[0][0],60),'%d.%02d'%divmod(l[-1][0],60))
-open('../../src/andereplan.js','w').write('// Linien 2, 3 und 4 zwischen Landgericht und Hauptbahnhof, aus den Fahrplantabellen von moBiel, gültig ab 20.07.2026. Erzeugt mit build/fahrplan/lies.py\n// Je Fahrt: Minute am ersten Halt, Zeitmuster, Linie und Ziel, 1 = nur an Schultagen, 2 = nur an Vorlesungstagen\nexport const ANDERE='+json.dumps({'muster':pat,'ziele':zz,**O},ensure_ascii=False,separators=(',',':'))+';\n')
+# Fahrzeit aller Halte der Linien 3 und 4 zum Rathaus: Median über alle gelesenen Fahrten
+lauf={k:sorted(([h,sorted(v)[len(v)//2]] for h,v in H.items() if len(v)>=max(1,.2*len(H['Rathaus']))),key=lambda q:q[1]) for k,H in LAUF.items()}
+open('../../src/andereplan.js','w').write('// Linien 2, 3 und 4 zwischen Landgericht und Hauptbahnhof, aus den Fahrplantabellen von moBiel, gültig ab 20.07.2026. Erzeugt mit build/fahrplan/lies.py\n// Je Fahrt: Minute am ersten Halt, Zeitmuster, Linie und Ziel, 1 = nur an Schultagen, 2 = nur an Vorlesungstagen\nexport const ANDERE='+json.dumps({'muster':pat,'ziele':zz,'lauf':lauf,**O},ensure_ascii=False,separators=(',',':'))+';\n')
 print(pat,zz)
+for k in lauf: print(k,lauf[k])

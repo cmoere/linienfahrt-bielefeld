@@ -1,0 +1,6 @@
+import p from 'puppeteer-core';import {buildSync} from 'esbuild';import fs from 'fs';
+buildSync({entryPoints:['backe2.js'],bundle:true,outfile:'aus.js',format:'iife',logLevel:'error'});fs.writeFileSync('i.html','<body><script src="aus.js"></script>');
+const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files'],headless:'new',protocolTimeout:600000});const pg=await b.newPage();pg.on('pageerror',e=>console.log('ERR',e.message));await pg.goto('file:///home/claude/werk/i.html');
+fs.mkdirSync('roh',{recursive:true});for(const n of fs.readFileSync('/tmp/wahl2.txt','utf8').trim().split('\n').map(q=>q.split('/').pop())){try{const j=await pg.evaluate(n=>window.avatar(n),n);fs.writeFileSync('roh/'+n+'.json',j);const o=JSON.parse(j);console.log(n,o.info.join(' '),'|',o.mats.join(' | '),o.fehlt.join(),o.L.map(l=>l.c+'/'+l.t).join(' '))}catch(e){console.log('FEHLER',n,e.message.slice(0,200))}}
+const C=[];for(const s of['f','m'])for(const[n,v,d,l,k]of[[s+'_crouch_idle',.5,5,0,'knie'],[s+'_crouch_gestic',.5,6,0,'knie2'],...(s==='m'?[['m_wave_01',.2,3.2,0,'wink']]:[])]){const o=JSON.parse(await pg.evaluate((...a)=>window.bewegung(...a),n,v,d,l));o.k=k;o.s=s;C.push(o);console.log(n,o.D.toFixed(2),o.N,o.weg.toFixed(1),o.pos.slice(0,3))}
+fs.writeFileSync('roh/_anim2.json',JSON.stringify(C));await b.close();
