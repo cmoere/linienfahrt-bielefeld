@@ -26,7 +26,7 @@ export function figur(i){let f=GEL.get(i);if(f)return f;const D=window.MODELLE.l
   const tK=new THREE.DataTexture(T,NB*3,K.R,THREE.RGBAFormat,THREE.FloatType);tK.needsUpdate=true;
   const geo=A.L.map(l=>{const g=new THREE.BufferGeometry();const p=new Int16Array(bytes(l.p)),P=new Float32Array(p.length);for(let k=0;k<p.length;k++)P[k]=p[k]/1e4;g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(bytes(l.n)),3,true));g.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(bytes(l.u)),2,true));g.setAttribute('si',new THREE.BufferAttribute(new Uint8Array(bytes(l.i)),4));g.setAttribute('sw',new THREE.BufferAttribute(new Uint8Array(bytes(l.w)),4,true));g.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(l.x)),1));return g});
   const map=new THREE.Texture();map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;const im=new Image();const fertig=new Promise(r=>{im.onload=()=>{map.image=im;map.needsUpdate=true;r()};im.onerror=r});im.src='data:image/webp;base64,'+A.tex;
-  const mat=[1,1,0].map(fein=>bau(new THREE.MeshStandardMaterial({map,alphaTest:.42,side:THREE.DoubleSide,roughness:.82,metalness:0,envMapIntensity:.8}),tK,fein)),tiefe=bau(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}),tK,0);
+  const mat=[1,1,0].map(fein=>bau(new THREE.MeshStandardMaterial({map,alphaTest:.24,alphaToCoverage:true,side:THREE.DoubleSide,roughness:.82,metalness:0,envMapIntensity:.8}),tK,fein)),tiefe=bau(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}),tK,0);
   f={A,K,C:K.C,geo,map,mat,tiefe,fertig,i,h:A.loc[1]/92};GEL.set(i,f);return f}
 const STEH=['steh','steh','wart','schau','tel','hoer'],GEH=['geh','geh','geh2'],SITZ=['sitz','sitz2','sitz3'];
 const MAX=[64,110,260];
@@ -45,7 +45,7 @@ export class Leute{
     this.l=this.l.filter(p=>!p.tot);for(const G of this.G)for(const L of G)L.n=0;const{M,q,e,v,sc}=this;const c=cam?cam.position:null;
     for(const p of this.l){const d=c?hypot(p.x-c.x,p.y+1-c.y,p.z-c.z):20;if(p.lieg)e.set(-PI/2,p.h+PI,0,'YXZ');else e.set(0,p.h+PI,0,'XYZ');q.setFromEuler(e);sc.setScalar(p.g);M.compose(v.set(p.x,p.y,p.z),q,sc);this.setz(p,d,M,dt)}
     for(const s of this.sitz)if(s.an!==false)for(const p of s.l){if(p.n>=s.zahl||p.weg)continue;M.multiplyMatrices(p.t.matrixWorld,p.m);v.setFromMatrixPosition(M);p.ph+=dt;this.setz(p,c?hypot(v.x-c.x,v.y-c.y,v.z-c.z)*(s.fern||1):20,M,dt)}
-    for(const G of this.G)for(const L of G){L.i.count=L.n;if(L.n){L.i.instanceMatrix.needsUpdate=L.A.needsUpdate=L.B.needsUpdate=true}}}
+    for(const G of this.G)for(const L of G){L.i.count=L.n;L.i.visible=L.n>0;if(L.n){L.i.instanceMatrix.needsUpdate=L.A.needsUpdate=L.B.needsUpdate=true}}}
   setz(p,d,M,dt){const F=this.F[p.f],g=this.G[p.f];let j=d<this.nah0?0:d<this.nah1?1:2;if(d>this.weit)return;while(j<2&&g[j].n>=MAX[j])j++;const L=g[j];if(L.n>=MAX[j])return;const n=L.n++;L.i.setMatrixAt(n,M);const C=F.C,gk=p.v>1.75?'eil':p.ge;const cg=C[gk],cs=C[p.st]||C.steh;const a=(k,t)=>{const x=((t%k.N)+k.N)%k.N,i=floor(x);return[k.r+i,k.r+(i+1)%k.N,x-i]};
     p.sch=(p.sch||p.ph*9)+dt*(p.v||.6*p.u)/(cg.weg*F.h*p.g)*cg.N;const G=p.u>.01?a(cg,p.sch):null,S=p.u<.99?a(cs,p.ph*15):null;const x=G||S,y=G&&S?S:x;L.A.setXYZW(n,x[0],x[1],x[2],G&&S?1-p.u:0);L.B.setXYZW(n,y[0],0,p.ton[0],p.ton[1])}
   nah0=9;nah1=34;weit=260;

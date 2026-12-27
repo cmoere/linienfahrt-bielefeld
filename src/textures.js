@@ -6,7 +6,10 @@ export function tex(c,{rep=true,srgb=true}={}){const t=new THREE.CanvasTexture(c
 // Vorberechnete Oberflächen und Laubbilder aus dem Modellpaket
 const FL={};let flF=null;
 const bildAus=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/webp;base64,'+s});
-export function ladeFlaechen(){return flF||(flF=(async()=>{const M=window.MODELLE,L=[];for(const k in M.fl)for(const q in M.fl[k])L.push(bildAus(M.fl[k][q]).then(i=>{(FL[k]=FL[k]||{})[q]=i}));for(const k in M.baum)L.push(bildAus(M.baum[k]).then(i=>{(FL.baum=FL.baum||{})[k]=i}));await Promise.all(L)})())}
+// Befahrener Asphalt ist hellgrau und leicht warm, die Vorlagen sind zu dunkel
+const HELL={asphalt:[1.36,1.33,1.27],gleisasph:[1.26,1.23,1.18],pflaster:[1.16,1.15,1.14]};
+function heller(i,[r,G,b]){const[c,g]=cv(i.width,i.height);g.drawImage(i,0,0);const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k]*=r;a[k+1]*=G;a[k+2]*=b}g.putImageData(d,0,0);return c}
+export function ladeFlaechen(){return flF||(flF=(async()=>{const M=window.MODELLE,L=[];for(const k in M.fl)for(const q in M.fl[k])L.push(bildAus(M.fl[k][q]).then(i=>{(FL[k]=FL[k]||{})[q]=q==='c'&&HELL[k]?heller(i,HELL[k]):i}));for(const k in M.baum)L.push(bildAus(M.baum[k]).then(i=>{(FL.baum=FL.baum||{})[k]=i}));await Promise.all(L)})())}
 const ausBild=(i,srgb,rep=true)=>{const t=new THREE.Texture(i);if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=AN;t.needsUpdate=true;return t};
 export const flaeche=(n,k=1)=>{const f=FL[n],o={map:ausBild(f.c,true)};if(f.n){o.normalMap=ausBild(f.n,false);o.normalScale=new THREE.Vector2(k,k)}return o};
 export const flBild=n=>FL[n].c;export const baumBild=(k,srgb=true,rep=false)=>ausBild(FL.baum[k],srgb,rep);
@@ -113,3 +116,8 @@ let ZWB=null;export function zweigBild(){if(!ZWB){const N=512,c=document.createE
   const zw=(x,y,a,l,w,t)=>{const n=Math.max(4,l/15|0);let k=r()<.5?1:-1;for(let i=0;i<n;i++){const b=w*(1-i/n*.75);a+=(r()-.5)*.24-Math.sin(a)*.012;const nx=x+Math.sin(a)*l/n,ny=y-Math.cos(a)*l/n;const h=92+r()*42;g.strokeStyle=`rgb(${h+14|0},${h|0},${h-14|0})`;g.lineWidth=Math.max(1.1,b);g.beginPath();g.moveTo(x,y);g.lineTo(nx,ny);g.stroke();x=nx;y=ny;if(t&&i>0&&r()<(t>1?.74:.5)){k=-k;zw(x,y,a+k*(.45+r()*.45),l*(t>1?.46:.40)*(1.1-i/n*.7)*(.7+r()*.6),b*.6,t-1)}}};
   zw(N/2,N-2,-.02,N*.90,5.5,2);for(const[a,l]of[[-.66,.66],[.62,.70]])zw(N/2+a*14,N-22-Math.abs(a)*20,a,N*l*.85,3.6,2);ZWB=c}
   const t=new THREE.CanvasTexture(ZWB);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+
+// Fichtenzweig von oben: Mittelast, Seitentriebe, dichte Nadeln
+let NDB=null;export function nadelBild(){if(!NDB){const N=512,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let z=37;const r=()=>(z=(z*16807)%2147483647)/2147483647;g.fillStyle='rgba(42,58,38,.004)';g.fillRect(0,0,N,N);g.lineCap='round';
+  const tr=(x,y,a,l,t)=>{const n=l/3.4|0;for(let i=0;i<n;i++){const k=i/n;x+=Math.sin(a)*l/n;y-=Math.cos(a)*l/n;a+=(r()-.5)*.05;for(const s of[-1,1]){const w=a+s*(.75+r()*.45),q=(9+r()*7)*(1-k*.35),h=.62+r()*.62;g.strokeStyle=`rgb(${40*h|0},${62*h|0},${38*h|0})`;g.lineWidth=2.1;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.sin(w)*q,y-Math.cos(w)*q);g.stroke()}if(t&&i>2&&i%5===0)for(const s of[-1,1])tr(x,y,a+s*(.62+r()*.22),l*.50*(1-k*.80)*(.85+r()*.3),t-1)}g.strokeStyle='rgba(74,58,42,.9)';g.lineWidth=t?3:1.4};
+  tr(N/2,N-3,0,N*.94,2);NDB=c}const t=new THREE.CanvasTexture(NDB);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}

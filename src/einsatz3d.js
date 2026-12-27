@@ -24,7 +24,7 @@ export class Einsatzbild{
       if(!s.frei)for(const c of P.kegel){if(nk>=14)break;const o=ort(c.u,c.q);this.M.makeTranslation(o.x,o.y,o.z);this.ke.setMatrixAt(nk++,this.M)}
       if(!s.leute)this.leute(s,P,ort);this.ablauf(s,P,ort,dt)}
     for(const s of this.alt||[])if(!E.lagen.includes(s)&&s.leute)for(const p of s.leute)p.tot=1;this.alt=[...E.lagen];
-    for(const t in this.am)for(const m of this.am[t]){m.count=this.n[t];m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}this.ke.count=nk;this.ke.instanceMatrix.needsUpdate=true;
+    for(const t in this.am)for(const m of this.am[t]){m.count=this.n[t];m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}this.ke.count=nk;this.ke.visible=nk>0;this.ke.instanceMatrix.needsUpdate=true;
     this.bl.sort((a,b)=>a[0]-b[0]);this.li.forEach((l,i)=>{const b=this.bl[i];if(!b||b[0]>140){l.intensity=0;return}l.position.set(b[1],b[2],b[3]);l.intensity=b[4]*(8+nacht*46)})}
   leute(s,P,ort){const L=this.S.leute;s.leute=[];if(s.art!=='unfall'&&this.S.f.halte[s.halt].u-this.S.f.uF>240){s.leute=null;return}
     for(const a of P.leute){const o=ort(a.u,a.q),x={x:o.x,y:a.steig?o.y+.9:max(o.y,a.q>this.S.R.rw[this.S.R.ix(this.S.f.S(a.u))]+.2?this.S.R.boden(o.x,o.z)+.04:o.y+.02),z:o.z,h:-(o.h+(a.h||0)),st:a.st||'steh'};if(a.pat){x.lieg=1;x.y+=.13;x.st='steh'}const p=a.d?L.neuDienst(a.d,x):L.neu(x);if(!p)continue;p._a=a;s.leute.push(p)}}

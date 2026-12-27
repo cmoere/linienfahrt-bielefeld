@@ -1,26 +1,24 @@
-# Dokumentation zu Version 1.12.0
+# Dokumentation zu Version 1.13.0
 
 ## Neu
 
-- Schatten, Lichter, Bäume, geparkte Autos und Züge kosten deutlich weniger Rechenzeit
-- Bild automatisch anpassen: Kommt die Grafikkarte nicht mit, sinkt die innere Auflösung in kleinen Stufen und steigt wieder, sobald Luft ist. Abschaltbar in den Einstellungen
-- Die Fahrt läuft auch bei wenigen Bildern je Sekunde in echter Zeit
-- Kahle Bäume im Winter mit gebogenen Ästen und feinen Zweigen
-- Fahrgäste tragen außerhalb des Sommers lange Kleidung
-- Kleinere Sonne, hellere Morgendämmerung, Straßenlaternen in natürlichem Weiß
-- Im Führerstand sind die Anzeigen kleiner und lassen das Pult frei
-- Mit E steigst du von selbst ein: Du gehst zur nächsten Tür, öffnest sie und suchst dir einen freien Platz. Am Ziel bringt dich E wieder hinaus
-- Der Hinweis mit den Tasten ist beim Mitfahren immer sichtbar
+- Neue Formen für Autos, Transporter und Busse: gewölbte Front, Stoßfänger, Leuchten, Spiegel, spiegelnde Scheiben mit Sitzen dahinter
+- Weicher Schatten unter jedem Auto, Tagfahrlicht bei fahrenden Autos
+- Hellerer, natürlicher Asphalt und mehr Licht im Schatten
+- Fahrleitung wird mit der Entfernung feiner
+- Dichtere Fichten mit eigenen Zweigen
+- Gehäuse der Seitenanzeige statt schwarzer Platte
+- Liniennetz-Aushang mit Endhaltestellen, schematisch
+- Weiche Schatten in Ecken und unter Sitzen auf allen Rechnern ab Stufe Mittel
+- Außenkamera sucht die freieste Stelle am Streckenrand
+- Bild bleibt schärfer: Die Anpassung zielt auf 45 Bilder je Sekunde, geht höchstens auf 70 % und nur, wenn es etwas bringt
+- Weniger Einzelaufträge an die Grafikkarte in Spiegeln und Schatten
 
 ## Behobene Fehler
 
-- Auf schwächeren Grafikkarten lief die Fahrt in Zeitlupe
-- Geparkte Autos verschwanden, wenn ein Abschnitt neu geladen wurde
-- Sterne standen nach Sonnenaufgang am Himmel
-- Aushänge im Wagen waren spiegelverkehrt
-- Außenkamera und Streckenkamera standen hinter Bäumen und Laternen
-- In der Pause wurde das Bild schwarz
-- Der Knopf Speichern und zum Hauptmenü stand auch da, wenn die Fahrt nicht gespeichert werden konnte
+- Tragseil und Fahrdraht liefen in Bögen auseinander und bildeten Schlaufen
+- Ausschalten der Bildanpassung stellte die volle Auflösung nicht wieder her
+- Streifen auf hellen Fahrzeugen bei tief stehender Sonne
 
 ## Offen oder nicht belegt
 

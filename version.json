@@ -1,5 +1,5 @@
 {
- "version": "1.12.0",
+ "version": "1.13.0",
  "datum": "2026-12-27",
  "schnitt": 2,
  "rahmen": 1,
@@ -7,12 +7,12 @@
  "geodaten": "2026.12.26",
  "teile": {
   "spiel": {
-   "v": "1.12.0",
+   "v": "1.13.0",
    "dateien": [
     {
      "n": "game.js",
-     "groesse": 1703311,
-     "sha256": "51673ddcac3b0ba8fb09ef35a656776445f280dccbe47497fa38a8b5e72b1d73"
+     "groesse": 1714260,
+     "sha256": "3bdc395b9901fa36e6e7d76bb844ba861bc4fb124fc4caad550af0b57ba2a23a"
     },
     {
      "n": "stil.css",
@@ -98,14 +98,16 @@
   ]
  },
  "notizen": [
-  "Schatten, Lichter, Bäume, geparkte Autos und Züge kosten deutlich weniger Rechenzeit",
-  "Bild automatisch anpassen: Kommt die Grafikkarte nicht mit, sinkt die innere Auflösung in kleinen Stufen und steigt wieder, sobald Luft ist. Abschaltbar in den Einstellungen",
-  "Die Fahrt läuft auch bei wenigen Bildern je Sekunde in echter Zeit",
-  "Kahle Bäume im Winter mit gebogenen Ästen und feinen Zweigen",
-  "Fahrgäste tragen außerhalb des Sommers lange Kleidung",
-  "Kleinere Sonne, hellere Morgendämmerung, Straßenlaternen in natürlichem Weiß",
-  "Im Führerstand sind die Anzeigen kleiner und lassen das Pult frei",
-  "Mit E steigst du von selbst ein: Du gehst zur nächsten Tür, öffnest sie und suchst dir einen freien Platz. Am Ziel bringt dich E wieder hinaus",
-  "Der Hinweis mit den Tasten ist beim Mitfahren immer sichtbar"
+  "Neue Formen für Autos, Transporter und Busse: gewölbte Front, Stoßfänger, Leuchten, Spiegel, spiegelnde Scheiben mit Sitzen dahinter",
+  "Weicher Schatten unter jedem Auto, Tagfahrlicht bei fahrenden Autos",
+  "Hellerer, natürlicher Asphalt und mehr Licht im Schatten",
+  "Fahrleitung wird mit der Entfernung feiner",
+  "Dichtere Fichten mit eigenen Zweigen",
+  "Gehäuse der Seitenanzeige statt schwarzer Platte",
+  "Liniennetz-Aushang mit Endhaltestellen, schematisch",
+  "Weiche Schatten in Ecken und unter Sitzen auf allen Rechnern ab Stufe Mittel",
+  "Außenkamera sucht die freieste Stelle am Streckenrand",
+  "Bild bleibt schärfer: Die Anpassung zielt auf 45 Bilder je Sekunde, geht höchstens auf 70 % und nur, wenn es etwas bringt",
+  "Weniger Einzelaufträge an die Grafikkarte in Spiegeln und Schatten"
  ]
 }
