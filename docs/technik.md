@@ -6,6 +6,21 @@ Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht m
 
 Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
 
+## Neu in 1.11.0
+
+| Datei | Inhalt |
+|---|---|
+| `src/led.js` | Punktschrift, Matrix, Laufband, Shader für einzeln sichtbare LED |
+| `src/prognose.js` | Abfahrten je Halt aus Zuglage, Umlauf und Fahrplan |
+| `src/meldungen.js` | Meldungen, Prioritäten, Zeitsteuerung, Vorlagen, Textprüfung |
+| `src/dfi.js`, `src/dfi3d.js` | Gerätetypen, Standorte, Bildaufbau, Störungen, Tests, Modelle in der Stadt |
+| `src/fgi.js` | gemeinsame Datenbasis, Dienste im Zug, Verteilung auf alle Kanäle |
+| `src/terminal.js`, `src/mfd.js` | Fahrerterminal, Bildschirme im Fahrgastraum |
+| `src/leitdfi.js` | Seiten der Leitstelle und Geräteeditor |
+| `src/tarif.js`, `src/drucker.js` | Preise, Fahrscheindrucker, Automat |
+
+Alle Anzeigen lesen aus `Fgi`. Eigene Anzeiger stehen unter `dfikonf`, Dauermeldungen unter `dfimeld` im Speicher des Programms, die übrigen Meldungen im Spielstand.
+
 ## Neu in 1.10.0
 
 | Datei | Inhalt |

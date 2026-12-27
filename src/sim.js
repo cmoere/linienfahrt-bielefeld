@@ -70,7 +70,7 @@ export class Fahrt{
   engerBogen(){for(let d=-this.F.L*.5;d<=32;d+=4){const k=this.Kr(this.uF+d);if(abs(k)>1/75&&!this.Tu(this.uF+d))return k>0?1:-1}return 0}
   tueroffen(){this.T.ziel=1;this.e('ton',{n:'tuerauf'});const h=this.halte[this.idx];this.lever=min(this.lever,0);if(h&&h.aus===null){const n=this.halte.length,last=this.idx===n-1||!!this.halte[this.idx+1]?.betr;h.aus=last?this.anBord:min(this.anBord,round(this.anBord*(.10+.22*this.r())*(/Hauptbahnhof|Jahnplatz/.test(h.name)?1.7:1)))}if(h&&!h.ang){h.ang=1;this.bedient=true;const d=this.zeit-h.an;if(this.idx>0){h.ist=this.zeit;const e=abs(this.uF-h.u);h.fehler=e;const q=clamp(100-max(0,e-.4)*22,0,100);this.pkt.halt.push(q);const p=clamp(100-max(0,d-60)*.45-max(0,-d-90)*.3,0,100);this.pkt.puenkt.push(p);h.pp=p;this.e('halt',{h,e,d});if(this.idx===n1(this))this.ende1=1}}}
   schliessen(){for(const T of[this.tR,this.tL])if(T.ziel){T.ziel=0;T.warnt=1.3;this.e('ton',{n:'tuerzu'})}}
-  ansage(manuell){const h=this.halte[this.idx];if(!h)return;h.gesagt=true;const letzte=this.idx===this.halte.length-1;this.e('ansage',{text:halteText(h.name,letzte,letzte&&this.o.sev),name:h.name})}
+  ansage(manuell){const h0=this.halte[this.idx];if(!h0)return;h0.gesagt=true;if(this.ang_===0)return;const k=max(0,min(this.halte.length-1,this.idx+(this.hk||0))),h=this.halte[k],letzte=k===this.halte.length-1;this.e('ansage',{text:halteText(h.name,letzte,letzte&&this.o.sev),name:h.name})}
   abzug(n,art,text){this.pkt.sicher=max(0,this.pkt.sicher-n);this.log.push({zeit:this.zeit,text,n});this.msg(text,'fehler')}
   // ---- Schritt
   step(dt){if(this.fertig)return;this.t+=dt;this.zeit+=dt;if(this.autopilot)this.auto(dt);

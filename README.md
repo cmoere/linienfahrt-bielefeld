@@ -8,7 +8,7 @@ Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährs
 2. Doppelklick. Administratorrechte sind nicht nötig.
 3. Windows warnt beim ersten Start, weil das Programm nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
 
-Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wunsch bei jedem Start. „Installieren“ lädt alles auf einmal: Programm, Spielmechanik, Strecke, Fahrzeuge, Fahrplan und Modelle. Die Teile kommen aus dem Ordner `pakete`, geprüft über die Prüfsummen in `version.json`. Das Setup brauchst du nur noch, wenn sich der Unterbau (Electron) ändert. Von Version 1.9.0 aus kommt der Spielinhalt sofort über „Updates“, das Programm selbst erst nach dem Setup 1.10.0.
+Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wunsch bei jedem Start. „Installieren“ lädt alles auf einmal: Programm, Spielmechanik, Strecke, Fahrzeuge, Fahrplan und Modelle. Die Teile kommen aus dem Ordner `pakete`, geprüft über die Prüfsummen in `version.json`. Das Setup brauchst du nur noch, wenn sich der Unterbau (Electron) ändert. Von Version 1.9.0 aus kommt der Spielinhalt sofort über „Updates“, das Programm selbst erst nach dem Setup ab 1.10.0.
 
 ### Mac mit Apple-Chip
 
@@ -27,7 +27,10 @@ ZIP entpacken und das Programm in den Ordner „Programme“ ziehen. Beim ersten
 - Sonderansagen für Fahrgäste, Meldungen der Leitstelle nur im Führerstand, Störungsarchiv, Zugverfolgung und Szenarien
 - Markante Gebäude der Innenstadt, Eisenbahn bei Brackwede, Stadtbusse im Verkehr
 - 72 km Nebenstraßen mit Bordstein, Gehweg, Mittelstrichen, Laternen und geparkten Autos
-- Bordrechner mit acht Seiten, bedienbar am Gerät oder groß mit F8
+- Fahrerterminal mit Touchscreen und Anmeldung, wahlweise der bisherige Bordrechner, am Gerät oder groß mit F8
+- 36 Haltestellenanzeiger mit LED-Matrix, Laufschrift und Prognose aus der Lage der Züge, Bildschirme und Außenanzeigen am Zug
+- Leitstelle mit Fernsteuerung, Meldungseditor, Vorschau aller Anzeigen und Geräteeditor
+- Fahrscheindrucker und Fahrscheinautomat, nur gespielt, ohne gültige Tickets
 - Fotomodus und fünf Grafikstufen, Hall im Tunnel, Lautstärke je Geräuschgruppe
 - Ersatzbusse bei gesperrter Strecke, Fahrten vom und zum Betriebshof Sieker nach Tabelle
 - Mehrere Spielstände mit Prüfsumme und Kopie, Fehlerbericht, Leistungstest, Diagnose, Handbuch

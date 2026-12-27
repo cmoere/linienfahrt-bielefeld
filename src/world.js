@@ -43,7 +43,7 @@ function fernMat(){const m=new THREE.MeshStandardMaterial({vertexColors:true,rou
 const seitTyp=t=>t==='S'||t==='E'||t==='W'||t==='Q';
 export class Welt{
   constructor(R,scene,opt){this.R=R;this.scene=scene;this.opt=opt;this.dir=opt.dir;this.J=JZ[opt.jz];this.g=new THREE.Group();scene.add(this.g);this.ch=new Map();this.atlas=new TX.Atlas(2048,2048);
-    mat.schild=new THREE.MeshStandardMaterial({map:this.atlas.t,roughness:.6,emissive:'#fff',emissiveMap:this.atlas.t,emissiveIntensity:.05,vertexColors:true});{const c=TX.cv(512,270)[0];mat.dfi=new THREE.MeshBasicMaterial({map:TX.tex(c,{rep:false}),vertexColors:true});mat.dfi.userData.c=c}mat.uschild=new THREE.MeshBasicMaterial({map:this.atlas.t,vertexColors:true});
+    mat.schild=new THREE.MeshStandardMaterial({map:this.atlas.t,roughness:.6,emissive:'#fff',emissiveMap:this.atlas.t,emissiveIntensity:.05,vertexColors:true});mat.uschild=new THREE.MeshBasicMaterial({map:this.atlas.t,vertexColors:true});
     baumGeo(opt.jz==='winter'||opt.jz==='schnee');this.nC=ceil(R.len/CH);this._pk={};this.vor&&this.vor();this.planen();this.kacheln();this.fern();this.nacht=0}
   // ---------- Planung der ganzen Strecke
   planen(){const R=this.R,r=rng(R.L.id.length*977+R.N);this.geb=Array.from({length:this.nC},()=>[]);this.baum=Array.from({length:this.nC},()=>[]);this.lamp=Array.from({length:this.nC},()=>[]);

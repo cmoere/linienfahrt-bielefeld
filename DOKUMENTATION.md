@@ -1,27 +1,33 @@
-# Dokumentation zu Version 1.10.0
+# Dokumentation zu Version 1.11.0
 
 ## Neu
 
-- Die Update-Suche findet jetzt alles auf einmal und „Installieren“ lädt, prüft und startet neu. Auch das Programm selbst kommt darüber, das Setup ist nur noch bei einem neuen Unterbau nötig
-- Startet ein geladenes Update zweimal nicht richtig, nimmt das Spiel von selbst wieder die eingebaute Fassung
-- 72 km Nebenstraßen mit sauberen Kanten, Rinne, Bordstein, Gehweg und Mittelstrichen, dazu Laternen und geparkte Autos
-- Klingel mit dem Klang einer angeschlagenen Glocke, einzeln oder als Dauerklingeln
-- Fahrgeräusch des M8D mit Tonstufen des Umrichters, Getriebe und elektrischer Bremse, dazu singende Räder bei höherem Tempo
-- Türen, Blinkrelais und Bordrechner klingen neu
-- Eigene Aufnahmen auch für Klingel, Signalhorn, Türen, Blinker und Fahrgeräusch
-- Bordrechner mit acht Seiten: Fahrt, Linie und Ziel, Ansagen, Funk, Türen, Technik, Fahrgäste, Einstellungen. Bedienbar mit den Tasten am Gerät, mit einem Klick auf das Bild oder groß mit F8
-- Sonderdurchsagen wählen, Halt von Hand ansagen, einzelne Türen sperren und alle Türen zentral öffnen
-- Blinker geht nach dem Abbiegen von selbst aus, abschaltbar. Auch die anderen Züge blinken vor engen Bögen und zeigen Bremslicht
+- 36 Anzeiger mit einzeln leuchtenden LED, Laufschrift, Wechselseiten, Vollbildmeldungen, Vorlesetaste und Helligkeit nach Umgebungslicht. Im Tunnel stehen Anzeiger nach dem Vorbild der EEO-Geräte, an Senne, Brackwede Kirche und Schildesche Monitore
+- Minuten kommen aus der Lage der Züge im Spiel. Ohne Echtzeit steht dort die Uhrzeit aus dem Fahrplan
+- Störungen, Ersatzverkehr, Fahrtausfall und geändertes Ziel erscheinen von selbst auf Anzeigern, Bildschirmen, Terminal und in der Fahrgast-App
+- Neues Fahrerterminal mit Touchscreen und vier Direkttasten: Anmeldung, Fahrt, Haltestelle, Ziel, Ansagen, Nachrichten mit Antwort, Sprechwunsch, Türen, Diagnose, Dienstwechsel. Der bisherige Bordrechner bleibt wählbar
+- Fahrtziel unterwegs ändern: Zug, Anzeiger, Ansagen und Leitstelle übernehmen es
+- Doppelbildschirme mit Linienverlauf, nächster Haltestelle, Anschlüssen und Meldungen
+- Außenanzeigen mit „Nicht einsteigen“, „Fahrschule“, „Außer Betrieb“ und Wechseltext
+- Anzeiger fernsteuern und testen, Meldungen schreiben mit Vorschau und Textprüfung, alle Anzeigen live ansehen, Geräte im Zug stören und beheben, Fahrten ausfallen lassen
+- Geräteeditor: Anzeiger versetzen, ergänzen, löschen, rückgängig machen, als Datei sichern
+- Fahrscheindrucker aus dem Bus und Fahrscheinautomat mit Tarif nach Datum, Druck, Storno, Abrechnung und Störungen. Alles nur gespielt, jeder Beleg trägt den Aufdruck „Simulation – nicht zur Fahrt gültig“
+- Beim Mitfahren bedienst du den Automaten mit F und die Vorlesetaste mit V
 
 ## Behobene Fehler
 
-- Graue Zacken und Löcher in Nebenstraßen
+- Die alten Anzeiger zeigten nur vier Zeilen ohne Meldungen und an allen Haltestellen dasselbe Gerät
 
 ## Offen oder nicht belegt
 
+- Trapeze ist an der Linie 1 nur für die Bildschirme in einigen M8D belegt. Wo SmartInfo-Anzeiger stehen, ist nicht belegt. Im Geräteeditor steht bei jedem Anzeiger, ob er belegt, angenommen oder ergänzt ist. In den Einstellungen kannst du die ergänzten ausblenden.
+- Das Fahrerterminal folgt Herstellerangaben zum Trapeze IPT. Dass es im M8D eingebaut ist, ist angenommen. Seiten und Menüs sind frei gestaltet.
+- Bildaufbau der Bildschirme im Fahrgastraum, ihr Einbauort und das Bild der Monitore an drei Haltestellen sind angenommen.
+- Fahrscheindrucker und Automat sind eigene Entwürfe. In der StadtBahn ist kein Fahrscheindrucker belegt, darum ist in M8D und MB4 keiner eingebaut. Preise für 2027 fehlen, vor 2026 sind nur wenige belegt.
+- Einfahrtansagen im Tunnel sind belegt, ihr Wortlaut nicht.
 - Nebenstraßen: Lage und Breite sind aus dem Stadtplan abgeleitet. Gehwege, Bordsteine, Mittelstriche, Laternen und geparkte Autos sind ergänzt und nicht vor Ort geprüft.
 - Tonstufen des Umrichters und Klang der Klingel sind angenommen. Belegt ist nur, dass der M8D vier Drehstrommotoren mit je 95 kW hat.
-- Aufbau und Seiten des Bordrechners sind frei gestaltet, das echte Gerät ist nicht dokumentiert.
+- Aufbau und Seiten des bisherigen Bordrechners sind frei gestaltet, das echte Gerät ist nicht dokumentiert.
 - Tunneltiefen, Rampenneigungen und Portalhöhen sind geschätzt. Nur die Ebenen am Hauptbahnhof (−2 und −3) sind belegt.
 - Geländehöhen haben ein Raster von 25 m und können einige Meter abweichen.
 - Dächer, Bänke, Masten und Farben der Haltestellen sind angenähert, Lage und Länge der Bahnsteige nicht.
@@ -63,6 +69,11 @@
 
 | Daten | Quelle | Stand |
 |---|---|---|
+| LED-Anzeiger SmartInfo G4: Maße, Punkte, Montage | Produktblatt von Trapeze | Gerät belegt, Standorte nicht |
+| Anzeiger in den Tunnelbahnhöfen, Bildschirme im M8D | Stadtbahn-Wiki Bielefeld, CC BY-SA 4.0 | Typ belegt, Lage und Bild angenähert |
+| Monitore an Senne, Brackwede Kirche, Schildesche | Neue Westfälische | Standort belegt, Gerät nicht |
+| Fahrerterminal IPT | Herstellerangaben von Trapeze | Gerät belegt, Einbau im M8D angenommen |
+| Fahrpreise 2026 | moBiel und Preistabelle im WestfalenTarif, gültig ab 1.1.2026 | geprüft |
 | Lage der Nebenstraßen | Stadtplan der Stadt Bielefeld, CC BY 4.0 | Lage abgeleitet, Ausstattung ergänzt |
 | Fahrmotoren des M8D | Datenblatt bei trampicturebook.de | Zahl und Leistung belegt, Klang angenommen |
 | Signalstandorte, Signalnamen, Signalbilder | Stadtbahn-Wiki Bielefeld (stadtbahn-bi.wiki), CC BY-SA 4.0 | geprüft auf Lage am Gleis |

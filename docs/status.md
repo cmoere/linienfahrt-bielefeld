@@ -1,4 +1,4 @@
-# Bestandsaufnahme zu Version 1.10.0 Beta
+# Bestandsaufnahme zu Version 1.11.0 Beta
 
 Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Ergebnisse stehen in [testbericht.md](testbericht.md).
 
@@ -26,7 +26,7 @@ Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Erg
 | Drehgestelle folgen einzeln dem Gleis | Fertig | |
 | Außenmodelle, Innenräume | Teilweise | nach Datenblatt und Fotos, einzelne Maße geschätzt |
 | Führerstand | Nicht belegt | alle Bedienteile wirken, Anordnung angenommen |
-| Bordrechner mit acht Seiten | Nicht belegt | alles wirkt, Aufbau frei gestaltet |
+| Bisheriger Bordrechner mit acht Seiten | Nicht belegt | alles wirkt, Aufbau frei gestaltet |
 | Türen einzeln, Störung, Einklemmschutz, Anfahrsperre | Fertig | |
 | Klappstufen im Fahrbetrieb | Teilweise | nur in der Fahrzeughalle ausklappbar |
 
@@ -84,6 +84,23 @@ Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Erg
 | Signierte Updates | Fehlt | braucht einen Schlüssel, den nur der Herausgeber hat |
 | Windows-Rechner mit Grafikkarte | Nicht belegt | noch nicht ausprobiert |
 | Mac mit Apple-Chip | Nicht belegt | gebaut und signiert, noch nicht gestartet |
+
+## Phase 10.1: Fahrgastinformation, Terminal, Fahrscheine
+
+| Anforderung | Stand | Bemerkung |
+|---|---|---|
+| Anzeiger mit LED-Matrix, Laufschrift, Wechsel- und Vollbildern | Fertig | Maße nach Produktblatt SmartInfo G4 |
+| Standorte der Anzeiger an der Linie 1 | Nicht belegt | Tunnelbahnhöfe und drei Monitore belegt, übrige ergänzt und gekennzeichnet, abschaltbar |
+| Prognose aus Zugpositionen, Ausfall, geändertes Ziel, SEV | Fertig | Busse außer Ersatzbussen fehlen, dafür liegt kein Fahrplan vor |
+| Meldungen mit Priorität, Zeitsteuerung, Kanälen, Vorschlag, Freigabe | Fertig | |
+| Vorlesetaste, Ansagen auf dem Bahnsteig | Fertig | Wortlaut angenommen |
+| Fahrerterminal mit Anmeldung, Nachrichten, Sprechwunsch | Nicht belegt | Gerät nach Trapeze IPT, Einbau im M8D angenommen |
+| Bildschirme im Fahrgastraum | Nicht belegt | Gerät belegt, Bildaufbau und Einbauort angenommen |
+| Außenanzeigen mit Wechseltext | Fertig | am Zugende bleibt die Anzeige dunkel |
+| Fahrscheindrucker und Automat | Nicht belegt | eigene Entwürfe, Preise 2026 belegt |
+| Datendienste im Zug | Teilweise | an IBIS-IP angelehnt, kein Netzwerkprotokoll |
+| Leitstelle: Fernsteuerung, Editor, Vorschau, App, Geräteeditor | Fertig | |
+| Gerätestörungen, Verhalten ohne Verbindung, Testbilder | Fertig | |
 
 ## Abnahme für die stabile Fassung
 

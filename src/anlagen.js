@@ -2,13 +2,13 @@
 import {clamp} from './route.js';import {brTaste,brNeu} from './bordrechner.js';
 const {abs,max,min,ceil,floor,round}=Math;
 export const AKTIONEN=['fern','kabine','heiz','lueft','panto','technik','ziel','blende','ktuer','wasch'];
-export const BEHALTEN=['innen','wisch','licht','fern','kabine','heiz','lueft','panto','pantoH','diag','zielart','blende','ktuer','tI','tK','besch','tMot','scheibe','br','brS','tuerAlle','ansAus','blHand'];
+export const BEHALTEN=['innen','wisch','licht','fern','kabine','heiz','lueft','panto','pantoH','diag','zielart','blende','ktuer','tI','tK','besch','tMot','scheibe','br','ipt','ang_','brS','tuerAlle','ansAus','blHand'];
 export function anlagenAn(f){const o=f.o,w=o.wetter,tA={fruehling:14,sommer:24,herbst:11,winter:1}[o.jz]??15;f.tA=w==='schnee'?-3:w==='regen'?tA-4:w==='nebel'?min(tA,7):tA;const v={fern:false,kabine:false,heiz:f.tA<6?2:f.tA<13?1:0,lueft:f.tA>21?2:1,panto:1,pantoH:1,diag:0,zielart:'linie',blende:0,ktuer:0,wasch:0,tI:f.tA<18?19:f.tA+1,tK:20,besch:0,tMot:f.tA+12,scheibe:1};for(const k in v)if(f[k]===undefined)f[k]=v[k];f.br={...brNeu(),...f.br};if(f.brS)f.brS.forEach((q,i)=>{if(q&&f.TL[i])f.TL[i].aus=1});f.volt=750;f.amp=0;f.netz=true;f.TA=f.TL.map(()=>0);f.TW=f.TL.map(()=>null);f._kl=0;f._an=0}
 export function anlagenTaste(f,k){const st=abs(f.v)<.15;
   if(k==='fern'){f.fern=!f.fern;return f.fern&&!f.licht&&f.msg('Fernlicht wirkt nur mit Fahrlicht')}
   if(k==='kabine')return f.kabine=!f.kabine;if(k==='heiz')return f.heiz=(f.heiz+1)%4;if(k==='lueft')return f.lueft=(f.lueft+1)%4;if(k==='technik')return brTaste(f,f.br?.s===5?'s0':'s5');
   if(k==='blende')return f.blende=f.blende>=.99?0:round((f.blende+1/3)*3)/3;if(k==='ktuer')return f.ktuer=f.ktuer?0:1;if(k==='wasch'){f.wasch=4.5;return f.e('ton',{n:'wasch'})}
-  if(k==='ziel'){f.zielart={linie:'betrieb',betrieb:'sonder',sonder:'linie'}[f.zielart];f.e('ziel');return f.msg('Zielanzeige: '+(f.zielart==='linie'?`${f.L.id} ${f.ziel}`:f.zielart==='betrieb'?'Betriebsfahrt':'Sonderfahrt'))}
+  if(k==='ziel'){f.zielart={linie:'nicht',nicht:'betrieb',betrieb:'sonder',sonder:'linie'}[f.zielart]||'linie';f.e('ziel');return f.msg('Zielanzeige: '+(f.zielart==='linie'?`${f.L.id} ${f.ziel}`:({betrieb:'Betriebsfahrt',nicht:'Nicht einsteigen'})[f.zielart]||'Sonderfahrt'))}
   if(k==='panto'){if(!st)return f.msg('Stromabnehmer nur im Stand bewegen','warn');f.panto=f.panto?0:1;f.e('ton',{n:'panto'});return f.msg(f.panto?'Stromabnehmer hebt':'Stromabnehmer senkt, kein Fahrstrom')}}
 // Türen einzeln: nur, wo jemand ein- oder aussteigen will
 export function tuerenUp(f,dt){const T=f.T,n=f.TL.length,h=f.halte[f.idx];if(T.ziel&&!f._tz1){f._tz1=1;const zu=i=>f.TL[i].aus||(h&&h.sperr&&h.sperr[i]);const I=[...Array(n).keys()].filter(i=>!zu(i));if(f._nurTuer!=null){f.TW=f.TL.map((_,i)=>i===f._nurTuer?0:null);f._nurTuer=null}else{const leute=(h?(h.warten||0)+(h.aus||0):0)||4,k=f.tuerAlle?I.length:clamp(ceil(leute/2.6),min(3,I.length),I.length);for(let i=I.length-1;i>0;i--){const j=floor(f.r()*(i+1));[I[i],I[j]]=[I[j],I[i]]}f.TW=f.TL.map(()=>null);I.slice(0,k).forEach((i,j)=>{f.TW[i]=j<2?f.r()*.35:.2+f.r()*1.5})}}

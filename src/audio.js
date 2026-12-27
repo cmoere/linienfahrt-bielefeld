@@ -67,6 +67,9 @@ export class Ton{
     case'wasch':this.zisch(3600,1.1,.07);H(95,'sawtooth',.02,1.4,.02,0,null,400);break;case'panto':this.zisch(1400,.5,.10);H(82,'sawtooth',.05,2.3,.035,.1,112,420);this.tick(140,.12);break;case'luft':this.zisch(2600,.7,.16);break;case'sand':this.zisch(3200,1.6,.06);break;case'relais':H(1900,'square',.001,.03,.03);break;
     // Blinkrelais: Anker zieht an und fällt ab
     case'blink':this.zisch(2600,.014,.16,0,1.6);H(410,'triangle',.001,.022,.07);break;case'blink2':this.zisch(1900,.012,.11,0,1.6);H(320,'triangle',.001,.020,.055);break;
+    case'post':H(1046,'sine',.005,.12,.07);H(1318,'sine',.005,.2,.07,.13);break;case'post2':for(let i=0;i<3;i++){H(1318,'triangle',.005,.13,.10,i*.3);H(988,'triangle',.005,.12,.09,i*.3+.14)}break;
+    // Fahrscheindrucker: Schrittmotor und Thermokopf, Abriss, Schublade, Münzen
+    case'druck':H(196,'sawtooth',.02,1.9,.030,0,null,1500);this.zisch(2400,1.9,.045);for(let i=0;i<22;i++)this.zisch(5200,.018,.05,i*.085,2);break;case'riss':this.zisch(3600,.13,.30,0,.6);this.zisch(1500,.05,.16,.05);break;case'klappe':this.zisch(900,.06,.22);H(130,'sine',.002,.08,.2);break;case'muenze':for(const[f,t]of[[4200,0],[5100,.05],[3900,.12]])H(f,'sine',.001,.16,.05,t);break;case'karte':H(1760,'sine',.005,.12,.09);H(2349,'sine',.005,.18,.08,.13);break;
     case'wunsch':H(988,'sine',.005,.5,.12);H(1318,'sine',.005,.4,.05);break;
     case'totmann':for(let i=0;i<12;i++)H(740,'square',.01,.16,.07,i*.3,null,2500);break;
     case'bord':H(70,'sine',.002,.22,.5);this.zisch(300,.25,.3);break;case'unfall':this.zisch(420,.9,.7);H(60,'sine',.002,.4,.8);this.zisch(3500,.5,.25,.05);break;
