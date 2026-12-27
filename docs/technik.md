@@ -6,6 +6,15 @@ Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht m
 
 Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
 
+## Neu in 2.2.0
+
+- `src/stadtnetz.js`: `Strassennetz` (Kreuzungen und Einmündungen aus den Mittellinien), `Stadtverkehr` (Autos mit Start und Ziel, läuft in `sim.js` als `nv` mit), `Fussnetz` (Gehwege, Ecken, Überwege, Haustüren, Bahnsteige, Tunnelzugänge), `Fussgaenger`.
+- `src/zugang.js`: `plan` legt Gänge, Treppen und Ausgänge der Tunnelbahnhöfe fest, `boden` liefert die begehbare Höhe, `bauHbf` und `bauJahnplatz` zeichnen sie.
+- `src/tunnel.js`: Oberflächen und Einbauten der Tunnelröhre.
+- `src/korridor.js`, `bogen`: folgt auf Wunsch dem wirklichen Verlauf der Seitenstraße.
+- `src/world.js`, `obenAn`: blendet die Stadt aus, solange die Kamera unter der Erde ist.
+- `test/stadt.mjs`: Verkehr, Fußwege, Zugänge, Kamera und Linien 2 bis 4.
+
 ## Neu in 2.1.0
 
 - `src/gang.js`: Aufstehen und Umhergehen. `hoehe` liefert den Boden an jeder Stelle, `schub` hält dich aus Zügen und Autos heraus.

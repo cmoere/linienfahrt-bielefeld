@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {clamp,rng,noise} from './route.js';
 import {W} from './geo.js';
-import * as TX from './textures.js';
+import * as TX from './textures.js';import {plan} from './zugang.js';
 const {sin,cos,abs,max,min,floor,round,PI,hypot,sqrt}=Math;
 const {cv,tex}=TX;
 // ---------- Oberflächen
@@ -50,19 +50,19 @@ function eimer(H,u,q){H.saeule('hblech',u,q,1.12,1.86,.20,12,[1.05,1.05,1.05]);H
 function bank(H,u,q,l,f=[.42,.44,.46]){H.box('hglatt',u,q,1.33,.44,.035,l,f);for(let k=-1;k<=1;k+=.5)H.box('hglatt',u+k*(l/2-.15),q,1.37,.42,.012,.02,[.2,.2,.2]);for(const e of[-1,1])H.box('hglatt',u+e*(l/2-.35),q,.9,.07,.43,.34,[.16,.16,.17])}
 function plakat(H,u,q,s,w,hp,A,welt,b,nr){const t=A.get('pl'+nr,192,128,(g,W,HH)=>{const F=[['#0b4f8a','#e9f2f8','Westfalen im Takt'],['#7a1530','#f6e7d8','Theater erleben'],['#1f5f3a','#eef5e6','Teutoburger Wald'],['#e9b21c','#23211a','Leinenmarkt'],['#2b2f6b','#dfe3ff','Abends in die Stadt'],['#c4481d','#fff3e8','Radfahren in OWL']][nr%6],r=rng(77+nr);const G=g.createLinearGradient(0,0,W,HH);G.addColorStop(0,F[0]);G.addColorStop(1,'#101418');g.fillStyle=G;g.fillRect(0,0,W,HH);g.globalAlpha=.5;for(let i=0;i<7;i++){g.fillStyle=F[1];g.beginPath();g.moveTo(r()*W,HH);g.lineTo(r()*W,HH*(.3+r()*.4));g.lineTo(r()*W,HH);g.fill();g.globalAlpha=.12+r()*.2}g.globalAlpha=1;g.fillStyle=F[1];g.font='700 21px Barlow,sans-serif';g.textAlign='left';g.fillText(F[2],12,30);g.fillRect(12,40,44,3)});
   const o=H.G.at(u,{}),h=o.h+(s>0?-PI/2:PI/2),p=H.P(u,q+s*.10,0);H.box('hglatt',u,q+s*.05,1.55,.09,hp+.15,w+.16,[.30,.31,.32]);welt.schildQ(b,p[0],p[1]+1.63,p[2],h,w,hp,t,'uschild')}
-function schildWand(H,u,q,s,name,A,welt,b,o={}){const t=A.get('uw'+name+(o.art||''),512,80,(g,w,h)=>{g.fillStyle=o.bg||'#a7a9a8';g.fillRect(0,0,w,h);if(!o.bg){g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,0,w,h/2)}g.fillStyle=o.fg||'#1d1f20';g.font='600 50px Barlow,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(name,w/2,h/2+3)});const c=H.G.at(u,{}),h=c.h+(s>0?-PI/2:PI/2),p=H.P(u,q+s*.07,2.35);H.box('hglatt',u,q+s*.03,2.30,.05,.72,3.9,[.5,.5,.5]);welt.schildQ(b,p[0],p[1],p[2],h,3.8,.60,t,'uschild')}
+export function schildWand(H,u,q,s,name,A,welt,b,o={}){const t=A.get('uw'+name+(o.art||''),512,80,(g,w,h)=>{g.fillStyle=o.bg||'#a7a9a8';g.fillRect(0,0,w,h);if(!o.bg){g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,0,w,h/2)}g.fillStyle=o.fg||'#1d1f20';g.font='600 50px Barlow,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(name,w/2,h/2+3)});const c=H.G.at(u,{}),h=c.h+(s>0?-PI/2:PI/2),p=H.P(u,q+s*.07,2.35);H.box('hglatt',u,q+s*.03,2.30,.05,.72,3.9,[.5,.5,.5]);welt.schildQ(b,p[0],p[1],p[2],h,3.8,.60,t,'uschild')}
 // Uhr: runde Scheibe, Zeiger stehen auf der Startzeit
 function uhr(H,u,q,y,A,welt,b,zeit){const h0=floor(zeit/3600)%12,m0=floor(zeit/60)%60;const t=A.get('uhr'+h0+'_'+m0,128,128,g=>{g.fillStyle='#fdfcf6';g.fillRect(0,0,128,128);g.strokeStyle='#16181a';for(let i=0;i<60;i++){const a=i/60*2*PI;g.lineWidth=i%5?1.6:5;g.beginPath();g.moveTo(64+sin(a)*(i%5?53:44),64-cos(a)*(i%5?53:44));g.lineTo(64+sin(a)*58,64-cos(a)*58);g.stroke()}const z=(a,l,w)=>{g.lineWidth=w;g.beginPath();g.moveTo(64-sin(a)*10,64+cos(a)*10);g.lineTo(64+sin(a)*l,64-cos(a)*l);g.stroke()};z((h0+m0/60)/12*2*PI,32,7);z(m0/60*2*PI,50,5)});
   const M=b('uschild');for(const f of[1,-1]){const o=H.G.at(u,{}),n=[sin(o.h)*-f,0,cos(o.h)*f],p=H.P(u-f*.09,q,y);const k0=M.i.length,i0=M.p.length/3;const r=.40,ax=[cos(o.h)*f,sin(o.h)*f];M.v(...p,...n,(t.u0+t.u1)/2,(t.v0+t.v1)/2,W);for(let i=0;i<=28;i++){const a=i/28*2*PI,c=cos(a),s=sin(a);M.v(p[0]+ax[0]*c*r,p[1]+s*r,p[2]+ax[1]*c*r,...n,t.u0+(t.u1-t.u0)*(.5+c*.49),t.v0+(t.v1-t.v0)*(.5+s*.49),W)}for(let i=1;i<=28;i++)M.i.push(i0,i0+i,i0+i+1);M.richte(k0)}
   H.rohr('hglatt',[u-.08,q,y],[u+.08,q,y],.44,24,[.10,.10,.11])}
 // Treppe in +richtung aufwärts ab u, mit Wangen und Geländer
-function treppe(H,u,r,q0,q1,ho,m,o={}){const n=round(ho/.165),l=n*.29;const M='hcreme';for(let k=0;k<n;k++){const a=u+r*k*.29,e=u+r*(k+1)*.29,y0=.9+k*ho/n,y1=.9+(k+1)*ho/n;H.quer(m||M,a,q0,q1,y0,y1,-r,[.50,.49,.47]);H.boden(m||M,min(a,e),max(a,e),q0,q1,y1);H.band('hdunkel',min(a,a+r*.05),max(a,a+r*.05),()=>[q0,y1+.004],()=>[q1,y1+.004],[0,1],k===0||k===n-1?[2.2,1.8,.35]:[.55,.54,.52],[1.2,1.2],1)}
+export function treppe(H,u,r,q0,q1,ho,m,o={}){const n=round(ho/.165),l=n*.29;const M='hcreme';for(let k=0;k<n;k++){const a=u+r*k*.29,e=u+r*(k+1)*.29,y0=.9+k*ho/n,y1=.9+(k+1)*ho/n;H.quer(m||M,a,q0,q1,y0,y1,-r,[.50,.49,.47]);H.boden(m||M,min(a,e),max(a,e),q0,q1,y1);H.band('hdunkel',min(a,a+r*.05),max(a,a+r*.05),()=>[q0,y1+.004],()=>[q1,y1+.004],[0,1],k===0||k===n-1?[2.2,1.8,.35]:[.55,.54,.52],[1.2,1.2],1)}
   for(const[q,s]of[[q0,-1],[q1,1]]){if(o.ohne===s)continue;const f=[.34,.35,.36];// Wange
     const M2=b_(H,o.b,'hblech');const A=H.P(u,q,.9),B=H.P(u+r*l,q,.9+ho),C=H.P(u+r*l,q,.9);for(const v of[0,1]){const c=[.55,.56,.57];v?M2.tri(A,B,C,[0,0],[4,2],[4,0],c):M2.tri(A,C,B,[0,0],[4,0],[4,2],c)}
     for(const y of[1.0,.70,.40])H.rohr('hblech',[u,q,.9+y],[u+r*l,q,.9+ho+y],y>.9?.028:.016,7,[1.0,1.0,1.0]);for(let k=0;k<=n;k+=4)H.rohr('hblech',[u+r*k*.29,q,.9+k*ho/n],[u+r*k*.29,q,1.9+k*ho/n],.022,6,[.9,.9,.9])}return l}
 const b_=(H,b,m)=>b(m);
 // Rolltreppe: Balustraden und Stufenband
-function rolltreppe(H,b,u,r,q,ho){const l=ho/.577,w=.62;for(const s of[-1,1]){const M=b('hblech'),P=H.P,qa=q+s*w,qi=q+s*(w-.10);const y=(t)=>.9+ho*t;for(const[qq,n]of[[qa,s],[qi,-s]]){const p=[P(u-r*1,qq,.9),P(u,qq,.9),P(u+r*l,qq,.9+ho),P(u+r*l,qq,.9+ho+.95),P(u,qq,1.85),P(u-r*1,qq,1.80)];const e=min(1,lam(H.L,qq,1.6,n,0)*.8+.1),c=[.62*e,.63*e,.64*e];const k=M.i.length;const h=H.G.at(u,{}).h,N=[cos(h)*n,0,sin(h)*n],i=p.map((v,j)=>M.v(...v,...N,j*.4,v[1]/2.4,c));M.i.push(i[0],i[1],i[4],i[0],i[4],i[5],i[1],i[2],i[3],i[1],i[3],i[4]);M.richte(k)}
+export function rolltreppe(H,b,u,r,q,ho){const l=ho/.577,w=.62;for(const s of[-1,1]){const M=b('hblech'),P=H.P,qa=q+s*w,qi=q+s*(w-.10);const y=(t)=>.9+ho*t;for(const[qq,n]of[[qa,s],[qi,-s]]){const p=[P(u-r*1,qq,.9),P(u,qq,.9),P(u+r*l,qq,.9+ho),P(u+r*l,qq,.9+ho+.95),P(u,qq,1.85),P(u-r*1,qq,1.80)];const e=min(1,lam(H.L,qq,1.6,n,0)*.8+.1),c=[.62*e,.63*e,.64*e];const k=M.i.length;const h=H.G.at(u,{}).h,N=[cos(h)*n,0,sin(h)*n],i=p.map((v,j)=>M.v(...v,...N,j*.4,v[1]/2.4,c));M.i.push(i[0],i[1],i[4],i[0],i[4],i[5],i[1],i[2],i[3],i[1],i[3],i[4]);M.richte(k)}
     H.rohr('hglatt',[u-r*1.05,q+s*(w-.05),1.86],[u,q+s*(w-.05),1.89],.045,8,[.05,.05,.055]);H.rohr('hglatt',[u,q+s*(w-.05),1.89],[u+r*l,q+s*(w-.05),1.89+ho],.045,8,[.05,.05,.055])}
   const n=round(ho/.2);H.boden('hblech',min(u-r*1,u),max(u-r*1,u),q-w+.1,q+w-.1,.905,[.7,.7,.7],[.6,.6]);for(let k=0;k<n;k++){const a=u+r*k*l/n,e=u+r*(k+1)*l/n;H.quer('hblech',a,q-w+.1,q+w-.1,.9+k*ho/n,.9+(k+1)*ho/n,-r,[.42,.42,.43],.5);H.boden('hblech',min(a,e),max(a,e),q-w+.1,q+w-.1,.9+(k+1)*ho/n,[.62,.62,.63],[.5,.5]);H.band('hglatt',min(a,a+r*.03),max(a,a+r*.03),()=>[q-w+.1,.905+(k+1)*ho/n],()=>[q+w-.1,.905+(k+1)*ho/n],[0,1],[.9,.72,.05],[1,1],1)}return l}
 // Bahnsteigkante und Belag. m: +1 Kante links (Bahnsteig rechts davon), −1 umgekehrt
@@ -73,28 +73,37 @@ function kante(H,u0,u1,K,s,art){const k=typeof K==='function'?K:()=>K;const st=(
 const stummel=(H,b,u,r,q0,q1)=>{ // zweiter Tunnelmund: kurzer dunkler Schacht
   const a=r>0?u:u-16,e=r>0?u+16:u;const f=[.16,.155,.15];const D={...H.L,l:[],amb:.10};const K=halle(b,H.G,D);K.boden('us',a,e,q0,q1,-.16,W,[2.6,2.6]);K.wand('ub',a,e,q0,-.2,5,1,W,[4,4],1);K.wand('ub',a,e,q1,-.2,5,-1,W,[4,4],1);K.decke('ub',a,e,q0,q1,5,W,[5,5],1);const L2={amb:.004,l:[],ton:[1,1,1]};halle(b,H.G,L2).quer('hglatt',r>0?e:a,q0,q1,-.3,5,-r)};
 // ---------- Hauptbahnhof
+// Lage des zweiten Gleises der Ebene −2 (nach OpenStreetMap) und der Wand gegenüber, quer zum Gleis G
+export function hbfMass(R,G,s,u0,u1){const nq=new Map();for(let u=u0;u<=u1;u+=4){const o=G.at(u,{});let m=99,q=-4.2;for(const n of R.netz){if(!n.t||n.l!==-2)continue;for(let i=1;i<n.p.length;i++){const[a,e]=[n.p[i-1],n.p[i]],l=hypot(e[0]-a[0],e[1]-a[1])||1,t=clamp(((o.x-a[0])*(e[0]-a[0])+(o.z-a[1])*(e[1]-a[1]))/l/l,0,1),x=a[0]+(e[0]-a[0])*t-o.x,z=a[1]+(e[1]-a[1])*t-o.z,D=hypot(x,z),qq=(x*cos(o.h)+z*sin(o.h))*s;if(D<m&&qq<-3&&qq>-7){m=D;q=qq}}}nq.set(u,min(-3.75,q))}
+  const nb=u=>{const a=u0+floor((clamp(u,u0,u1-.01)-u0)/4)*4,x=nq.get(a)??-4.2,y=nq.get(a+4)??x;return x+(y-x)*(u-a)/4};return{nb,GW:u=>nb(u)-6.5}}
 export function hauptbahnhof(welt,b,Bs,h0){const{R,atlas:A}=welt,{st,d}=Bs,G=R.gl[d],p=st.p[d],{u0,u1}=h0,oben=d<0,s=p.seite,um=(p.a+p.e)/2;
   const wl=welt.wl[d],wr=welt.wr[d];const ein=q=>s*q;// q>0 Richtung Bahnsteig
   const B0=1.30,B1=6.70;// Kante, Wand
-  // zweites Gleis der Ebene −2 nach OpenStreetMap, sonst Wand gegenüber
-  const nq=new Map();if(oben){for(let u=u0;u<=u1;u+=4){const o=G.at(u,{});let m=99,q=-4.2;for(const n of R.netz){if(!n.t||n.l!==-2)continue;for(let i=1;i<n.p.length;i++){const[a,e]=[n.p[i-1],n.p[i]],l=hypot(e[0]-a[0],e[1]-a[1])||1,t=clamp(((o.x-a[0])*(e[0]-a[0])+(o.z-a[1])*(e[1]-a[1]))/l/l,0,1),x=a[0]+(e[0]-a[0])*t-o.x,z=a[1]+(e[1]-a[1])*t-o.z,D=hypot(x,z),qq=(x*cos(o.h)+z*sin(o.h))*s;if(D<m&&qq<-3&&qq>-7){m=D;q=qq}}}nq.set(u,min(-3.75,q))}}
-  const nb=u=>{if(!oben)return 0;const a=u0+floor((clamp(u,u0,u1-.01)-u0)/4)*4,x=nq.get(a)??-4.2,y=nq.get(a+4)??x;const t=(u-a)/4;let v=x+(y-x)*t;return v};
-  const Hh=oben?7.7:5.5,GW=oben?u=>nb(u)-1.30-5.2:()=>-2.45;// Wand gegenüber
+  const MS=oben?hbfMass(R,G,s,u0,u1):null,nb=oben?MS.nb:()=>0;
+  const Hh=oben?7.7:5.5,GW=oben?MS.GW:()=>-2.45,T3=plan(welt).orte.Hauptbahnhof.t3;// Wand gegenüber
   const L={amb:oben?.06:.07,ton:[1,.965,.885],l:oben?[[s*3.2,3.3,.80],[s*5.6,3.3,.48],[s*(-7.4),3.3,.80],[s*(-9.8),3.3,.42]]:[[s*3.2,3.3,.82],[s*5.7,3.3,.48],[-s*2.0,4.4,.14]],mod:u=>.90+.13*cos((u-um)*2*PI/4.5)};
   const H=halle(b,G,L);const X=f=>typeof f==='function'?(u=>s*f(u)):s*f;
+  // Ausschnitt der Treppe zwischen Ebene −3 und −2: [von, bis, q0, q1] im eigenen Gleissystem
+  const LU=(()=>{const F=T3.F;let a=1e9,e=-1e9,q0=1e9,q1=-1e9;const uu=[];for(const t of[0,.25,.5,.75,1])for(const x of[-1.1,1.1]){const p=F.ort(F.l*t,x);let m=1e9,U=0,Q=0;for(let u=u0;u<=u1;u+=.25){const o=G.at(u,{}),d=abs((p[0]-o.x)*sin(o.h)-(p[1]-o.z)*cos(o.h));if(d<m&&hypot(p[0]-o.x,p[1]-o.z)<16){m=d;U=u;Q=((p[0]-o.x)*cos(o.h)+(p[1]-o.z)*sin(o.h))*s}}a=min(a,U);e=max(e,U);q0=min(q0,Q);q1=max(q1,Q);uu.push(U)}T3.auf=uu[9]-uu[0];return[a,e,q0,q1]})(),imT=(u,q)=>u>LU[0]-1.4&&u<LU[1]+1.4&&q>LU[2]-.7&&q<LU[3]+.7;
   // Bahnsteigbelag: Kante, Schachbrettfelder im hellen Rahmen, dunkle Querstreifen
   const steig=(K,W0,m)=>{const r=kante(H,u0,u1,X(K),m*s,'hbf');const k=typeof K==='function'?K:()=>K,w=typeof W0==='function'?W0:()=>W0;const q=(u,t)=>s*(k(u)+m*t);const br=abs(w(um)-k(um));
-    H.boden('hcreme',u0,u1,u=>q(u,r),u=>s*w(u),.898,W,[4.8,4.8]);
-    for(let a=u0+1;a<u1-3;a+=7.2){const e=min(u1-.6,a+6);H.boden('hschach',a,e,u=>q(u,r+.35),u=>q(u,br-.55),.901,W,[4.8,4.8]);H.boden('hdunkel',e+.45,min(u1,e+.75),u=>q(u,r),u=>s*w(u),.901,W,[4.8,4.8])}};
+    const C=m<0?LU:null,teile=(a,e)=>C?[[a,min(e,C[0])],[max(a,C[1]),e]].filter(t=>t[1]-t[0]>.05):[[a,e]],bei=(a,e)=>C&&min(e,C[1])-max(a,C[0])>.05?[max(a,C[0]),min(e,C[1])]:null;
+    for(const[a,e]of teile(u0,u1))H.boden('hcreme',a,e,u=>q(u,r),u=>s*w(u),.898,W,[4.8,4.8]);if(C){H.boden('hcreme',C[0],C[1],u=>q(u,r),()=>s*C[3],.898,W,[4.8,4.8]);H.boden('hcreme',C[0],C[1],()=>s*C[2],u=>s*w(u),.898,W,[4.8,4.8])}
+    for(let a=u0+1;a<u1-3;a+=7.2){const e=min(u1-.6,a+6);if(!bei(a,e))H.boden('hschach',a,e,u=>q(u,r+.35),u=>q(u,br-.55),.901,W,[4.8,4.8]);if(!bei(e+.45,min(u1,e+.75)))H.boden('hdunkel',e+.45,min(u1,e+.75),u=>q(u,r),u=>s*w(u),.901,W,[4.8,4.8])}};
   steig(B0,B1,1);H.wand('hcreme',u0,u1,s*B1,.9,oben?Hh:Hh,-s,W,[3.2,3.2],6);H.wand('hdunkel',u0,u1,s*(B1-.01),.9,1.08,-s,W,[4.8,4.8],1);
-  if(oben){steig(u=>nb(u)-1.30,GW,-1);H.wand('hcreme',u0,u1,u=>s*GW(u),.9,Hh,s,W,[3.2,3.2],6);H.wand('hdunkel',u0,u1,u=>s*(GW(u)+.01),.9,1.08,s,W,[4.8,4.8],1);
+  if(oben){steig(u=>nb(u)-1.30,GW,-1);{const w=u=>s*GW(u),t0=um-3.6,t1=um+3.6;H.wand('hcreme',u0,t0,w,.9,Hh,s,W,[3.2,3.2],6);H.wand('hcreme',t1,u1,w,.9,Hh,s,W,[3.2,3.2],6);H.wand('hcreme',t0,t1,w,.9,5.42,s,W,[3.2,3.2],4)}H.wand('hdunkel',u0,u1,u=>s*(GW(u)+.01),.9,1.08,s,W,[4.8,4.8],1);
     // zweites Gleis: Schotter, Schwellen, Schienen
     H.boden('us',u0,u1,u=>s*(nb(u)-1.3),u=>s*(nb(u)+1.3),-.12,[.55,.55,.55],[2.6,2.6]);for(const e of[-.5,.5]){H.boden('hglatt',u0,u1,u=>s*(nb(u)+e-.035),u=>s*(nb(u)+e+.035),.012,[1.1,1.08,1.05],[1,1]);for(const z of[-1,1])H.wand('hglatt',u0,u1,u=>s*(nb(u)+e+z*.035),-.11,.012,z*s,[.30,.20,.15],[1,1],1)}
     H.boden('us',u0,u1,u=>s*(nb(u)+1.3),()=>s*(-1.3),-.15,[.42,.42,.42],[2.6,2.6])}
   else{ // Ebene −3: Blechwand mit Lichtband
     H.boden('us',u0,u1,min(-s*2.5,-s*1.9),max(-s*2.5,-s*1.9),-.165,[.42,.42,.42],[2.6,2.6]);H.wand('hblech',u0,u1,-s*2.45,-.2,Hh,s,[.95,.96,.98],[1.6,2.8],5);H.band('hglatt',u0,u1,()=>[-s*2.43,2.62],()=>[-s*2.43,2.74],[s,0],[3.2,.62,.16],[1,1],2);H.wand('hdunkel',u0,u1,-s*2.44,-.2,.9,s,W,[4.8,4.8],2)}
   // Decke
-  const LW=oben?GW:()=>-2.45;H.decke('hdecke',u0,u1,u=>s*LW(u),()=>s*B1,Hh,oben?[.62,.62,.63]:[.58,.58,.59],[4,4],7);
+  const LW=oben?GW:()=>-2.45;if(oben)H.decke('hdecke',u0,u1,u=>s*LW(u),()=>s*B1,Hh,[.62,.62,.63],[4,4],7);else{const f=[.58,.58,.59];for(const[a,e]of[[u0,LU[0]],[LU[1],u1]])H.decke('hdecke',a,e,u=>s*LW(u),()=>s*B1,Hh,f,[4,4],7);H.decke('hdecke',LU[0],LU[1],()=>s*LW(um),()=>s*LU[2],Hh,f,[4,4],4);H.decke('hdecke',LU[0],LU[1],()=>s*LU[3],()=>s*B1,Hh,f,[4,4],3);
+    // Treppe zur Ebene −2 mit Schacht
+    {const F=T3.F,GT={at:(u,o={})=>{o.x=F.x+sin(F.h)*u;o.z=F.z-cos(F.h)*u;o.y=T3.y0-.9;o.h=F.h;return o}};treppe(halle(b,GT,{amb:.40,ton:L.ton,l:[[0,4.4,.5]],mod:null}),0,1,-1.05,1.05,T3.ho,null,{b})}const yo=T3.ho+.9;for(const[q,n]of[[LU[2],1],[LU[3],-1]])H.wand('hcreme',LU[0],LU[1],s*q,Hh,yo,n*s,W,[3.2,3.2],2);for(const[u,n]of[[LU[0],1],[LU[1],-1]])H.quer('hcreme',u,min(s*LU[2],s*LU[3]),max(s*LU[2],s*LU[3]),Hh,yo,n,W,3.2)}
+  // Deckel zwischen Hallenwand und Treppenschacht
+  if(oben)for(const n of[1,-1])for(let u=LU[0];u<LU[1]-.01;u+=(LU[1]-LU[0])/6){const w=u+(LU[1]-LU[0])/6;const M=b('hcreme'),A=H.P(u,s*(LU[2]-.05),.9),B=H.P(w,s*(LU[2]-.05),.9),C=H.P(w,s*(GW(w)+.02),.9),D=H.P(u,s*(GW(u)+.02),.9),t=[[0,0],[.6,0],[.6,.3],[0,.3]],c=[.62,.6,.55];n>0?(M.tri(A,B,C,t[0],t[1],t[2],c),M.tri(A,C,D,t[0],t[2],t[3],c)):(M.tri(A,C,B,t[0],t[2],t[1],c),M.tri(A,D,C,t[0],t[3],t[2],c))}
+  if(oben){for(const[q,n]of[[LU[2],-1],[LU[3],1]]){for(const y of[.32,.62,.92,1.06])H.rohr('hblech',[LU[0],s*q,.9+y],[LU[1],s*q,.9+y],y>1?.03:.016,7,[1,1,1]);for(let u=LU[0];u<=LU[1]+.01;u+=(LU[1]-LU[0])/8)H.rohr('hblech',[u,s*q,.9],[u,s*q,1.96],.022,6,[.9,.9,.9])}const u=T3.auf>0?LU[0]:LU[1];for(const y of[.32,.62,.92,1.06])H.rohr('hblech',[u,s*LU[2],.9+y],[u,s*LU[3],.9+y],y>1?.03:.016,7,[1,1,1])}
   // Querwände mit Tunnelmund
   for(const[u,r]of[[u0,1],[u1,-1]]){const i=clamp(round(u),0,G.n-1),ii=clamp(i-r*3,0,G.n-1);const a=s>0?wl[ii]:wr[ii],e=s>0?wr[ii]:wl[ii];const oL=-(a+.12),oR=e+.12;const Q=(q0,q1,y0,y1,m='hcreme')=>{const x=s*q0,y=s*q1;H.quer(m,u,min(x,y),max(x,y),y0,y1,r,W,3.2)};Q(min(B1,oR),B1,-.2,Hh);Q(max(LW(u),oL),min(oR,B1),4.98,Hh);
     if(oben){const z=nb(u),z0=z-2.05,z1=min(z+2.05,oL);Q(LW(u),z0,-.2,Hh);Q(z0,z1,4.98,Hh);Q(z1,oL,-.2,Hh);stummel(H,b,u,-r,min(s*z0,s*z1),max(s*z0,s*z1))}else Q(LW(u),oL,-.2,Hh)}
@@ -112,14 +121,14 @@ export function hauptbahnhof(welt,b,Bs,h0){const{R,atlas:A}=welt,{st,d}=Bs,G=R.g
         // schmale helle Kante auch von der Seite
         for(const z of[1,-1]){const k2=M.i.length,l0=M.p.length/3;for(let i=0;i<=n;i++){const t=i/n,u=a0+(a1-a0)*t,y=yu(t),h=G.at(u,{}).h;for(const yy of[y,y+.032])M.v(...H.P(u,s*q+z*.03,yy),cos(h)*z,0,sin(h)*z,0,0,[.52,.485,.42])}for(let i=0;i<n;i++){const c=l0+i*2;M.i.push(c,c+1,c+3,c,c+3,c+2)}M.richte(k2)}}}}
   // Stahlgerüste mit Walzenleuchten auf den Bahnsteigen
-  const gst=(q,mm)=>{for(let u=u0+5;u<u1-3;u+=9){if(oben&&abs(u-um)<mz+11&&mm>0)continue;if(oben&&abs(u-um)<mz)continue;const f=[.075,.076,.08],qq=typeof q==='function'?q(u):q;for(const e of[-.75,.75])for(const v of[-.55,.55]){H.box('hglatt',u+v,s*(qq+e),.9,.11,2.75,.11,f)}for(const v of[-.55,.55]){H.box('hglatt',u+v,s*qq,3.22,2.9,.09,.07,f);}
+  const gst=(q,mm)=>{for(let u=u0+5;u<u1-3;u+=9){if(oben&&abs(u-um)<mz+11&&mm>0)continue;if(oben&&abs(u-um)<mz)continue;const f=[.075,.076,.08],qq=typeof q==='function'?q(u):q;if(imT(u,qq-1.2)||imT(u,qq)||imT(u,qq+1.2))continue;for(const e of[-.75,.75])for(const v of[-.55,.55]){H.box('hglatt',u+v,s*(qq+e),.9,.11,2.75,.11,f)}for(const v of[-.55,.55]){H.box('hglatt',u+v,s*qq,3.22,2.9,.09,.07,f);}
       for(const e of[-1.25,1.25]){H.rohr('hglatt',[u-.75,s*(qq+e),3.42],[u+.75,s*(qq+e),3.42],.17,14,[.13,.13,.135]);H.box('hglatt',u,s*(qq+e),3.235,.20,.03,1.42,leucht,1)}}};
   gst(3.75,1);if(oben)gst(u=>nb(u)-1.30-2.5,-1);
   // Pendelleuchten
-  for(let u=u0+3;u<u1-1;u+=4.5)for(const q of oben?[5.9,u=>GW(u)+.8]:[5.9]){const qq=typeof q==='function'?q(u):q;if(oben&&abs(u-um)<mz+.5)continue;const y=3.35;H.saeule('hglatt',u,s*qq,y,y+.22,.17,12,[.25,.25,.26]);H.rohr('hglatt',[u,s*qq,y+.2],[u,s*qq,Hh],.012,5,[.2,.2,.2]);H.box('hglatt',u,s*qq,y-.012,.24,.015,.24,leucht,1)}
+  for(let u=u0+3;u<u1-1;u+=4.5)for(const q of oben?[5.9,u=>GW(u)+.8]:[5.9]){const qq=typeof q==='function'?q(u):q;if(oben&&abs(u-um)<mz+.5||imT(u,qq))continue;const y=3.35;H.saeule('hglatt',u,s*qq,y,y+.22,.17,12,[.25,.25,.26]);H.rohr('hglatt',[u,s*qq,y+.2],[u,s*qq,Hh],.012,5,[.2,.2,.2]);H.box('hglatt',u,s*qq,y-.012,.24,.015,.24,leucht,1)}
   // Ausstattung
-  for(const t of[-30,-13.5,24]){const u=um+t;if(u>u0+2&&u<u1-2)notruf(H,u,s*(oben&&abs(t)<22?3.3:5.7),A,welt,b)}for(const t of[-25,-3,3,27]){bank(H,um+t,s*(oben&&abs(t)<20?3.4:6.2),2.4)}for(const t of[-28,0,20,31])eimer(H,um+t,s*(oben&&abs(t)<22?3.2:4.9));
-  if(oben)for(const t of[-31,-4,14,30]){const u=um+t;bank(H,u,s*(GW(u)+.5),2.4);if(t===14)notruf(H,u+3,s*(GW(u)+.9),A,welt,b);eimer(H,u-3,s*(GW(u)+1.4))}
+  for(const t of[-30,-13.5,24]){const u=um+t;if(!oben&&imT(u,5.7))continue;if(u>u0+2&&u<u1-2)notruf(H,u,s*(oben&&abs(t)<22?3.3:5.7),A,welt,b)}for(const t of[-25,-3,3,27]){if(!oben&&imT(um+t,6.2))continue;bank(H,um+t,s*(oben&&abs(t)<20?3.4:6.2),2.4)}for(const t of[-28,0,20,31])if(oben||!imT(um+t,4.9))eimer(H,um+t,s*(oben&&abs(t)<22?3.2:4.9));
+  if(oben)for(const t of[-31,-4,14,30]){const u=um+t;if(imT(u,GW(u)+.5)||imT(u+3,GW(u)+.9)||imT(u-3,GW(u)+1.4))continue;bank(H,u,s*(GW(u)+.5),2.4);if(t===14)notruf(H,u+3,s*(GW(u)+.9),A,welt,b);eimer(H,u-3,s*(GW(u)+1.4))}
   // Werbetafeln: zwischen den Gleisen (Ebene −2) oder an der Wand
   if(oben)for(const t of[-26,-15,15,26]){const u=um+t,q=nb(u)/2;H.box('hglatt',u,s*q,.45,.16,1.95,2.3,[.12,.12,.125]);for(const e of[-.7,.7])H.box('hglatt',u+e,s*q,-.15,.10,.62,.10,[.25,.25,.26]);}
   for(const[t,n]of[[-30,0],[-22,1],[24,2],[31,3]]){const u=um+t;plakat(H,u,s*B1,-s,2.3,1.6,A,welt,b,n);if(oben)plakat(H,u,s*GW(u),s,2.3,1.6,A,welt,b,n+2)}
@@ -155,7 +164,7 @@ export function jahnplatz(welt,b,Bs,h0,zeit){const{R,atlas:A}=welt,{st}=Bs,G=R.g
     const l=round(ho/.165)*.29,us=u+rr*4.5;treppe(H,us,-rr,a+.02,c+.55,ho,'hterrazzo',{b});rolltreppe(H,b,us+rr*.2,-rr,c+1.28,ho);
     // Treppenhaus hinter der Stirnwand
     const T={amb:.55,ton:L.ton,l:[[c,7.6,.9]]},K=halle(b,G,T),ue=us-rr*(l+5),lo=min(u,ue),hi=max(u,ue);const yd=x=>{const t=clamp((rr*(us-x))/l,0,1);return 5.3+min(2.4,max(0,t*ho-1.7))};
-    for(const[q,s]of[[a,1],[e,-1]])K.band('hcreme',lo,hi,x=>[q,.9],x=>[q,yd(x)],[s,0],W,[3.2,3.2],1,5);K.band('hputz',lo,hi,x=>[a,yd(x)],x=>[e,yd(x)],[0,-1],[.95,.93,.88],[2.6,2.6],1,3);K.boden('hterrazzo',min(us-rr*l,ue),max(us-rr*l,ue),a,e,.9+ho);K.quer('hcreme',ue,a,e,.9+ho,yd(ue),rr,W,3.2);K.quer('hcreme',us-rr*l,a,e,.9,.9+ho,rr,[.5,.48,.44],3.2);for(let x=us-rr*3;rr>0?x>ue+1:x<ue-1;x-=rr*2.2)K.box('hglatt',x,c,yd(x)-.05,.7,.04,.7,leucht,1)
+    for(const[q,s]of[[a,1],[e,-1]])K.band('hcreme',lo,hi,x=>[q,.9],x=>[q,yd(x)],[s,0],W,[3.2,3.2],1,5);K.band('hputz',lo,hi,x=>[a,yd(x)],x=>[e,yd(x)],[0,-1],[.95,.93,.88],[2.6,2.6],1,3);K.boden('hterrazzo',min(us-rr*l,ue),max(us-rr*l,ue),a,e,.9+ho);K.quer('hcreme',ue,a,e,.9+ho+2.75,max(.9+ho+2.76,yd(ue)),rr,W,3.2);K.quer('hcreme',us-rr*l,a,e,.9,.9+ho,rr,[.5,.48,.44],3.2);for(let x=us-rr*3;rr>0?x>ue+1:x<ue-1;x-=rr*2.2)K.box('hglatt',x,c,yd(x)-.05,.7,.04,.7,leucht,1)
     H.boden('hterrazzo',min(us-rr*l,us+rr*1.2),max(us-rr*l,us+rr*1.2),a,e,.8995)}
   // Uhren, Notruf, Bänke, Abfallbehälter
   for(const t of[-24,0,24]){const u=um+t;uhr(H,u,mi(u),3.55,A,welt,b,zeit);H.rohr('hglatt',[u,mi(u),3.98],[u,mi(u),6.1],.02,6,[.2,.2,.2])}

@@ -1,32 +1,31 @@
-# Dokumentation zu Version 2.1.0
+# Dokumentation zu Version 2.2.0
 
 ## Neu
 
-- Vom Fahrersitz aufstehen: um den Sitz herum, durch die Kabinentür, durch den ganzen Wagen, hinsetzen, jede Tür von Hand öffnen und aussteigen
-- Draußen frei gehen, auf Bahnsteig, Gehweg, Fahrbahn, Schotter und Rasen. Autos halten vor dir an, Bahnen klingeln
-- Die Feststellbremse bleibt angelegt, die Uhr läuft weiter, und dieselbe Taste bringt dich zurück auf den Sitz
-- Echte Aufnahmen für Rollen innen und außen, Schläge auf Weichen und Stößen, Schritte, Dieselbusse, Regen, Wind und Vögel. Sie stammen von anderen Bahnen und Orten, nicht vom M8D
-- Beim Queren eines anderen Gleises schlägt jedes Drehgestell zweimal über die Lücken, der Wagen ruckt dazu
-- Andere Bahnen und Busse sind beim Vorbeifahren zu hören, mit Richtung, Entfernung und Tonhöhe
-- Andere Bahnen haben durchsichtige Scheiben mit Innenraum, Sitzen, Fahrgästen und Fahrer
-- Zielanzeige vorn und hinten
-- Vorn weißes, hinten rotes Licht, Bremslicht und Blinker leuchten auch am Tag sichtbar, an Bahnen, Bussen und Autos
-- Neuer Stadtbus: gerundete Karosserie, Fensterband mit Innenraum, Türen, Spiegel, Zielanzeigen vorn, hinten und an der Seite
-- Adenauerplatz nach dem Luftbild der Stadt neu gezeichnet: alle Fahrspuren, Pfeile, Haltelinien, Inseln, rote Radwege, Sperrflächen, Busspur und Großleuchten
-- Ovales Hochhaus am Adenauerplatz und Naturkunde-Museum als eigene Gebäude
-- Dachfarbe und Dachform von über 6000 Häusern aus dem Luftbild abgeleitet
-- Fahrbahnen grauer, Hecken als durchgehender Körper statt Blöcke, Schotterbett bis zum Rand sichtbar
-- Logo und Aufnahmen lassen sich über Links laden, mehrere auf einmal. Das Spiel holt sie direkt auf deinen Rechner
+- Jedes Auto in den Nebenstraßen hat einen zufälligen Start und ein zufälliges Ziel: ausparken, blinken, abbiegen, an geparkten Autos vorbeifahren, wieder einparken
+- Autos wechseln an Einmündungen zwischen Nebenstraße und Hauptstraße, jedes mit eigener Ausfahrt
+- Fußgänger gehen von Haustür, Haltestelle oder Seitenstraße zu einem eigenen Ziel. Wer zur Haltestelle will, stellt sich auf den Bahnsteig und fährt mit, wer aussteigt, geht weiter
+- Am Überweg warten sie, bis die Anlage den Weg freigibt
+- Hauptbahnhof: Treppe zwischen Ebene −3 und −2, Verteilerebene, Gang, Rampe mit zwei Fahrsteigen und Glasdach bis auf die Straße
+- Jahnplatz: Verteilerhallen im Süden und Norden, vier Ausgänge mit Treppe und Rolltreppe, Dächer der Bushaltestellen auf dem Platz
+- Fahrgäste benutzen alle Wege. Zu Fuß (Taste Y) kommst du selbst vom Bahnsteig bis auf die Straße
+- Über den Tunnelbahnhöfen steht jetzt die Stadt
+- Wände aus Schalungsbeton mit Fugen, Ankerlöchern und Wasserspuren
+- Kabelpritschen, Funkkabel, Löschwasserleitung, Notgehweg mit Handlauf, Fluchtwegschilder mit Entfernung, Notrufe, Techniktüren und Mittelstützen
+- In jeder Ansicht mit der Maus frei drehen, mit der rechten Taste verschieben, mit dem Mausrad zoomen
+- Neue Einstellung: Mitdrehen der Kamera in Kurven lässt sich abschalten
 
 ## Behobene Fehler
 
-- Passanten standen teils bis zu den Oberschenkeln im Gehweg und liefen quer über den Adenauerplatz
-- Die Uhr am Adenauerplatz stand auf der Fahrbahn
-- Hintere Zielanzeige des eigenen Zuges blieb dunkel
-- Räder der Drehgestelle spiegelten wie Glas
+- Beim Gehen im Tunnelbahnhof schob dich ein Zug eine Ebene tiefer zur Seite
+- Fußgänger glitten an Stufen und Rampen durch den Boden
+- Die Oberfläche über Hauptbahnhof und Jahnplatz war leer
 
 ## Offen oder nicht belegt
 
+- Lage der Zugänge: Glasdach am Hauptbahnhof und die drei südlichen Abgänge am Jahnplatz folgen den Luftbildern. Der nördliche Abgang, alle Gänge und Verteilerebenen unter der Erde, ihre Maße und die Treppe zwischen Ebene −3 und −2 sind angenommen. Aufzüge sind nicht gebaut. Das geschlossene Jahnplatz-Forum fehlt.
+- Start, Ziel und Zahl der Autos und Fußgänger sind ausgedacht, keine Verkehrszählung. Johannesstift, Eggeweg und Senne sind noch nicht an das Fußwegenetz angeschlossen, dort verschwinden Aussteigende am Bahnsteigende.
+- Einbauten im Tunnel folgen üblicher Bauart in deutschen Stadtbahntunneln, nicht einer Aufnahme aus Bielefeld.
 - Farben, Balkone, Türen, Läden und Straßenmöbel an den Häusern sind ergänzt, ihre Lage und Grundrisse kommen aus der Karte. Der Wald an den Hängen folgt der Waldfläche der Karte und dem Gelände. Platz und Bauform der Uhr am Adenauerplatz sind geschätzt. Dachform und Dachfarbe sind aus dem Luftbild berechnet, die Dachform trifft nach Stichproben bei etwa vier von fünf Häusern zu. Fassaden sind nicht nach dem Vorbild gezeichnet. Dafür fehlen die amtlichen 3D-Gebäudedaten des Landes.
 - Den geschützten Radstreifen an der Artur-Ladebeck-Straße zeigt das Spiel nicht.
 - Abstand der Schweißnähte, Stärke der Wagenbewegung und der Klang der Fahrmotoren sind angenommen, nicht am Fahrzeug gemessen. Die Aufnahmen für das Rollen stammen von anderen Bahnen.
@@ -80,6 +79,7 @@
 
 | Daten | Quelle | Stand |
 |---|---|---|
+| Zugänge Hauptbahnhof und Jahnplatz, Haltestellendächer | Stadt Bielefeld, Luftbilder 2025; © OpenStreetMap-Mitwirkende | oberirdisch nachgezeichnet, unterirdisch angenommen |
 | Fahrspuren am Adenauerplatz, Dachfarben, befestigte Flächen | Stadt Bielefeld, Luftbilder 2025 im Online-Stadtplan, eigene Auswertung | nachgezeichnet, nicht vermessen |
 | Rollgeräusche, Schritte auf Asphalt und Schotter, Diesel, Regen, Hupe | Freesound über ESC-50, CC0: felix.blume, Ryding, JohnsonBrandEditing, mlsulli, RutgerMuller, fastson, yzhamua, cognito perceptu | echte Aufnahmen, andere Fahrzeuge und Orte |
 | Schläge auf Weichen und Kreuzungen | „Inside Train Wagon“ von caquet, Freesound über ESC-50, CC BY, geschnitten | echte Aufnahme, anderes Fahrzeug |

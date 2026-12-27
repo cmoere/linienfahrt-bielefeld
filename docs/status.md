@@ -1,4 +1,4 @@
-# Bestandsaufnahme zu Version 2.1.0
+# Bestandsaufnahme zu Version 2.2.0
 
 Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Ergebnisse stehen in [testbericht.md](testbericht.md).
 
@@ -15,7 +15,10 @@ Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Erg
 | Tunneltiefe, Rampen, Portale | Nicht belegt | geschätzt |
 | Überhöhung | Nicht belegt | errechnet |
 | Streckeneditor, Abschnittsprofile, Geodatenimport | Fertig | Import nur mit nachgebildetem Dienst getestet |
-| Aufzüge, Automaten, Dächer der einzelnen Haltestellen | Teilweise | Hauptbahnhof, Jahnplatz und Rathaus nach Fotos, übrige angenähert |
+| Aufzüge, Automaten, Dächer der einzelnen Haltestellen | Teilweise | Hauptbahnhof, Jahnplatz und Rathaus nach Fotos, übrige angenähert. Aufzüge fehlen |
+| Zugänge der Tunnelbahnhöfe bis auf die Straße, begehbar | Teilweise | oberirdisch nach Luftbild, unterirdisch angenommen |
+| Autos und Fußgänger mit Start und Ziel | Teilweise | drei Haltestellen noch ohne Anschluss an das Fußwegenetz |
+| Fassung mit Unreal Engine 5 | Fehlt | Daten, Rechenkern und Projektgerüst vorbereitet, noch nie in Unreal gebaut |
 
 ## Phase 3 und 4: Fahrbetrieb und Fahrzeuge
 

@@ -10,10 +10,6 @@ Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährs
 
 Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wunsch bei jedem Start. „Installieren“ lädt alles auf einmal: Programm, Spielmechanik, Strecke, Fahrzeuge, Fahrplan und Modelle. Die Teile kommen aus dem Ordner `pakete`, geprüft über die Prüfsummen in `version.json`. Das Setup brauchst du nur noch, wenn sich der Unterbau (Electron) ändert. Von Version 1.9.0 aus kommt der Spielinhalt sofort über „Updates“, das Programm selbst erst nach dem Setup ab 1.10.0.
 
-### Mac mit Apple-Chip
-
-ZIP entpacken und das Programm in den Ordner „Programme“ ziehen. Beim ersten Start meldet macOS, dass es den Entwickler nicht kennt. Öffne dann „Systemeinstellungen“, „Datenschutz & Sicherheit“ und klick unten auf „Dennoch öffnen“. Die Mac-Fassung ist noch nicht auf einem Mac getestet.
-
 ## Was drin ist
 
 - Beide Richtungsgleise der Linie 1 mit eigener Lage, Höhe und eigenem Tempo, 35 Weichen, Abstell- und Verbindungsgleise, beide Wendeschleifen
@@ -24,6 +20,8 @@ ZIP entpacken und das Programm in den Ordner „Programme“ ziehen. Beim ersten
 - Virtuelles Stellwerk mit Gleisabschnitten, Fahrstraßen, Weichenlauf und Belegung über die ganze Zuglänge, sichtbar und bedienbar als Stelltisch
 - 68 belegte Signale an ihrem Standort, Zugsicherung im Tunnel, Ampeln mit Anmeldung, Langsamfahrstellen, elf Störungen und Funk zur Leitstelle
 - Vom Fahrersitz aufstehen (Taste Y), durch den Zug gehen, aussteigen und draußen umhergehen
+- Autos und Fußgänger mit eigenem Start und Ziel, Überwege nur bei Freigabe
+- Zugänge von Hauptbahnhof und Jahnplatz bis auf die Straße, begehbar
 - Mitfahren als Fahrgast: warten, einsteigen, Platz suchen, Haltewunsch, aussteigen
 - Sonderansagen für Fahrgäste, Meldungen der Leitstelle nur im Führerstand, Störungsarchiv, Zugverfolgung und Szenarien
 - Eigenes Logo und eigene Ansagen vom Rechner oder über Links, einzulesen in den Einstellungen
@@ -86,13 +84,15 @@ npm run build
 npx electron .
 ```
 
-Alles auf einmal prüfen: `node test/alle.mjs`, das Ergebnis steht in `docs/testbericht.md`. Einzeln: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/stellwerk.mjs` (ganzer Betriebstag ohne Konflikt), `node test/wenden.mjs` (Wendestellen), `node test/betrieb.mjs` (Betriebslagen, Stelltisch, Signaleditor), `node test/uebung.mjs` (Ausbildung), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/mit.mjs` (Mitfahren), `node test/leit.mjs` (Leitstelle und Szenarien), `node test/foto.mjs` (Fotomodus und Bildwerte), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
+Alles auf einmal prüfen: `node test/alle.mjs`, das Ergebnis steht in `docs/testbericht.md`. Einzeln: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/stellwerk.mjs` (ganzer Betriebstag ohne Konflikt), `node test/wenden.mjs` (Wendestellen), `node test/betrieb.mjs` (Betriebslagen, Stelltisch, Signaleditor), `node test/uebung.mjs` (Ausbildung), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/mit.mjs` (Mitfahren), `node test/stadt.mjs` (Verkehr, Fußwege, Zugänge, Kamera), `node test/leit.mjs` (Leitstelle und Szenarien), `node test/foto.mjs` (Fotomodus und Bildwerte), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
 
 Höhen des Landes NRW laden: im Spiel unter Einstellungen den Entwicklungsmodus einschalten, dann „Geodaten“, oder `node app/geoimport.js <Ordner>`.
 
-Mac: `npm run mac`, danach mit `rcodesign sign --entitlements-xml-path build/mac.plist` oder auf einem Mac mit `codesign` signieren.
-
 Setup: `npx electron-builder --win dir --x64`, danach `makensis -INPUTCHARSET UTF8 build/setup.nsi`.
+
+## Unreal Engine 5
+
+Der Ordner [unreal](unreal/) bereitet eine Fassung mit Unreal Engine 5 vor: Strecke, Häuser und Fahrplan als Daten, Fahrphysik in C++ und ein Projektgerüst. Der Rechenkern ist gegen das Spiel geprüft, das Projekt selbst wurde noch nicht in Unreal gebaut. Einstieg: [unreal/ANLEITUNG.md](unreal/ANLEITUNG.md).
 
 ## Datenquellen
 
