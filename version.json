@@ -1,5 +1,5 @@
 {
- "version": "1.13.0",
+ "version": "2.0.0",
  "datum": "2026-12-27",
  "schnitt": 2,
  "rahmen": 1,
@@ -7,12 +7,12 @@
  "geodaten": "2026.12.26",
  "teile": {
   "spiel": {
-   "v": "1.13.0",
+   "v": "2.0.0",
    "dateien": [
     {
      "n": "game.js",
-     "groesse": 1714260,
-     "sha256": "3bdc395b9901fa36e6e7d76bb844ba861bc4fb124fc4caad550af0b57ba2a23a"
+     "groesse": 1737912,
+     "sha256": "f70e77bc2375504e09a758fda901aef529ddfd947a9d708f32276a7a0f132933"
     },
     {
      "n": "stil.css",
@@ -98,16 +98,19 @@
   ]
  },
  "notizen": [
-  "Neue Formen für Autos, Transporter und Busse: gewölbte Front, Stoßfänger, Leuchten, Spiegel, spiegelnde Scheiben mit Sitzen dahinter",
-  "Weicher Schatten unter jedem Auto, Tagfahrlicht bei fahrenden Autos",
-  "Hellerer, natürlicher Asphalt und mehr Licht im Schatten",
-  "Fahrleitung wird mit der Entfernung feiner",
-  "Dichtere Fichten mit eigenen Zweigen",
-  "Gehäuse der Seitenanzeige statt schwarzer Platte",
-  "Liniennetz-Aushang mit Endhaltestellen, schematisch",
-  "Weiche Schatten in Ecken und unter Sitzen auf allen Rechnern ab Stufe Mittel",
-  "Außenkamera sucht die freieste Stelle am Streckenrand",
-  "Bild bleibt schärfer: Die Anpassung zielt auf 45 Bilder je Sekunde, geht höchstens auf 70 % und nur, wenn es etwas bringt",
-  "Weniger Einzelaufträge an die Grafikkarte in Spiegeln und Schatten"
+  "Adenauerplatz und Artur-Ladebeck-Straße neu: bewaldete Hänge am Johannisberg und Sparrenberg, Richtungspfeile, durchgezogene Linien vor den Ampeln, Leuchten an den Fahrleitungsmasten, Uhr am Platz",
+  "Häuser in gedeckten Putz- und Steinfarben, mit Sockel, Haustür, Balkonen, Dachrinnen und Fallrohren. Fenster spiegeln den Himmel",
+  "Ziegel, Dächer und Asphalt ohne grelle Farben, Risse nur noch fein",
+  "Schaufenster passend zum Geschäft: Theke, Tische, Regale, Blumen, Kleiderständer",
+  "Rasen und Pflaster haben klare Kanten, dazu Hecken, Fahrräder, Poller, Abfallbehälter und Mülltonnen",
+  "Der Wagen wiegt sich in Bögen und nickt beim Anfahren und Bremsen auf seiner Federung, dein Kopf gibt im Führerstand mit",
+  "Beim Anhalten lässt die Bremse kurz vor dem Stand nach, der Zug hält ohne Ruck",
+  "Fahrhebel: Tippen verstellt fein, Halten zieht zügig durch",
+  "Der Blick mit der Maus folgt weich",
+  "Tieferes Rollgeräusch, das mit Tempo und Gleis schwankt, dazu Schweißnähte je Drehgestell",
+  "Kurvenquietschen klingt nach Metall statt nach einem Ton aus dem Rechner",
+  "Innen klingt alles nach Wagenkasten, Fahrgäste murmeln je nach Besetzung",
+  "Eigenes Logo direkt in den Einstellungen einlesen",
+  "Eigene Ansagen je Haltestelle auswählen, der Dateiname ist dabei egal"
  ]
 }

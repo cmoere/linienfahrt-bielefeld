@@ -1,27 +1,34 @@
-# Dokumentation zu Version 1.13.0
+# Dokumentation zu Version 2.0.0
 
 ## Neu
 
-- Neue Formen für Autos, Transporter und Busse: gewölbte Front, Stoßfänger, Leuchten, Spiegel, spiegelnde Scheiben mit Sitzen dahinter
-- Weicher Schatten unter jedem Auto, Tagfahrlicht bei fahrenden Autos
-- Hellerer, natürlicher Asphalt und mehr Licht im Schatten
-- Fahrleitung wird mit der Entfernung feiner
-- Dichtere Fichten mit eigenen Zweigen
-- Gehäuse der Seitenanzeige statt schwarzer Platte
-- Liniennetz-Aushang mit Endhaltestellen, schematisch
-- Weiche Schatten in Ecken und unter Sitzen auf allen Rechnern ab Stufe Mittel
-- Außenkamera sucht die freieste Stelle am Streckenrand
-- Bild bleibt schärfer: Die Anpassung zielt auf 45 Bilder je Sekunde, geht höchstens auf 70 % und nur, wenn es etwas bringt
-- Weniger Einzelaufträge an die Grafikkarte in Spiegeln und Schatten
+- Adenauerplatz und Artur-Ladebeck-Straße neu: bewaldete Hänge am Johannisberg und Sparrenberg, Richtungspfeile, durchgezogene Linien vor den Ampeln, Leuchten an den Fahrleitungsmasten, Uhr am Platz
+- Häuser in gedeckten Putz- und Steinfarben, mit Sockel, Haustür, Balkonen, Dachrinnen und Fallrohren. Fenster spiegeln den Himmel
+- Ziegel, Dächer und Asphalt ohne grelle Farben, Risse nur noch fein
+- Schaufenster passend zum Geschäft: Theke, Tische, Regale, Blumen, Kleiderständer
+- Rasen und Pflaster haben klare Kanten, dazu Hecken, Fahrräder, Poller, Abfallbehälter und Mülltonnen
+- Der Wagen wiegt sich in Bögen und nickt beim Anfahren und Bremsen auf seiner Federung, dein Kopf gibt im Führerstand mit
+- Beim Anhalten lässt die Bremse kurz vor dem Stand nach, der Zug hält ohne Ruck
+- Fahrhebel: Tippen verstellt fein, Halten zieht zügig durch
+- Der Blick mit der Maus folgt weich
+- Tieferes Rollgeräusch, das mit Tempo und Gleis schwankt, dazu Schweißnähte je Drehgestell
+- Kurvenquietschen klingt nach Metall statt nach einem Ton aus dem Rechner
+- Innen klingt alles nach Wagenkasten, Fahrgäste murmeln je nach Besetzung
+- Eigenes Logo direkt in den Einstellungen einlesen
+- Eigene Ansagen je Haltestelle auswählen, der Dateiname ist dabei egal
 
 ## Behobene Fehler
 
-- Tragseil und Fahrdraht liefen in Bögen auseinander und bildeten Schlaufen
-- Ausschalten der Bildanpassung stellte die volle Auflösung nicht wieder her
-- Streifen auf hellen Fahrzeugen bei tief stehender Sonne
+- Absperrgitter und Ampelmasten der Fußgängerüberwege standen auf der Fahrbahn der Artur-Ladebeck-Straße
+- Kirchen aus Backstein hatten Wände ohne Fenster
+- Sandige Mischung aus Rasen und Pflaster neben der Strecke
 
 ## Offen oder nicht belegt
 
+- Farben, Balkone, Türen, Läden und Straßenmöbel an den Häusern sind ergänzt, ihre Lage und Grundrisse kommen aus der Karte. Der Wald an den Hängen folgt der Waldfläche der Karte und dem Gelände. Platz und Bauform der Uhr am Adenauerplatz sind geschätzt.
+- Den geschützten Radstreifen an der Artur-Ladebeck-Straße zeigt das Spiel nicht.
+- Abstand der Schweißnähte, Stärke der Wagenbewegung und alle Fahrgeräusche sind angenommen, nicht am Fahrzeug gemessen.
+- Das Spiel liefert kein moBiel-Logo und keine Originalansagen mit. Beides kannst du in den Einstellungen von deinem Rechner einlesen.
 - Trapeze ist an der Linie 1 nur für die Bildschirme in einigen M8D belegt. Wo SmartInfo-Anzeiger stehen, ist nicht belegt. Im Geräteeditor steht bei jedem Anzeiger, ob er belegt, angenommen oder ergänzt ist. In den Einstellungen kannst du die ergänzten ausblenden.
 - Das Fahrerterminal folgt Herstellerangaben zum Trapeze IPT. Dass es im M8D eingebaut ist, ist angenommen. Seiten und Menüs sind frei gestaltet.
 - Bildaufbau der Bildschirme im Fahrgastraum, ihr Einbauort und das Bild der Monitore an drei Haltestellen sind angenommen.

@@ -79,7 +79,7 @@ export class Fahrt{
     for(const T of[this.tR,this.tL]){if(T.ziel)T.auf=min(1,T.auf+dt/1.6);else if(T.warnt>0)T.warnt-=dt;else if(T.auf>0){T.auf=max(0,T.auf-dt/1.9);if(T.auf===0)this.e('ton',{n:'tuerdicht'})}}
     // Beschleunigung
     const V=abs(this.v);let soll;const lim=F.vmax/3.6;const fr=this.zugkraft(V);
-    if(this.bahn){if(this.not||this.zwang)soll=-2.7;else if(this.lever>0&&zu&&!this.feder)soll=this.lever*fr*(V>lim?0:1);else if(this.lever<0)soll=this.lever*this.bmax;else soll=0;if(this.lever>0&&!zu&&V<.2&&!this._tz){this._tz=1;this.msg('Fahrsperre: erst Türen schließen (T)','warn')}if(this.lever<=0)this._tz=0;}
+    if(this.bahn){if(this.not||this.zwang)soll=-2.7;else if(this.lever>0&&zu&&!this.feder)soll=this.lever*fr*(V>lim?0:1);else if(this.lever<0){soll=this.lever*this.bmax;/* kurz vor dem Stand lässt die Bremse nach, sonst ruckt der Zug beim Anhalten */if(V<.8&&this.lever>-.95&&this.kraft<-.4&&g>-.25)soll*=.55+.45*V/.8}else soll=0;if(this.lever>0&&!zu&&V<.2&&!this._tz){this._tz=1;this.msg('Fahrsperre: erst Türen schließen (T)','warn')}if(this.lever<=0)this._tz=0;}
     else{if(this.not||this.zwang)soll=-5.5;else{soll=(zu&&!this.feder?this.gas*fr*(V>lim?0:1):0)-(this.brems>0?.4+3.8*this.brems**1.5:0)-(this.gas<.02&&V>.5?.22:0)}if(this.gas>.1&&!zu&&V<.2&&!this._tz){this._tz=1;this.msg('Haltestellenbremse aktiv: erst Türen schließen (T)','warn')}if(this.gas<.05)this._tz=0}
     // Haftwert
     const gr=(this.bahn?1.5:4.6)*this.mu*(this.sand>0?1.35:1)+(this.bahn&&this.not?1.4:0);this.schleu=0;if(abs(soll)>gr&&V>.3){this.schleu=1;soll=sign(soll)*gr*(this.bahn?.8:.9)}if(this.sand>0)this.sand-=dt;

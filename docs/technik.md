@@ -6,6 +6,15 @@ Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht m
 
 Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
 
+## Neu in 2.0.0
+
+- `src/fassade3d.js`: Sockel, Dachkante, Rinne, Fallrohr, Haustür und Balkone aus den Grundrissen, Wandfarben je Bauart.
+- `src/wald.js`: Wald als zur Kamera gedrehte Flächen, je 650 m ein Netz. Ab 60 m an steilen grünen Hängen, sonst ab 150 m neben dem Gleis.
+- `src/strassenbild.js`: Pfeile, Linien vor Ampeln, Räder, Poller, Abfallbehälter, Mülltonnen, Hecken, Uhr.
+- `src/game.js`, `fed`: Wagenkasten und Kopf als gedämpfte Federn mit festem Rechenschritt.
+- `src/audio.js`: Wagenkasten (`kast`), Schweißnähte (`naht`), Stimmen (`leise`), Kurvengeräusch aus drei engen Rauschbändern (`quR`).
+- `src/seiten9.js`: `logoSeite`, Dateiauswahl je Ansage.
+
 ## Neu in 1.13.0
 
 - `src/autos.js`: Front und Heck als gewölbte Fläche (`stirn`), Scheibenmaterial `scheibe`, Bodenschatten `autoFleck`.

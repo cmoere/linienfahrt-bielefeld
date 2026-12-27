@@ -1,6 +1,6 @@
 # Linienfahrt Bielefeld
 
-Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährst die Linie 1 zwischen Schildesche und Senne, 22 Haltestellen, Stand Dezember 2026. Diese Fassung ist eine Beta zum Testen.
+Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährst die Linie 1 zwischen Schildesche und Senne, 22 Haltestellen, Stand Dezember 2026.
 
 ## Installieren
 
@@ -25,6 +25,7 @@ ZIP entpacken und das Programm in den Ordner „Programme“ ziehen. Beim ersten
 - 68 belegte Signale an ihrem Standort, Zugsicherung im Tunnel, Ampeln mit Anmeldung, Langsamfahrstellen, elf Störungen und Funk zur Leitstelle
 - Mitfahren als Fahrgast: warten, einsteigen, Platz suchen, Haltewunsch, aussteigen
 - Sonderansagen für Fahrgäste, Meldungen der Leitstelle nur im Führerstand, Störungsarchiv, Zugverfolgung und Szenarien
+- Eigenes Logo und eigene Ansagen von deinem Rechner, einzulesen in den Einstellungen
 - Markante Gebäude der Innenstadt, Eisenbahn bei Brackwede, Stadtbusse im Verkehr
 - 72 km Nebenstraßen mit Bordstein, Gehweg, Mittelstrichen, Laternen und geparkten Autos
 - Fahrerterminal mit Touchscreen und Anmeldung, wahlweise der bisherige Bordrechner, am Gerät oder groß mit F8

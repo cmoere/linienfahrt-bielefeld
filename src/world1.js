@@ -24,7 +24,9 @@ function bodenMaterial(jz,nass,ra){const sn=jz==='schnee';const m=new THREE.Mesh
       vec2 kp=(vWp-uR.xy)*uR.zw;vec4 kk=texture2D(tK,kp);vec4 k=smoothstep(vec4(.40),vec4(.58),kk);
       vec2 vr=mat2(.79,.61,-.61,.79)*vWp;float ln=texture2D(map,vr/97.).g*.9+texture2D(map,vWp/29.).g*.5;vec3 gr=mix(texture2D(map,vWp/3.2).rgb,texture2D(map,vr/7.9).rgb,.55)*(.62+ln*1.15);vec3 as=mix(texture2D(tA,vWp/5.).rgb,texture2D(tA,vr/8.3).rgb,.5),pf=texture2D(tP,vWp/2.6).rgb,wa=texture2D(tW,vWp/3.7).rgb;
       float st=vColor.a;vec3 tint=vColor.rgb;
-      vec3 b=mix(gr*tint,pf*.78,st);b=mix(b,gr*tint,k.g);b=mix(b,wa*.8,k.b);b=mix(b,pf*.9,k.a);b=mix(b,as*.95,k.r);
+      {vec2 hq=vWp/7.;vec2 hi=floor(hq),hf=hq-hi;hf=hf*hf*(3.-2.*hf);
+      #define H2(p) fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453)
+      float hn=mix(mix(H2(hi),H2(hi+vec2(1.,0.)),hf.x),mix(H2(hi+vec2(0.,1.)),H2(hi+vec2(1.,1.)),hf.x),hf.y);st=smoothstep(-.035,.035,st-.12-hn*.62);}vec3 b=mix(gr*tint,pf*.78,st);b=mix(b,gr*tint,k.g);b=mix(b,wa*.8,k.b);b=mix(b,pf*.9,k.a);b=mix(b,as*.95,k.r);
       // Nebenstraßen: Fahrbahn, Rinne, Bordstein, Gehweg, Mittelstriche
       vec4 sf=texture2D(tS,(vWp-uS.xy)*uS.zw);float sd=(sf.r*255.-128.)/15.,fw=max(fwidth(sd),.012);if(sf.r>.004){
         float frei=(1.-k.g*.85)*(1.-k.b)*(1.-k.a);vec3 gw=texture2D(tG,vWp/2.4).rgb*vec3(.80,.80,.79);float geh=smoothstep(-2.25-fw,-2.25+fw,sd)*frei,kante=1.-smoothstep(.05,.05+fw*1.5,abs(sd+2.25));
@@ -49,7 +51,10 @@ function innen(p,d){const n=p.length,o=[];for(let i=0;i<n;i++){const a=p[(i+n-1)
 // Kilometrierung der amtlichen Mittelachse in die Lage der Streckendatenbank
 const EXT1=(R,alt)=>alt+(alt<5000?392:401);
 // Ausstattung je Halt: Dachform, Dachlänge, Bänke. Bahnsteiglage, -länge und -breite kommen aus der Streckendatenbank, die Ausstattung ist angenähert.
+// Bereich mit Leuchten an der Fahrleitung
+const LH=[5700,7160];
 const STIL={'Schildesche':[1,18,3],'Heidegärten':[0,8,2],'Kattenkamp':[0,12,2],'Deciusstraße':[1,12,2],'Johannesstift':[0,20,3],'Sudbrackstraße':[1,14,2],'Rathaus':[1,28,4],'Landgericht':[0,24,3],'Adenauerplatz':[1,22,3],'Bethel':[0,22,3],'Friedrich-List-Straße':[0,12,2],'Eggeweg':[1,12,2],'Brackwede Bahnhof':[0,28,4],'Gaswerkstraße':[0,12,2],'Normannenstraße':[1,14,2],'Brackwede Kirche':[0,22,3],'Brackwede Friedhof':[1,10,2],'Rosenhöhe':[0,10,2],'Sennefriedhof':[1,14,2],'Senne':[0,18,3]};
+import {hecken} from './strassenbild.js';import {wandfarbe,zier,kirchfenster} from './fassade3d.js';import {Wald} from './wald.js';
 export class Welt1 extends Welt{
   // im Winter liegt auf Gehwegen Schnee, das regelt die Oberfläche selbst
   vor(){const J=this.opt.jz;this.ra=this.R.L.l1.raster;mat.boden=bodenMaterial(J,false,this.ra);this.eis=new Eisenbahn(this.R);this.eis.bauen(this.g);this.gleisplan()}
@@ -71,15 +76,15 @@ export class Welt1 extends Welt{
       if(A>=44&&h.art!=='i'&&kurz<17&&(h.art!=='o'||A<420)&&st!==5&&st!==6)dach=fill>.80&&(st!==3||rr[3]<.6)?'s':'w';
       if(h.ha&&A>=44){const[,g,df]=h.ha;if(g&&h.art!=='i'){fl=max(1,min(22,g-(df&&df!=='f'?0:0)));H=0;if(st===6||st<0)st=5}if(df)dach=df;if(fl>6&&!df)dach='f'}
       if(h.dom&&A>=20){H=h.dom;fl=max(1,round((H-(dach==='s'?2:.6))/3.2));if(st<0&&H>4.5)st=1}
-      col=st===2?[v,v,v]:[v+wm*.6,v,v-wm*.9];if(st===0&&rr[2]<.5)col=[[.98,.90,.74],[.86,.92,.86],[.93,.82,.76],[.82,.88,.94]][rr[3]*4|0];
+      col=wandfarbe(st,rr[1]*.5+rr[2]*.5,rr[0]);
       if(dach==='s'&&n.d<90){const um=(q.u0+q.u1)/2,vm=(q.v0+q.v1)/2;let m=99;for(let a=-1;a<=1.01;a+=.125)for(const c of[-1,1])for(const f of[0,1]){const u=um+(f?a:c)*(lw/2+.5),v=vm+(f?c:a)*(ld/2+.5);m=min(m,this.offD(u*q.c-v*q.s,u*q.s+v*q.c))}if(m<2.6)dach='w'}
       const zx=R.X[n.i]-h.x,zz=R.Z[n.i]-h.z;const front=(t==='S'||t==='E'||t==='Q')&&n.d<R.rw[n.i]+7+kurz;const laden=front&&A>70&&h.art==='h'&&((e==='c'&&rr[2]<.82)||(e==='m'&&rr[2]<.30));const c=clamp(floor(n.i*DS/CH),0,this.nC-1);
       const wz=WAHR[h.i];if(wz&&dach==='s')dach='w';if(wz&&!wz.mw)st=1;
       if(wz&&wz.weg)continue;if(dach==='s'){ // Rechteck mit Satteldach
         const um=(q.u0+q.u1)/2,vm=(q.v0+q.v1)/2,x=um*q.c-vm*q.s,z=um*q.s+vm*q.c;const a=[q.c,q.s],d=[-q.s,q.c];const l=hypot(zx,zz)||1,pa=abs(zx*a[0]+zz*a[1])/l;let w,dd,hh;const ang=v=>atan2(v[0],-v[1]);
         // q-Achse (quer) zeigt möglichst zur Strecke
-        if(pa>.707){w=ld;dd=lw;hh=ang(d)}else{w=lw;dd=ld;hh=ang(a)}const Q=[cos(hh),sin(hh)],zu=(R.X[n.i]-x)*Q[0]+(R.Z[n.i]-z)*Q[1];this.geb[c].push({x,z,y,h:hh,w,d:dd,fl,st,dach:'s',col,sd:zu>0?-1:1,laden,rot:rr[3]<.68,lq:w<dd,r:rr[0]})}
-      else{const w=WAHR[h.i];if(!(w&&w.weg))this.pol[c].push({...h,y,H:H||fl*3.2+(laden?3.9:0)+.5,st:w&&w.mw?-1:st,col,laden:w?0:laden,dach:w&&w.flach?'f':dach,rr:w&&w.rot?[rr[0],rr[1],rr[2],.1]:rr,fl,...(w?{H:w.H,col:w.col,mw:w.mw,...(w.dach?{dach:w.dach}:{})}:{}),rx:R.X[n.i],rz:R.Z[n.i]})}}
+        if(pa>.707){w=ld;dd=lw;hh=ang(d)}else{w=lw;dd=ld;hh=ang(a)}const Q=[cos(hh),sin(hh)],zu=(R.X[n.i]-x)*Q[0]+(R.Z[n.i]-z)*Q[1];this.geb[c].push({x,z,y,h:hh,w,d:dd,fl,st,dach:'s',col,sd:zu>0?-1:1,laden,rot:rr[3]<.68,lq:w<dd,r:rr[0],dn:n.d,rx:R.X[n.i],rz:R.Z[n.i]})}
+      else{const w=WAHR[h.i];if(!(w&&w.weg))this.pol[c].push({...h,y,H:H||fl*3.2+(laden?3.9:0)+.5,st:w&&w.mw?-1:st,col,laden:w?0:laden,dach:w&&w.flach?'f':dach,rr:w&&w.rot?[rr[0],rr[1],rr[2],.1]:rr,fl,...(w?{H:w.H,col:w.col,mw:w.mw,...(w.dach?{dach:w.dach}:{})}:{}),rx:R.X[n.i],rz:R.Z[n.i],dn:n.d,wz:!!w})}}
     // ---------- Bäume: Wald und Grün aus der Karte, Gärten zwischen den Häusern
     const q=this.opt.q>1?1:.55;const setz=(x,z,art,sc,m)=>{const n=R.nah(x,z,260);if(!n||!this.eis.frei(x,z,4))return;const s=n.i*DS;const schl=s<R.J0||s>=R.JE;if(!schl&&R.typ[n.i]!=='T'&&n.d<R.rw[n.i]+(R.typ[n.i]==='R'?1.6:m))return;if(schl&&this.glD(x,z)<3.4)return;if(R.tief[n.i]>.2&&n.d<R.rw[n.i]+4)return;if(this.tun(s))return;if(R.stopD[n.i]<48&&n.d<15&&!schl)return;if(this.nD(x,z)<3.2)return;{const kr=[3.4,2.5,1.05,2.5][art]*sc*1.2+1.7;if(this.offD(x,z)<kr)return}if((L.bw||[]).some(k=>hypot(k.x-x,k.z-z)<k.r))return;if(!this.frei(x,z,art===2?.6:1.9))return;for(const st of R.stops)if(!st.u&&abs(st.x-x)+abs(st.z-z)<62&&this.glD(x,z)<6)return;this.baum[clamp(floor(s/CH),0,this.nC-1)].push({x,z,y:R.boden(x,z)-.1,art,sc,c:r()*4|0,ro:r()*6.28})};
     for(const[x,z]of L.baum){setz(x,z,r()<.5?0:1,.85+r()*.5,1.2)}
@@ -87,11 +92,18 @@ export class Welt1 extends Welt{
       if(c===3){if(u<.80*q*nah)setz(x,z,r()<.28?3:r()*2|0,1+r()*.9,3);if(d<60&&r()<.4*q)setz(x+2,z+1.5,2,.7+r()*.7,2.2)}
       else if(c===2){if(u<.10*q*nah)setz(x,z,r()<.15?3:r()*2|0,.8+r()*.8,3);else if(u<.17*q&&d<80)setz(x,z,2,.7+r()*.6,2.6)}
       else{const e=R.env[i];const p=e==='c'?.025:e==='m'?.07:e==='g'?.04:.12;if(u<p*q*nah)setz(x,z,r()<.16?3:r()*2|0,.55+r()*.55,3.2);else if(u<p*2.4*q&&d<90)setz(x,z,2,.5+r()*.6,2.8)}}
+    // Wald an den Hängen von 150 bis 330 m neben dem Gleis: Waldflächen der Karte, dazu steile grüne Hänge des Teutoburger Waldes
+    {const W=this.wald=new Wald(this.opt.jz),G=10,seen=new Set(),dq=this.opt.q>1?1:.6;for(let i=0;i<R.N;i+=12)for(let a=-33;a<=33;a++)for(let b=-33;b<=33;b++){const gx=floor(R.X[i]/G)+a,gz=floor(R.Z[i]/G)+b,k=gx*65536+gz;if(seen.has(k))continue;seen.add(k);const x=(gx+hash2(gx,gz))*G,z=(gz+hash2(gz,gx+7))*G,n=R.nah(x,z,340);if(!n||n.d<60||n.d>328)continue;const c=this.kl(x,z);if(c===1||c===4||c===5||c===6)continue;const y=R.boden(x,z);let w=c===3&&n.d>150?.85:0;if(c!==3&&y>128){const st=hypot(R.boden(x+12,z)-R.boden(x-12,z),R.boden(x,z+12)-R.boden(x,z-12))/24;if(st>.10)w=max(w,min(.75,(st-.08)*6)*(c===2?1:.45))}if(!w||hash2(gx*3,gz*5)>w*dq)continue;if(!this.frei(x,z,3)||this.nD(x,z)<6)continue;const u=hash2(gx+91,gz+13);W.dazu(x,y-.3,z,11+u*8,u<.16?3:floor(u*97)%3,.72+.4*hash2(gz,gx))}}
     // Straßenbäume, wo der Gehweg breit genug ist
     for(let s=R.J0+20;s<R.JE;s+=22){const i=R.ix(s),t=R.typ[i];if(t!=='S'&&t!=='E')continue;for(const m of[1,-1]){const sw=m>0?R.swR[i]:R.swL[i];if(sw<2.4||r()<.45||R.kreuz.some(k=>abs(k.s-s)<k.w+9))continue;const o=R.at(s,m*(R.rw[i]+1));if(!this.frei(o.x,o.z,2.6)||this.offD(o.x,o.z)<3.6)continue;this.baum[floor(s/CH)].push({x:o.x,z:o.z,y:R.v(R.G,s)+.05,art:1,sc:.72+r()*.22,c:r()*4|0,ro:r()*6})}}
+    hecken(this,CH);
     // Laternen
-    for(let s=R.J0+6;s<R.JE;s+=32){const i=R.ix(s),t=R.typ[i];if(t==='T')continue;for(const sd of[1,-1]){let off=sd*(R.rw[i]+.55);if(t==='R'){const p=R.spur(i,1);if(p==null||sd<0)continue;off=p-1.7+(p>0?4.3:-4.3)}const o=R.at(s,off);if(R.kreuz.some(k=>abs(k.s-s)<k.w+2)||!this.frei(o.x,o.z,.4))continue;this.lamp[floor(s/CH)].push({s,sd:t==='R'?Math.sign(off):sd,x:o.x,z:o.z,y:t==='R'?R.boden(o.x,o.z):R.v(R.G,s)+.1,h:o.h})}}
-    moebel(this,r,CH,DS)}
+    for(let s=R.J0+6;s<R.JE;s+=32){const i=R.ix(s),t=R.typ[i];if(t==='T')continue;for(const sd of[1,-1]){let off=sd*(R.rw[i]+.55);if(t==='R'){const p=R.spur(i,1);if(p==null||sd<0)continue;off=p-1.7+(p>0?4.3:-4.3)}if(t==='E'&&s>LH[0]&&s<LH[1])continue;const o=R.at(s,off);if(R.kreuz.some(k=>abs(k.s-s)<k.w+2)||!this.frei(o.x,o.z,.4))continue;this.lamp[floor(s/CH)].push({s,sd:t==='R'?Math.sign(off):sd,x:o.x,z:o.z,y:t==='R'?R.boden(o.x,o.z):R.v(R.G,s)+.1,h:o.h})}}
+    // Artur-Ladebeck-Straße: Leuchten hängen an den Fahrleitungsmasten in der Mitte (OpenStreetMap: lit:mount overhead_line)
+    for(let s=ceil(LH[0]/36)*36;s<LH[1];s+=36){const i=R.ix(s);if(R.typ[i]!=='E'||R.stopD[i]<40||R.kreuz.some(k=>abs(k.s-s)<k.w+4))continue;const mi=(R.of[1][i]+R.of[-1][i])/2;for(const sd of[1,-1]){const o=R.at(s,mi+sd*3.6);this.lamp[floor(s/CH)].push({s,sd,x:o.x,z:o.z,y:R.v(R.G,s)+.1,h:o.h,hang:1})}}
+    moebel(this,r,CH,DS);this.fernWald();this.g.add(this.wald.bauen())}
+  // Ferne Hänge bis 1,1 km: Kammlagen des Teutoburger Waldes über 145 m, wie sie auch der Boden dort als Wald zeigt
+  fernWald(){const R=this.R,G=17,seen=new Set();for(let i=0;i<R.N;i+=60)for(let a=-64;a<=64;a+=1)for(let b=-64;b<=64;b+=1){const gx=floor(R.X[i]/G)+a,gz=floor(R.Z[i]/G)+b,k=gx*65536+gz;if(seen.has(k))continue;seen.add(k);const x=(gx+hash2(gx,gz))*G,z=(gz+hash2(gz,gx+7))*G;const y=R.natur?R.natur(x,z):0;if(y<148||hash2(gx*3,gz*5)>(this.opt.q>1?.8:.4))continue;const n=R.nah(x,z,340);if(n&&n.d<330)continue;const u=hash2(gx+91,gz+13);this.wald.dazu(x,y-3,z,14+u*8,u<.2?3:floor(u*97)%3,.66+.36*hash2(gz,gx))}}
   dh1(i){for(const k of this.R.L.l1.draht||[])if(i*DS>=k.a&&i*DS<=k.e)return k.h;return 5.45}
   // Platzbedarf beider Züge zur Gleismitte hin
   huelleAn(s){const R=this.R,a=huelle(R,1).l,b=huelle(R,-1).l,i=round(R.gl[1].q(s)),j=round(R.gl[-1].q(s));let m=0,n=0;for(let k=-3;k<=3;k++){m=max(m,a[i+k]||0);n=max(n,b[j+k]||0)}return m+n}
@@ -107,6 +119,7 @@ export class Welt1 extends Welt{
           else b('beton').quad([a[0],y0,a[1]],[e[0],y0,e[1]],[e[0],y+sock,e[1]],[a[0],y+sock,a[1]],[0,0],[l/5,0],[l/5,1],[0,1],h.col);y0=y+sock}
         if(h.st<0)M.quad([a[0],y0,a[1]],[e[0],y0,e[1]],[e[0],yt,e[1]],[a[0],yt,a[1]],[0,0],[l/5,0],[l/5,(yt-y0)/5],[0,(yt-y0)/5],h.col);
         else{const k=l<1.7?.02*l:max(1,round(l/2.6))/8;const v0=(y0-y-sock)/12.8,v1=(yt-y-sock)/12.8;M.quad([a[0],y0,a[1]],[e[0],y0,e[1]],[e[0],yt,e[1]],[a[0],yt,a[1]],[u0/8,v0],[u0/8+k,v0],[u0/8+k,v1],[u0/8,v1],h.col);u0+=max(1,round(l/2.6))}}
+      if(h.wz&&h.mw==='ziegel')kirchfenster(b,p,y,yt);if(!h.wz&&h.A>=44)zier(b,{p,y,yt,sock,laden:h.laden,st:h.st,fl:h.fl,col:h.col,dn:h.dn,dach:h.dach,rx:h.rx,rz:h.rz});
       let top=p,yd=yt;const rot=h.rr[3]<.68;let dm='flach';
       if(h.dach==='w'){const kz=min(h.r.u1-h.r.u0,h.r.v1-h.r.v0),d0=min(3.4,kz*.34);let o=null,d=d0;for(const f of[1,.7,.45]){o=innen(p,d=d0*f);if(o)break}if(o){const D=b(rot?'dachrot':'dachgrau');yd=yt+d*.85;for(let i=0;i<n;i++){const a=p[i],e=p[(i+1)%n],q=o[(i+1)%n],r=o[i],l=hypot(e[0]-a[0],e[1]-a[1]);if(l<.05)continue;D.quad([a[0],yt,a[1]],[e[0],yt,e[1]],[q[0],yd,q[1]],[r[0],yd,r[1]],[0,0],[l/3.2,0],[l/3.2,d*1.3/3.2],[0,d*1.3/3.2],W)}top=o;dm=rot?'dachrot':'dachgrau'}}
       else yd=yt-(h.A>60?.35:0);
@@ -185,7 +198,7 @@ export class Welt1 extends Welt{
         // geparkte Autos am rechten Rand, wo die Fahrbahn breit genug ist
         const platz=rw-R.tz[i];if(platz>4.6&&!kr&&!st&&t!=='Q'&&r()<(e==='c'?.55:e==='m'?.45:.22)){const o=R.at(s+3,m*(rw-1.0));(this._pk[c]=this._pk[c]||[]).push([o.x,G,o.z,h,r()*9|0,r()<.18?2:r()<.6?0:1])}
         // Schaltkästen, Parkschein, Zeichen
-        if(r()<.07&&sw>1.5&&!kr){const o=R.at(s,m*(rw+sw-.35));if(this.frei(o.x,o.z,.2)&&this.offD(o.x,o.z)>2.2){b('matt').box(o.x,G+.1,o.z,.38,1.15,.95+r()*.6,o.h,[.50,.53,.50]);b('matt').box(o.x,G+1.25,o.z,.44,.06,1.0,o.h,[.42,.45,.43])}}
+        if(r()<.07&&sw>1.5&&!kr){const o=R.at(s,m*(rw+sw-.35));if(this.frei(o.x,o.z,.2)&&this.offD(o.x,o.z)>2.2){b('matt').box(o.x,G+.1,o.z,.38,1.15,.95+r()*.6,o.h,[.27,.30,.27]);b('matt').box(o.x,G+1.25,o.z,.44,.06,1.0,o.h,[.22,.24,.22])}}
         if(r()<.085&&!kr){const o=R.at(s,m*(rw+.38));mast(o,o.h+(m>0?0:PI),vz(r()<.4?'halt':'park'),.42)}}
       // Bewuchs und Schotterreste neben dem Gleis
       if(t==='R'||t==='E')for(const m of[1,-1])for(let k=0;k<3;k++){if(r()<.5)continue;const a=m*(R.tz[i]-(t==='E'?.35:-.1)+r()*(t==='E'?.2:.9)),o=R.at(s+r()*7,a);if(this.offD(o.x,o.z)<1.95)continue;const h=.10+r()*.20,w=.18+r()*.3,g=.8+r()*.4,co=this.opt.jz==='schnee'?[.95,.97,1]:this.opt.jz==='sommer'?[.62*g,.72*g,.42*g]:[.78*g,.70*g,.46*g];for(const d of[0,1.05,2.1]){const f=[cos(d+k)*w,sin(d+k)*w],y=o.y-.14;const p=[[o.x-f[0]*1.3,y,o.z-f[1]*1.3],[o.x+f[0]*1.3,y,o.z+f[1]*1.3],[o.x+f[0]*1.3,y+h*1.5,o.z+f[1]*1.3],[o.x-f[0]*1.3,y+h*1.5,o.z-f[1]*1.3]];b('halm').quad(...p,[0,0],[1,0],[1,1],[0,1],co)}}}
@@ -194,9 +207,9 @@ export class Welt1 extends Welt{
   // ---------- Fußwege, Zäune, Mauern, Brücken
   *einzel(c,b,lin,pts){const R=this.R,D=R.L.l1;
     for(const f of R.fuss){if(floor(f.s/CH)!==c)continue;const i=R.ix(f.s),t=R.typ[i];if(t==='S'||R.kreuz.some(k=>abs(k.s-f.s)<k.w+3))continue;const w=R.tz[i]+.6;for(let q=-w;q<w-.1;q+=1){const p=[R.at(f.s-1.4,q),R.at(f.s-1.4,min(w,q+1)),R.at(f.s+1.4,min(w,q+1)),R.at(f.s+1.4,q)].map(o=>[o.x,o.y+.004,o.z]);b('platten').quad(...p,[0,0],[.4,0],[.4,1],[0,1],W)}
-      for(const m of[1,-1]){const o=R.at(f.s+m*1.7,m*(R.tz[i]+.5));b('metall').zyl(o.x,o.y-.2,o.z,.04,.04,2.5,6,[.55,.57,.58]);if(f.licht)b('metall').box(o.x,o.y+2.2,o.z,.3,.62,.2,o.h,[.09,.1,.1]);const g=R.at(f.s-m*2.1,m*(R.tz[i]+1.1));for(const yy of[.5,1.0])b('metall').box(g.x,g.y+yy,g.z,.05,.05,1.5,g.h+PI/2,[.7,.12,.1],{boden:1});for(const e of[-.7,.7]){const q=R.at(f.s-m*2.1,m*(R.tz[i]+1.1+e));b('metall').box(q.x,q.y,q.z,.05,1.05,.05,g.h,[.6,.62,.63])}}}
+      for(const m of[1,-1]){const E=t==='E',o=R.at(f.s+m*1.7,m*(E?R.rw[i]+.45:R.tz[i]+.5));b('metall').zyl(o.x,o.y-.2,o.z,.04,.04,2.5,6,[.55,.57,.58]);if(f.licht)b('metall').box(o.x,o.y+2.2,o.z,.3,.62,.2,o.h,[.09,.1,.1]);if(E)continue;const g=R.at(f.s-m*2.1,m*(R.tz[i]+1.1));for(const yy of[.5,1.0])b('metall').box(g.x,g.y+yy,g.z,.05,.05,1.5,g.h+PI/2,[.7,.12,.1],{boden:1});for(const e of[-.7,.7]){const q=R.at(f.s-m*2.1,m*(R.tz[i]+1.1+e));b('metall').box(q.x,q.y,q.z,.05,1.05,.05,g.h,[.6,.62,.63])}}}
     if(!this._zc){this._zc=Array.from({length:this.nC},()=>[]);for(const[art,p]of D.zaun)for(let i=1;i<p.length;i++){const x=(p[i][0]+p[i-1][0])/2,z=(p[i][1]+p[i-1][1])/2,n=R.nah(x,z,200);if(!n)continue;if(R.typ[n.i]!=='T'&&n.d<R.tz[n.i]+.3)continue;if(R.typ[n.i]==='S'&&n.d<R.rw[n.i])continue;if(this.tun(n.i*DS))continue;{const a=p[i-1],e=p[i],l=hypot(e[0]-a[0],e[1]-a[1]);let m=99;for(let q=0;q<=l;q+=.7){const X=a[0]+(e[0]-a[0])*q/l,Z=a[1]+(e[1]-a[1])*q/l;m=min(m,this.offD(X,Z));if(R.nahG(X,Z,false,1)?.d<3.2&&R.portale.some(P=>P.klein&&hypot(P.x-X,P.z-Z)<16))m=0}if(m<(art==='h'?2.1:1.75))continue}this._zc[clamp(floor(n.i*DS/CH),0,this.nC-1)].push([art,p[i-1],p[i]])}}
-    for(const[art,a,e]of this._zc[c]){const l=hypot(e[0]-a[0],e[1]-a[1]);if(l<.3||l>120)continue;const n=ceil(l/(art==='h'?2:4)),h=atan2(e[0]-a[0],-(e[1]-a[1]));yield;for(let k=0;k<n;k++){const t=(k+.5)/n,x=a[0]+(e[0]-a[0])*t,z=a[1]+(e[1]-a[1])*t,y=R.boden(x,z)-.15;if(art==='h'){const hh=1.05+.25*hash2(x|0,z|0);b('hecke').box(x,y,z,.7,hh,l/n+.05,h,[.92,.98+.08*hash2(z|0,x|0),.9],{uv:.62})}else if(art==='m'||art==='s')b('beton').box(x,y-.4,z,.3,art==='s'?3.2:2,l/n+.04,h,W);else{b('metall').box(x,y,z,.05,1.35,.05,h,[.35,.42,.38]);b('metall').box(x,y+1.25,z,.03,.04,l/n,h,[.35,.42,.38],{boden:1});b('metall').box(x,y+.7,z,.02,.03,l/n,h,[.35,.42,.38],{boden:1});b('metall').box(x,y+.25,z,.02,.03,l/n,h,[.35,.42,.38],{boden:1})}}}
+    for(const[art,a,e]of this._zc[c]){const l=hypot(e[0]-a[0],e[1]-a[1]);if(l<.3||l>120)continue;const n=ceil(l/(art==='h'?.75:4)),h=atan2(e[0]-a[0],-(e[1]-a[1]));yield;for(let k=0;k<n;k++){const t=(k+.5)/n,x=a[0]+(e[0]-a[0])*t,z=a[1]+(e[1]-a[1])*t,y=R.boden(x,z)-.15;if(art==='h'){const u=hash2(x*9|0,z*9|0),v=hash2(z*7|0,x*7|0),hh=.92+.2*hash2(a[0]|0,a[1]|0)+u*.09,co=[1.25+v*.3,1.32+v*.34,1.15+v*.2],dr=h+(v-.5)*.22;b('hecke').box(x,y,z,.60+u*.14,hh,l/n+.12,dr,co,{uv:.62});b('hecke').box(x+(u-.5)*.06,y+hh-.02,z,.40+v*.12,.11+u*.05,l/n*.9,dr+.1,co,{uv:.62})}else if(art==='m'||art==='s')b('beton').box(x,y-.4,z,.3,art==='s'?3.2:2,l/n+.04,h,W);else{b('metall').box(x,y,z,.05,1.35,.05,h,[.35,.42,.38]);b('metall').box(x,y+1.25,z,.03,.04,l/n,h,[.35,.42,.38],{boden:1});b('metall').box(x,y+.7,z,.02,.03,l/n,h,[.35,.42,.38],{boden:1});b('metall').box(x,y+.25,z,.02,.03,l/n,h,[.35,.42,.38],{boden:1})}}}
     // Fußgängerbrücken: Heidegärten mit Treppen zu beiden Bahnsteigen, Sennefriedhof
     for(const[st,sb]of[[1,EXT1(R,338)],[20,EXT1(R,10724)],...(D.br||[]).map(k=>[99,k.s])]){const s=sb;if(floor(s/CH)!==c||(D.brw||[]).some(q=>abs(q-s)<15))continue;yield;const o=R.at(s),i=R.ix(s);const tief=st===1;const yb=tief?max(o.y+5.35,R.natur(o.x,o.z)-.2):o.y+5.7,w=tief?13:9.5;
       const br=(q,yy,br2,len,hh,dh,m='beton',cl=W)=>{const p=R.at(s,q);b(m).box(p.x,yy,p.z,br2,hh,len,o.h+dh,cl,{boden:1})};br(0,yb-.45,2.6,2*w,.45,PI/2);for(const m of[1,-1]){const p=R.at(s+m*1.25,0);b('metall').box(p.x,yb,p.z,.05,1.1,2*w,o.h+PI/2,[.30,.42,.45],{boden:1});for(const q of[1,-1])br(q*(w-1.2),o.y-.5,.5,.9,yb-o.y,0)}

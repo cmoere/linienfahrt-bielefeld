@@ -6,5 +6,6 @@ export const ZUSATZ=[['gong','Gong vor der Ansage'],['endstation','Endstation, b
 // Dateiname → Haltestelle oder Zusatz: der längste passende Name gewinnt
 export function zuordnen(datei,halte){const f=flach(datei);let b=null;for(const n of[...halte,...ZUSATZ.map(z=>z[0])]){const k=flach(n);if(k&&f.includes(k)&&(!b||k.length>flach(b).length))b=n}return b}
 export async function einlesen(dateien,halte,ctx){const o={neu:[],fehlt:[]};for(const d of dateien){const n=zuordnen(d.name,halte);if(!n||d.size>12e6){o.fehlt.push(d.name);continue}try{const b=await d.arrayBuffer();await ctx.decodeAudioData(b.slice(0));await tx('readwrite',s=>s.put(b,n));o.neu.push([n,d.name])}catch{o.fehlt.push(d.name)}}return o}
+export async function fuer(d,n,ctx){if(d.size>12e6)return false;try{const b=await d.arrayBuffer();await ctx.decodeAudioData(b.slice(0));await tx('readwrite',s=>s.put(b,n));return true}catch{return false}}
 export async function alle(ctx){const m=new Map();try{const k=await tx('readonly',s=>s.getAllKeys())||[],v=await tx('readonly',s=>s.getAll())||[];for(let i=0;i<k.length;i++)try{m.set(k[i],await ctx.decodeAudioData(v[i].slice(0)))}catch{}}catch{}return m}
 export const weg=n=>tx('readwrite',s=>n?s.delete(n):s.clear());

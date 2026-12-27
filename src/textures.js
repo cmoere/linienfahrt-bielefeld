@@ -7,8 +7,8 @@ export function tex(c,{rep=true,srgb=true}={}){const t=new THREE.CanvasTexture(c
 const FL={};let flF=null;
 const bildAus=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/webp;base64,'+s});
 // Befahrener Asphalt ist hellgrau und leicht warm, die Vorlagen sind zu dunkel
-const HELL={asphalt:[1.36,1.33,1.27],gleisasph:[1.26,1.23,1.18],pflaster:[1.16,1.15,1.14]};
-function heller(i,[r,G,b]){const[c,g]=cv(i.width,i.height);g.drawImage(i,0,0);const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k]*=r;a[k+1]*=G;a[k+2]*=b}g.putImageData(d,0,0);return c}
+const HELL={asphalt:[1.36,1.33,1.27,.36],ziegel:[.80,.80,.80,.9,.52],klinker:[.92,.92,.9,.9,.7],dach:[.92,.92,.92,1,.42],gleisasph:[1.26,1.23,1.18],pflaster:[1.16,1.15,1.14]};
+function heller(i,[r,G,b,k=1,sa=1]){const[c,g]=cv(i.width,i.height);g.drawImage(i,0,0);const d=g.getImageData(0,0,c.width,c.height),a=d.data;let m=0;for(let q=0;q<a.length;q+=64)m+=a[q+1];m/=a.length/64;for(let q=0;q<a.length;q+=4){a[q]=(m+(a[q]-m)*k)*r;a[q+1]=(m+(a[q+1]-m)*k)*G;a[q+2]=(m+(a[q+2]-m)*k)*b;if(sa<1){const l=a[q]*.35+a[q+1]*.5+a[q+2]*.15;a[q]=l+(a[q]-l)*sa;a[q+1]=l+(a[q+1]-l)*sa;a[q+2]=l+(a[q+2]-l)*sa}}g.putImageData(d,0,0);return c}
 export function ladeFlaechen(){return flF||(flF=(async()=>{const M=window.MODELLE,L=[];for(const k in M.fl)for(const q in M.fl[k])L.push(bildAus(M.fl[k][q]).then(i=>{(FL[k]=FL[k]||{})[q]=q==='c'&&HELL[k]?heller(i,HELL[k]):i}));for(const k in M.baum)L.push(bildAus(M.baum[k]).then(i=>{(FL.baum=FL.baum||{})[k]=i}));await Promise.all(L)})())}
 const ausBild=(i,srgb,rep=true)=>{const t=new THREE.Texture(i);if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=AN;t.needsUpdate=true;return t};
 export const flaeche=(n,k=1)=>{const f=FL[n],o={map:ausBild(f.c,true)};if(f.n){o.normalMap=ausBild(f.n,false);o.normalScale=new THREE.Vector2(k,k)}return o};
@@ -42,14 +42,18 @@ export function wandDetail(m,stil){const n=stil===2?'ziegel':stil===4?'klinker':
   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
   #ifdef USE_NORMALMAP_TANGENTSPACE
   {vec3 wn=texture2D(tDn,wU).xyz*2.-1.;float wf=wM*(1.-smoothstep(18.,70.,length(vViewPosition)));normal=normalize(normal+tbn*vec3(wn.xy*wf*${zg?'.95':'.55'},0.));}
-  #endif`)};m.customProgramCacheKey=()=>'wand'+n;return m}
+  #endif
+  if(wM<.5){vec2 fz=floor(vMapUv*vec2(16.,8.));vec2 fh=fract(sin(vec2(dot(fz,vec2(12.99,78.23)),dot(fz,vec2(39.35,11.14))))*43758.5)-.5;normal=normalize(normal+(viewMatrix*vec4(fh.x*.10,fh.y*.09+.015,fh.x*-.10,0.)).xyz);}`)
+  // Glas spiegelt den Himmel, statt als dunkles Metall schwarz zu bleiben
+  .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
+  if(metalnessFactor>.3){material.diffuseColor=diffuseColor.rgb*.9;material.specularColor=vec3(.17);material.roughness=.07;}`)};m.customProgramCacheKey=()=>'wand'+n;return m}
 // Fassaden: Textur deckt 8 Achsen (20,8 m) und 4 Geschosse (12,8 m)
 export function fassade(stil){
   const W=1024,H=1024,K=1.5;const[c,g]=cv(W*K,H*K),[e,ge]=cv(512,512),[m,gm]=cv(512,512),[hc,gh]=cv(1024,1024),r=rng(100+stil*17);g.scale(K,K);
   gh.fillStyle='rgb(150,150,150)';gh.fillRect(0,0,W,H);
   ge.fillStyle='#000';ge.fillRect(0,0,512,512);gm.fillStyle='rgb(0,225,0)';gm.fillRect(0,0,512,512);
   const bw=128,bh=256;
-  const base=['#e6dfce','#dedcd4','#96594a','#d6d2c6','#cdbfa4','#c3c5c4','#aeb3b6','#e8e0cd'][stil];
+  const base=['#e6dfce','#dedcd4','#86594d','#d6d2c6','#cdbfa4','#c3c5c4','#aeb3b6','#e8e0cd'][stil];
   g.fillStyle=base;g.fillRect(0,0,W,H);
   if(stil===6){for(let x=0;x<128;x++){g.fillStyle=x%2?'rgba(0,0,0,.10)':'rgba(255,255,255,.12)';g.fillRect(x*8,0,8,H);gh.fillStyle=x%2?'#808080':'#a0a0a0';gh.fillRect(x*8,0,8,H)}}
   flecken(g,W,H,r,22,'rgba(66,60,48,.075)',80,240);
@@ -83,7 +87,15 @@ const LADEN=[['Bäckerei','#7a3b12','#fff'],['Apotheke','#fff','#c4161c'],['Caf�
 export function laeden(){const[c,g]=cv(2048,512),[e,ge]=cv(1024,256),[m,gm]=cv(1024,256),r=rng(77);gm.fillStyle='rgb(0,210,0)';gm.fillRect(0,0,1024,256);ge.fillStyle='#000';ge.fillRect(0,0,1024,256);
   LADEN.forEach((l,i)=>{const x=(i%8)*256,y=(i>>3)*256;g.fillStyle=['#d9d4c7','#c9c9c6','#bcb3a3','#e2ddd0'][i%4];g.fillRect(x,y,256,256);g.fillStyle=l[1];g.fillRect(x+8,y+20,240,50);g.fillStyle=l[2];g.font='600 34px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(l[0],x+128,y+46);
     // Schaufenster: Tiefe des Raums, Regale mit Ware, Theke, Leuchten, Aufkleber
-    const raum=(X,Y,w,h,G,k,hell)=>{const q=G.createLinearGradient(0,Y*k,0,(Y+h)*k);q.addColorStop(0,hell?'#e9d3a6':'#4b4a45');q.addColorStop(.5,hell?'#a98a5c':'#34332f');q.addColorStop(1,hell?'#5d4a30':'#1f1f1d');G.fillStyle=q;G.fillRect(X*k,Y*k,w*k,h*k);for(let e=0;e<4;e++){const yy=Y+h*(.26+e*.17);G.fillStyle=hell?'rgba(70,50,30,.75)':'rgba(16,15,13,.8)';G.fillRect((X+w*.04)*k,yy*k,w*.92*k,2.2*k);let u=X+w*.05;const rr=rng(900+i*7+e);while(u<X+w*.92){const bw=2.5+rr()*5,bh=h*(.07+rr()*.07),L=(hell?34:20)+rr()*(hell?34:24);G.fillStyle=`hsl(${rr()<.6?20+rr()*40:rr()*360},${14+rr()*24}%,${L}%)`;G.fillRect(u*k,(yy-bh)*k,bw*k,bh*k);u+=bw+.6+(rr()<.12?6:0)}}G.fillStyle=hell?'rgba(255,248,226,.95)':'rgba(190,190,180,.35)';for(let e=0;e<4;e++)G.fillRect((X+w*(.12+e*.24))*k,(Y+3)*k,w*.12*k,2.5*k)};
+    // Einrichtung je Geschäft: r Regale, t Tische, k Theke mit Vitrine, s Ständer mit Einzelstücken, p Pflanzen
+    const ART='krtspsrtrsstttsr'[i]==='t'?'t':'krtspsrkrsptksrk'[i];
+    const raum=(X,Y,w,h,G,k,hell)=>{const q=G.createLinearGradient(0,Y*k,0,(Y+h)*k),rr=rng(900+i*7+w),R=(u,v,a,b,c)=>{G.fillStyle=c;G.fillRect((X+u*w)*k,(Y+v*h)*k,a*w*k,b*h*k)},T=(H,S,L)=>`hsl(${H},${S}%,${hell?L*1.55:L}%)`;q.addColorStop(0,hell?'#e9d3a6':'#55534d');q.addColorStop(.5,hell?'#b59668':'#3d3b37');q.addColorStop(1,hell?'#6b563a':'#242321');G.fillStyle=q;G.fillRect(X*k,Y*k,w*k,h*k);R(0,.78,1,.22,T(28,16,17));
+      if(ART==='r')for(let e=0;e<4;e++){const yy=.26+e*.17;R(.04,yy,.92,.015,T(30,20,10));let u=.05;while(u<.92){const g=rr()<.5?1:3,H=rr()*360,S=8+rr()*22,L=20+rr()*20,b=.018+rr()*.03,o=.05+rr()*.07;for(let z=0;z<g&&u<.93;z++){R(u,yy-o,b,o,T(H,S,L));u+=b+.005}u+=rr()*.05}}
+      else if(ART==='t'){R(.55,.30,.42,.24,T(25,18,13));for(let e=0;e<9;e++)R(.58+e*.042,.35+(e%2)*.09,.018,.055,T(35+rr()*60,20,34));for(let e=0;e<3;e++){const u=.06+e*.32;R(u,.66,.22,.022,T(28,32,30));R(u+.10,.68,.018,.22,T(0,0,12));for(const d of[-.045,.235]){R(u+d,.56,.022,.32,T(24,26,16));R(u+d-(d>0?.05:0),.73,.07,.02,T(24,26,18))}R(u+.09,.60,.035,.06,T(0,0,46))}for(let e=0;e<3;e++){R(.16+e*.31,.02,.006,.20,T(0,0,8));R(.13+e*.31,.22,.065,.045,hell?'#fff3cf':'#b9a67a')}}
+      else if(ART==='k'){R(0,.12,1,.30,T(30,14,15));for(let e=0;e<3;e++){R(.06+e*.31,.15,.27,.13,T(40,10,hell?50:44));for(let z=0;z<3;z++)R(.08+e*.31,.175+z*.032,.12+rr()*.1,.010,T(0,0,22))}R(.03,.54,.94,.25,T(200,6,30));R(.05,.565,.90,.10,T(45,20,40));for(let e=0;e<13;e++)R(.06+e*.067,.60+rr()*.015,.045,.045,T(24+rr()*22,45,30+rr()*18));R(.03,.53,.94,.018,T(0,0,56))}
+      else if(ART==='s'){R(.05,.20,.9,.02,T(0,0,40));for(let e=0;e<5;e++){const u=.07+e*.185,H=rr()*360,S=6+rr()*26,L=18+rr()*24;R(u+.045,.42,.022,.42,T(0,0,30));R(u,.86,.12,.02,T(0,0,36));R(u+.015,.38+rr()*.05,.09,.27,T(H,S,L));R(u+.03,.36,.06,.05,T(H,S,L*.8))}}
+      else{for(let e=0;e<60;e++){const u=rr()*.95,v=.42+rr()*.42,z=.02+rr()*.035;R(u,v,z,z*.9,rr()<.72?T(95+rr()*35,28,14+rr()*14):T([350,45,320,10][rr()*4|0],45,36+rr()*16))}for(let e=0;e<6;e++)R(.04+e*.16,.84,.10,.09,T(20,22,30))}
+      G.fillStyle=hell?'rgba(255,248,226,.95)':'rgba(205,205,195,.40)';for(let e=0;e<4;e++)G.fillRect((X+w*(.12+e*.24))*k,(Y+3)*k,w*.12*k,2.5*k)};
     raum(x+14,y+84,150,140,g,1,0);raum(x+178,y+84,62,166,g,1,0);const sp=g.createLinearGradient(x+14,y+84,x+150,y+224);sp.addColorStop(0,'rgba(190,210,225,.30)');sp.addColorStop(.45,'rgba(150,170,185,.06)');sp.addColorStop(.55,'rgba(210,225,235,.20)');sp.addColorStop(1,'rgba(120,140,155,.04)');g.fillStyle=sp;g.fillRect(x+14,y+84,150,140);g.fillRect(x+178,y+84,62,166);
     g.fillStyle=l[1];g.globalAlpha=.9;g.fillRect(x+24,y+196,46,18);g.globalAlpha=1;g.fillStyle=l[2];g.font='600 11px "Barlow Condensed",sans-serif';g.fillText('Angebot',x+47,y+205.5);g.fillStyle='rgba(245,245,240,.9)';g.fillRect(x+196,y+120,26,18);g.fillStyle='#333';for(let k=0;k<4;k++)g.fillRect(x+199,y+123+k*3.5,20-(k%2)*6,1.3);
     g.fillStyle='#24272a';g.fillRect(x+10,y+80,234,4);g.fillRect(x+14,y+224,150,5);g.fillRect(x+10,y+80,4,150);g.fillRect(x+164,y+80,4,150);g.fillRect(x+174,y+80,4,172);g.fillRect(x+240,y+80,4,172);g.fillRect(x+88,y+84,3,140);g.fillStyle='#b9bcbe';g.fillRect(x+182,y+160,3,34);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x+8,y+70,240,6);

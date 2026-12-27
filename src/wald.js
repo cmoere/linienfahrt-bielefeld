@@ -1,0 +1,23 @@
+// Wald am Hang: je Baum eine zur Kamera gedrehte Fläche. Ab 150 m neben dem Gleis, dort wäre ein ausgeformter Baum nicht zu unterscheiden
+import * as THREE from 'three';
+const {sin,cos,PI,min,max,floor}=Math;
+function bild(jz){const kahl=jz==='winter'||jz==='schnee',c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');let z=77;const r=()=>(z=(z*16807)%2147483647)/2147483647;g.lineCap='round';
+  g.fillStyle=kahl?'rgba(104,94,84,.004)':'rgba(70,86,44,.004)';g.fillRect(0,0,1024,512);
+  const ast=(x,y,a,l,w,t)=>{const n=max(3,l/12|0);for(let i=0;i<n;i++){a+=(r()-.5)*.22-a*.02;const X=x+sin(a)*l/n,Y=y-cos(a)*l/n,v=100+r()*46;g.strokeStyle=`rgb(${v+4|0},${v-4|0},${v-14|0})`;g.lineWidth=max(1.1,w*(1-i/n*.7));g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();x=X;y=Y;if(t&&i>=(t>2?n*.30:0)&&r()<(t>2?.8:.52)){const s=i%2?1:-1;ast(x,y,a+s*(.45+r()*.5),l*(t>2?.44:.52)*(1.15-i/n*.75),w*.5,t-1)}}};
+  const pal=jz==='herbst'?['#8a6a2c','#a07a30','#7a5a28','#6f6a2e']:jz==='fruehling'?['#6f8c3a','#86a04a','#5f7d34','#95aa56']:['#4a5a30','#566738','#3f4f2a','#616f42'];
+  for(let k=0;k<3;k++){g.save();g.beginPath();g.rect(k*256,0,256,512);g.clip();const m=k*256+128;if(kahl){ast(m,512,0,440+r()*40,10,3);ast(m,330,-.3,200,6,2)}else{g.strokeStyle='#4a3d30';g.lineWidth=9;g.beginPath();g.moveTo(m,512);g.lineTo(m,250);g.stroke();for(let i=0;i<900;i++){const t=r()*2*PI,q=Math.sqrt(r()),x=m+cos(t)*q*(96+14*sin(t*3+k)),y=215+sin(t)*q*190,s=7+r()*11,li=.55+.55*(1-(y-20)/400)+(x-m)/900;g.fillStyle=pal[r()*4|0];g.globalAlpha=.9;g.beginPath();g.ellipse(x,y,s,s*.7,r()*3,0,7);g.fill();g.globalAlpha=max(0,min(.5,.75-li));g.fillStyle='#10180a';g.beginPath();g.ellipse(x,y,s,s*.7,0,0,7);g.fill();g.globalAlpha=1}}g.restore()}
+  // Fichte
+  {const m=896;g.save();g.beginPath();g.rect(768,0,256,512);g.clip();g.fillStyle='#3a2f26';g.fillRect(m-4,440,8,72);for(let i=0;i<54;i++){const t=i/53,y=20+t*445,b=8+t*92;for(let s=0;s<15;s++){const x=m+(r()*2-1)*b,h=20+r()*30;g.strokeStyle=`rgb(${h*.72|0},${h*1.12|0},${h*.70|0})`;g.lineWidth=5+r()*4;g.beginPath();g.moveTo(m+(x-m)*.3,y-12);g.lineTo(x,y+10+r()*8);g.stroke()}if(jz==='schnee'&&i%4===0){g.strokeStyle='rgba(236,242,248,.8)';g.lineWidth=5;g.beginPath();g.moveTo(m-b*.8,y+8);g.lineTo(m,y-8);g.lineTo(m+b*.8,y+8);g.stroke()}}g.restore()}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+export class Wald{
+  constructor(jz){this.jz=jz;this.hk=jz==='winter'||jz==='schnee'?.80:.62;this.l=[];this.g=new THREE.Group()}
+  dazu(x,y,z,h,art,hell=1){this.l.push([x,y,z,h,art,hell*this.hk])}
+  bauen(){const K=new Map(),T=650;for(const b of this.l){const k=floor(b[0]/T)+','+floor(b[2]/T);(K.get(k)||K.set(k,[]).get(k)).push(b)}
+    const tex=bild(this.jz),m=this.m=new THREE.MeshLambertMaterial({map:tex,alphaTest:jz==='winter'||jz==='schnee'?.46:.32,vertexColors:true,side:2});m.alphaToCoverage=true;
+    m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 aE;').replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(vec3(viewMatrix[0][2]*.55,.75,viewMatrix[2][2]*.55));').replace('#include <begin_vertex>','vec3 rW=normalize(vec3(viewMatrix[0][0],0.,viewMatrix[2][0]));vec3 transformed=position+rW*aE.x+vec3(0.,aE.y,0.);')};m.customProgramCacheKey=()=>'wald';
+    for(const L of K.values()){const n=L.length,P=new Float32Array(n*12),E=new Float32Array(n*12),U=new Float32Array(n*8),F=new Float32Array(n*12),I=new (n>16000?Uint32Array:Uint16Array)(n*6);let X=[1e9,-1e9,1e9,-1e9,1e9,-1e9];
+      L.forEach(([x,y,z,h,a,q],i)=>{const w=h*.25;[[-w,-.4],[w,-.4],[w,h],[-w,h]].forEach(([e,v],k)=>{const o=i*4+k;P.set([x,y,z],o*3);E.set([e,v,0],o*3);U.set([(a+(k===1||k===2?.99:.01))/4,k>1?1:0],o*2);F.set([q,q,q],o*3)});I.set([0,1,2,0,2,3].map(k=>k+i*4),i*6);X=[min(X[0],x),max(X[1],x),min(X[2],y),max(X[3],y+h),min(X[4],z),max(X[5],z)]});
+      const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('aE',new THREE.BufferAttribute(E,3));G.setAttribute('uv',new THREE.BufferAttribute(U,2));G.setAttribute('color',new THREE.BufferAttribute(F,3));G.setIndex(new THREE.BufferAttribute(I,1));G.boundingSphere=new THREE.Sphere(new THREE.Vector3((X[0]+X[1])/2,(X[2]+X[3])/2,(X[4]+X[5])/2),Math.hypot(X[1]-X[0],X[3]-X[2],X[5]-X[4])/2+8);const o=new THREE.Mesh(G,m);o.name='wald';o.layers.set(1);o.matrixAutoUpdate=false;this.g.add(o)}
+    this.n=this.l.length;this.l=[];return this.g}
+  ende(){for(const o of this.g.children)o.geometry.dispose();if(this.m){this.m.map.dispose();this.m.dispose()}}
+}

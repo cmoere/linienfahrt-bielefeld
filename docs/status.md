@@ -1,4 +1,4 @@
-# Bestandsaufnahme zu Version 1.13.0 Beta
+# Bestandsaufnahme zu Version 2.0.0
 
 Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Ergebnisse stehen in [testbericht.md](testbericht.md).
 
