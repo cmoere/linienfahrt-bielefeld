@@ -31,3 +31,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Tonaufnahmen
+============
+Einzelne Clips aus der Sammlung ESC-50 (https://github.com/karolpiczak/ESC-50), ursprünglich von freesound.org, geschnitten und gefiltert.
+
+CC0 1.0: "Inside a train in Buenos Aires", "On a train, through the window" (felix.blume); "Fotsteg på asfalt", "Fotsteg på grus" (Ryding); "Walking on pavement" (JohnsonBrandEditing); "Footsteps_Carpet" (mlsulli); "Footsteps in Factory Hall" (RutgerMuller); "Diesel-drive" (fastson); "1 Minute Rain (Medium)" (yzhamua); "car sharp horn" (cognito perceptu)
+
+CC BY 3.0, https://creativecommons.org/licenses/by/3.0/: "Inside Train Wagon" (caquet); "footsteps in long grass" (soundmary); "Birds of Tiengemeten-1" (ducksingel); "Wind in small Forrest_01" (TheSoundcatcher)

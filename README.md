@@ -23,9 +23,10 @@ ZIP entpacken und das Programm in den Ordner „Programme“ ziehen. Beim ersten
 - Alle Züge der Linie 1 fahren nach dem Fahrplan des gewählten Tages, gültig ab 20.07.2026
 - Virtuelles Stellwerk mit Gleisabschnitten, Fahrstraßen, Weichenlauf und Belegung über die ganze Zuglänge, sichtbar und bedienbar als Stelltisch
 - 68 belegte Signale an ihrem Standort, Zugsicherung im Tunnel, Ampeln mit Anmeldung, Langsamfahrstellen, elf Störungen und Funk zur Leitstelle
+- Vom Fahrersitz aufstehen (Taste Y), durch den Zug gehen, aussteigen und draußen umhergehen
 - Mitfahren als Fahrgast: warten, einsteigen, Platz suchen, Haltewunsch, aussteigen
 - Sonderansagen für Fahrgäste, Meldungen der Leitstelle nur im Führerstand, Störungsarchiv, Zugverfolgung und Szenarien
-- Eigenes Logo und eigene Ansagen von deinem Rechner, einzulesen in den Einstellungen
+- Eigenes Logo und eigene Ansagen vom Rechner oder über Links, einzulesen in den Einstellungen
 - Markante Gebäude der Innenstadt, Eisenbahn bei Brackwede, Stadtbusse im Verkehr
 - 72 km Nebenstraßen mit Bordstein, Gehweg, Mittelstrichen, Laternen und geparkten Autos
 - Fahrerterminal mit Touchscreen und Anmeldung, wahlweise der bisherige Bordrechner, am Gerät oder groß mit F8
@@ -106,6 +107,8 @@ Setup: `npx electron-builder --win dir --x64`, danach `makensis -INPUTCHARSET UT
 - Fahrpläne der Linien 1 bis 4 und Fahrzeugdaten: moBiel GmbH, gültig ab 20.07.2026
 - Menschen und Bewegungen: [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), MIT-Lizenz, © 2020 Microsoft
 - Blätter, Rinde, Gras und Erde: [ez-tree](https://github.com/dgreenheck/ez-tree), MIT-Lizenz, © 2024 Daniel Greenheck
+- Fahrspuren am Adenauerplatz, Dachfarben und befestigte Flächen: aus den Luftbildern 2025 im Online-Stadtplan der Stadt Bielefeld abgeleitet
+- Aufnahmen aus [ESC-50](https://github.com/karolpiczak/ESC-50), nur Einzelclips mit CC0 oder [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), geschnitten und gefiltert. CC0: felix.blume, Ryding, JohnsonBrandEditing, mlsulli, RutgerMuller, fastson, yzhamua, cognito perceptu. CC BY: caquet (Inside Train Wagon), soundmary (footsteps in long grass), ducksingel (Birds of Tiengemeten), TheSoundcatcher (Wind in small Forrest)
 - Alle übrigen Oberflächen, Häuser und Autos sind für das Spiel erzeugt. Lizenztexte: `app/lizenzen.txt`
 
 Fanprojekt ohne Verbindung zur moBiel GmbH oder zur Stadt Bielefeld.

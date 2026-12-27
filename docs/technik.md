@@ -6,6 +6,15 @@ Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht m
 
 Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
 
+## Neu in 2.1.0
+
+- `src/gang.js`: Aufstehen und Umhergehen. `hoehe` liefert den Boden an jeder Stelle, `schub` hält dich aus Zügen und Autos heraus.
+- `src/toene.js`: Aufnahmen als Opus, in `audio.js` abgespielt über `auf_` (einzeln), `band_` (Schleife), `echt`, `vorbei` und `kreuz`.
+- `src/raumglas.js`: Scheibe, deren Shader Decke, Boden, Sitze und Köpfe dahinter berechnet. Für andere Bahnen und Busse.
+- `src/platz.js`: Adenauerplatz als Flächen und Linien in Metern. `src/daecher.js`: Farbe und Form je Dach.
+- `src/game.js`, `kreuzung`: Schnittpunkte des Fahrwegs mit allen anderen Gleisen.
+- `app/kern.js`, `link-laden`: lädt Bild oder Ton von einer eingegebenen https-Adresse, höchstens 12 MB, geprüft am Dateianfang.
+
 ## Neu in 2.0.0
 
 - `src/fassade3d.js`: Sockel, Dachkante, Rinne, Fallrohr, Haustür und Balkone aus den Grundrissen, Wandfarben je Bauart.

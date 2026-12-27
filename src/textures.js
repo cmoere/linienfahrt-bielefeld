@@ -7,11 +7,13 @@ export function tex(c,{rep=true,srgb=true}={}){const t=new THREE.CanvasTexture(c
 const FL={};let flF=null;
 const bildAus=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/webp;base64,'+s});
 // Befahrener Asphalt ist hellgrau und leicht warm, die Vorlagen sind zu dunkel
-const HELL={asphalt:[1.36,1.33,1.27,.36],ziegel:[.80,.80,.80,.9,.52],klinker:[.92,.92,.9,.9,.7],dach:[.92,.92,.92,1,.42],gleisasph:[1.26,1.23,1.18],pflaster:[1.16,1.15,1.14]};
+const HELL={asphalt:[1.25,1.24,1.21,.42],ziegel:[.80,.80,.80,.9,.52],klinker:[.92,.92,.9,.9,.7],dach:[.92,.92,.92,1,.42],gleisasph:[1.15,1.14,1.11],pflaster:[1.16,1.15,1.14]};
 function heller(i,[r,G,b,k=1,sa=1]){const[c,g]=cv(i.width,i.height);g.drawImage(i,0,0);const d=g.getImageData(0,0,c.width,c.height),a=d.data;let m=0;for(let q=0;q<a.length;q+=64)m+=a[q+1];m/=a.length/64;for(let q=0;q<a.length;q+=4){a[q]=(m+(a[q]-m)*k)*r;a[q+1]=(m+(a[q+1]-m)*k)*G;a[q+2]=(m+(a[q+2]-m)*k)*b;if(sa<1){const l=a[q]*.35+a[q+1]*.5+a[q+2]*.15;a[q]=l+(a[q]-l)*sa;a[q+1]=l+(a[q+1]-l)*sa;a[q+2]=l+(a[q+2]-l)*sa}}g.putImageData(d,0,0);return c}
 export function ladeFlaechen(){return flF||(flF=(async()=>{const M=window.MODELLE,L=[];for(const k in M.fl)for(const q in M.fl[k])L.push(bildAus(M.fl[k][q]).then(i=>{(FL[k]=FL[k]||{})[q]=q==='c'&&HELL[k]?heller(i,HELL[k]):i}));for(const k in M.baum)L.push(bildAus(M.baum[k]).then(i=>{(FL.baum=FL.baum||{})[k]=i}));await Promise.all(L)})())}
 const ausBild=(i,srgb,rep=true)=>{const t=new THREE.Texture(i);if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=AN;t.needsUpdate=true;return t};
 export const flaeche=(n,k=1)=>{const f=FL[n],o={map:ausBild(f.c,true)};if(f.n){o.normalMap=ausBild(f.n,false);o.normalScale=new THREE.Vector2(k,k)}return o};
+// Bild ohne Farbe, mittlere Helligkeit 200: Grundlage zum Einfärben je Haus
+export function grau(n){const i=FL[n].c,[c,g]=cv(i.width,i.height);g.drawImage(i,0,0);const d=g.getImageData(0,0,c.width,c.height),a=d.data;let m=0;for(let k=0;k<a.length;k+=4){const l=a[k]*.3+a[k+1]*.59+a[k+2]*.11;m+=l;a[k]=l}m/=a.length/4;for(let k=0;k<a.length;k+=4){const v=Math.min(255,206+(a[k]-m)*.95);a[k]=a[k+1]=a[k+2]=v}g.putImageData(d,0,0);return tex(c)}
 export const flBild=n=>FL[n].c;export const baumBild=(k,srgb=true,rep=false)=>ausBild(FL.baum[k],srgb,rep);
 // Bild einfärben oder aufhellen, für Schnee
 export function getoent(n,col,a){const i=FL[n].c,[c,g]=cv(i.width,i.height);g.drawImage(i,0,0);g.globalAlpha=a;g.fillStyle=col;g.fillRect(0,0,c.width,c.height);return tex(c)}

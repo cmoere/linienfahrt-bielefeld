@@ -1,4 +1,5 @@
 // Linie 1: Strecke aus der Streckendatenbank (linie1.js). Jedes Richtungsgleis hat eigene Geometrie, Höhe, Tempo und Haltepositionen.
+import {ZONE,platzStrecke} from './platz.js';
 import {DS,clamp,lerp,smooth,natur} from './route.js';
 import {anwenden} from './korrektur.js';import {WIKI,lage,UEBERWEGE,HINWEISE} from './signaldaten.js';
 const {PI,sin,cos,atan2,hypot,min,max,abs,sqrt,round,floor,ceil}=Math;
@@ -77,6 +78,8 @@ export function baueL1(L0){const D=anwenden(L0.l1,L0.korr),L={...L0,l1:D},EXT=D.
   for(let i=0;i<N;i++){const s=i*DS;if(s>R.J0&&s<R.JE&&R.typ[i]!=='T')R.Y[i]=(R.gl[1].y[round(G1.q(s))]+R.gl[-1].y[round(G2.q(s))])/2}
   // Tunnelmünder
   R.portale=[];for(const d of[1,-1]){const G=R.gl[d];G.T.forEach((u,k)=>{const o=G.at(u);R.portale.push({x:o.x,z:o.z,y:o.y,h:k%2?o.h:o.h+PI,d,u,aus:k%2,klein:k<2})})}
+  // Adenauerplatz: eigener Nachbau, das Gleis liegt dort im Grün und die Fahrbahnen weiter außen
+  if(!D.ohnePlatz)for(let i=round(ZONE[0]/DS);i<=round(ZONE[1]/DS);i++)R.typ[i]='R';
   // ---------- Querschnitt
   const cl=(a,s)=>a[clamp(round((s-EXT)/D.ds),0,a.length-1)];const sp={1:new Float64Array(N),'-1':new Float64Array(N)};
   for(const st of R.stops)for(const d of[1,-1]){const p=st.p[d];if(p.seite<0||st.u)continue;const a=G1.d&&R.gl[d].S(p.a),e=R.gl[d].S(p.e),lo=min(a,e),hi=max(a,e);for(let i=R.ix(lo-46);i<=R.ix(hi+46);i++){const s=i*DS,q=s<lo?lo-s:s>hi?s-hi:0;sp[d][i]=max(sp[d][i],(1-smooth((q-7)/30))*(p.breite+1.35))}}
@@ -95,7 +98,8 @@ export function baueL1(L0){const D=anwenden(L0.l1,L0.korr),L={...L0,l1:D},EXT=D.
     R.ca[d]=new Float32Array(N);for(let i=0;i<N;i++)R.ca[d][i]=d*c[clamp(round(G.q(clamp(i*DS,R.J0,R.JE))),0,G.n-1)]}
   // ---------- Übergänge
   R.kreuz=D.kreuz.map(([s,w,t,a,b,hr,lr,hl,ll,name])=>{const o=R.at(s);return{s,x:o.x,z:o.z,h:o.h,w,sig:!!t,bue:t==='b',nur:a&&b?0:a?1:b?-1:0,hr,lr:a?lr:0,hl,ll:b?ll:0,l1:1,name}}).filter(k=>!'TQ'.includes(R.typ[R.ix(k.s)]));
-  R.fuss=D.fuss.filter(([s])=>!'TQ'.includes(R.typ[R.ix(s)])).map(([s,l])=>({s,licht:l}));
+  const imP=s=>!D.ohnePlatz&&s>ZONE[0]&&s<ZONE[1];for(const k of R.kreuz)if(imP(k.s)){k.platz=1;k.weg=1;k.lr=k.ll=0}
+  R.fuss=D.fuss.filter(([s])=>!imP(s)).filter(([s])=>!'TQ'.includes(R.typ[R.ix(s)])).map(([s,l])=>({s,licht:l}));
   // ---------- Weichen
   R.weichen=D.weichen.map(([nr,x,z,d,u,spitz,seite,gerade,ziel],i)=>({i,nr:nr||'o. Nr.',x,z,d,u:u*R.gl[d].w,spitz:!!spitz,seite,gerade:!!gerade,ziel}));
   R.netz=D.netz.map(([art,t,l,v,ref,p])=>({art,t,l,v,ref,p}));
@@ -121,9 +125,10 @@ export function baueL1(L0){const D=anwenden(L0.l1,L0.korr),L={...L0,l1:D},EXT=D.
   R.sig.sort((a,b)=>a.u-b.u);const name=()=>{const z={};for(const q of R.sig){const v=q.ref||(q.art==='ampel'?'LSA '+(R.kreuz[q.k].name||'km '+(q.s/1000).toFixed(2)):'Signal km '+(q.s/1000).toFixed(2)),k=v+(q.ref?'':q.dir>0?' S':' N');z[k]=(z[k]||0)+1;q.id=k+(z[k]>1?' '+z[k]:'')}};name();
   for(const k of D.sk||[]){const q=R.sig.find(q=>q.id===k.id);if(!q)continue;if(k.o==='signalweg')R.sig.splice(R.sig.indexOf(q),1);else if(k.o==='signalver'){q.u=clamp(q.u+k.du,2,R.gl[q.dir].n-3);if(q.art!=='ampel')q.uk=q.u;q.s=R.gl[q.dir].S(q.u);q.qu='e'}else if(k.o==='signalbild'){q.b=k.b.split(' ');q.art=q.art==='ampel'?'ampel':q.b[0][0]==='H'?'block':'fs'}}if(D.sk&&D.sk.length)R.sig.sort((a,b)=>a.u-b.u);R.la=(D.la||[]).map(k=>({d:k.d,a:k.a*R.gl[k.d].w,e:k.e*R.gl[k.d].w,v:k.v,grund:'Streckeneditor',fest:1}));
   // Hauptgleise der Schleifen ohne Doppelung
-  R.spur=(i,c)=>{const t=R.typ[i];if(i*DS<R.J0+20||i*DS>R.JE-20)return null;if(t==='S'||t==='E')return c*R.lane[i];if(t!=='R')return null;const s=i*DS;if(s<sK)return null;const k=clamp(round((s-EXT)/D.ds),0,D.pl.length-1),p=D.pl[k]??D.pr[k];return p==null||abs(p)<R.tz[i]+3.4?null:p+c*1.7};
+  R.spur=(i,c)=>{if(R.platz&&R.platz.ix(i))return R.platzSpur(i,c)??null;const t=R.typ[i];if(i*DS<R.J0+20||i*DS>R.JE-20)return null;if(t==='S'||t==='E')return c*R.lane[i];if(t!=='R')return null;const s=i*DS;if(s<sK)return null;const k=clamp(round((s-EXT)/D.ds),0,D.pl.length-1),p=D.pl[k]??D.pr[k];return p==null||abs(p)<R.tz[i]+3.4?null:p+c*1.7};
   // Höhe von Nebengleisen: neben dem Hauptgleis gleich hoch, sonst auf Gelände
   R.nebenY=(x,z)=>{const q=R.nahG(x,z,true),b=R.boden(x,z)+.12;if(!q)return b;return lerp(q.G.y[q.u],b,smooth((q.d-9)/16))};
+  if(!D.ohnePlatz)platzStrecke(R);
   // Halteposition der Zugspitze: passt der Zug nicht an den Bahnsteig, bleibt die erste Tür davor gesperrt
   R.haltU=(st,d,Lz)=>{const p=st.p[d];let v=0;for(const k of D.hp||[])if(k.i===st.i&&k.d===d)v+=k.du;return v+(Lz>p.L-1?p.a+Lz+.3:(p.a+p.e)/2+Lz/2)};
   // Seitenbahnsteig- und Weichenzustand für Karte und Anzeigen

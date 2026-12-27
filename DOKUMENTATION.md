@@ -1,33 +1,35 @@
-# Dokumentation zu Version 2.0.0
+# Dokumentation zu Version 2.1.0
 
 ## Neu
 
-- Adenauerplatz und Artur-Ladebeck-Straße neu: bewaldete Hänge am Johannisberg und Sparrenberg, Richtungspfeile, durchgezogene Linien vor den Ampeln, Leuchten an den Fahrleitungsmasten, Uhr am Platz
-- Häuser in gedeckten Putz- und Steinfarben, mit Sockel, Haustür, Balkonen, Dachrinnen und Fallrohren. Fenster spiegeln den Himmel
-- Ziegel, Dächer und Asphalt ohne grelle Farben, Risse nur noch fein
-- Schaufenster passend zum Geschäft: Theke, Tische, Regale, Blumen, Kleiderständer
-- Rasen und Pflaster haben klare Kanten, dazu Hecken, Fahrräder, Poller, Abfallbehälter und Mülltonnen
-- Der Wagen wiegt sich in Bögen und nickt beim Anfahren und Bremsen auf seiner Federung, dein Kopf gibt im Führerstand mit
-- Beim Anhalten lässt die Bremse kurz vor dem Stand nach, der Zug hält ohne Ruck
-- Fahrhebel: Tippen verstellt fein, Halten zieht zügig durch
-- Der Blick mit der Maus folgt weich
-- Tieferes Rollgeräusch, das mit Tempo und Gleis schwankt, dazu Schweißnähte je Drehgestell
-- Kurvenquietschen klingt nach Metall statt nach einem Ton aus dem Rechner
-- Innen klingt alles nach Wagenkasten, Fahrgäste murmeln je nach Besetzung
-- Eigenes Logo direkt in den Einstellungen einlesen
-- Eigene Ansagen je Haltestelle auswählen, der Dateiname ist dabei egal
+- Vom Fahrersitz aufstehen: um den Sitz herum, durch die Kabinentür, durch den ganzen Wagen, hinsetzen, jede Tür von Hand öffnen und aussteigen
+- Draußen frei gehen, auf Bahnsteig, Gehweg, Fahrbahn, Schotter und Rasen. Autos halten vor dir an, Bahnen klingeln
+- Die Feststellbremse bleibt angelegt, die Uhr läuft weiter, und dieselbe Taste bringt dich zurück auf den Sitz
+- Echte Aufnahmen für Rollen innen und außen, Schläge auf Weichen und Stößen, Schritte, Dieselbusse, Regen, Wind und Vögel. Sie stammen von anderen Bahnen und Orten, nicht vom M8D
+- Beim Queren eines anderen Gleises schlägt jedes Drehgestell zweimal über die Lücken, der Wagen ruckt dazu
+- Andere Bahnen und Busse sind beim Vorbeifahren zu hören, mit Richtung, Entfernung und Tonhöhe
+- Andere Bahnen haben durchsichtige Scheiben mit Innenraum, Sitzen, Fahrgästen und Fahrer
+- Zielanzeige vorn und hinten
+- Vorn weißes, hinten rotes Licht, Bremslicht und Blinker leuchten auch am Tag sichtbar, an Bahnen, Bussen und Autos
+- Neuer Stadtbus: gerundete Karosserie, Fensterband mit Innenraum, Türen, Spiegel, Zielanzeigen vorn, hinten und an der Seite
+- Adenauerplatz nach dem Luftbild der Stadt neu gezeichnet: alle Fahrspuren, Pfeile, Haltelinien, Inseln, rote Radwege, Sperrflächen, Busspur und Großleuchten
+- Ovales Hochhaus am Adenauerplatz und Naturkunde-Museum als eigene Gebäude
+- Dachfarbe und Dachform von über 6000 Häusern aus dem Luftbild abgeleitet
+- Fahrbahnen grauer, Hecken als durchgehender Körper statt Blöcke, Schotterbett bis zum Rand sichtbar
+- Logo und Aufnahmen lassen sich über Links laden, mehrere auf einmal. Das Spiel holt sie direkt auf deinen Rechner
 
 ## Behobene Fehler
 
-- Absperrgitter und Ampelmasten der Fußgängerüberwege standen auf der Fahrbahn der Artur-Ladebeck-Straße
-- Kirchen aus Backstein hatten Wände ohne Fenster
-- Sandige Mischung aus Rasen und Pflaster neben der Strecke
+- Passanten standen teils bis zu den Oberschenkeln im Gehweg und liefen quer über den Adenauerplatz
+- Die Uhr am Adenauerplatz stand auf der Fahrbahn
+- Hintere Zielanzeige des eigenen Zuges blieb dunkel
+- Räder der Drehgestelle spiegelten wie Glas
 
 ## Offen oder nicht belegt
 
-- Farben, Balkone, Türen, Läden und Straßenmöbel an den Häusern sind ergänzt, ihre Lage und Grundrisse kommen aus der Karte. Der Wald an den Hängen folgt der Waldfläche der Karte und dem Gelände. Platz und Bauform der Uhr am Adenauerplatz sind geschätzt.
+- Farben, Balkone, Türen, Läden und Straßenmöbel an den Häusern sind ergänzt, ihre Lage und Grundrisse kommen aus der Karte. Der Wald an den Hängen folgt der Waldfläche der Karte und dem Gelände. Platz und Bauform der Uhr am Adenauerplatz sind geschätzt. Dachform und Dachfarbe sind aus dem Luftbild berechnet, die Dachform trifft nach Stichproben bei etwa vier von fünf Häusern zu. Fassaden sind nicht nach dem Vorbild gezeichnet. Dafür fehlen die amtlichen 3D-Gebäudedaten des Landes.
 - Den geschützten Radstreifen an der Artur-Ladebeck-Straße zeigt das Spiel nicht.
-- Abstand der Schweißnähte, Stärke der Wagenbewegung und alle Fahrgeräusche sind angenommen, nicht am Fahrzeug gemessen.
+- Abstand der Schweißnähte, Stärke der Wagenbewegung und der Klang der Fahrmotoren sind angenommen, nicht am Fahrzeug gemessen. Die Aufnahmen für das Rollen stammen von anderen Bahnen.
 - Das Spiel liefert kein moBiel-Logo und keine Originalansagen mit. Beides kannst du in den Einstellungen von deinem Rechner einlesen.
 - Trapeze ist an der Linie 1 nur für die Bildschirme in einigen M8D belegt. Wo SmartInfo-Anzeiger stehen, ist nicht belegt. Im Geräteeditor steht bei jedem Anzeiger, ob er belegt, angenommen oder ergänzt ist. In den Einstellungen kannst du die ergänzten ausblenden.
 - Das Fahrerterminal folgt Herstellerangaben zum Trapeze IPT. Dass es im M8D eingebaut ist, ist angenommen. Seiten und Menüs sind frei gestaltet.
@@ -78,6 +80,10 @@
 
 | Daten | Quelle | Stand |
 |---|---|---|
+| Fahrspuren am Adenauerplatz, Dachfarben, befestigte Flächen | Stadt Bielefeld, Luftbilder 2025 im Online-Stadtplan, eigene Auswertung | nachgezeichnet, nicht vermessen |
+| Rollgeräusche, Schritte auf Asphalt und Schotter, Diesel, Regen, Hupe | Freesound über ESC-50, CC0: felix.blume, Ryding, JohnsonBrandEditing, mlsulli, RutgerMuller, fastson, yzhamua, cognito perceptu | echte Aufnahmen, andere Fahrzeuge und Orte |
+| Schläge auf Weichen und Kreuzungen | „Inside Train Wagon“ von caquet, Freesound über ESC-50, CC BY, geschnitten | echte Aufnahme, anderes Fahrzeug |
+| Schritte im Gras, Vögel, Wind in Bäumen | soundmary, ducksingel, TheSoundcatcher, Freesound über ESC-50, CC BY, geschnitten und gefiltert | echte Aufnahmen |
 | LED-Anzeiger SmartInfo G4: Maße, Punkte, Montage | Produktblatt von Trapeze | Gerät belegt, Standorte nicht |
 | Anzeiger in den Tunnelbahnhöfen, Bildschirme im M8D | Stadtbahn-Wiki Bielefeld, CC BY-SA 4.0 | Typ belegt, Lage und Bild angenähert |
 | Monitore an Senne, Brackwede Kirche, Schildesche | Neue Westfälische | Standort belegt, Gerät nicht |

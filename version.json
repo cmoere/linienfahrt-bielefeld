@@ -1,5 +1,5 @@
 {
- "version": "2.0.0",
+ "version": "2.1.0",
  "datum": "2026-12-27",
  "schnitt": 2,
  "rahmen": 1,
@@ -7,12 +7,12 @@
  "geodaten": "2026.12.26",
  "teile": {
   "spiel": {
-   "v": "2.0.0",
+   "v": "2.1.0",
    "dateien": [
     {
      "n": "game.js",
-     "groesse": 1737912,
-     "sha256": "f70e77bc2375504e09a758fda901aef529ddfd947a9d708f32276a7a0f132933"
+     "groesse": 2020170,
+     "sha256": "02f6484a6c94081fe580c3ecdb904298b1a613694391c5376d66e6bf06cf9b2e"
     },
     {
      "n": "stil.css",
@@ -22,12 +22,12 @@
    ]
   },
   "strecke": {
-   "v": "2026.12.4",
+   "v": "2026.12.5",
    "dateien": [
     {
      "n": "strecke.js",
-     "groesse": 1423973,
-     "sha256": "d39697c5aab7b8f461e506237e8de46f82b956b9c6b117c7f0c9f149cb8fe61d"
+     "groesse": 1524261,
+     "sha256": "04dd811019f53f2427a252d65c470c2a285fee84167ccb1fecd2631df0a0b0c9"
     }
    ]
   },
@@ -63,7 +63,7 @@
   ]
  },
  "programm": {
-  "v": "1.10.0",
+  "v": "1.11.0",
   "dateien": [
    {
     "n": "index.html",
@@ -72,13 +72,13 @@
    },
    {
     "n": "kern.js",
-    "groesse": 7039,
-    "sha256": "69670a56b90371aaf295abf0bca6156e971cbc8267fd84b1e1ffa5d65fc9048e"
+    "groesse": 8567,
+    "sha256": "607b136f22bbf1fb7c42a7e092e5c9f7ad152b43e41e44fade3d517fdccba10c"
    },
    {
     "n": "preload.js",
-    "groesse": 1536,
-    "sha256": "7e86e42a079e3cba0f1aa766f9b1796cdad4d9748bb871906b219160d9e66bf3"
+    "groesse": 1592,
+    "sha256": "ea8985b373cb36340bf21b06696c8c71e55a62ec38c8e199ee0f5768631e1767"
    },
    {
     "n": "update.js",
@@ -98,19 +98,20 @@
   ]
  },
  "notizen": [
-  "Adenauerplatz und Artur-Ladebeck-Straße neu: bewaldete Hänge am Johannisberg und Sparrenberg, Richtungspfeile, durchgezogene Linien vor den Ampeln, Leuchten an den Fahrleitungsmasten, Uhr am Platz",
-  "Häuser in gedeckten Putz- und Steinfarben, mit Sockel, Haustür, Balkonen, Dachrinnen und Fallrohren. Fenster spiegeln den Himmel",
-  "Ziegel, Dächer und Asphalt ohne grelle Farben, Risse nur noch fein",
-  "Schaufenster passend zum Geschäft: Theke, Tische, Regale, Blumen, Kleiderständer",
-  "Rasen und Pflaster haben klare Kanten, dazu Hecken, Fahrräder, Poller, Abfallbehälter und Mülltonnen",
-  "Der Wagen wiegt sich in Bögen und nickt beim Anfahren und Bremsen auf seiner Federung, dein Kopf gibt im Führerstand mit",
-  "Beim Anhalten lässt die Bremse kurz vor dem Stand nach, der Zug hält ohne Ruck",
-  "Fahrhebel: Tippen verstellt fein, Halten zieht zügig durch",
-  "Der Blick mit der Maus folgt weich",
-  "Tieferes Rollgeräusch, das mit Tempo und Gleis schwankt, dazu Schweißnähte je Drehgestell",
-  "Kurvenquietschen klingt nach Metall statt nach einem Ton aus dem Rechner",
-  "Innen klingt alles nach Wagenkasten, Fahrgäste murmeln je nach Besetzung",
-  "Eigenes Logo direkt in den Einstellungen einlesen",
-  "Eigene Ansagen je Haltestelle auswählen, der Dateiname ist dabei egal"
+  "Vom Fahrersitz aufstehen: um den Sitz herum, durch die Kabinentür, durch den ganzen Wagen, hinsetzen, jede Tür von Hand öffnen und aussteigen",
+  "Draußen frei gehen, auf Bahnsteig, Gehweg, Fahrbahn, Schotter und Rasen. Autos halten vor dir an, Bahnen klingeln",
+  "Die Feststellbremse bleibt angelegt, die Uhr läuft weiter, und dieselbe Taste bringt dich zurück auf den Sitz",
+  "Echte Aufnahmen für Rollen innen und außen, Schläge auf Weichen und Stößen, Schritte, Dieselbusse, Regen, Wind und Vögel. Sie stammen von anderen Bahnen und Orten, nicht vom M8D",
+  "Beim Queren eines anderen Gleises schlägt jedes Drehgestell zweimal über die Lücken, der Wagen ruckt dazu",
+  "Andere Bahnen und Busse sind beim Vorbeifahren zu hören, mit Richtung, Entfernung und Tonhöhe",
+  "Andere Bahnen haben durchsichtige Scheiben mit Innenraum, Sitzen, Fahrgästen und Fahrer",
+  "Zielanzeige vorn und hinten",
+  "Vorn weißes, hinten rotes Licht, Bremslicht und Blinker leuchten auch am Tag sichtbar, an Bahnen, Bussen und Autos",
+  "Neuer Stadtbus: gerundete Karosserie, Fensterband mit Innenraum, Türen, Spiegel, Zielanzeigen vorn, hinten und an der Seite",
+  "Adenauerplatz nach dem Luftbild der Stadt neu gezeichnet: alle Fahrspuren, Pfeile, Haltelinien, Inseln, rote Radwege, Sperrflächen, Busspur und Großleuchten",
+  "Ovales Hochhaus am Adenauerplatz und Naturkunde-Museum als eigene Gebäude",
+  "Dachfarbe und Dachform von über 6000 Häusern aus dem Luftbild abgeleitet",
+  "Fahrbahnen grauer, Hecken als durchgehender Körper statt Blöcke, Schotterbett bis zum Rand sichtbar",
+  "Logo und Aufnahmen lassen sich über Links laden, mehrere auf einmal. Das Spiel holt sie direkt auf deinen Rechner"
  ]
 }

@@ -93,13 +93,39 @@ function loesch(){const L=new GB(),S=new GB(),D=new GB(),li=new GB(),re=new GB()
   for(const s of[1,-1]){band(B,s,3,-1.0+.08,4.02,.665,.775,()=>1.24);band(B,s,9,-3.86,-1.52,1.02,1.36,()=>1.21);band(B,s,3,.74,2.02,1.05,1.36,()=>1.24)}heck(B,4,.60,.78,4.24,1.15,-1.15,0);heck(B,9,2.82,3.04,4.058,.80,-.80,0);heck(B,9,1.40,1.56,zv-.034,.62,-.62,1);
   const b=blau(D,[-3.55,2.93,1.9],[[1,[0,4.10,2.48,0,3.14]]]);return{...b,dk:B.geo(),b:L.geo(),gl:S.geo(),sw:D.geo(),li:li.geo(),re:re.geo(),l:8.2}}
 // Stadtbus, 12 m, Niederflur, eigene Form ohne Hersteller
-function bus(){const L=new GB(),S=new GB(),D=new GB(),li=new GB(),re=new GB(),dk=[.035,.037,.04],bl=[.03,.16,.42],gs=[1,1,1];const bx=(Q,x,y,z,w,h,l,c)=>Q.box(x,y,z,w,h,l,0,c,{boden:1});const V=-6,H=6;koffer(L,V,H,2.52,.30,3.02,.17);bx(D,0,.16,0,2.2,.16,11.4,dk);koffer(L,-3.6,3.2,1.9,3.0,3.24,.06);
-  {const n=14,y0=.98,y1=2.92,zz=x=>V-.05-.13*(1-(x/1.2)**2),vt=(x,y)=>{const nx=x*.18,l=hypot(nx,1);return S.v(x,y,zz(x)-(y-y0)*-.035,nx/l,.03,-1/l,0,0,W)},K=[];for(let i=0;i<=n;i++){const x=-1.2+2.4*i/n;K.push([vt(x,y0),vt(x,y1)])}for(let i=0;i<n;i++)S.i.push(K[i][0],K[i][1],K[i+1][0],K[i+1][0],K[i][1],K[i+1][1]);
-    const w=(ya,yb,c,B)=>{for(let i=0;i<n;i++){const a=-1.215+2.43*i/n,b=-1.215+2.43*(i+1)/n,q=(x,y)=>[x,y,zz(x)+.012];B.quad(q(b,ya),q(a,ya),q(a,yb),q(b,yb),[0,0],[1,0],[1,1],[0,1],c)}};w(.36,.99,W,L);w(.28,.42,dk,D);for(const s of[1,-1])D.quad([s*1.2,.36,V-.05],[s*1.262,.36,V+.05],[s*1.262,2.94,V+.05],[s*1.2,2.94,V-.05],[0,0],[1,0],[1,1],[0,1],dk);D.quad([1.2,2.915,V+.02],[-1.2,2.915,V+.02],[-1.2,2.90,V-.12],[1.2,2.90,V-.12],[0,0],[1,0],[1,1],[0,1],dk)}
-  bx(D,0,2.60,V-.150,1.62,.24,.03,[.012,.012,.013]);bx(D,0,2.645,V-.168,1.35,.15,.01,[1.3,.62,.08]);for(const s of[1,-1])bx(D,s*.35,1.0,V-.20,.62,.018,.02,dk);bx(D,0,.47,V-.185,.52,.11,.02,[.86,.86,.84]);bx(S,0,1.35,H+.006,1.9,1.05,.03,gs);bx(D,0,.95,H+.02,.52,.11,.03,[.9,.9,.88]);bx(D,0,2.56,H+.012,.80,.30,.02,[.012,.012,.013]);bx(D,0,2.62,H+.026,.40,.17,.01,[.95,.45,.06]);
-  for(const s of[1,-1]){const X=s*1.263;bx(S,X,1.08,.45,.012,1.45,10.1,gs);for(let z=-4.5;z<5.6;z+=1.48)bx(D,X+s*.004,1.06,z,.010,1.49,.07,dk);for(const[a,b]of[[-5.9,-3.93],[-2.67,2.02],[3.28,5.9]])bx(D,X,.34,(a+b)/2,.012,.34,b-a,bl);bx(D,X,2.62,.3,.012,.07,11.2,bl);if(s>0)for(const z of[-5.1,-.2,4.0]){bx(S,X+.010,.40,z,.012,2.12,1.22,gs);for(const t of[-.63,0,.63])bx(D,X+.018,.38,z+t,.012,2.16,.05,[.55,.57,.6])}
-    bx(D,s*1.34,2.56,V-.10,.16,.05,.05,dk);bx(D,s*1.42,2.02,V-.16,.05,.56,.05,dk);ei(D,s*1.42,1.98,V-.18,.10,.21,.07,dk);bx(D,s*.93,.60,V-.115,.42,.21,.05,[.03,.03,.034]);bx(li,s*.84,.64,V-.142,.15,.13,.03,W);bx(li,s*1.03,.64,V-.118,.15,.13,.03,W);bx(D,s*1.08,.88,H+.012,.20,.62,.03,dk);bx(re,s*1.08,1.16,H+.03,.15,.15,.03,W);bx(re,s*1.08,.95,H+.03,.15,.15,.03,W);for(const z of[-3.3,2.65])rad(D,s,1.274,z,.48)}
-  return{b:L.geo(),gl:S.geo(),sw:D.geo(),li:li.geo(),re:re.geo(),l:12}}
+let BZ=null;export function busAnzeige(){if(BZ)return BZ;const c=document.createElement('canvas');c.width=512;c.height=64;const g=c.getContext('2d');g.fillStyle='#050505';g.fillRect(0,0,512,64);g.fillStyle='#ffa62b';g.font='600 46px "Barlow Condensed",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Betriebsfahrt',256,34);const d=g.getImageData(0,0,512,64);for(let y=0;y<64;y++)for(let x=0;x<512;x++)if(y%4===3||x%4===3){const k=(y*512+x)*4;d.data[k]*=.25;d.data[k+1]*=.25;d.data[k+2]*=.25}g.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return BZ=new THREE.MeshBasicMaterial({map:t})}
+function bus(){const L=new GB(),S=new GB(),D=new GB(),li=new GB(),re=new GB(),E=new GB(),dk=[.030,.032,.035],bl=[.03,.16,.42],si=[.55,.57,.59];const bx=(Q,x,y,z,w,h,l,c)=>Q.box(x,y,z,w,h,l,0,c,{boden:1});const V=-6,H=6,B=1.265;
+  // Querschnitt: Seitenwand leicht eingezogen, Dachkante gerundet. Längs: Bug und Heck laufen gerundet zu
+  const prof=[[1.225,.30],[1.262,.42],[1.265,1.02],[1.255,1.8],[1.225,2.58],[1.17,2.80],[1.06,2.95],[.86,3.02],[0,3.05]],n=prof.length;
+  const zw=[];for(let i=0;i<=10;i++)zw.push([V+.42*(1-cos(i/10*PI/2)),i/10]);zw.push([0,1]);for(let i=10;i>=0;i--)zw.push([H-.22*(1-cos(i/10*PI/2)),i/10+2]);
+  const breit=([z,t])=>t>=2?.90+.10*sin((t-2)*PI/2):.80+.20*sin(t*PI/2);const neig=(z,y)=>z<V+.5?(y-.3)*.045*(1-(z-V)/.5):0;
+  const band=(Q,j0,j1,c,aus=0,ia=0,ie=zw.length-1)=>{const k=Q.i.length;for(let i=ia;i<ie;i++)for(let j=j0;j<j1;j++)for(const s of[1,-1]){const p=(a,b)=>[s*(prof[b][0]*breit(zw[a])+aus),prof[b][1],zw[a][0]+neig(zw[a][0],prof[b][1])];const N=(a,b)=>{const h=b<n-1?[prof[b+1][1]-prof[max(0,b-1)][1],-(prof[b+1][0]-prof[max(0,b-1)][0])]:[0,1],l=hypot(...h)||1,q=zw[a][1],zz=q>=2?1-(q-2):-(1-q);const m=hypot(h[0]/l,h[1]/l,zz);return[s*h[0]/l/m,h[1]/l/m,zz/m]};const v=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([a,b])=>Q.v(...p(a,b),...N(a,b),0,0,c));Q.i.push(v[0],v[1],v[2],v[0],v[2],v[3])}Q.richte(k)};
+  band(L,0,2,W);band(L,4,n-1,W);band(L,2,3,W,0,10,12);
+  // Fensterband rundum, unten weiße Brüstung bis 1,06 m
+  band(S,2,4,W);
+  // Bug und Heck schließen
+  const stirn=(z,q,y0,y1,x,Q,c,wo=0,N=12)=>{const k=Q.i.length,f=(i,y)=>{const u=-x+2*x*i/N,g=z+q*(wo+.10*(1-(u/x)**2))+(q<0?neig(V,y):0);return[u,y,g]};for(let i=0;i<N;i++)Q.quad(f(i,y0),f(i+1,y0),f(i+1,y1),f(i,y1),[i/N,0],[(i+1)/N,0],[(i+1)/N,1],[i/N,1],c);for(let t=k;t<Q.i.length;t++){const v=Q.i[t]*3,u=Q.p[v]/x;Q.n[v]=u*.35;Q.n[v+1]=.03;Q.n[v+2]=q*.93}Q.richte(k)};
+  const x0=1.265*.80,x1=1.265*.90;stirn(V,-1,.30,1.04,x0,L,W);stirn(V,-1,1.04,2.60,x0-.01,S,W,.004);stirn(V,-1,2.60,3.0,x0*.93,D,[.012,.012,.013]);stirn(V,-1,.26,.40,x0,D,dk,.012);stirn(H,1,.30,1.42,x1,L,W);stirn(H,1,1.42,2.42,x1-.16,S,W,.006);stirn(H,1,1.36,2.98,x1*.95,L,W,-.01);stirn(H,1,.26,.42,x1,D,dk,.012);for(const s of[1,-1])bx(L,s*(x1-.10),1.42,H+.045,.16,1.0,.05,W);
+  bx(D,0,.16,0,2.2,.18,11.2,dk);
+  // Dach: Klimagerät, Luke, Verkleidung
+  bx(L,0,3.02,-2.4,1.75,.20,2.5,[.93,.94,.94]);bx(D,0,3.10,-2.4,1.5,.125,2.2,[.42,.44,.46]);bx(L,0,3.02,2.9,1.6,.16,1.7,[.93,.94,.94]);bx(D,0,3.04,.6,.8,.03,.8,[.5,.52,.54]);
+  for(const s of[1,-1]){const X=s*B;
+    // Fensterstege, Zierstreifen in Blau, Wartungsklappen
+    for(const z of[-4.42,-2.55,-1.05,.45,1.90,3.40,4.75])bx(D,s*(1.253),1.02,z,.018,1.58,.065,dk);bx(D,s*1.262,1.0,.2,.012,.035,11.2,dk);bx(D,s*1.236,2.56,.2,.016,.05,11.2,dk);
+    for(const[a,e]of[[-5.4,-3.98],[-2.72,2.05],[3.33,5.7]])bx(D,X,.36,(a+e)/2,.010,.30,e-a,bl);for(const z of[-1.9,-.6,.8,4.1,5.0])bx(D,s*1.267,.44,z,.004,.50,.010,[.55,.56,.57]);
+    // Radläufe
+    for(const z of[-3.3,2.7]){for(let k=0;k<12;k++){const a=k/12*PI,e=(k+1)/12*PI,p=(t,r)=>[s*1.272,.48+sin(t)*r,z+cos(t)*r];const q=D.i.length;D.quad(p(a,.55),p(e,.55),p(e,.61),p(a,.61),[0,0],[1,0],[1,1],[0,1],dk);D.richte(q)}rad(D,s,1.262,z,.48)}
+    // Türen rechts: zwei Flügel mit Glas bis unten
+    if(s>0)for(const z of[-5.02,-.30,3.98].slice(0,3)){bx(S,1.266,.42,z,.014,2.10,1.24,W);for(const t of[-.63,0,.63])bx(D,1.276,.38,z+t,.014,2.20,.05,dk);for(const y of[.38,2.54])bx(D,1.276,y,z,.014,.05,1.28,dk);for(const t of[-.10,.10])D.rohr([1.284,.95,z+t],[1.284,1.75,z+t],.013,6,[.85,.86,.86])}
+    // Außenspiegel als Fühler, Leuchten vorn und hinten
+    D.rohr([s*.98,2.72,V-.02],[s*1.36,2.60,V-.34],.022,7,dk);D.rohr([s*1.36,2.60,V-.34],[s*1.40,2.34,V-.38],.022,7,dk);ei(D,s*1.41,2.10,V-.38,.095,.24,.075,dk);
+    ei(D,s*.80,.70,V-.075,.235,.135,.07,[.02,.02,.022]);ei(li,s*.70,.70,V-.125,.082,.082,.05,W);ei(li,s*.88,.70,V-.095,.075,.075,.05,W);for(let k=0;k<5;k++)bx(li,s*(.58+k*.085),.585,V-.125+k*.012,.06,.018,.03,W);
+    ei(D,s*1.03,1.02,H+.05,.075,.30,.05,[.04,.02,.02]);ei(re,s*1.03,1.18,H+.075,.055,.055,.045,W);ei(re,s*1.03,.98,H+.075,.055,.055,.045,W);
+    D.rohr([s*.30,1.10,V-.13],[s*.02,1.95,V-.10],.011,5,dk)}
+  // Zielanzeigen vorn, hinten, rechts
+  const an=(x,y,z,w,h,ry)=>{const c=cos(ry),q=sin(ry),p=(a,v)=>[x+c*a,y+v,z-q*a];E.quad(p(-w/2,-h/2),p(w/2,-h/2),p(w/2,h/2),p(-w/2,h/2),[0,0],[1,0],[1,1],[0,1],W)};an(0,2.78,V-.02,1.55,.23,PI);an(0,2.70,H+.115,1.15,.20,0);an(1.262,2.40,-3.55,1.25,.17,PI/2);
+  bx(D,0,.44,V-.135,.52,.11,.02,[.86,.86,.84]);bx(D,0,.60,H+.115,.52,.11,.02,[.9,.9,.88]);for(let k=0;k<4;k++)bx(D,0,.82+k*.10,H+.105,1.1,.05,.012,[.70,.71,.72]);
+  return{b:L.geo(),gl:S.geo(),sw:D.geo(),li:li.geo(),re:re.geo(),led:E.geo(),l:12.2}}
 // Lieferwagen mit Koffer, 7 m
 function lkw(){const L=new GB(),S=new GB(),D=new GB(),li=new GB(),re=new GB(),dk=[.035,.037,.04],gs=[1,1,1];const bx=(Q,x,y,z,w,h,l,c)=>Q.box(x,y,z,w,h,l,0,c,{boden:1});const V=-3.6;koffer(L,V,-1.75,2.1,.52,2.42,.18);const K=new GB();koffer(D,-1.6,3.6,2.3,.86,3.05,.05,[.86,.87,.87]);bx(D,0,.5,.9,1.0,.34,5.4,dk);bx(D,0,.42,V-.03,2.08,.34,.12,dk);bx(S,0,1.36,V-.006,1.86,.86,.03,gs);bx(D,0,.62,V-.09,.52,.11,.03,[.9,.9,.88]);
   for(const s of[1,-1]){bx(S,s*1.053,1.36,-2.75,.012,.72,1.05,gs);for(const z of[-3.42,-2.1])bx(D,s*1.052,.62,z,.010,1.6,.014,dk);bx(D,s*1.24,1.35,-3.35,.2,.42,.12,dk);bx(li,s*.80,.80,V-.02,.36,.18,.05,W);bx(re,s*1.0,.66,3.62,.18,.14,.05,W);for(const z of[-2.75,2.05])rad(D,s,1.06,z,.40);bx(D,s*1.155,.9,1,.01,2.1,.02,[.6,.6,.6])}bx(D,0,.88,3.61,.02,2.1,.02,[.5,.5,.5]);
