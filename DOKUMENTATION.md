@@ -1,30 +1,31 @@
-# Dokumentation zu Version 2.2.0
+# Dokumentation zu Version 2.3.0
 
 ## Neu
 
-- Jedes Auto in den Nebenstraßen hat einen zufälligen Start und ein zufälliges Ziel: ausparken, blinken, abbiegen, an geparkten Autos vorbeifahren, wieder einparken
-- Autos wechseln an Einmündungen zwischen Nebenstraße und Hauptstraße, jedes mit eigener Ausfahrt
-- Fußgänger gehen von Haustür, Haltestelle oder Seitenstraße zu einem eigenen Ziel. Wer zur Haltestelle will, stellt sich auf den Bahnsteig und fährt mit, wer aussteigt, geht weiter
-- Am Überweg warten sie, bis die Anlage den Weg freigibt
-- Hauptbahnhof: Treppe zwischen Ebene −3 und −2, Verteilerebene, Gang, Rampe mit zwei Fahrsteigen und Glasdach bis auf die Straße
-- Jahnplatz: Verteilerhallen im Süden und Norden, vier Ausgänge mit Treppe und Rolltreppe, Dächer der Bushaltestellen auf dem Platz
-- Fahrgäste benutzen alle Wege. Zu Fuß (Taste Y) kommst du selbst vom Bahnsteig bis auf die Straße
-- Über den Tunnelbahnhöfen steht jetzt die Stadt
-- Wände aus Schalungsbeton mit Fugen, Ankerlöchern und Wasserspuren
-- Kabelpritschen, Funkkabel, Löschwasserleitung, Notgehweg mit Handlauf, Fluchtwegschilder mit Entfernung, Notrufe, Techniktüren und Mittelstützen
-- In jeder Ansicht mit der Maus frei drehen, mit der rechten Taste verschieben, mit dem Mausrad zoomen
-- Neue Einstellung: Mitdrehen der Kamera in Kurven lässt sich abschalten
+- Alle 19 oberirdischen Haltestellen einzeln nachgebaut: blaue Unterstände mit schrägen Dachplatten, Zahl der Dächer, Sitze, Laternen und Mülleimer je Haltestelle
+- Gaswerkstraße, Normannenstraße und Brackwede Kirche mit dunklen Rahmen, Glasdach, Holzbänken und Lichtstelen
+- Senne mit langem Flachdach, blauem Rahmenbau und Dienstraum am Kopfende
+- Rotbraune Bahnsteigwände an der Artur-Ladebeck-Straße, graue mit Überstand an den Außenästen
+- Heidegärten nur über Treppen, Kattenkamp und Bethel nur über eine Rampe, Deciusstraße und Johannesstift mit Treppe und Rampe
+- Gärten, Einfahrten, Terrassen und Höfe statt durchgehendem Pflaster
+- Hecken, Lattenzäune, Mauern und Drahtzäune zwischen den Grundstücken, Vorgärten an der Straße
+- Stellplätze mit Linien und parkenden Autos an Betrieben und Wohnblocks
+- Weiße Häuser an Johannesstift und Deciusstraße, Ziegelhalle und Schornstein an der Sudbrackstraße, Blechhallen am Eggeweg
+- Waldboden grün und braun statt rötlich, Flachdächer grau statt braun
+- Alle 22 Haltestellen sind an die Fußwege angeschlossen
+- An Übergängen ohne Ampel warten Fußgänger, bis kein Zug kommt
+- Obergrenze für den Zeichenaufwand wird an jeder Haltestelle geprüft
 
 ## Behobene Fehler
 
-- Beim Gehen im Tunnelbahnhof schob dich ein Zug eine Ebene tiefer zur Seite
-- Fußgänger glitten an Stufen und Rampen durch den Boden
-- Die Oberfläche über Hauptbahnhof und Jahnplatz war leer
+- An Johannesstift, Eggeweg und Senne verschwanden Aussteigende am Bahnsteigende
 
 ## Offen oder nicht belegt
 
+- Haltestellen: Zahl der Dächer, Sitze und Laternen folgt dem Stadtbahn-Wiki, Form und Farbe den Fotos dort. Maße der Dächer sind geschätzt. Für Brackwede Friedhof lag keine Vorlage vor, an Schildesche und Kattenkamp ist die Dachform angenommen. Eine Erneuerung in Bethel ist nicht berücksichtigt.
+- Gärten, Hecken, Zäune, Einfahrten und Stellplätze sind ergänzt. Der Stadtplan enthält sie nicht. Standort und Höhe von Schornstein und Kühlturm an der Sudbrackstraße sind angenähert.
 - Lage der Zugänge: Glasdach am Hauptbahnhof und die drei südlichen Abgänge am Jahnplatz folgen den Luftbildern. Der nördliche Abgang, alle Gänge und Verteilerebenen unter der Erde, ihre Maße und die Treppe zwischen Ebene −3 und −2 sind angenommen. Aufzüge sind nicht gebaut. Das geschlossene Jahnplatz-Forum fehlt.
-- Start, Ziel und Zahl der Autos und Fußgänger sind ausgedacht, keine Verkehrszählung. Johannesstift, Eggeweg und Senne sind noch nicht an das Fußwegenetz angeschlossen, dort verschwinden Aussteigende am Bahnsteigende.
+- Start, Ziel und Zahl der Autos und Fußgänger sind ausgedacht, keine Verkehrszählung.
 - Einbauten im Tunnel folgen üblicher Bauart in deutschen Stadtbahntunneln, nicht einer Aufnahme aus Bielefeld.
 - Farben, Balkone, Türen, Läden und Straßenmöbel an den Häusern sind ergänzt, ihre Lage und Grundrisse kommen aus der Karte. Der Wald an den Hängen folgt der Waldfläche der Karte und dem Gelände. Platz und Bauform der Uhr am Adenauerplatz sind geschätzt. Dachform und Dachfarbe sind aus dem Luftbild berechnet, die Dachform trifft nach Stichproben bei etwa vier von fünf Häusern zu. Fassaden sind nicht nach dem Vorbild gezeichnet. Dafür fehlen die amtlichen 3D-Gebäudedaten des Landes.
 - Den geschützten Radstreifen an der Artur-Ladebeck-Straße zeigt das Spiel nicht.
@@ -79,6 +80,7 @@
 
 | Daten | Quelle | Stand |
 |---|---|---|
+| Bauart und Ausstattung der oberirdischen Haltestellen | Stadtbahn-Wiki Bielefeld (stadtbahn-bi.wiki), CC BY-SA 4.0; Planunterlagen zur Hauptstraße in Brackwede, Bezirksregierung Detmold | Ausstattung belegt, Maße geschätzt, keine Fotos übernommen |
 | Zugänge Hauptbahnhof und Jahnplatz, Haltestellendächer | Stadt Bielefeld, Luftbilder 2025; © OpenStreetMap-Mitwirkende | oberirdisch nachgezeichnet, unterirdisch angenommen |
 | Fahrspuren am Adenauerplatz, Dachfarben, befestigte Flächen | Stadt Bielefeld, Luftbilder 2025 im Online-Stadtplan, eigene Auswertung | nachgezeichnet, nicht vermessen |
 | Rollgeräusche, Schritte auf Asphalt und Schotter, Diesel, Regen, Hupe | Freesound über ESC-50, CC0: felix.blume, Ryding, JohnsonBrandEditing, mlsulli, RutgerMuller, fastson, yzhamua, cognito perceptu | echte Aufnahmen, andere Fahrzeuge und Orte |

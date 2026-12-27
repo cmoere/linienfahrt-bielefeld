@@ -6,6 +6,14 @@ Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht m
 
 Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
 
+## Neu in 2.3.0
+
+- `src/haltestellen.js`: `VORBILD` beschreibt jede oberirdische Haltestelle (Bauart, Dachfelder, Sitze, Laternen, Automat, Enden, Belag), `haltBau` zeichnet sie. `offen` und `treppe` sagen dem Fußwegenetz, wo man hinaufkommt.
+- `src/grundstuecke.js`: teilt die Fläche zwischen Häusern und Straßen in Gärten, Höfe, Einfahrten und Wege, setzt Hecken, Zäune, Mauern und Stellplätze. Die Grenze liegt dort, wo zwei Häuser gleich weit entfernt sind.
+- `src/wahrzeichen.js`, `UMFELD`: Aussehen einzelner Häuser neben Haltestellen, dazu der Schornstein an der Sudbrackstraße.
+- `src/stadtnetz.js`: Übergänge ohne Anlage, an denen Fußgänger auf Züge achten.
+- `test/stadt.mjs`: Obergrenze für den Zeichenaufwand an jeder Haltestelle.
+
 ## Neu in 2.2.0
 
 - `src/stadtnetz.js`: `Strassennetz` (Kreuzungen und Einmündungen aus den Mittellinien), `Stadtverkehr` (Autos mit Start und Ziel, läuft in `sim.js` als `nv` mit), `Fussnetz` (Gehwege, Ecken, Überwege, Haustüren, Bahnsteige, Tunnelzugänge), `Fussgaenger`.

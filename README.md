@@ -14,7 +14,7 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 
 - Beide Richtungsgleise der Linie 1 mit eigener Lage, Höhe und eigenem Tempo, 35 Weichen, Abstell- und Verbindungsgleise, beide Wendeschleifen
 - Tunnel mit Hauptbahnhof auf zwei Ebenen und Jahnplatz, kurzer Tunnel in Schildesche, Einschnitt mit Brücke in Heidegärten
-- 22 Haltestellen mit eigener Bahnsteiglänge und Türseite, gesperrte Tür an kurzen Bahnsteigen
+- 22 Haltestellen mit eigener Bahnsteiglänge und Türseite, gesperrte Tür an kurzen Bahnsteigen. Dächer, Sitze, Laternen und Automaten je Haltestelle nach dem Stadtbahn-Wiki, Maße geschätzt
 - Zwei Züge: M8D + MB4 + M8D und M8D + M8D, der hintere M8D gedreht
 - Alle Züge der Linie 1 fahren nach dem Fahrplan des gewählten Tages, gültig ab 20.07.2026
 - Virtuelles Stellwerk mit Gleisabschnitten, Fahrstraßen, Weichenlauf und Belegung über die ganze Zuglänge, sichtbar und bedienbar als Stelltisch
@@ -103,6 +103,7 @@ Der Ordner [unreal](unreal/) bereitet eine Fassung mit Unreal Engine 5 vor: Stre
 - Bahnsteiglage und Türsperrung: Angaben aus stadtbahn-bi.wiki
 - Signalstandorte, Signalnamen und Signalbilder: [Stadtbahn-Wiki Bielefeld](https://stadtbahn-bi.wiki), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), auf die Gleislage umgerechnet. Die Daten in `src/signaldaten.js` und `docs/signale-linie-1.csv` stehen unter derselben Lizenz.
 - Bedeutung der Signale: BOStrab, Anlage 4
+- Bauart und Ausstattung der Haltestellen: [Stadtbahn-Wiki Bielefeld](https://stadtbahn-bi.wiki), CC BY-SA 4.0, ohne Übernahme der Fotos
 - Haltestellen: moBiel GmbH und Stadt Bielefeld, Open Data, CC BY 4.0
 - Fahrpläne der Linien 1 bis 4 und Fahrzeugdaten: moBiel GmbH, gültig ab 20.07.2026
 - Menschen und Bewegungen: [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), MIT-Lizenz, © 2020 Microsoft

@@ -1,5 +1,5 @@
 {
- "version": "2.2.0",
+ "version": "2.3.0",
  "datum": "2026-12-27",
  "schnitt": 2,
  "rahmen": 1,
@@ -7,12 +7,12 @@
  "geodaten": "2026.12.26",
  "teile": {
   "spiel": {
-   "v": "2.2.0",
+   "v": "2.3.0",
    "dateien": [
     {
      "n": "game.js",
-     "groesse": 2084453,
-     "sha256": "08f92f0235bf196a85db80b803812801f3da530de035d7244a8680afd877b453"
+     "groesse": 2121884,
+     "sha256": "33eeadf9083e8909aa7e281be4c972e77c75a6e3fde082df2bb8ca235c99ed2a"
     },
     {
      "n": "stil.css",
@@ -98,17 +98,18 @@
   ]
  },
  "notizen": [
-  "Jedes Auto in den Nebenstraßen hat einen zufälligen Start und ein zufälliges Ziel: ausparken, blinken, abbiegen, an geparkten Autos vorbeifahren, wieder einparken",
-  "Autos wechseln an Einmündungen zwischen Nebenstraße und Hauptstraße, jedes mit eigener Ausfahrt",
-  "Fußgänger gehen von Haustür, Haltestelle oder Seitenstraße zu einem eigenen Ziel. Wer zur Haltestelle will, stellt sich auf den Bahnsteig und fährt mit, wer aussteigt, geht weiter",
-  "Am Überweg warten sie, bis die Anlage den Weg freigibt",
-  "Hauptbahnhof: Treppe zwischen Ebene −3 und −2, Verteilerebene, Gang, Rampe mit zwei Fahrsteigen und Glasdach bis auf die Straße",
-  "Jahnplatz: Verteilerhallen im Süden und Norden, vier Ausgänge mit Treppe und Rolltreppe, Dächer der Bushaltestellen auf dem Platz",
-  "Fahrgäste benutzen alle Wege. Zu Fuß (Taste Y) kommst du selbst vom Bahnsteig bis auf die Straße",
-  "Über den Tunnelbahnhöfen steht jetzt die Stadt",
-  "Wände aus Schalungsbeton mit Fugen, Ankerlöchern und Wasserspuren",
-  "Kabelpritschen, Funkkabel, Löschwasserleitung, Notgehweg mit Handlauf, Fluchtwegschilder mit Entfernung, Notrufe, Techniktüren und Mittelstützen",
-  "In jeder Ansicht mit der Maus frei drehen, mit der rechten Taste verschieben, mit dem Mausrad zoomen",
-  "Neue Einstellung: Mitdrehen der Kamera in Kurven lässt sich abschalten"
+  "Alle 19 oberirdischen Haltestellen einzeln nachgebaut: blaue Unterstände mit schrägen Dachplatten, Zahl der Dächer, Sitze, Laternen und Mülleimer je Haltestelle",
+  "Gaswerkstraße, Normannenstraße und Brackwede Kirche mit dunklen Rahmen, Glasdach, Holzbänken und Lichtstelen",
+  "Senne mit langem Flachdach, blauem Rahmenbau und Dienstraum am Kopfende",
+  "Rotbraune Bahnsteigwände an der Artur-Ladebeck-Straße, graue mit Überstand an den Außenästen",
+  "Heidegärten nur über Treppen, Kattenkamp und Bethel nur über eine Rampe, Deciusstraße und Johannesstift mit Treppe und Rampe",
+  "Gärten, Einfahrten, Terrassen und Höfe statt durchgehendem Pflaster",
+  "Hecken, Lattenzäune, Mauern und Drahtzäune zwischen den Grundstücken, Vorgärten an der Straße",
+  "Stellplätze mit Linien und parkenden Autos an Betrieben und Wohnblocks",
+  "Weiße Häuser an Johannesstift und Deciusstraße, Ziegelhalle und Schornstein an der Sudbrackstraße, Blechhallen am Eggeweg",
+  "Waldboden grün und braun statt rötlich, Flachdächer grau statt braun",
+  "Alle 22 Haltestellen sind an die Fußwege angeschlossen",
+  "An Übergängen ohne Ampel warten Fußgänger, bis kein Zug kommt",
+  "Obergrenze für den Zeichenaufwand wird an jeder Haltestelle geprüft"
  ]
 }
