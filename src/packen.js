@@ -1,0 +1,9 @@
+// Feste Kleinteile mit gleichem Material zu einem Körper zusammenfassen: weniger Zeichenaufrufe, gleiches Bild
+import * as THREE from 'three';
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+// Alles, was ein Objekt in seinen Feldern festhält, bewegt sich, wechselt das Material oder ist anklickbar und bleibt einzeln
+export function gehalten(o,S=new Set(),V=new Set(),t=0){if(!o||typeof o!=='object'||V.has(o)||t>7)return S;if(o.isObject3D){S.add(o);return S}if(o.isMaterial||o.isTexture||o.isBufferGeometry||ArrayBuffer.isView(o)||o instanceof Element)return S;V.add(o);if(o instanceof Map||o instanceof Set)for(const x of o.values())gehalten(x,S,V,t+1);else for(const k in o)gehalten(o[k],S,V,t+1);return S}
+export function packe(wurzel,fest=new Set()){let n=0;const G=[];wurzel.traverse(g=>{if(g.children.length>1&&!g.isMesh)G.push(g)});
+  for(const g of G){const K=new Map();for(const m of g.children){if(!m.isMesh||m.isInstancedMesh||m.isSkinnedMesh||fest.has(m)||m.children.length||Array.isArray(m.material)||!m.visible||m.userData.solo||m.onBeforeRender!==THREE.Object3D.prototype.onBeforeRender)continue;m.updateMatrix();if(m.matrix.determinant()<=0)continue;const a=m.geometry.attributes,k=[m.material.uuid,m.castShadow,m.receiveShadow,m.renderOrder,m.name,!!m.geometry.index,m.layers.mask,Object.keys(a).sort().map(q=>q+a[q].itemSize+a[q].array.constructor.name+a[q].normalized).join()].join('|');K.has(k)?K.get(k).push(m):K.set(k,[m])}
+    for(const L of K.values()){if(L.length<2)continue;const geo=mergeGeometries(L.map(m=>m.geometry.clone().applyMatrix4(m.matrix)));if(!geo)continue;const a=L[0],o=new THREE.Mesh(geo,a.material);o.castShadow=a.castShadow;o.receiveShadow=a.receiveShadow;o.renderOrder=a.renderOrder;o.name=a.name;o.layers.mask=a.layers.mask;if(a.matrixAutoUpdate===false)o.matrixAutoUpdate=false;for(const m of L)g.remove(m);g.add(o);n+=L.length-1}}
+  return n}

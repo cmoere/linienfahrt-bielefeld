@@ -14,7 +14,7 @@ export const HANDBUCH=(t)=>[
 ['Dienst','Unter „Dienst“ wählst du, wie viele Fahrten du hintereinander fährst. Nach der Endstation geht es durch die Wendeschleife. Rückt dein Zug laut Tabelle nach Sieker ein, endet der Dienst.'],
 ['Leitstelle und Funk',`${t('funk')} öffnet das Gespräch, die Zifferntasten wählen die Meldung. Unter „Leitstelle“ siehst du alle Züge, Ersatzbusse, Meldungen und das Störungsarchiv. Der Funk ist erfunden und mit keinem echten System verbunden.`],
 ['Betriebslagen und Szenarien','Bei gesperrter Strecke wenden die Züge vorher, auf dem Rest fahren Ersatzbusse. „Szenarien“ stellt fertige Lagen im Menü ein, eigene kannst du speichern.'],
-['Mitfahren','Mit W, A, S, D gehst du, mit der Maus schaust du dich um. E öffnet Türen, steigt ein und aus und setzt dich hin. H ist der Haltewunsch, die Eingabetaste beendet die Mitfahrt.'],
+['Mitfahren','Mit W, A, S, D gehst du, mit der Maus schaust du dich um. Einmal E am Bahnsteig reicht: Sobald die Bahn da ist, gehst du zur nächsten Tür, steigst ein und suchst dir einen freien Platz. Kurz vor deinem Ziel drückst du wieder E und steigst von selbst aus. Eine Bewegungstaste bricht das ab. H ist der Haltewunsch, die Eingabetaste beendet die Mitfahrt.'],
 ['Spielstände','Das Spiel sichert alle zehn Sekunden. Im Pausenmenü legst du eigene Spielstände mit Namen an. Jeder Stand hat eine Prüfsumme und eine Kopie. Ist er beschädigt, springt die Kopie ein.'],
 ['Steuerung anpassen','Unter „Steuerung“ belegst du Tasten neu, richtest Gamepad, Joystick oder Fahrhebel ein und speicherst Profile.'],
 ['Bild und Ton','Unter „Einstellungen“ gibt es fünf Grafikstufen, einen Leistungstest, einzelne Lautstärken, Untertitel, größere Schrift und stärkere Kontraste.'],

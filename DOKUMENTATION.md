@@ -1,22 +1,26 @@
-# Dokumentation zu Version 1.11.0
+# Dokumentation zu Version 1.12.0
 
 ## Neu
 
-- 36 Anzeiger mit einzeln leuchtenden LED, Laufschrift, Wechselseiten, Vollbildmeldungen, Vorlesetaste und Helligkeit nach Umgebungslicht. Im Tunnel stehen Anzeiger nach dem Vorbild der EEO-Geräte, an Senne, Brackwede Kirche und Schildesche Monitore
-- Minuten kommen aus der Lage der Züge im Spiel. Ohne Echtzeit steht dort die Uhrzeit aus dem Fahrplan
-- Störungen, Ersatzverkehr, Fahrtausfall und geändertes Ziel erscheinen von selbst auf Anzeigern, Bildschirmen, Terminal und in der Fahrgast-App
-- Neues Fahrerterminal mit Touchscreen und vier Direkttasten: Anmeldung, Fahrt, Haltestelle, Ziel, Ansagen, Nachrichten mit Antwort, Sprechwunsch, Türen, Diagnose, Dienstwechsel. Der bisherige Bordrechner bleibt wählbar
-- Fahrtziel unterwegs ändern: Zug, Anzeiger, Ansagen und Leitstelle übernehmen es
-- Doppelbildschirme mit Linienverlauf, nächster Haltestelle, Anschlüssen und Meldungen
-- Außenanzeigen mit „Nicht einsteigen“, „Fahrschule“, „Außer Betrieb“ und Wechseltext
-- Anzeiger fernsteuern und testen, Meldungen schreiben mit Vorschau und Textprüfung, alle Anzeigen live ansehen, Geräte im Zug stören und beheben, Fahrten ausfallen lassen
-- Geräteeditor: Anzeiger versetzen, ergänzen, löschen, rückgängig machen, als Datei sichern
-- Fahrscheindrucker aus dem Bus und Fahrscheinautomat mit Tarif nach Datum, Druck, Storno, Abrechnung und Störungen. Alles nur gespielt, jeder Beleg trägt den Aufdruck „Simulation – nicht zur Fahrt gültig“
-- Beim Mitfahren bedienst du den Automaten mit F und die Vorlesetaste mit V
+- Schatten, Lichter, Bäume, geparkte Autos und Züge kosten deutlich weniger Rechenzeit
+- Bild automatisch anpassen: Kommt die Grafikkarte nicht mit, sinkt die innere Auflösung in kleinen Stufen und steigt wieder, sobald Luft ist. Abschaltbar in den Einstellungen
+- Die Fahrt läuft auch bei wenigen Bildern je Sekunde in echter Zeit
+- Kahle Bäume im Winter mit gebogenen Ästen und feinen Zweigen
+- Fahrgäste tragen außerhalb des Sommers lange Kleidung
+- Kleinere Sonne, hellere Morgendämmerung, Straßenlaternen in natürlichem Weiß
+- Im Führerstand sind die Anzeigen kleiner und lassen das Pult frei
+- Mit E steigst du von selbst ein: Du gehst zur nächsten Tür, öffnest sie und suchst dir einen freien Platz. Am Ziel bringt dich E wieder hinaus
+- Der Hinweis mit den Tasten ist beim Mitfahren immer sichtbar
 
 ## Behobene Fehler
 
-- Die alten Anzeiger zeigten nur vier Zeilen ohne Meldungen und an allen Haltestellen dasselbe Gerät
+- Auf schwächeren Grafikkarten lief die Fahrt in Zeitlupe
+- Geparkte Autos verschwanden, wenn ein Abschnitt neu geladen wurde
+- Sterne standen nach Sonnenaufgang am Himmel
+- Aushänge im Wagen waren spiegelverkehrt
+- Außenkamera und Streckenkamera standen hinter Bäumen und Laternen
+- In der Pause wurde das Bild schwarz
+- Der Knopf Speichern und zum Hauptmenü stand auch da, wenn die Fahrt nicht gespeichert werden konnte
 
 ## Offen oder nicht belegt
 

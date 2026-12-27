@@ -51,7 +51,7 @@ Was geschätzt oder nicht belegt ist, steht in [DOKUMENTATION.md](DOKUMENTATION.
 
 ## Leistung
 
-Die Grafik braucht eine eigene oder aktuelle eingebaute Grafikkarte. Wenn das Bild ruckelt, stell in den Einstellungen die Grafik auf die niedrige Stufe.
+Die Grafik braucht eine eigene oder aktuelle eingebaute Grafikkarte. Das Spiel passt die innere Auflösung an deine Grafikkarte an. Ruckelt es trotzdem, stell in den Einstellungen eine niedrigere Stufe ein.
 
 ## Steuerung
 

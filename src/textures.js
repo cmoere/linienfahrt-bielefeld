@@ -107,3 +107,9 @@ export class Atlas{constructor(w=2048,h=2048){[this.c,this.g]=cv(w,h);this.w=w;t
     q={u0:(this.x+1)/this.w,u1:(this.x+w-1)/this.w,v1:1-(this.y+1)/this.h,v0:1-(this.y+h-1)/this.h};this.x+=w+4;this.row=Math.max(this.row,h);this.m.set(key,q);this.t.needsUpdate=true;return q}}
 
 export function waldboden(jz){const[c,g]=cv(512,512),r=rng(31);const F=jz==='schnee'?['#e9eef1','#dfe6ea','#c9cdc9']:/sommer|fruehling/.test(jz)?['#59603a','#6b6a42','#4a5230']:['#7a5f40','#8f6b3e','#5d4b34'];g.fillStyle=F[0];g.fillRect(0,0,512,512);for(let i=0;i<5200;i++){g.fillStyle=F[r()*3|0];g.globalAlpha=.35+r()*.5;g.beginPath();g.ellipse(r()*512,r()*512,2+r()*5,1.5+r()*3,r()*3,0,7);g.fill()}g.globalAlpha=1;korn(g,512,512,r,20);return tex(c)}
+
+// Zweigfächer für kahle Bäume: vom unteren Rand aus verästelt, Spitzen fein
+let ZWB=null;export function zweigBild(){if(!ZWB){const N=512,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let z=91;const r=()=>(z=(z*16807)%2147483647)/2147483647;g.fillStyle='rgba(124,110,96,.004)';g.fillRect(0,0,N,N);g.lineCap='round';
+  const zw=(x,y,a,l,w,t)=>{const n=Math.max(4,l/15|0);let k=r()<.5?1:-1;for(let i=0;i<n;i++){const b=w*(1-i/n*.75);a+=(r()-.5)*.24-Math.sin(a)*.012;const nx=x+Math.sin(a)*l/n,ny=y-Math.cos(a)*l/n;const h=92+r()*42;g.strokeStyle=`rgb(${h+14|0},${h|0},${h-14|0})`;g.lineWidth=Math.max(1.1,b);g.beginPath();g.moveTo(x,y);g.lineTo(nx,ny);g.stroke();x=nx;y=ny;if(t&&i>0&&r()<(t>1?.74:.5)){k=-k;zw(x,y,a+k*(.45+r()*.45),l*(t>1?.46:.40)*(1.1-i/n*.7)*(.7+r()*.6),b*.6,t-1)}}};
+  zw(N/2,N-2,-.02,N*.90,5.5,2);for(const[a,l]of[[-.66,.66],[.62,.70]])zw(N/2+a*14,N-22-Math.abs(a)*20,a,N*l*.85,3.6,2);ZWB=c}
+  const t=new THREE.CanvasTexture(ZWB);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}

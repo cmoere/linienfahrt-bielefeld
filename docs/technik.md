@@ -6,6 +6,15 @@ Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht m
 
 Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
 
+## Neu in 1.12.0
+
+- `src/viele.js`: gemeinsamer Bestand für Bäume und geparkte Autos, nah genau, fern vereinfacht, ganz fern ohne Schatten.
+- `src/sparlicht.js`: Punktlichter und Schattenabfrage nur für Bildpunkte, die sie erreichen.
+- `src/packen.js`: feste Kleinteile mit gleichem Material werden zu einem Körper zusammengefasst.
+- `src/bild.js`, Klasse `Regler`: misst die Zeit der Grafikkarte (oder die Bildzeit) und stellt die innere Auflösung zwischen 100 und 60 Prozent ein. Beim Leistungstest ist der Regler aus.
+- Schattenkarte 4096 (Hoch) und 3072 (Mittel), jedes zweite Bild neu.
+- Winterbäume entstehen in `src/baeume.js` (`kahlBaum`), das Zweigbild zeichnet `zweigBild` in `src/textures.js`.
+
 ## Neu in 1.11.0
 
 | Datei | Inhalt |

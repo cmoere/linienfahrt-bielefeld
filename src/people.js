@@ -10,10 +10,12 @@ mat4 haltung(){mat4 m=reihe(iA.x);
 m=m*(1.-iA.z)+reihe(iA.y)*iA.z;if(iA.w>.01){mat4 q=reihe(iB.x);m=m*(1.-iA.w)+q*iA.w;}
 #endif
 return m;}`;
-const bau=(m,tK,fein)=>{m.onBeforeCompile=s=>{s.uniforms.tK={value:tK};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+(fein?'#define FEIN\n':'')+KOPF+'\nvarying vec2 vTon;').replace('#include <uv_vertex>','#include <uv_vertex>\nmat4 hM=haltung();vTon=iB.zw;').replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(mat3(hM)*normal);').replace('#include <begin_vertex>','vec3 transformed=(hM*vec4(position,1.)).xyz;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vTon;').replace('#include <map_fragment>',`#include <map_fragment>
+// Außerhalb des Sommers: Strumpfhose statt nackter Beine
+export const BEIN={value:0};const DUENN=/^(Male_Adult_0[28]|Business_Male_07)$/;
+const bau=(m,tK,fein)=>{m.onBeforeCompile=s=>{s.uniforms.tK={value:tK};s.uniforms.uBein=BEIN;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+(fein?'#define FEIN\n':'')+KOPF+'\nvarying vec2 vTon;varying float vBn;').replace('#include <uv_vertex>','#include <uv_vertex>\nmat4 hM=haltung();vTon=iB.zw;vBn=step(position.y,1.)*step(.06,position.y)*step(abs(position.x),.34);').replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(mat3(hM)*normal);').replace('#include <begin_vertex>','vec3 transformed=(hM*vec4(position,1.)).xyz;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vTon;varying float vBn;uniform float uBein;').replace('#include <map_fragment>',`#include <map_fragment>
   #ifdef USE_MAP
-  if(vMapUv.x<.667){vec3 q=diffuseColor.rgb;float l=dot(q,vec3(.3,.59,.11));float haut=smoothstep(.02,.09,q.r-q.g)*smoothstep(.0,.05,q.g-q.b)*smoothstep(.18,.32,l);q=mix(vec3(l),q,mix(vTon.x,1.,haut))*mix(vTon.y,1.,haut);diffuseColor.rgb=q;}
+  if(vMapUv.x<.667){vec3 q=diffuseColor.rgb;float l=dot(q,vec3(.3,.59,.11));float haut=smoothstep(.02,.09,q.r-q.g)*smoothstep(.0,.05,q.g-q.b)*smoothstep(.18,.32,l);if(uBein>.5&&vBn>.9&&haut>.02){q=mix(q,vec3(.018,.019,.024)+.05*l,smoothstep(.02,.4,haut));haut=0.;l=dot(q,vec3(.3,.59,.11));}q=mix(vec3(l),q,mix(vTon.x,1.,haut))*mix(vTon.y,1.,haut);diffuseColor.rgb=q;}
   #endif`)};m.customProgramCacheKey=()=>'leute'+(fein?1:0)+m.type;return m};
 let KA=null;
 // Knochenmatrizen je Figur aus gemeinsamer Bewegung berechnen
@@ -30,7 +32,7 @@ const STEH=['steh','steh','wart','schau','tel','hoer'],GEH=['geh','geh','geh2'],
 const MAX=[64,110,260];
 export class Leute{
   // o: {anzahl verschiedener Figuren, jz Jahreszeit}
-  constructor(scene,o={}){this.s=scene;this.l=[];this.o=o;const D=window.MODELLE.leute.av;const idx=D.map((a,i)=>i).filter(i=>!D[i].dienst&&!(D[i].warm&&o.jz&&o.jz!=='sommer'));const mi=idx.map(i=>[rd(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);const f=mi.filter(i=>D[i].s==='f'&&!D[i].kind),m=mi.filter(i=>D[i].s==='m'&&!D[i].kind),k=mi.filter(i=>D[i].kind);const n=o.arten||20;const W=[];for(let i=0;W.length<n-2&&(f[i]!==undefined||m[i]!==undefined);i++){if(f[i]!==undefined)W.push(f[i]);if(m[i]!==undefined)W.push(m[i])}W.push(...k.slice(0,2));
+  constructor(scene,o={}){this.s=scene;this.l=[];this.o=o;const D=window.MODELLE.leute.av,kalt=o.jz&&o.jz!=='sommer',wi=/winter|schnee/.test(o.jz||'');BEIN.value=kalt?1:0;const idx=D.map((a,i)=>i).filter(i=>!D[i].dienst&&!(D[i].warm&&kalt)&&!(wi&&DUENN.test(D[i].n)));const mi=idx.map(i=>[rd(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);const f=mi.filter(i=>D[i].s==='f'&&!D[i].kind),m=mi.filter(i=>D[i].s==='m'&&!D[i].kind),k=mi.filter(i=>D[i].kind);const n=o.arten||20;const W=[];for(let i=0;W.length<n-2&&(f[i]!==undefined||m[i]!==undefined);i++){if(f[i]!==undefined)W.push(f[i]);if(m[i]!==undefined)W.push(m[i])}W.push(...k.slice(0,2));
     this.nF=W.length;this.FD={};if(o.dienst)D.forEach((a,i)=>{if(a.dienst){(this.FD[a.dienst]=this.FD[a.dienst]||[]).push(W.length);W.push(i)}});
     this.F=W.map(figur);this.G=this.F.map(F=>F.geo.map((g0,j)=>{const g=g0.clone();const N=MAX[j];const A=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4),B=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);A.setUsage(THREE.DynamicDrawUsage);B.setUsage(THREE.DynamicDrawUsage);g.setAttribute('iA',A);g.setAttribute('iB',B);const i=new THREE.InstancedMesh(g,F.mat[j],N);i.instanceMatrix.setUsage(THREE.DynamicDrawUsage);i.count=0;i.frustumCulled=false;i.castShadow=j<2;i.receiveShadow=true;i.customDepthMaterial=F.tiefe;scene.add(i);return{i,A,B,n:0}}));
     this.M=new THREE.Matrix4();this.q=new THREE.Quaternion();this.e=new THREE.Euler();this.v=new THREE.Vector3();this.sc=new THREE.Vector3();this.sitz=[];this.fertig=Promise.all(this.F.map(f=>f.fertig))}
@@ -47,7 +49,7 @@ export class Leute{
   setz(p,d,M,dt){const F=this.F[p.f],g=this.G[p.f];let j=d<this.nah0?0:d<this.nah1?1:2;if(d>this.weit)return;while(j<2&&g[j].n>=MAX[j])j++;const L=g[j];if(L.n>=MAX[j])return;const n=L.n++;L.i.setMatrixAt(n,M);const C=F.C,gk=p.v>1.75?'eil':p.ge;const cg=C[gk],cs=C[p.st]||C.steh;const a=(k,t)=>{const x=((t%k.N)+k.N)%k.N,i=floor(x);return[k.r+i,k.r+(i+1)%k.N,x-i]};
     p.sch=(p.sch||p.ph*9)+dt*(p.v||.6*p.u)/(cg.weg*F.h*p.g)*cg.N;const G=p.u>.01?a(cg,p.sch):null,S=p.u<.99?a(cs,p.ph*15):null;const x=G||S,y=G&&S?S:x;L.A.setXYZW(n,x[0],x[1],x[2],G&&S?1-p.u:0);L.B.setXYZW(n,y[0],0,p.ton[0],p.ton[1])}
   nah0=9;nah1=34;weit=260;
-  guete(q){[this.nah0,this.nah1,this.weit]=[[0,0,0],[4,14,110],[8,30,190],[14,45,260]][q]}
+  guete(q){[this.nah0,this.nah1,this.weit]=[[0,0,0],[4,14,110],[6,26,190],[9,38,260]][q]}
   ende(){for(const G of this.G)for(const L of G){this.s.remove(L.i);L.i.geometry.dispose();L.i.dispose()}}
 }
 // Sitzende und stehende Fahrgäste in einem Zug
