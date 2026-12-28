@@ -1,13 +1,14 @@
 // Adenauerplatz und nördliche Artur-Ladebeck-Straße, nachgezeichnet nach den Luftbildern 2025 der Stadt Bielefeld (CC BY 4.0).
 // Fahrbahnen, Inseln, Radwege, Haltelinien und Pfeile liegen auf wenige Dezimeter genau. Höhen folgen Gleis und Gelände.
-import * as THREE from 'three';import {W} from './geo.js';import {hash2} from './route.js';
+import * as THREE from 'three';import {W} from './geo.js';import {hash2} from './route.js';import {TEILE,TEILE_LG} from './platzteile.js';import {LG} from './platz_lg.js';
 const {sin,cos,PI,hypot,atan2,min,max,floor,ceil,abs,round}=Math;
 const DS=2,CH=100,RAS=3;const P=t=>t.trim().split(/\s+/).map(q=>q.split(',').map(Number));
-export const ZONE=[5560,5882];
+const ZONE=[5560,5882];
 // Außenrand des nachgebauten Bereichs
 const RAND=P(`-476,689 -500,688 -520,685 -540,679 -552,675 -562,668 -567,655 -565,645 -556,630 -548,618 -540,606 -533,596 -600,597 -608,604 -611,610 -622,620 -632,630 -642,640 -650,650 -656,660 -667,670 -679,680 -687,690 -692,700 -697,710 -705,720 -714,730 -724,740 -737,752 -738,758 -752,762 -764,768 -764,811 -757,830 -716,834 -709,828 -688,794 -664,762 -650,744 -641,757 -605,757 -597,746 -580,744 -560,726 -531,725 -480,753 -476,753`);
 // Fahrbahnen
 const FAHR=[
+ `-631.3,642.4 -614.5,637.4 -607.1,640.3 -588.4,653.4 -579.7,658.7 -580.8,672.4 -589.2,672.4 -600.3,691.3 -600.0,702.9 -599.7,707.1 -616.1,711.8 -628.2,714.5 -639.7,711.8 -649.2,711.8 -645.0,705.5 -644.7,700.8 -647.1,696.1 -652.4,695.0 -661.8,697.1 -668.2,689.7 -655.5,675.5 -643.9,662.9`,
  `-588,596 -600,608 -611,620 -618.5,630 -627,640 -634,650 -642,660 -651,670 -660,680 -668,690 -676,700 -683,710 -690.5,720 -700,731 -709,740 -718,748 -727,755 -722,757 -721,762 -726,771 -731,781 -734,787 -728.5,794.5 -719,791.3 -713,788 -709,777 -711,774 -713,769 -713,766 -710,760 -704,750 -697.5,740 -690,730 -683,720 -676,710 -668,700 -663,697 -658,695 -661,686.5 -651,680.5 -641,668 -627,658 -622,647 -617,641 -609,632 -599,620 -590,609 -580,596`,
  `-727,755 -739,761 -749,764 -764,773 -764,781.5 -745,771.5 -733,763 -722.5,754.5 -724,750 -718,747`,
  `-668,690 -661,686.5 -655,687 -648,689 -643,692 -640.5,695 -637.5,700 -636.5,705 -637,710 -640,716 -650,718 -645.5,712 -644.5,707 -645.5,702 -648,698 -652,695.5 -658,695 -663,697 -668,700 -676,705`,
@@ -21,23 +22,24 @@ const FAHR=[
  `-734,787 -728.5,794.5 -730.5,800 -732.5,809 -737,820 -741,829.5 -752,829.5 -747.5,819 -744.5,809 -740,797 -740,788`].map(P);
 // Erhöhte Flächen: g Rasen, p Platten, r roter Radweg, k Kopfsteinpflaster. Letzte Angabe 0 = ohne Bordstein
 const INSEL=[
- ['g',`-629,679 -632.5,673 -632.5,667 -630,661 -625,657 -618,656 -611,657.5 -604,661.5 -599.5,665 -603,670 -610,677.5 -616,676.8 -624,679.5`],
- ['g',`-626,681.5 -618,678.8 -611,678.6 -614,683 -617,685.5`],
- ['g',`-643.5,669 -642.3,676 -640,681 -637,686 -640,689 -647,688 -657.5,686 -656,684 -651,680 -646,674`],
- ['g',`-620,641 -616,640 -606,645 -604,648 -611,649.5 -620,646.3`],
- ['r',`-617.5,638.6 -614.5,637.2 -608,642.8 -610.2,645.4`,0],
- ['g',`-606,650 -602,651 -592,657 -594,660 -604,655.5`],
- ['r',`-601.8,650.2 -598.6,649.8 -590.6,655.6 -592.6,658`,0],
+ ['g',`-630.0,661.6 -628.2,659.5 -626.1,657.9 -623.2,656.7 -619.7,656.2 -616.1,656.5 -612.4,657.4 -608.9,658.7 -604.5,661.2 -599.1,665.1 -601.6,669.5 -604.5,673.2 -607.9,676.8 -610.3,679.7 -613.2,683.8 -616.6,685.3 -620.8,683.7 -626.3,681.4 -629.5,678.4 -631.6,674.7 -632.5,670.8 -632.3,666.6`],
+ ['g',`-644.2,670.7 -643.3,670.6 -642.6,672.6 -641.6,676.3 -640.5,679.7 -638.9,682.6 -636.8,685.3 -633.9,687.4 -630.8,689.2 -628.2,691.4 -622.4,693.4 -623.9,695.3 -627.0,698.7 -631.3,703.7 -635.5,708.1 -636.3,707.1 -636.8,703.4 -638.2,699.7 -640.3,695.8 -642.1,692.9 -643.9,691.7 -647.1,690.0 -650.5,688.4 -654.2,687.2 -657.9,687.0 -656.1,683.7 -652.4,679.2 -648.7,675.0 -646.1,671.8`],
+ ['p',`-656.1,683.3 -651.8,685.3 -647.6,687.1 -643.7,688.4 -640.3,687.6 -637.1,687.1 -633.4,689.5 -630.8,691.8 -628.2,693.4 -629.8,695.8 -632.4,694.2 -635.5,692.4 -638.7,691.1 -642.4,691.7 -645.0,690.3 -649.2,688.7 -652.9,687.5 -657.8,686.7`,0],
+ ['r',`-628.2,693.4 -624.2,695.4 -627.0,698.6 -629.8,695.8`,0],
+ ['g',`-620.9,646.6 -620.9,644.5 -619.7,642.4 -618.2,640.9 -616.3,640.8 -609.1,646.3 -606.6,648.2 -603.7,649.7 -601.3,651.3 -593.2,657.7 -594.7,660.2 -597.6,658.7 -601.8,656.3 -606.1,653.7 -611.8,650.9 -616.1,648.9 -619.2,647.6`],
+ ['p',`-613.6,636.2 -607.1,640.3 -597.6,646.8 -588.5,653.3 -593.2,658.2 -601.8,651.6 -610.3,645.3 -617.0,640.2 -615.3,637.6`],
+ ['r',`-614.7,638.0 -608.9,642.1 -610.3,645.2 -616.7,640.2`,0],
+ ['r',`-598.6,649.7 -590.7,655.8 -592.9,657.9 -601.7,651.5`,0],
+ ['p',`-588.1,660.9 -585.8,658.2 -582.1,655.8 -578.7,654.2 -577.9,658.7 -578.2,661.8 -580.9,666.6 -583.2,665.8 -586.1,665.0`],
+ ['k',`-582.3,657.2 -578.9,654.4 -578.1,658.7 -578.2,660.3 -580.2,659.2`,0],
+ ['r',`-589.6,670.5 -587.3,671.7 -592.3,677.6 -595.7,677.1`,0],
+ ['g',`-571.1,664.6 -568.2,665.5 -567.9,669.1 -570.3,666.6`],
  ['g',`-580,596 -590,609 -599,620 -608,630 -613.6,635 -606,640 -600,643.5 -588.6,651.6 -582,642 -575,632 -567,622 -560,612 -548,597`],
- ['p',`-614.6,635.2 -611.4,636.2 -600,644.4 -588.2,652.6 -589.4,656 -601,648.6 -615.4,638.6`],
  ['g',`-591,667 -589.5,669.5 -597,680 -602,684 -603.5,683 -598,676`],
  ['p',`-589.5,669.5 -587,673.4 -593,680.6 -597.5,689.4 -602,684.4 -597,680`],
  ['g',`-587,673.4 -580,678 -570,684 -558,689 -545,693 -530,697.8 -476,706.2 -476,707.4 -530,699.6 -545,697 -566,691 -575,688 -590,683 -593,680.6`],
  ['g',`-599.5,690 -590,690.6 -575,694.6 -560,698.6 -545,702 -530,705.4 -510,708.6 -476,711.4 -476,712.6 -510,710.4 -530,708.6 -545,706.2 -557,704 -570,701.4 -582,698 -590,695 -600,691.6`],
- ['g',`-641,692 -634,691 -626,692 -622.5,693.5 -628,701 -636,709 -637,705 -638,699.5`],
- ['r',`-629.6,690.8 -626.6,691.4 -626.4,697.6 -629,698.2`,0],
  ['g',`-626,707 -620,702.4 -621,707 -625,709`],
- ['p',`-588,661 -583,655.5 -579,654.5 -577.5,660 -581,667 -586,665`],
  ['k',`-581,667 -576,666 -574.5,670 -576,671.6`],
  ['g',`-651,695.9 -658,695.2 -663,697.2 -668,700.5 -676,710 -683,720 -690,730 -697.5,740 -704,750 -710,760 -713,766 -713,769 -711,774 -708.6,776 -701,774 -697,771 -690,766.5 -680,756 -670,744 -660,731 -654,721 -650,717 -646,711.5 -644.7,707 -645.5,702 -648,698`],
  ['g',`-728.5,794.5 -719,791.3 -727,804 -734,818 -739,829.5 -741,829.5 -737,820 -732.5,809 -730.5,800`],
@@ -72,8 +74,10 @@ const SPUR=[
  [`-764,801.5 -752,798.8`,`-764,792.5 -752,790.6`,[[.36,'d'],[.66,'s']]],
  [`-764,781.5 -745,771.5 -733,763`,`-764,773 -749,764 -739,761`,[[.5,'d']]],
  [`-660,687.6 -648,691 -640,697.6 -638,706`,`-661,695 -651,695 -645,702 -644.6,710`,[[.5,'d']]]].map(([a,b,f])=>[P(a),P(b),f]);
+// Weitere Leitlinien der Platzmitte nach dem Luftbild: d gestrichelt, s durchgezogen, b breite Blockmarkierung
+const STRICH=[['d',`-626.1,644.6 -628.7,647.6`],['d',`-636.6,658.7 -638.4,662.9 -639.3,667.1 -639.8,671.3`],['d',`-630.8,656.1 -632.8,659.2 -634.1,662.9 -634.6,667.1`],['s',`-626.1,651.6 -621.8,651.7 -618.2,652.2 -614.7,652.9`],['d',`-609.7,654.5 -606.1,655.8 -602.4,657.4`],['d',`-601.8,659.7 -597.1,662.5`],['d',`-638.7,676.6 -636.6,680.0 -633.8,683.4`],['d',`-636.3,673.4 -635.2,676.6`],['s',`-635.9,671.6 -635.2,676.3`],['d',`-603.9,678.2 -596.6,667.1`],['d',`-606.1,675.5 -600.3,667.6`],['b',`-630.5,684.2 -627.4,686.3`],['b',`-631.7,685.5 -628.2,688.1`],['b',`-633.2,686.3 -629.6,688.8`],['d',`-619.2,700.3 -611.8,691.8 -604.5,683.4`],['d',`-612.4,697.6 -602.9,687.6`],['d',`-607.9,699.5 -600.3,691.8`],['d',`-608.6,702.9 -606.8,708.7`],['d',`-607.6,705.5 -599.7,703.4`],['d',`-605.0,697.1 -599.7,699.7 -595.0,701.3 -587.1,703.4`],['d',`-606.1,698.9 -599.2,701.3`],['s',`-599.7,703.9 -596.6,702.4`]].map(([a,t])=>[a,P(t)]);
 // Haltelinien und Furten: zwei Endpunkte, Breite, Strichart
-const QUER=[['h',`-614,625.4 -606.4,631.8`],['f',`-616.4,627.8 -608.6,634.4`],['f',`-619.4,631 -611.6,637.6`],['h',`-657,674.2 -649.6,680.2`],['f',`-659.6,676.8 -652.2,683`],['f',`-662.8,680.4 -655.6,686.4`],['h',`-641,678 -633.6,669.6`],['h',`-644.2,705.4 -637.6,701.4`],['h',`-604.2,662.4 -602.6,657.6`],['h',`-635.4,707 -628,713.8`],['f',`-632.2,703.8 -625.6,710`],['f',`-629.2,700.8 -622,707`],['h',`-583.6,674 -578.4,667.6`],['f',`-587,672.6 -581.4,667`],['f',`-590.4,670.8 -585,666`],['f',`-592.4,656.2 -583.8,662`],['f',`-590.2,653.2 -581.8,658.8`],['h',`-728.5,776.5 -722.6,779`],['h',`-717.5,776.5 -711.4,774`],['h',`-747,792 -745.8,797.6`],['f',`-739,789 -741,796.2`],['f',`-736,788.6 -738.4,796`],['h',`-754,812.6 -750.4,809.4`],['f',`-573.6,663.4 -568.6,667.2`,1]].map(([a,t])=>[a,P(t)]);
+const QUER=[['h',`-619.6,629.1 -613.2,633.9`],['f',`-621.7,631.9 -615.1,636.9`],['f',`-623.7,635.3 -618.3,639.7`],['h',`-657.6,676.3 -653.0,679.8`],['f',`-660.4,679.7 -655.8,683.2`],['f',`-661.7,682.2 -657.8,685.2`],['h',`-641,678 -633.6,669.6`],['h',`-644.2,705.4 -637.6,701.4`],['h',`-604.2,662.4 -602.6,657.6`],['h',`-627.9,700.8 -622.9,705.2`],['f',`-626.3,697.2 -621.4,700.6`],['f',`-624.6,695.0 -620.3,697.9`],['h',`-583.6,674 -578.4,667.6`],['f',`-587.6,669.6 -586.2,666.8`],['f',`-584.4,672.4 -580.9,667.5`],['f',`-592.4,656.2 -583.8,662`],['f',`-590.2,653.2 -581.8,658.8`],['h',`-728.5,776.5 -722.6,779`],['h',`-717.5,776.5 -711.4,774`],['h',`-747,792 -745.8,797.6`],['f',`-739,789 -741,796.2`],['f',`-736,788.6 -738.4,796`],['h',`-754,812.6 -750.4,809.4`],['f',`-573.6,663.4 -568.6,667.2`,1]].map(([a,t])=>[a,P(t)]);
 // Pfeile: x, z, Zielpunkt der Richtung, Art l links, g geradeaus, r rechts
 const PFEIL=[[-603,613.6,-610,621.4,'g'],[-598,611,-605,618.6,'g'],[-594.4,607,-601.4,614.6,'l'],[-640.6,655.6,-646.6,662.6,'g'],[-636.6,653.4,-642.6,660.4,'g'],[-632.8,651.4,-638.6,658.4,'l'],[-628.6,649.6,-634.6,656.6,'l'],[-713.6,752,-717.6,759.6,'g'],[-709.6,752.6,-714,760.6,'g'],[-706.4,754,-711,762,'l'],[-652.6,729.6,-645.6,721.8,'l'],[-656.4,725.6,-649.4,718,'l'],[-648.6,733.4,-641.6,726,'g'],[-637,717,-631.6,712,'g'],[-641.4,714.6,-635,709.4,'g'],[-568,624.4,-562,616.4,'g'],[-564.8,626.6,-558.8,618.6,'g'],[-540,686.6,-548,689.8,'r'],[-540.6,689.4,-548.6,692.6,'g'],[-520,693.6,-528,695.4,'r'],[-520.4,696.6,-528.4,698.4,'g'],[-572,672.8,-578,676.6,'g'],[-757,794.4,-750.4,793.4,'g'],[-757,797.4,-750.4,796.2,'g'],[-757.4,800,-751,798.6,'r'],[-641.6,684,-636.6,690,'g']];
 const BUS=[[-562,627,-556,618.6],[-551,609.8,-545,601.4]];
@@ -88,42 +92,67 @@ const BAUM=P(`-658,713 -664,723 -657,729 -674,740 -679,747 -684,752 -680,722 -66
 const WEG={1:P(`-440,705 -476,699.6 -500,696.6 -520,693.6 -540,688.6 -560,681 -578,673 -592,664.4 -606,658 -619,654 -631,657.4 -640,664 -649,674.6 -656,683 -664,692.6 -672,702 -687,722 -703,741 -712,752.6 -719.4,768 -728,784 -735,797 -738.5,810 -742,820 -746,834 -752,850`),'-1':P(`-735,850 -726,836 -717.5,820 -712,811 -705,801 -699,791 -692.5,781 -682,767.6 -670,752 -660,739.6 -651,729.6 -642,720.6 -632,712.4 -618,705.6 -605,701.6 -590,701.6 -570,705.8 -550,709 -530,711.2 -510,712.4 -476,715.8 -440,722`)};
 const inP=(p,x,z)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>z)!==(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])c=!c;return c};
 const randD=(p,x,z)=>{let m=1e9;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[j],b=p[i],dx=b[0]-a[0],dz=b[1]-a[1],t=max(0,min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));m=min(m,hypot(a[0]+dx*t-x,a[1]+dz*t-z))}return m};
-const kasten=RAND.reduce((b,[x,z])=>[min(b[0],x),max(b[1],x),min(b[2],z),max(b[3],z)],[1e9,-1e9,1e9,-1e9]);
-export const imPlatz=(x,z)=>x>kasten[0]&&x<kasten[1]&&z>kasten[2]&&z<kasten[3]&&inP(RAND,x,z);
-// Wie weit ein Punkt in einer Autofahrbahn des Platzes liegt, negativ: außerhalb
-export const platzFahr=(x,z)=>{let m=-9;for(const p of FAHR)m=max(m,(inP(p,x,z)?1:-1)*randD(p,x,z));for(const[,p]of INSEL)m=min(m,(inP(p,x,z)?-1:1)*randD(p,x,z));return m};
-// tief im Platz, dort wird das Gelände darunter abgesenkt
-export const tiefImPlatz=(x,z)=>imPlatz(x,z)&&randD(RAND,x,z)>11.6;
-// Autos: Querabstand je Streckenpunkt und Richtung
-export function platzStrecke(R){const T={1:new Map(),'-1':new Map()};const N0=round(ZONE[0]/DS),N1=round(ZONE[1]/DS);for(const c of[1,-1])for(let i=N0-2;i<=N1+2;i++){const x=R.X[i],z=R.Z[i],nx=cos(R.H[i]),nz=sin(R.H[i]),L=WEG[c];let b=null;for(let k=1;k<L.length;k++){const a=L[k-1],e=L[k],dx=e[0]-a[0],dz=e[1]-a[1],D=nx*-dz+nz*dx;if(abs(D)<1e-6)continue;const t=((a[0]-x)*-dz+(a[1]-z)*dx)/D,w=(nx*(a[1]-z)-nz*(a[0]-x))/D*1;const px=x+nx*t,pz=z+nz*t,l=((px-a[0])*dx+(pz-a[1])*dz)/(dx*dx+dz*dz);if(l<-.001||l>1.001||t*c<2)continue;if(!b||abs(t)<abs(b))b=t}if(b)T[c].set(i,b)}
-  // Lücken schließen und glätten
-  R.platzSpur=(i,c)=>T[c].get(i);for(const c of[1,-1]){const A=[];let l=null;for(let i=N0;i<=N1;i++){const v=T[c].get(i);l=v??l;A.push(l??c*8)}for(let q=0;q<3;q++)for(let k=2;k<A.length-2;k++)A[k]=(A[k-2]+A[k-1]+A[k]+A[k+1]+A[k+2])/5;const r=c*5.2;for(let k=0;k<A.length;k++){const e=min(k,A.length-1-k)*DS;if(e<24){const t=e/24,w=t*t*(3-2*t);A[k]=r+(A[k]-r)*w}T[c].set(N0+k,A[k])}}
-  R.platz={a:ZONE[0],e:ZONE[1],in:imPlatz,ix:i=>i>=N0&&i<=N1};R.platzY=(x,z)=>R.nebenY(x,z)-.015}
 const schneide=(p,k,g,mehr)=>{const o=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],A=mehr?a[k]>=g:a[k]<=g,B=mehr?b[k]>=g:b[k]<=g;if(A)o.push(a);if(A!==B){const t=(g-a[k])/(b[k]-a[k]);const q=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];q[k]=g;o.push(q)}}return o};
 const fl=p=>{let a=0;for(let i=0,j=p.length-1;i<p.length;j=i++)a+=p[j][0]*p[i][1]-p[i][0]*p[j][1];return a/2};
 const zwischen=(A,B,f)=>{const re=(L,n)=>{const c=[0];for(let i=1;i<L.length;i++)c.push(c[i-1]+hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]));const o=[];for(let q=0,j=0;q<=n;q++){const s=c[c.length-1]*q/n;while(j<L.length-2&&c[j+1]<s)j++;const t=(s-c[j])/(c[j+1]-c[j]);o.push([L[j][0]+(L[j+1][0]-L[j][0])*t,L[j][1]+(L[j+1][1]-L[j][1])*t])}return o};const n=40,a=re(A,n),b=re(B,n);return a.map((q,i)=>[q[0]+(b[i][0]-q[0])*f,q[1]+(b[i][1]-q[1])*f])};
 const BU={B:['110','101','110','101','110'],U:['101','101','101','101','111'],S:['111','100','111','001','111']};
+// ---------- Ein nachgebauter Platz: D enthält Umriss, Flächen, Linien, Wege
+function macht(D){const{RAND,FAHR,INSEL,SPUR=[],STRICH=[],QUER=[],PFEIL=[],BUS=[],SPERR=[],GROSS=[],AMPEL=[],BAUM=[],TEILE,ras:rasGl}=D;const zone=R=>D.zonen[R.linie],weg=R=>D.WEG[R.linie];
+const kasten=RAND.reduce((b,[x,z])=>[min(b[0],x),max(b[1],x),min(b[2],z),max(b[3],z)],[1e9,-1e9,1e9,-1e9]);
+const imPlatz=(x,z)=>x>kasten[0]&&x<kasten[1]&&z>kasten[2]&&z<kasten[3]&&inP(RAND,x,z);
+// Wie weit ein Punkt in einer Autofahrbahn des Platzes liegt, negativ: außerhalb
+const platzFahr=(x,z)=>{let m=-9;for(const p of FAHR)m=max(m,(inP(p,x,z)?1:-1)*randD(p,x,z));for(const[,p]of INSEL)m=min(m,(inP(p,x,z)?-1:1)*randD(p,x,z));return m};
+// tief im Platz, dort wird das Gelände darunter abgesenkt
+const tiefImPlatz=(x,z)=>imPlatz(x,z)&&randD(RAND,x,z)>(D.behalt?4.2:11.6);
+// Autos: Querabstand je Streckenpunkt und Richtung
+function platzStrecke(R){const ZONE=zone(R),WEG=weg(R);const T={1:new Map(),'-1':new Map()};const N0=round(ZONE[0]/DS),N1=round(ZONE[1]/DS);for(const c of[1,-1])for(let i=N0-2;i<=N1+2;i++){const x=R.X[i],z=R.Z[i],nx=cos(R.H[i]),nz=sin(R.H[i]),L=WEG[c];let b=null;for(let k=1;k<L.length;k++){const a=L[k-1],e=L[k],dx=e[0]-a[0],dz=e[1]-a[1],D=nx*-dz+nz*dx;if(abs(D)<1e-6)continue;const t=((a[0]-x)*-dz+(a[1]-z)*dx)/D,w=(nx*(a[1]-z)-nz*(a[0]-x))/D*1;const px=x+nx*t,pz=z+nz*t,l=((px-a[0])*dx+(pz-a[1])*dz)/(dx*dx+dz*dz);if(l<-.001||l>1.001||t*c<2)continue;if(!b||abs(t)<abs(b))b=t}if(b)T[c].set(i,b)}
+  // Lücken schließen und glätten
+  for(const c of[1,-1]){const A=[];let l=null;for(let i=N0;i<=N1;i++){const v=T[c].get(i);l=v??l;A.push(l??c*8)}for(let q=0;q<3;q++)for(let k=2;k<A.length-2;k++)A[k]=(A[k-2]+A[k-1]+A[k]+A[k+1]+A[k+2])/5;const r=c*5.2;for(let k=0;k<A.length;k++){const e=min(k,A.length-1-k)*DS;if(e<24){const t=e/24,w=t*t*(3-2*t);A[k]=r+(A[k]-r)*w}T[c].set(N0+k,A[k])}}
+  return{D,in:imPlatz,ix:i=>i>=N0&&i<=N1,fahr:platzFahr,tief:tiefImPlatz,spur:(i,c)=>T[c].get(i),baeume:platzBaeume,bau:platzBau,ras:rasGl,insel:(x,z)=>INSEL.some(([k,p])=>k==='g'&&inP(p,x,z))}}
+// Rasengleis: im Luftbild liegen die Gleise auf den Inseln nördlich der Rampe im Gras
 // Bauteile je Streckenabschnitt vorbereiten
-function plane(w){const R=w.R,A=new Map();const ab=(x,z)=>{const q=R.nah(x,z,340);return max(0,min(w.nC-1,floor((q?q.i*DS:5700)/CH)))};const zu=(c,o)=>(A.get(c)||A.set(c,[]).get(c)).push(o);
+function plane(w){const R=w.R,A=new Map();const ab=(x,z)=>{const q=R.nah(x,z,340);return max(0,min(w.nC-1,floor((q?q.i*DS:0)/CH)))};const zu=(c,o)=>(A.get(c)||A.set(c,[]).get(c)).push(o);
   // Abstand zum nächsten Gleis, Nebengleise eingeschlossen
-  const NG=new Map();for(const n of R.netz)if(!n.t)for(let i=1;i<n.p.length;i++){const a=n.p[i-1],b=n.p[i];if(abs(a[0]+630)>170||abs(a[1]-715)>170)continue;const l=hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<l;t+=.8){const x=a[0]+(b[0]-a[0])*t/l,z=a[1]+(b[1]-a[1])*t/l,k=floor(x/4)*4096+floor(z/4);(NG.get(k)||NG.set(k,[]).get(k)).push([x,z])}}
+  const NG=new Map();for(const n of R.netz)if(!n.t)for(let i=1;i<n.p.length;i++){const a=n.p[i-1],b=n.p[i];if(abs(a[0]-D.mitte[0])>170||abs(a[1]-D.mitte[1])>170)continue;const l=hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<l;t+=.8){const x=a[0]+(b[0]-a[0])*t/l,z=a[1]+(b[1]-a[1])*t/l,k=floor(x/4)*4096+floor(z/4);(NG.get(k)||NG.set(k,[]).get(k)).push([x,z])}}
   const gl=(x,z)=>{const q=R.nahG(x,z,true,1);let d=q?q.d:9;const a=floor(x/4),b=floor(z/4);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const p of NG.get((a+i)*4096+b+j)||[])d=min(d,hypot(p[0]-x,p[1]-z));return d};const Y=(x,z)=>R.platzY(x,z);
   // Höhen: Rasen an Gleisen tiefer, sonst Bordhöhe
-  const HO={base:(x,z)=>Y(x,z)-.075-(gl(x,z)<2.4?.09:0),fahr:(x,z)=>Y(x,z),insel:(x,z)=>{const d=gl(x,z),t=max(0,min(1,(d-1.35-RAS*.72)/1.2));return Y(x,z)-.18+(.28)*t*t*(3-2*t)},rad:(x,z)=>HO.insel(x,z)+.012};
+  const HO={base:(x,z)=>Y(x,z)-.075-(gl(x,z)<2.4?.09:0),fahr:(x,z)=>Y(x,z),gleis:(x,z)=>Y(x,z)-.02,insel:(x,z)=>{const d=gl(x,z);if(rasGl(x,z)){const t=max(0,min(1,(d-1.35-RAS*.72)/1.2));return Y(x,z)-.03+.13*t*t*(3-2*t)}const t=max(0,min(1,(d-1.35-RAS*.72)/1.2));return Y(x,z)-.18+(.28)*t*t*(3-2*t)},rad:(x,z)=>HO.insel(x,z)+.012};
   const flaeche=(p,mat,hf)=>{let b=[1e9,-1e9,1e9,-1e9];for(const[x,z]of p){b[0]=min(b[0],x);b[1]=max(b[1],x);b[2]=min(b[2],z);b[3]=max(b[3],z)}for(let i=floor(b[0]/RAS);i*RAS<b[1];i++){const s=schneide(schneide(p,0,i*RAS,true),0,(i+1)*RAS,false);if(s.length<3)continue;for(let j=floor(b[2]/RAS);j*RAS<b[3];j++){const q=schneide(schneide(s,1,j*RAS,true),1,(j+1)*RAS,false);if(q.length<3||abs(fl(q))<.004)continue;zu(ab((i+.5)*RAS,(j+.5)*RAS),{p:q,mat,hf})}}};
-  flaeche(RAND,'gras','base');for(const p of FAHR)flaeche(p,'asphalt','fahr');for(const[a,p,k]of INSEL){flaeche(p,{g:'gras',p:'platten',r:'radrot',k:'pflaster'}[a],a==='r'&&!k?'rad':'insel');if(k){const g=fl(p)>0?1:-1;for(let i=0;i<p.length;i++){const a0=p[i],b0=p[(i+1)%p.length],l=hypot(b0[0]-a0[0],b0[1]-a0[1]),n=max(1,ceil(l/2.5));for(let q=0;q<n;q++){const e=t=>[a0[0]+(b0[0]-a0[0])*t,a0[1]+(b0[1]-a0[1])*t],u=e(q/n),v=e((q+1)/n),m=[(u[0]+v[0])/2,(u[1]+v[1])/2],nx=-(b0[1]-a0[1])/l*g,nz=(b0[0]-a0[0])/l*g;if(!FAHR.some(f=>inP(f,m[0]-nx*.5,m[1]-nz*.5)))continue;zu(ab(...m),{kante:[u,v,nx,nz]})}}}}
+  for(const[a,t]of TEILE)flaeche(P(t),{g:'gras',b:'gras',f:'asphalt',t:'asphalt',p:'platten',r:'radrot',k:'pflaster'}[a],a==='f'?'fahr':a==='t'?'gleis':a==='b'?'base':'insel');for(const[,p,k]of INSEL){if(k){const g=fl(p)>0?1:-1;for(let i=0;i<p.length;i++){const a0=p[i],b0=p[(i+1)%p.length],l=hypot(b0[0]-a0[0],b0[1]-a0[1]),n=max(1,ceil(l/2.5));for(let q=0;q<n;q++){const e=t=>[a0[0]+(b0[0]-a0[0])*t,a0[1]+(b0[1]-a0[1])*t],u=e(q/n),v=e((q+1)/n),m=[(u[0]+v[0])/2,(u[1]+v[1])/2],nx=-(b0[1]-a0[1])/l*g,nz=(b0[0]-a0[0])/l*g;if(!FAHR.some(f=>inP(f,m[0]-nx*.5,m[1]-nz*.5)))continue;zu(ab(...m),{kante:[u,v,nx,nz]})}}}}
   const strich=(a,b,br)=>{const l=hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)return;const nx=-(b[1]-a[1])/l*br/2,nz=(b[0]-a[0])/l*br/2;const n=ceil(l/2.2);for(let q=0;q<n;q++){const e=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],u=e(q/n),v=e((q+1)/n);zu(ab(...u),{p:[[u[0]+nx,u[1]+nz],[v[0]+nx,v[1]+nz],[v[0]-nx,v[1]-nz],[u[0]-nx,u[1]-nz]],mat:'weiss',hf:'fahr',v:.012})}};
   const linie=(L,art,br=.13,an=3,aus=6)=>{let s=0;for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],l=hypot(b[0]-a[0],b[1]-a[1]);if(art==='s')strich(a,b,br);else{let t=0;while(t<l){const ph=(s+t)%(an+aus),r=ph<an?min(l-t,an-ph):min(l-t,an+aus-ph);if(ph<an-1e-6)strich([a[0]+(b[0]-a[0])*t/l,a[1]+(b[1]-a[1])*t/l],[a[0]+(b[0]-a[0])*(t+r)/l,a[1]+(b[1]-a[1])*(t+r)/l],br);t+=max(r,.02)}}s+=l}};
-  for(const[a,b,F]of SPUR)for(const[f,k]of F)linie(zwischen(a,b,f),k);for(const[k,L]of QUER)k==='h'?linie(L,'s',.5):linie(L,'d',.13,.5,.35);
+  for(const[a,b,F]of SPUR)for(const[f,k]of F)linie(zwischen(a,b,f),k);for(const[k,L]of STRICH)k==='s'?linie(L,'s',.13):k==='b'?linie(L,'d',.5,1.1,.6):linie(L,'d',.13,1.6,1.6);
+  // dunkle Streifen neben den Schienen im Rasengleis
+  {const T=[];for(const d of[1,-1]){const G=R.gl[d];let a=1e9,e=-1;for(let u=0;u<G.n;u+=2)if(imPlatz(G.x[u],G.z[u])){a=min(a,u);e=max(e,u)}const L=[];for(let u=a;u<=e;u++)L.push([G.x[u],G.z[u]]);T.push(L)}for(const n of R.netz)if(!n.t&&n.p.some(p=>imPlatz(p[0],p[1])))T.push(n.p);
+    for(const L of T)for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;if(!imPlatz(mx,mz)||!rasGl(mx,mz)||FAHR.some(p=>inP(p,mx,mz))&&!INSEL.some(([k,p])=>inP(p,mx,mz)))continue;const l=hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)continue;const nx=-(b[1]-a[1])/l,nz=(b[0]-a[0])/l;for(const q of[-.5,.5])zu(ab(mx,mz),{p:[[a[0]+nx*(q+.13),a[1]+nz*(q+.13)],[b[0]+nx*(q+.13),b[1]+nz*(q+.13)],[b[0]+nx*(q-.13),b[1]+nz*(q-.13)],[a[0]+nx*(q-.13),a[1]+nz*(q-.13)]],mat:'flach',hf:'fahr',v:-.013,col:[.25,.22,.19]})}}
+  for(const[k,L]of QUER)k==='h'?linie(L,'s',.5):linie(L,'d',.13,.5,.35);
   const form=(o,h,L)=>{const f=[sin(h),-cos(h)],r=[cos(h),sin(h)];return L.map(([q,l])=>[o[0]+r[0]*q+f[0]*l,o[1]+r[1]*q+f[1]*l])};const teil=(p)=>zu(ab(...p[0]),{p,mat:'weiss',hf:'fahr',v:.012});
   for(const[x,z,x2,z2,k]of PFEIL){const h=atan2(x2-x,-(z2-z)),o=[x,z],m=k==='l'?-1:1;const F=q=>teil(form(o,h,q));if(k==='g'){F([[-.08,0],[.08,0],[.08,3.6],[-.08,3.6]]);F([[-.28,3.5],[.28,3.5],[0,5]])}else{F([[-.08,0],[.08,0],[.08,2.6],[-.08,2.6]]);F([[-.08*m,2.2],[-.08*m,2.6],[.7*m,3.5],[.7*m,3.1]]);F([[.6*m,2.7],[.6*m,3.9],[1.25*m,3.3]])}}
   for(const[x,z,x2,z2]of BUS){const h=atan2(x2-x,-(z2-z));[...'BUS'].forEach((c,i)=>BU[c].forEach((r,j)=>[...r].forEach((v,k)=>{if(v==='1'){const q=(i-1)*1.1+(k-1)*.28,l=(4-j)*.75;teil(form([x,z],h,[[q-.14,l],[q+.14,l],[q+.14,l+.75],[q-.14,l+.75]]))}})))}
   for(const[p,[rx,rz]]of SPERR){linie([...p,p[0]],'s',.13);const l=hypot(rx,rz),d=[rx/l,rz/l],n=[-d[1],d[0]];let a=1e9,e=-1e9;for(const q of p){const t=q[0]*n[0]+q[1]*n[1];a=min(a,t);e=max(e,t)}for(let t=a+1;t<e;t+=2){const S=[];for(let i=0,j=p.length-1;i<p.length;j=i++){const A0=p[j][0]*n[0]+p[j][1]*n[1]-t,B0=p[i][0]*n[0]+p[i][1]*n[1]-t;if(A0*B0<0){const k=A0/(A0-B0),x=p[j][0]+(p[i][0]-p[j][0])*k,z=p[j][1]+(p[i][1]-p[j][1])*k;S.push([x*d[0]+z*d[1],x,z])}}S.sort((q,r)=>q[0]-r[0]);for(let i=0;i+1<S.length;i+=2)linie([[S[i][1],S[i][2]],[S[i+1][1],S[i+1][2]]],'s',.5)}}
   for(const p of GROSS)zu(ab(...p),{gross:p});for(const p of AMPEL)zu(ab(p[0],p[1]),{ampel:p});return{A,HO}}
-export function platzBaeume(w){const R=w.R;for(const[x,z]of BAUM){const q=R.nah(x,z,340);if(!q||w.offD(x,z)<4.1)continue;const u=hash2(x*3|0,z*3|0);w.baum[max(0,min(w.nC-1,floor(q.i*DS/CH)))].push({x,z,y:R.platzY(x,z)+.02,art:u<.5?0:1,sc:.78+u*.4,c:floor(u*37)%4,ro:u*6.28})}}
-export function*platzBau(w,c,b,pts,pool){const D=w._platz||(w._platz=plane(w)),L=D.A.get(c);if(!L)return;const J=w.J.gras,HO=D.HO;let n=0;for(const o of L){if(++n%60===0)yield;
-    if(o.p){const G=b(o.mat),h=HO[o.hf],q=o.p,i0=G.p.length/3,s={asphalt:5,gras:3.2,platten:2.6,radrot:3.4,pflaster:2.6,weiss:1}[o.mat];const f=fl(q)<0?[...q].reverse():q;for(const[x,z]of f){let c=W;if(o.mat==='gras'){const v=.80+.34*w.rau(x,z);c=[J[0]*v,J[1]*v,J[2]*v]}else if(o.mat!=='weiss'){const v=.90+.16*w.rau(x*.7+40,z*.7);c=[v,v,v]}G.v(x,h(x,z)+(o.v||0),z,0,1,0,x/s,z/s,c)}if(f.length===3)G.i.push(i0,i0+2,i0+1);else if(f.length===4&&konvex(f)){G.i.push(i0,i0+2,i0+1,i0,i0+3,i0+2)}else for(const t of THREE.ShapeUtils.triangulateShape(f.map(p=>new THREE.Vector2(p[0],p[1])),[]))G.i.push(i0+t[0],i0+t[2],i0+t[1])}
+function platzBaeume(w){const R=w.R;for(const[x,z]of BAUM){const q=R.nah(x,z,340);if(!q||w.offD(x,z)<4.1)continue;const u=hash2(x*3|0,z*3|0);w.baum[max(0,min(w.nC-1,floor(q.i*DS/CH)))].push({x,z,y:R.platzY(x,z)+.02,art:u<.5?0:1,sc:.78+u*.4,c:floor(u*37)%4,ro:u*6.28})}}
+function*platzBau(w,c,b,pts,pool,pl){const D=pl._t||(pl._t=plane(w)),L=D.A.get(c);if(!L)return;const J=w.J.gras,HO=D.HO;let n=0;for(const o of L){if(++n%60===0)yield;
+    if(o.p){const G=b(o.mat),h=HO[o.hf],q=o.p,i0=G.p.length/3,s={asphalt:5,gras:3.2,platten:2.6,radrot:3.4,pflaster:2.6,weiss:1,flach:1}[o.mat];const f=fl(q)<0?[...q].reverse():q;for(const[x,z]of f){let c=W;if(o.mat==='gras'){const v=.80+.34*w.rau(x,z);c=[J[0]*v,J[1]*v,J[2]*v]}else if(o.col)c=o.col;else if(o.mat!=='weiss'){const v=.90+.16*w.rau(x*.7+40,z*.7);c=o.hf==='gleis'?[v*.80,v*.745,v*.68]:[v,v,v]}G.v(x,h(x,z)+(o.v||0),z,0,1,0,x/s,z/s,c)}if(f.length===3)G.i.push(i0,i0+2,i0+1);else if(f.length===4&&konvex(f)){G.i.push(i0,i0+2,i0+1,i0,i0+3,i0+2)}else for(const t of THREE.ShapeUtils.triangulateShape(f.map(p=>new THREE.Vector2(p[0],p[1])),[]))G.i.push(i0+t[0],i0+t[2],i0+t[1])}
     else if(o.kante){const[u,v,nx,nz]=o.kante,G=b('beton'),y=(p,d,k)=>[p[0]+nx*d,k(p[0],p[1]),p[1]+nz*d],K=[1.08,1.08,1.05];const a0=y(u,0,HO.fahr),b0=y(v,0,HO.fahr),a1=y(u,0,HO.insel),b1=y(v,0,HO.insel);a0[1]-=.04;b0[1]-=.04;if(a1[1]-a0[1]<.06&&b1[1]-b0[1]<.06)continue;a1[1]+=.006;b1[1]+=.006;const a2=[a1[0]+nx*.14,a1[1],a1[2]+nz*.14],b2=[b1[0]+nx*.14,b1[1],b1[2]+nz*.14];for(const[p,q,r,s]of[[a0,b0,b1,a1],[a1,b1,b2,a2]]){const k=G.i.length;G.quad(p,q,r,s,[0,0],[.5,0],[.5,.06],[0,.06],K);const i=G.p.length/3-4,wx=p===a0?-nx:0,wy=p===a0?0:1,wz=p===a0?-nz:0;for(let t=0;t<4;t++){G.n[(i+t)*3]=wx;G.n[(i+t)*3+1]=wy;G.n[(i+t)*3+2]=wz}G.richte(k)}}
     else if(o.gross){const p=w.raus(...o.gross,9);if(!p)continue;const x=p.x,z=p.z,y=HO.insel(x,z);b('metall').zyl(x,y,z,.13,.08,11.6,10,[.50,.52,.53]);b('beton').zyl(x,y,z,.34,.30,.25,12,[.8,.8,.78]);b('metall').zyl(x,y+11.4,z,.75,.95,.28,18,[.42,.44,.45]);b('lampe').zyl(x,y+11.32,z,.70,.70,.09,18,W);pts.push(x,y+11.2,z);const q=w.R.nah(x,z,340);if(q)pool.push([q.i*DS,0])}
     else if(o.ampel){const r=o.ampel[2],p=w.raus(o.ampel[0],o.ampel[1],7);if(!p)continue;const x=p.x,z=p.z,y=HO.insel(x,z),q=w.R.nah(x,z,340),h=r===2?-1.25:(q?w.R.H[q.i]:0)+(r>0?PI:0),f=[sin(h),-cos(h)];b('metall').zyl(x,y,z,.06,.05,3.5,8,[.44,.46,.47]);b('matt').box(x+f[0]*-.02,y+2.35,z+f[1]*-.02,.30,.92,.22,h,[.05,.055,.06],{boden:1});const G=b('matt');[[.9,.06,.04],[.12,.10,.03],[.03,.12,.06]].forEach((k,i)=>{G.scheibe([x-f[0]*.14,y+3.10-i*.29,z-f[1]*.14],[-f[0],0,-f[1]],.095,12,k)})}}}
+return platzStrecke}
 const konvex=p=>{let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],c=p[(i+2)%p.length],k=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(abs(k)<1e-9)continue;if(s&&k*s<0)return false;s=k}return true};
+const PLAETZE=[
+ {name:'Adenauerplatz',mitte:[-630,715],zonen:{1:ZONE},RAND,FAHR,INSEL,SPUR,STRICH,QUER,PFEIL,BUS,SPERR,GROSS,AMPEL,BAUM,WEG:{1:WEG},TEILE,ras:(x,z)=>x<-592&&x>-652&&z<694+(x+640)*.25},
+ (L=>({...L,RAND:P(L.RAND),FAHR:L.FAHR.map(P),INSEL:L.INSEL.map(([a,t,b=1])=>[a,P(t),b]),STRICH:L.STRICH.map(([a,t])=>[a,P(t)]),QUER:L.QUER.map(([a,t])=>[a,P(t)]),BAUM:P(L.BAUM),AMPEL:[],AP:L.AMPEL,FUSS:P(L.FUSS),
+  WEG:Object.fromEntries(Object.entries(L.WEG).map(([k,v])=>[k,{1:P(v[1]),'-1':P(v[-1])}])),TEILE:TEILE_LG}))(LG)].map(D=>({D,neu:macht(D)}));
+// Welche Plätze eine Linie berührt, als Bereiche der Streckenmeter. behalt: Streckenart bleibt, nur die Zeichnung wird ersetzt
+export const platzZonen=l=>PLAETZE.filter(p=>p.D.zonen[l]).map(p=>({z:p.D.zonen[l],behalt:p.D.behalt,D:p.D}));
+// Weg der querenden Autos: Punkt bei Lauflänge p, 0 liegt in der Kreuzungsmitte
+const wegPkt=(L,i0,p)=>{let i=i0;if(p>=0){while(i<L.length-2){const l=hypot(L[i+1][0]-L[i][0],L[i+1][1]-L[i][1]);if(p<=l)break;p-=l;i++}}else{while(i>0){i--;p+=hypot(L[i+1][0]-L[i][0],L[i+1][1]-L[i][1]);if(p>=0)break}}const a=L[i],b=L[i+1],l=hypot(b[0]-a[0],b[1]-a[1]);return{x:a[0]+(b[0]-a[0])*p/l,z:a[1]+(b[1]-a[1])*p/l,h:atan2(b[0]-a[0],-(b[1]-a[1]))}};
+// Ecken der Wege ausrunden
+const rund=(L,i0)=>{const m=L[i0];for(let k=0;k<3;k++){const o=[L[0]];for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(L[L.length-1]);L=o}let b=0,d=1e9;L.forEach((p,i)=>{const e=hypot(p[0]-m[0],p[1]-m[1]);if(e<d&&i<L.length-1){d=e;b=i}});return[L,b]};
+export function platzStrecke(R){const A=PLAETZE.filter(p=>p.D.zonen[R.linie]).map(p=>p.neu(R));if(!A.length)return;const wo=(x,z)=>A.find(p=>p.in(x,z));
+  R.platzY=(x,z)=>R.nebenY(x,z)-.015;R.platzSpur=(i,c)=>A.find(p=>p.ix(i))?.spur(i,c);
+  R.platz={liste:A,aden:A.some(p=>p.D.name==='Adenauerplatz'),in:(x,z)=>!!wo(x,z),ix:i=>A.some(p=>p.ix(i)),fahr:(x,z)=>wo(x,z).fahr(x,z),tief:(x,z)=>!!wo(x,z)?.tief(x,z),
+    // Untergrund eines Gleises: str in der Fahrbahn, ras im Rasen, sch Schotter
+    art:(x,z)=>{const p=wo(x,z);return!p?null:p.insel(x,z)?p.ras(x,z)?'ras':'sch':'str'}};
+  // Querende Autos und Ampeln der Kreuzung
+  for(const p of A){const D=p.D;if(!D.QWEG)continue;const z=D.zonen[R.linie],K=R.kreuz.find(k=>k.platz&&k.s>z[0]&&k.s<z[1]);if(!K)continue;const Q=D.QWEG[R.linie],W={};for(const m of[1,-1])W[m]=rund(P(Q[m][0]),Q[m][1]);K.pf=(m,q)=>wegPkt(W[m][0],W[m][1],q);K.lr=K.ll=118;K.ap=D.AP.map(([x,z,x2,z2,a])=>({x,z,h:atan2(x2-x,-(z2-z)),haupt:D.haupt[R.linie].includes(a)}));K.fp=D.FUSS}}

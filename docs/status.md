@@ -1,4 +1,4 @@
-# Bestandsaufnahme zu Version 2.6.0
+# Bestandsaufnahme zu Version 2.7.0
 
 Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Ergebnisse stehen in [testbericht.md](testbericht.md).
 
@@ -10,6 +10,11 @@ Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Erg
 |---|---|---|
 | Linie 1 in beiden Richtungen, 22 Haltestellen | Fertig | Gleislage aus OpenStreetMap |
 | Linie 2 Hauptbahnhof bis Sieker in beiden Richtungen, 9 Haltestellen | Teilweise | Gleise und Signale aus OpenStreetMap, Schleife Sieker aus dem Stadtplan abgelesen, Bahnsteigbreiten angenommen. Ast nach Altenhagen fehlt |
+| Bahnübergänge Elpke und Flensburger Straße mit Halbschranken | Fertig | Lage aus Stadtplan und Luftbild, Schranken an der Elpke nach Angabe von Corbin. Bauform, Zeiten und die Sicherung an der Flensburger Straße angenommen |
+| Adenauerplatz und Kreuzung am Landgericht | Fertig | Fahrspuren, Inseln und Markierungen aus dem Luftbild 2025 nachgezeichnet, im Schatten liegende Teile ergänzt, Ampelstandorte teils geschätzt |
+| Detmolder Straße Landgericht bis Sieker | Fertig | Spuren, Parkstreifen und Abbieger aus dem Luftbild, Fassaden angenommen |
+| Solobus und Gelenkbus | Fertig | Maße üblicher Stadtbusse, eigene Form ohne Herstellerzeichen |
+| Schienenbremse von Hand, Geschwindigkeit halten | Fertig | Geschwindigkeit halten ist eine Fahrhilfe im Spiel, für die echten Wagen nicht belegt |
 | Linie 4 Jahnplatz bis Stieghorst, 11 Halte | Fertig | Gleise, Häuser, Straßen aus Stadtplan und Luftbild. Höhen im Einschnitt, Brücken, Ausstattung der Halte angenommen |
 | Linie 3 Jahnplatz bis Dürkopp Tor 6, 3 Halte | Fertig | wie Linie 4 |
 | Nordäste der Linien 2, 3 und 4 | Fehlt | Altenhagen, Babenhausen Süd, Lohmannshof |

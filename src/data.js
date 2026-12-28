@@ -1,6 +1,6 @@
 // Haltestellen: moBiel GmbH / Stadt Bielefeld Open Data, CC BY 4.0
 // Name|Breite|Länge|U=unterirdisch ; Abschnitt zum nächsten Halt: Streckenart+Umgebung
-import {L1} from './linie1.js';import {daten2} from './linie2.js';import {daten34} from './linie4.js';
+import {L1} from './linie1.js';import {daten2} from './linie2.js';import {verbund} from './verbund.js';import {daten34} from './linie4.js';
 const T = {
 hbf:'Hauptbahnhof|52.0284594|8.5331636|U', jp:'Jahnplatz|52.0234936|8.5335211|U', rat:'Rathaus|52.0204036|8.5344864',
 bjp:'Jahnplatz|52.0236500|8.5328000', bhbf:'Hauptbahnhof|52.0288000|8.5318000',
@@ -42,7 +42,7 @@ export const LINIEN = RAW.map(L=>{
   const stops=[],segs=[];
   L.stops.forEach((e,i)=>{ if(i%2){segs.push({typ:e[0],env:e[1]});return;}
     const [name,la,lo,u]=e.split('|'); stops.push({name,x:px(+lo),z:pz(+la),u:!!u}); });
-  if(L.id==='1')return{...L,stops:L1.halte.map(h=>{const p=L1.gl[1][Math.round((h[1][0]+h[1][1])/4)];return{name:h.name,x:p[0],z:p[1],u:/^Hauptb|^Jahnpl/.test(h.name)}}),segs:[],l1:L1};
+  if(L.id==='1')return{...L,stops:L1.halte.map(h=>{const p=L1.gl[1][Math.round((h[1][0]+h[1][1])/4)];return{name:h.name,x:p[0],z:p[1],u:/^Hauptb|^Jahnpl/.test(h.name)}}),segs:[],l1:verbund(L1,daten2(L1))};
   return {...L,stops,segs};
 });
 

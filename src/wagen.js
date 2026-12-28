@@ -102,6 +102,12 @@ export class Fzg{
         if(tu){ // Türrahmen, Schwelle, Trittstufenschacht
           for(const z of[z0,z1])b('dunkel').box(s*(hw-.05),h.boden,z+(z===z0?.03:-.03),.1,h.s1-h.boden,.06,0,GUM);b('dunkel').box(s*(hw-.06),h.s1-.05,mz,.12,.05,z1-z0,0,GUM,{boden:1});if(!d){b('metall').box(s*(hw-.10),h.boden-.03,mz,.2,.035,z1-z0-.1,0,STAHL,{boden:1});b('dunkel').box(s*(hw-.19),h.unten,mz,.3,h.boden-h.unten-.04,z1-z0-.04,0,SW)}else{/* offener Schacht für die Trittstufen */const u=h.unten-.05,H=h.boden-u-.004;b('dunkel').box(s*(hw-.435),u,mz,.02,H,z1-z0,0,SW);for(const z of[z0+.012,z1-.012])b('dunkel').box(s*(hw-.23),u,z,.40,H,.022,0,C('#2b2e31'))}}
         if(d)this.innenwand(b,s,z0,z1,h,hw,tu,fe)}}
+    // Blechstöße, Klappenfugen in der Schürze und schmale Regenrinne
+    {const xy=(y,z)=>{let k=0;while(k<n-1&&y>P[k+1][0]+1e-6)k++;const t=(y-P[k][0])/(P[k+1][0]-P[k][0]),a=X(k,z);return a+((k+1===n?0:X(k+1,z))-a)*t};const FU=C('#8f969a'),FB=C('#0d2c5e'),frei=z=>!TR.some(t=>z>t[0]-.08&&z<t[1]+.08);
+      const fuge=(s,z,y0,y1,w,c)=>b('dunkel').q([s*(xy(y0,z)+.0025),y0,z+w],[s*(xy(y0,z)+.0025),y0,z-w],[s*(xy(y1,z)+.0025),y1,z-w],[s*(xy(y1,z)+.0025),y1,z+w],c);
+      const laengs=(s,z0,z1,y,w,c)=>b('dunkel').q([s*(xy(y-w,z1)+.0025),y-w,z1],[s*(xy(y-w,z0)+.0025),y-w,z0],[s*(xy(y+w,z0)+.0025),y+w,z0],[s*(xy(y+w,z1)+.0025),y+w,z1],c);
+      for(const s of[1,-1]){for(let z=a0+.42;z<e0-.2;z+=1.18)if(frei(z))fuge(s,z,h.unten+.03,h.blau-.012,.004,FB);for(let z=a0+.95;z<e0-.4;z+=2.36)if(frei(z)&&!Fe.some(f=>abs(f[0]-z)<.05||abs(f[1]-z)<.05))fuge(s,z,h.blau+.01,h.fu-.03,.0035,FU);
+        for(let i=0;i<Z.length-1;i++){const m2=(Z[i]+Z[i+1])/2;if(TR.some(t=>m2>t[0]&&m2<t[1]))continue;laengs(s,Z[i],Z[i+1],h.blau,.006,FB);laengs(s,Z[i],Z[i+1],h.unten+.028,.005,FB)}}}
     // Dachmitte
     for(let i=0;i<Z.length-1;i++)for(const s of[1,-1])b('dach').q([s*X(7,Z[i]),h.dach,Z[i]],[s*X(7,Z[i+1]),h.dach,Z[i+1]],[0,h.first,Z[i+1]],[0,h.first,Z[i]],F.dach);
     if(d)for(let z=a0+.05;z<e0;z+=.085)for(const s of[1,-1])b('dach_f'in B?'dach':'dach').q([s*.88,h.dach+.004,z],[s*.88,h.dach+.004,z+.03],[0,h.first+.012,z+.03],[0,h.first+.012,z],C('#3f4448'));

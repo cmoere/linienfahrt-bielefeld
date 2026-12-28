@@ -33,7 +33,7 @@ export class Strassennetz{
   tor(K,c){return this.tore.find(t=>t.K===K&&t.c===c)}
 }
 // Lage eines Autos auf der kreuzenden Straße an einer Ampel
-export const querOrt=(X,a)=>{let h=X.h+a.m*PI/2;if(X.l1)h=(a.p>0)===(a.m>0)?X.hr:X.hl;if(X.l1&&a.p<0)h+=PI;return{x:X.x+sin(h)*a.p+cos(h)*1.65,z:X.z-cos(h)*a.p+sin(h)*1.65,h}};
+export const querOrt=(X,a)=>{if(X.pf)return X.pf(a.m,a.p);let h=X.h+a.m*PI/2;if(X.l1)h=(a.p>0)===(a.m>0)?X.hr:X.hl;if(X.l1&&a.p<0)h+=PI;return{x:X.x+sin(h)*a.p+cos(h)*1.65,z:X.z-cos(h)*a.p+sin(h)*1.65,h}};
 // ---------- Autos in den Nebenstraßen
 const RAUS=470,REIN=360;
 export class Stadtverkehr{
@@ -107,8 +107,8 @@ export class Fussnetz{
     // Ecken der Kreuzungen und Querungen der einmündenden Straßen
     enden.forEach((L,ki)=>{if(N.K[ki].zu)return;L.sort((a,b)=>a.h-b.h);const n=L.length;for(let i=0;i<n;i++){const a=L[i],b=L[(i+1)%n];if(n>1&&a.r>=0&&b.l>=0&&a!==b)kante(a.r,b.l);if(a.r>=0&&a.l>=0&&n!==2)kante(a.l,a.r,1.6,{quer:1})}});
     // Gehwege der Hauptstraße
-    const gehY=(s,q,x,z)=>{const j=R.ix(max(0,min(R.len-2,s))),d=abs(q)-R.rw[j]-(q>0?R.swR:R.swL)[j],g=R.v(R.G,s)+.12;return d<=0?g:max(R.boden(x,z)+.04,g+(R.boden(x,z)+.08-g)*min(1,d/4.4))},P=(s,q)=>{const a=R.at(max(0,min(R.len-2,s)),q,{});return[a.x,R.platz&&R.platz.in(a.x,a.z)?R.platzY(a.x,a.z)+.08:gehY(s,q,a.x,a.z),a.z]};this.P=P;
-    const HK=this.HK={1:[],'-1':[]};for(const se of[1,-1]){let vor=-1;for(let s=R.J0+6;s<R.JE-6;s+=8){const i=R.ix(s),t=R.typ[i];if(!'SE'.includes(t)||R.portale.some(q=>hypot(q.x-R.X[i],q.z-R.Z[i])<34)){vor=-1;continue}const sw=(se>0?R.swR:R.swL)[i],q=se*(R.rw[i]+max(.55,min(1.6,sw/2))),p=P(s,q);if(!welt.frei(p[0],p[2],.3)){vor=-1;continue}const n=kn(...p,{s,se});if(vor>=0)kante(vor,n);vor=n;HK[se].push(n)}}
+    const gehY=(s,q,x,z)=>{const j=R.ix(max(0,min(R.len-2,s))),d=abs(q)-R.rw[j]-(R.mehr?R.mehr[q>0?1:-1][j]:0)-(q>0?R.swR:R.swL)[j],g=R.v(R.G,s)+.12;return d<=0?g:max(R.boden(x,z)+.04,g+(R.boden(x,z)+.08-g)*min(1,d/4.4))},P=(s,q)=>{const a=R.at(max(0,min(R.len-2,s)),q,{});return[a.x,R.platz&&R.platz.in(a.x,a.z)?R.platzY(a.x,a.z)+.08:gehY(s,q,a.x,a.z),a.z]};this.P=P;
+    const HK=this.HK={1:[],'-1':[]};for(const se of[1,-1]){let vor=-1;for(let s=R.J0+6;s<R.JE-6;s+=8){const i=R.ix(s),t=R.typ[i];if(!'SE'.includes(t)||R.portale.some(q=>hypot(q.x-R.X[i],q.z-R.Z[i])<34)){vor=-1;continue}const sw=(se>0?R.swR:R.swL)[i],q=se*(R.rw[i]+(R.mehr?R.mehr[se][i]:0)+max(.55,min(1.6,sw/2))),p=P(s,q);if(!welt.frei(p[0],p[2],.3)||R.platz&&R.platz.in(p[0],p[2])&&R.platz.fahr(p[0],p[2])>-.1){vor=-1;continue}const n=kn(...p,{s,se});if(vor>=0)kante(vor,n);vor=n;HK[se].push(n)}}
     // Seitenstraßen an die Gehwege der Hauptstraße anschließen
     enden.forEach((L,ki)=>{if(!N.K[ki].zu)return;for(const a of L)for(const i of[a.l,a.r]){if(i<0)continue;const m=this.nahK(K[i].p,18,q=>q.s!==undefined&&frei(K[i].p,q.p,.1));if(m>=0)kante(i,m)}});
     // Überwege mit Anlage: nur bei Freigabe

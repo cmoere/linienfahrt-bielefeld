@@ -1,34 +1,34 @@
-# Dokumentation zu Version 2.6.0
+# Dokumentation zu Version 2.7.0
 
 ## Neu
 
-- Linie 4 vom Jahnplatz bis Stieghorst fahrbar, 11 Haltestellen: Marktstraße, Krankenhaus Mitte, Oststraße, Sieker Mitte, Lutherkirche, Roggenkamp, Elpke, Stieghorst Gesamtschule und Stieghorst
-- Linie 3 vom Jahnplatz bis Dürkopp Tor 6 fahrbar
-- Häuser, Straßen, Kreuzungen, Dachfarben und Gelände entlang beider Strecken aus Stadtplan, Luftbild und Höhendaten
-- Einschnitt der Linie 4 hinter Sieker Mitte mit Böschungen und sieben Brücken
-- Endstellen mit Stumpfgleis: Führerstand wechseln und vom selben Bahnsteig zurückfahren
-- Abfahrten nach den Fahrplantabellen, andere Linien fahren mit
-- Hallen, Abstellgleise und Weichen nach Stadtplan und Luftbild, zu sehen auf den Linien 2 und 4
-- Acht Tore, die von selbst öffnen und schließen, mit gelbem Blinklicht und rot-grüner Leuchte
-- Ausrücken: Start in der Halle, durch das Tor auf die Linie 2
-- Ein Zug rangiert zwischen Halle und Abstellgleis
-- Trittstufen fahren sichtbar aus, bevor die Türen öffnen, und nach dem Schließen wieder ein
-- Rotes Blinklicht über jeder Tür beim Schließen, innen und außen, auch an anderen Zügen
-- Anfahren geht erst, wenn die Stufen eingefahren sind
-- Eine Ampel mit Haltlinie hinter jedem Halt schaltet auf Rot, wenn eine Bahn kommt, und erst nach der Abfahrt wieder auf Grün
-- Zielanzeigen nach Vorbild: Großschrift, weiße Liniennummer mit dunkler Kontur im Farbfeld, kurze Ziele über die volle Höhe
-- Neue Anzeigen: S Sonderfahrt, Nicht einsteigen mit gelben Streifen, E Sieker Mitte, E R.-Oetker-Halle
+- Elpke und Flensburger Straße auf der Linie 4 als Bahnübergänge mit Halbschranken, Andreaskreuz, gelbem und rotem Licht, Läutewerk und Schalthaus
+- Autos und Fußgänger warten vor der Schranke, das Signal für die Bahn zeigt erst Fahrt, wenn die Schranken unten sind
+- Die Bahnsteige der Haltestelle Elpke liegen versetzt vor und hinter dem Übergang
+- Adenauerplatz neu: Fahrspuren, Inseln, Rasen, Radwege, Pfeile und Haltlinien nach Luftbild
+- Kreuzung am Landgericht neu: Gleisdreieck, Abbiegespuren, Inseln, Ampeln und querender Verkehr nach Luftbild, gleich auf den Linien 1 und 2
+- Detmolder Straße neu vom Landgericht bis Sieker: Spuren, Abbieger, Parkstreifen, Sperrflächen und Gleiszone wechseln je Abschnitt
+- Häuser und Nebenstraßen rund um das Landgericht auch auf der Linie 1, Asphalt mit natürlicherer Farbe
+- Moderner Niederflurbus mit großer Frontscheibe, Dachaufbauten, Innenraum und Zielanzeige
+- Gelenkbus mit Faltenbalg, der in Kurven einknickt
+- Schienenbremse von Hand mit eigenem Geräusch
+- Geschwindigkeit halten als Fahrhilfe
+- Scheiben spiegeln bei flachem Blick, Blechstöße und Schürzenfugen sichtbar
+- Magnetbremse und Geschwindigkeit halten auch als Tasten am Pult
 
 ## Behobene Fehler
 
-- An der Einmündung der Linie 4 in die August-Bebel-Straße konnten sich zwei Züge gegenseitig blockieren
-- Am Gelände des Betriebshofs stand ein falscher großer Gebäudeklotz
-- Boden der Türnische war geschlossen, auch wenn die Stufen draußen waren
-- Autos in Nebenstraßen standen in seltenen Fällen ineinander
-- Einsatzfahrzeuge streiften beim Überholen manchmal ein Auto
+- An der Elpke und der Flensburger Straße standen fälschlich Brücken
+- Streifen im Schatten auf der Seitenwand der Wagen
+- Fahrradbügel, Masten und Signale standen an verbreiterten Stellen auf der Fahrbahn
+- Südöstlich des Landgerichts fehlten auf der Linie 1 die Häuser
 
 ## Offen oder nicht belegt
 
+- Bahnübergänge: Dass die Elpke Schranken hat, folgt der Angabe von Corbin, die Lage dem Stadtplan und Luftbild. Bauform, Schaltzeiten und Läutewerk sind angenommen, an der Flensburger Straße auch, dass es dort Schranken gibt.
+- Adenauerplatz, Landgericht und Detmolder Straße sind nach dem Luftbild 2025 nachgezeichnet. Was dort im Schatten liegt, ist ergänzt. Ampelstandorte sind teils geschätzt, Schaltzeiten und Fassaden angenommen.
+- Busse: eigene Form mit den Maßen üblicher Stadtbusse. Herstellername und Markenzeichen fehlen mit Absicht. Wo in Bielefeld Gelenkbusse fahren, ist nicht berücksichtigt.
+- Geschwindigkeit halten ist eine Fahrhilfe im Spiel. Ob M8D oder MB4 so etwas haben, ist nicht belegt.
 - Linien 3 und 4: Fahrbar sind nur Jahnplatz bis Dürkopp Tor 6 und Jahnplatz bis Stieghorst, die Äste nach Babenhausen Süd und Lohmannshof fehlen. Lage der Gleise, Bahnsteige und Brücken ist aus Stadtplan und Luftbild abgelesen. Tiefe des Einschnitts, Höhe und Bauart der Brücken, Ausstattung der Haltestellen, Signalstandorte und Tempo sind angenommen. Der Halt Hartlager Weg fehlt, weil ihn der neue Hochbahnsteig Sieker Mitte ersetzt.
 - Betriebshof Sieker: Lage von Hallen, Toren und Gleisen aus Stadtplan und Luftbild. Dass die Tore von selbst öffnen, folgt der Angabe von Corbin. Bauart, Schaltung, Leuchten, Innenraum, abgestellte Züge und die Rangierfahrt sind angenommen. Werkstatt und Waschanlage sind nicht nachgebaut.
 - Ampeln hinter den Halten auf der Fahrbahn folgen der Angabe von Corbin. Standort, Bauform und Schaltzeiten sind angenommen.
@@ -97,6 +97,7 @@
 
 | Daten | Quelle | Stand |
 |---|---|---|
+| Adenauerplatz, Landgericht, Detmolder Straße, Bahnübergänge | Stadt Bielefeld, Luftbilder 2025 und Online-Stadtplan, CC BY 4.0, eigene Auswertung | nachgezeichnet, nicht vermessen |
 | Linien 3 und 4, Betriebshof Sieker: Gleise, Häuser, Straßen, Brücken, Dachfarben | Stadt Bielefeld, Online-Stadtplan und Luftbilder, CC BY 4.0, eigene Auswertung | nachgezeichnet, nicht vermessen |
 | Geländehöhen an der Linie 4 | EU-DEM, Copernicus-Programm der Europäischen Union | Raster 25 m, geglättet |
 | Abfahrten der Linien 3 und 4 | moBiel, Fahrplantabellen | gültig ab 20.07.2026 |

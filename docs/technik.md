@@ -6,6 +6,15 @@ Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht m
 
 Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
 
+## Neu in 2.7.0
+
+- `src/platz.js`: Baukasten für große Kreuzungen, der Adenauerplatz steht dort, das Landgericht in `src/platz_lg.js`, Flächen in `src/platzteile.js`. `R.platz.liste` nennt die Plätze einer Strecke.
+- `src/strassenplan.js`: Querschnitt der Detmolder Straße je Abschnitt. `R.mehr[±1][i]` ist die zusätzliche Breite je Straßenseite, alles neben der Straße rückt danach aus.
+- `src/verbund.js`: Häuser und Straßen rund um das Landgericht für beide Linien gleich.
+- `src/schranken.js`: Schranken, Andreaskreuz, Lichtzeichen. `stand(anlage)` liefert Schrankenlage und Licht, geschaltet vom Stellwerk über `K.schranke`.
+- `src/stadtbus.js`: Solobus, Gelenkbus aus Vorderwagen, Hinterwagen und Faltenbalg. Der Hinterwagen läuft in `src/game.js` als Nachläufer.
+- `test/neu27.mjs` prüft Schranken, Fahrwege am Landgericht, Gelenkbus und die neuen Funktionen der Stadtbahn.
+
 ## Neu in 2.6.0
 
 - `src/linie4.js`: Daten der Linien 3 und 4 hinter dem Rathaus und des Betriebshofs, erzeugt aus Stadtplan und Luftbild. `daten34(id,L1)` setzt sie an die Strecke der Linie 1 bis zum Rathaus.

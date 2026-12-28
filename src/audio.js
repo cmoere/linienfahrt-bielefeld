@@ -11,6 +11,8 @@ export class Ton{
     {const sr=c.sampleRate,L=sr*1.7|0,G=this.gl=c.createBuffer(1,L,sr),g=G.getChannelData(0),f0=905;let m=0;for(const[v,a,t]of GLOCKE){const w=2*Math.PI*f0*v/sr,q=Math.exp(-1/(t*sr*.42)),ph=Math.random()*6.28;let e=a;for(let i=0;i<L;i++){g[i]+=Math.sin(w*i+ph)*e;e*=q}}let l=0;for(let i=0;i<sr*.012;i++){const w=Math.random()*2-1;l+=(w-l)*.5;g[i]+=(w-l)*1.4*(1-i/(sr*.012))}for(let i=0;i<40;i++)g[i]*=i/40;for(let i=0;i<L;i++)m=Math.max(m,Math.abs(g[i]));for(let i=0;i<L;i++)g[i]*=(1-i/L)/m}}
   // ein Anschlag, jeder ein wenig anders. Im Führerstand dumpfer, die Glocke sitzt außen unter dem Wagen
   schlag(l=1,t0=0){const c=this.c;if(!c)return;const s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();s.buffer=this.gl;s.playbackRate.value=.995+Math.random()*.01;f.type='lowpass';f.frequency.value=this.inn?3600:9500;g.gain.value=.30*l*(.9+Math.random()*.2)*(this.inn?.8:1);s.connect(f);f.connect(g);g.connect(this.zi||this.dir||this.m);s.start(c.currentTime+t0)}
+  // Läutewerk am Bahnübergang: Schläge der Glockenaufnahme, tiefer und mit Abstand zum Hörer leiser
+  laeute(l,dt){if(!this.c||!this.gl||l<.02){this.lw=0;return}this.lw=(this.lw||0)-dt;if(this.lw>0)return;this.lw=.62;const c=this.c,s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();s.buffer=this.gl;s.playbackRate.value=1.28;f.type='lowpass';f.frequency.value=(this.inn?1500:7000)*(.35+.65*l);g.gain.value=.24*l*(this.inn?.4:1);s.connect(f);f.connect(g);g.connect(this.dir||this.m);s.start()}
   setVol(v){this.vol=v;if(this.m)this.m.gain.value=v}
   // Gruppen mit eigenem Regler: mot Fahrmotor, roll Rollen, kurve, weiche, tuer, umg Umgebung, kab Führerstand
   regler(k,v){(this.pegel=this.pegel||{})[k]=v;const G=this.gr&&this.gr[k];if(G)G.gain.value=v}
@@ -85,7 +87,7 @@ export class Ton{
     case'tuerzu':for(let i=0;i<5;i++)H(1560,'sine',.005,.13,.05,i*.25);H(232,'sawtooth',.1,1.5,.018,1.3,160,650);this.zisch(850,1.6,.040,1.3);break;
     case'tritt':H(148,'sawtooth',.06,1.15,.022,0,176,620);this.zisch(620,1.1,.03,.05);this.zisch(420,.09,.15,1.2);H(74,'sine',.002,.09,.16,1.2);break;
     case'tuerdicht':H(120,'sine',.002,.12,.25);this.zisch(700,.12,.15);break;
-    case'wasch':this.zisch(3600,1.1,.07);H(95,'sawtooth',.02,1.4,.02,0,null,400);break;case'panto':this.zisch(1400,.5,.10);H(82,'sawtooth',.05,2.3,.035,.1,112,420);this.tick(140,.12);break;case'luft':this.zisch(2600,.7,.16);break;case'sand':this.zisch(3200,1.6,.06);break;case'relais':H(1900,'square',.001,.03,.03);break;
+    case'wasch':this.zisch(3600,1.1,.07);H(95,'sawtooth',.02,1.4,.02,0,null,400);break;case'panto':this.zisch(1400,.5,.10);H(82,'sawtooth',.05,2.3,.035,.1,112,420);this.tick(140,.12);break;case'luft':this.zisch(2600,.7,.16);break;case'sand':this.zisch(3200,1.6,.06);break;case'magnet':this.tick(95,.20);H(100,'sawtooth',.01,1.1,.05,.02);H(200,'square',.01,.9,.018,.02);this.zisch(700,1.3,.10,.05);break;case'magnetab':this.tick(120,.10);this.zisch(1800,.12,.05);break;case'relais':H(1900,'square',.001,.03,.03);break;
     // Blinkrelais: Anker zieht an und fällt ab
     case'blink':this.zisch(2600,.014,.16,0,1.6);H(410,'triangle',.001,.022,.07);break;case'blink2':this.zisch(1900,.012,.11,0,1.6);H(320,'triangle',.001,.020,.055);break;
     case'post':H(1046,'sine',.005,.12,.07);H(1318,'sine',.005,.2,.07,.13);break;case'post2':for(let i=0;i<3;i++){H(1318,'triangle',.005,.13,.10,i*.3);H(988,'triangle',.005,.12,.09,i*.3+.14)}break;

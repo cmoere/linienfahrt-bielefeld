@@ -1,18 +1,18 @@
 {
- "version": "2.6.0",
+ "version": "2.7.0",
  "datum": "2026-12-28",
  "schnitt": 2,
  "rahmen": 1,
- "infrastruktur": "2026.12.6",
+ "infrastruktur": "2026.12.7",
  "geodaten": "2026.12.26",
  "teile": {
   "spiel": {
-   "v": "2.6.0",
+   "v": "2.7.0",
    "dateien": [
     {
      "n": "game.js",
-     "groesse": 3603116,
-     "sha256": "d9a098c3c29cb1a7b60e8804c19d5587d5082596fc251b61d44424ef9750226b"
+     "groesse": 3707722,
+     "sha256": "1c09658c849d9373329b945b2351ead05c5504502538690ab6d6d5625637396b"
     },
     {
      "n": "stil.css",
@@ -22,22 +22,22 @@
    ]
   },
   "strecke": {
-   "v": "2026.12.5",
+   "v": "2026.12.7",
    "dateien": [
     {
      "n": "strecke.js",
-     "groesse": 1524261,
-     "sha256": "04dd811019f53f2427a252d65c470c2a285fee84167ccb1fecd2631df0a0b0c9"
+     "groesse": 1570025,
+     "sha256": "587be41e38309cb23da28d0e1f0bfbf190a1c5360d4899ffcf115bda85239f8c"
     }
    ]
   },
   "fahrzeuge": {
-   "v": "2.1.0",
+   "v": "2.2.0",
    "dateien": [
     {
      "n": "fahrzeuge.js",
      "groesse": 4506,
-     "sha256": "0402f16a9cd5bb55e5d51d801ca935b33075a68d253545746928cc65607c5a05"
+     "sha256": "2e0f602a200228b8aba8e65466e95c9e05c4c767bf89d30593dec2ab4090a536"
     }
    ]
   },
@@ -98,21 +98,18 @@
   ]
  },
  "notizen": [
-  "Linie 4 vom Jahnplatz bis Stieghorst fahrbar, 11 Haltestellen: Marktstraße, Krankenhaus Mitte, Oststraße, Sieker Mitte, Lutherkirche, Roggenkamp, Elpke, Stieghorst Gesamtschule und Stieghorst",
-  "Linie 3 vom Jahnplatz bis Dürkopp Tor 6 fahrbar",
-  "Häuser, Straßen, Kreuzungen, Dachfarben und Gelände entlang beider Strecken aus Stadtplan, Luftbild und Höhendaten",
-  "Einschnitt der Linie 4 hinter Sieker Mitte mit Böschungen und sieben Brücken",
-  "Endstellen mit Stumpfgleis: Führerstand wechseln und vom selben Bahnsteig zurückfahren",
-  "Abfahrten nach den Fahrplantabellen, andere Linien fahren mit",
-  "Hallen, Abstellgleise und Weichen nach Stadtplan und Luftbild, zu sehen auf den Linien 2 und 4",
-  "Acht Tore, die von selbst öffnen und schließen, mit gelbem Blinklicht und rot-grüner Leuchte",
-  "Ausrücken: Start in der Halle, durch das Tor auf die Linie 2",
-  "Ein Zug rangiert zwischen Halle und Abstellgleis",
-  "Trittstufen fahren sichtbar aus, bevor die Türen öffnen, und nach dem Schließen wieder ein",
-  "Rotes Blinklicht über jeder Tür beim Schließen, innen und außen, auch an anderen Zügen",
-  "Anfahren geht erst, wenn die Stufen eingefahren sind",
-  "Eine Ampel mit Haltlinie hinter jedem Halt schaltet auf Rot, wenn eine Bahn kommt, und erst nach der Abfahrt wieder auf Grün",
-  "Zielanzeigen nach Vorbild: Großschrift, weiße Liniennummer mit dunkler Kontur im Farbfeld, kurze Ziele über die volle Höhe",
-  "Neue Anzeigen: S Sonderfahrt, Nicht einsteigen mit gelben Streifen, E Sieker Mitte, E R.-Oetker-Halle"
+  "Elpke und Flensburger Straße auf der Linie 4 als Bahnübergänge mit Halbschranken, Andreaskreuz, gelbem und rotem Licht, Läutewerk und Schalthaus",
+  "Autos und Fußgänger warten vor der Schranke, das Signal für die Bahn zeigt erst Fahrt, wenn die Schranken unten sind",
+  "Die Bahnsteige der Haltestelle Elpke liegen versetzt vor und hinter dem Übergang",
+  "Adenauerplatz neu: Fahrspuren, Inseln, Rasen, Radwege, Pfeile und Haltlinien nach Luftbild",
+  "Kreuzung am Landgericht neu: Gleisdreieck, Abbiegespuren, Inseln, Ampeln und querender Verkehr nach Luftbild, gleich auf den Linien 1 und 2",
+  "Detmolder Straße neu vom Landgericht bis Sieker: Spuren, Abbieger, Parkstreifen, Sperrflächen und Gleiszone wechseln je Abschnitt",
+  "Häuser und Nebenstraßen rund um das Landgericht auch auf der Linie 1, Asphalt mit natürlicherer Farbe",
+  "Moderner Niederflurbus mit großer Frontscheibe, Dachaufbauten, Innenraum und Zielanzeige",
+  "Gelenkbus mit Faltenbalg, der in Kurven einknickt",
+  "Schienenbremse von Hand mit eigenem Geräusch",
+  "Geschwindigkeit halten als Fahrhilfe",
+  "Scheiben spiegeln bei flachem Blick, Blechstöße und Schürzenfugen sichtbar",
+  "Magnetbremse und Geschwindigkeit halten auch als Tasten am Pult"
  ]
 }
