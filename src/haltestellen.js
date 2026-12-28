@@ -42,7 +42,9 @@ export const VORBILD={
  'Roggenkamp':{1:A('WW',{a:0,n:3,e:3,s:1,wand:'beton',boden:'grau'}),'-1':A('WOW',{a:1,n:3,e:3,s:2,wand:'beton',boden:'grau'}),offen:'Ausstattung angenommen'},
  'Elpke':{1:A('WW',{a:0,n:3,e:3,s:1,wand:'beton',boden:'grau'}),'-1':A('WOW',{a:1,n:3,e:3,s:2,wand:'beton',boden:'grau'}),offen:'Ausstattung angenommen'},
  'Stieghorst Gesamtschule':{1:A('WW',{a:0,n:3,e:3,s:1,wand:'beton',boden:'grau'}),'-1':A('WOW',{a:1,n:3,e:3,s:2,wand:'beton',boden:'grau'}),offen:'Ausstattung angenommen'},
- 'Stieghorst':{1:A('WWOWW',{a:1,n:5,e:4,s:3,b:4}),enden:['rampe','treppe'],offen:'Mittelbahnsteig zwischen zwei Stumpfgleisen laut Karte, Ausstattung angenommen'},
+ 'Stieghorst':{1:A('WOWOW',{a:1,n:4,e:4,s:3,b:2,wand:'rot',boden:'rot'}),enden:['rampe','rampe'],offen:'Mittelbahnsteig zwischen zwei Stumpfgleisen. Rampen, Sitze, Laternen, Schaukästen und rötliche Bahnsteigwand nach Stadtbahn-Wiki, Maße angenommen'},
+ 'Bültmannshof':{1:A('WOWOW',{a:1,n:5,e:4,s:4,w:2,b:4,wi:2}),enden:['rampe','rampe'],offen:'Sitze, Laternen, Schaukästen und Rampen nach Stadtbahn-Wiki, Dachform angenommen'},
+ 'Graf-von-Stauffenberg-Straße':{1:A('WOWOW',{a:1,n:4,e:4,s:3,b:2,boden:'rot'}),enden:['rampe','rampe'],offen:'rötlicher Belag und Dach in der Mitte aus dem Luftbild, Ausstattung angenommen'},
  'Senne':{1:{art:'S',e:3,n:4},'-1':{art:'S',e:2,n:2,kiosk:1,a:1}}};
 export const vorbild=(st,d)=>{const v=VORBILD[st.name];return v&&{...(v[st.mitte?1:d]||v[1]),enden:v.enden||['rampe','rampe'],zaun:v.zaun}};
 const STUFEN=10;
@@ -53,7 +55,7 @@ export const offen=(st,d,e)=>{const v=VORBILD[st.name];if(!v||!v.enden)return tr
 // Breite der Mittelwand: dort stehen keine Wartenden
 export const wandMitte=st=>!!(st.mitte&&VORBILD[st.name]);
 
-export function haltBau({welt,b,Bs,E0,E1,F,pt,hl,st,d,se,T,pts,schl,licht}){const mit=st.mitte,V=vorbild(st,d),r=rng(st.name.length*97+d*7+floor(abs(st.x)));const art=V.art;
+export function haltBau({welt,b,Bs,E0,E1,F,pt,hl,st,d,se,T,pts,schl,licht}){const mit=st.mitte||!!st.mb,V=vorbild(st,d),r=rng(st.name.length*97+d*7+floor(abs(st.x)));const art=V.art;
   const mp=o=>(E0(o)+E1(o))/2,breit=F(0).q1-F(0).q0;
   // Achse der Ausstattung: Mitte des Mittelbahnsteigs oder Rückseite des Seitenbahnsteigs. vor: Richtung zum Gleis
   const ax=mit?mp:se>0?o=>E1(o)-.62:o=>E0(o)+.62,vor=mit?1:-se,hinter=se>0?o=>E1(o):o=>E0(o);

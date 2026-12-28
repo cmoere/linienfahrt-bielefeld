@@ -6,6 +6,16 @@ Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht m
 
 Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
 
+## Neu in 2.8.0
+
+- `src/nord.js`: Nordäste der Linien 2 bis 4. `mitNord(D, id)` setzt den Ast vor die Daten aus `daten2` und `daten34`. Achse und Gleise südlich des Abzweigs behalten ihre Kilometer, weggefallene Teile der Linie 1 liegen als Nebengleis `zweig` im Netz. `D.nord.y` nennt Schienenhöhen über NN für Stationen und Tunnelmund, dazwischen wird interpoliert.
+- `src/tunnelhalt.js`: Baukasten für Tunnelstationen mit Mittel- oder Seitenbahnsteig, Aussehen je Station in `TSTIL`.
+- `src/duerkopp.js`: Werkhalle, Brücke und Platz an der Endstelle Dürkopp Tor 6.
+- `R.gleis2`: zweites Gleis in Stieghorst, `st.mb` kennzeichnet den Mittelbahnsteig am Stumpfgleis.
+- `src/bild.js`: kurzer Schatten zur Sonne aus der Tiefe, Dunst mit Gegenlicht, örtlicher Kontrast und neue Farbkurve. `spiel.luft()` liefert Sonne und Dunst.
+- `src/textures.js`, `Atlas`: Reihen nach Schildhöhe, 2048 × 4096. Ist die Tafel voll, wird nichts mehr überschrieben.
+- `test/neu28.mjs` prüft Strecke, Stationen, Züge auf den neuen Ästen und das Bild bei jedem Wetter.
+
 ## Neu in 2.7.0
 
 - `src/platz.js`: Baukasten für große Kreuzungen, der Adenauerplatz steht dort, das Landgericht in `src/platz_lg.js`, Flächen in `src/platzteile.js`. `R.platz.liste` nennt die Plätze einer Strecke.
@@ -37,7 +47,7 @@ Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`
 ## Neu in 2.4.0
 
 - `src/linie2.js`: Daten der Linie 2 vom Gleisdreieck am Landgericht bis Sieker. `daten2(L1)` setzt sie mit dem gemeinsamen Teil der Linie 1 zu einer eigenen Strecke zusammen. `fahrLinie(id)` in `src/data.js` liefert die fahrbare Linie, `src/linie.js` merkt sich Kennung und Ziele für alle Texte.
-- `src/fahrplan.js`, `planVon('2')`: Abfahrten der Linie 2 zwischen Hauptbahnhof und Sieker aus denselben Tabellen wie bisher.
+- `src/fahrplan.js`, `planVon('2')`: Abfahrten der Linie 2 zwischen Beckhausstraße und Sieker aus denselben Tabellen wie bisher.
 - `src/wege.js`: In der Welt der Linie 2 fährt die Linie 1 als Gast bis zum Gleisdreieck, die Linie 2 kommt vor dem Hauptbahnhof dazu und verlässt dahinter die Strecke.
 - `src/signaldaten.js`: Zusatzlampen T, Fußgängerampeln, Wechselblinklicht. `src/signale3d.js` zeichnet sie, `src/stellwerk.js` schaltet sie.
 - `src/route1.js`, `R.rasen`: Abschnitte mit Rasengleis.
@@ -151,4 +161,4 @@ Ein Signal fordert eine Fahrstraße an. Das Stellwerk prüft Weichen, Belegung u
 
 ## Erweitern
 
-Eine weitere Linie braucht Streckendaten im selben Format, einen Fahrplan und einen Eintrag in `data.js`. Ein weiterer Wagen braucht Maße in `masse.js`, Daten in `fahrzeugdaten.js` und ein Modell in `wagen.js`. Fahrbar sind die Linie 1 und die Linie 2 zwischen Hauptbahnhof und Sieker, mit M8D und MB4.
+Eine weitere Linie braucht Streckendaten im selben Format, einen Fahrplan und einen Eintrag in `data.js`. Ein weiterer Wagen braucht Maße in `masse.js`, Daten in `fahrzeugdaten.js` und ein Modell in `wagen.js`. Fahrbar sind die Linie 1 ganz und die Linien 2 bis 4 auf den in `data.js` genannten Abschnitten, mit M8D und MB4.

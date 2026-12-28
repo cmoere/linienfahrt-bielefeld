@@ -1,7 +1,7 @@
 // Spielerhandbuch. Es erklärt nur das Spiel und ersetzt keine Ausbildung
 export const HANDBUCH=(t)=>[
 ['Spielstart','Im Hauptmenü wählst du links Fahrtziel, Datum, Abfahrt, Zug und Wetter. „Fahrt starten“ lädt die Strecke. „Fortsetzen“ holt die zuletzt gesicherte Fahrt zurück.'],
-['Spielarten','<b>Fahrplan</b>: du fährst eine echte Abfahrt der Linien 1 bis 4. Die Linie 2 ist zwischen Hauptbahnhof und Sieker befahrbar, die Linie 3 zwischen Jahnplatz und Dürkopp Tor 6, die Linie 4 zwischen Jahnplatz und Stieghorst. <b>Freie Fahrt</b>: Uhrzeit und Starthalt nach Wunsch. <b>Mitfahren</b>: du bist Fahrgast, der Zug fährt von allein.'],
+['Spielarten','<b>Fahrplan</b>: du fährst eine echte Abfahrt der Linien 1 bis 4. Die Linie 2 ist zwischen Beckhausstraße und Sieker befahrbar, die Linie 3 zwischen Nordpark und Dürkopp Tor 6, die Linie 4 zwischen Bültmannshof und Stieghorst. <b>Freie Fahrt</b>: Uhrzeit und Starthalt nach Wunsch. <b>Mitfahren</b>: du bist Fahrgast, der Zug fährt von allein.'],
 ['Züge','Erlaubt sind M8D + M8D und M8D + MB4 + M8D. Die Führerstände der beiden M8D zeigen immer nach außen, der MB4 hat keinen Antrieb und läuft nur in der Mitte. Wagennummern suchst du in der Fahrzeughalle aus.'],
 ['Zug vorbereiten',`Vor der ersten Fahrt ist der Zug aufgerüstet. Stromabnehmer hebst und senkst du mit ${t('panto')}, Fahrlicht mit ${t('licht')}, Zielanzeige mit ${t('ziel')}. Ohne Fahrspannung bewegt sich der Zug nicht.`],
 ['Fahren',`${t('fahren')} schiebt den Fahrhebel nach vorn, ${t('bremsen')} zieht ihn zurück, ${t('null')} stellt ihn auf null. Du kannst den Hebel auch mit der Maus ziehen. Löse vorher die Feststellbremse mit ${t('feder')}.`],

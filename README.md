@@ -1,6 +1,6 @@
 # Linienfahrt Bielefeld
 
-Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährst die Linie 1 zwischen Schildesche und Senne, 22 Haltestellen, die Linie 2 zwischen Hauptbahnhof und Sieker, 9 Haltestellen, die Linie 3 zwischen Jahnplatz und Dürkopp Tor 6, 3 Haltestellen, oder die Linie 4 zwischen Jahnplatz und Stieghorst, 11 Haltestellen. Stand Dezember 2026.
+Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährst die Linie 1 zwischen Schildesche und Senne, 22 Haltestellen, die Linie 2 zwischen Beckhausstraße und Sieker, 10 Haltestellen, die Linie 3 zwischen Nordpark und Dürkopp Tor 6, 6 Haltestellen, oder die Linie 4 zwischen Bültmannshof und Stieghorst, 16 Haltestellen. Stand Dezember 2026.
 
 ## Installieren
 
@@ -13,11 +13,12 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 ## Was drin ist
 
 - Beide Richtungsgleise der Linie 1 mit eigener Lage, Höhe und eigenem Tempo, 35 Weichen, Abstell- und Verbindungsgleise, beide Wendeschleifen
-- Linie 2 vom Hauptbahnhof über das Gleisdreieck am Landgericht bis zur Wendeschleife Sieker, mit Fahrplan nach Tabelle. Der Ast nach Altenhagen ist nicht fahrbar
+- Linie 2 von der Beckhausstraße über Hauptbahnhof und das Gleisdreieck am Landgericht bis zur Wendeschleife Sieker, mit Fahrplan nach Tabelle. Hinter der Beckhausstraße endet die gebaute Strecke
 - Bahnübergänge Elpke und Flensburger Straße mit Halbschranken, Lichtzeichen und Läutewerk
 - Adenauerplatz, Kreuzung am Landgericht und Detmolder Straße mit Fahrspuren, Inseln und Markierungen nach Luftbild
 - Solobusse und Gelenkbusse im Straßenverkehr
-- Linie 4 bis Stieghorst mit Einschnitt und fünf Brücken, Linie 3 bis Dürkopp Tor 6, beide mit Wende am Stumpfgleis. Die Äste nach Lohmannshof und Babenhausen Süd sind nicht fahrbar
+- Linie 4 bis Stieghorst mit Einschnitt und fünf Brücken, Linie 3 bis Dürkopp Tor 6, beide mit Wende am Stumpfgleis. Im Norden endet die Linie 4 am Bültmannshof und die Linie 3 am Nordpark
+- Tunnelstationen Beckhausstraße, Wittekindstraße, Nordpark, Siegfriedplatz und Rudolf-Oetker-Halle, jede mit eigenen Farben und Bauteilen
 - Betriebshof Sieker mit Hallen, Abstellgleisen und Toren, die von selbst öffnen. Ausrücken aus der Halle auf die Linie 2
 - Halte auf der Fahrbahn an August-Bebel-Straße und Teutoburger Straße: Warten auf dem Gehweg, Einstieg über ausfahrende Trittstufen, eine Ampel hält die Autos zurück
 - Rasengleis zwischen Rathaus und Gleisdreieck, Fußgängerampeln, Zusatzlampe T, gelbe Wechselblinker an Überwegen
@@ -94,7 +95,7 @@ npm run build
 npx electron .
 ```
 
-Alles auf einmal prüfen: `node test/alle.mjs`, das Ergebnis steht in `docs/testbericht.md`. Einzeln: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/linie2.mjs` (Linie 2, Zusatzsignale, Türsperre), `node test/neu27.mjs` (Bahnübergänge, Kreuzungen, Gelenkbus), `node test/linie34.mjs` (Linien 3 und 4, Betriebshof), `node test/strasse.mjs` (nichts steht auf der Fahrbahn), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/stellwerk.mjs` (ganzer Betriebstag ohne Konflikt), `node test/wenden.mjs` (Wendestellen), `node test/betrieb.mjs` (Betriebslagen, Stelltisch, Signaleditor), `node test/uebung.mjs` (Ausbildung), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/mit.mjs` (Mitfahren), `node test/stadt.mjs` (Verkehr, Fußwege, Zugänge, Kamera), `node test/leit.mjs` (Leitstelle und Szenarien), `node test/foto.mjs` (Fotomodus und Bildwerte), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
+Alles auf einmal prüfen: `node test/alle.mjs`, das Ergebnis steht in `docs/testbericht.md`. Einzeln: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/linie2.mjs` (Linie 2, Zusatzsignale, Türsperre), `node test/neu28.mjs` (Nordäste und Stationen), `node test/neu27.mjs` (Bahnübergänge, Kreuzungen, Gelenkbus), `node test/linie34.mjs` (Linien 3 und 4, Betriebshof), `node test/strasse.mjs` (nichts steht auf der Fahrbahn), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/stellwerk.mjs` (ganzer Betriebstag ohne Konflikt), `node test/wenden.mjs` (Wendestellen), `node test/betrieb.mjs` (Betriebslagen, Stelltisch, Signaleditor), `node test/uebung.mjs` (Ausbildung), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/mit.mjs` (Mitfahren), `node test/stadt.mjs` (Verkehr, Fußwege, Zugänge, Kamera), `node test/leit.mjs` (Leitstelle und Szenarien), `node test/foto.mjs` (Fotomodus und Bildwerte), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
 
 Höhen des Landes NRW laden: im Spiel unter Einstellungen den Entwicklungsmodus einschalten, dann „Geodaten“, oder `node app/geoimport.js <Ordner>`.
 

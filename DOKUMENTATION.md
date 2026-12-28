@@ -1,27 +1,23 @@
-# Dokumentation zu Version 2.7.0
+# Dokumentation zu Version 2.8.0
 
 ## Neu
 
-- Elpke und Flensburger Straße auf der Linie 4 als Bahnübergänge mit Halbschranken, Andreaskreuz, gelbem und rotem Licht, Läutewerk und Schalthaus
-- Autos und Fußgänger warten vor der Schranke, das Signal für die Bahn zeigt erst Fahrt, wenn die Schranken unten sind
-- Die Bahnsteige der Haltestelle Elpke liegen versetzt vor und hinter dem Übergang
-- Adenauerplatz neu: Fahrspuren, Inseln, Rasen, Radwege, Pfeile und Haltlinien nach Luftbild
-- Kreuzung am Landgericht neu: Gleisdreieck, Abbiegespuren, Inseln, Ampeln und querender Verkehr nach Luftbild, gleich auf den Linien 1 und 2
-- Detmolder Straße neu vom Landgericht bis Sieker: Spuren, Abbieger, Parkstreifen, Sperrflächen und Gleiszone wechseln je Abschnitt
-- Häuser und Nebenstraßen rund um das Landgericht auch auf der Linie 1, Asphalt mit natürlicherer Farbe
-- Moderner Niederflurbus mit großer Frontscheibe, Dachaufbauten, Innenraum und Zielanzeige
-- Gelenkbus mit Faltenbalg, der in Kurven einknickt
-- Schienenbremse von Hand mit eigenem Geräusch
-- Geschwindigkeit halten als Fahrhilfe
-- Scheiben spiegeln bei flachem Blick, Blechstöße und Schürzenfugen sichtbar
-- Magnetbremse und Geschwindigkeit halten auch als Tasten am Pult
+- Linie 2 fährt jetzt bis Beckhausstraße, Linie 3 bis Nordpark, Linie 4 bis Bültmannshof, alle mit Fahrplan, Signalen und Gegenverkehr
+- Fünf neue Tunnelstationen: Beckhausstraße mit Seitenbahnsteigen, Wittekindstraße mit türkisen, Nordpark mit blauen und Siegfriedplatz mit orangeroten Säulen, Rudolf-Oetker-Halle mit hoher Decke und blauen Paneelen
+- Kurt-Schumacher-Straße von der Tunnelrampe bis zur Voltmannstraße mit Rasengleis, rund 350 Häusern, Kreuzungen und den Halten Graf-von-Stauffenberg-Straße und Bültmannshof
+- Linien 3 und 4 halten am Hauptbahnhof in beiden Richtungen auf Ebene −2
+- Stieghorst mit Mittelbahnsteig: Gleis 1 rechts, Gleis 2 links, dort steht ein abgestellter Zug. Rampen an beiden Enden, roter Belag, Prellböcke
+- Dürkopp Tor 6 neu: Werkhalle mit Sheddach am Gleis, Glasbrücke über den Gleisen, gepflasterter Platz mit Bänken und Leuchten statt Autostraße
+- Neues Licht: kräftigere Sonne, kühlere Schatten, feine Schatten unter Rädern, Bordsteinen und Schienen
+- Dunst in der Ferne, Gegenlicht, mehr Tiefe im Bild und natürlichere Farben
+- Straßen und Gehwege dunkler, mit Flecken, Rollspuren und unterschiedlich glatten Stellen
+- Gras mit trockenen Stellen, dichtere Fichten, mehr Putz und roter Ziegel statt grauem Klinker
 
 ## Behobene Fehler
 
-- An der Elpke und der Flensburger Straße standen fälschlich Brücken
-- Streifen im Schatten auf der Seitenwand der Wagen
-- Fahrradbügel, Masten und Signale standen an verbreiterten Stellen auf der Fahrbahn
-- Südöstlich des Landgerichts fehlten auf der Linie 1 die Häuser
+- Schilder zeigten nach langer Fahrt fremde Inhalte, weil die Schildertafel voll war
+- Dunkle Gerüste und Tafeln in den Tunnelstationen leuchteten weiß
+- Heller Streifen zwischen den Gleisen im Tunnel
 
 ## Offen oder nicht belegt
 
@@ -29,14 +25,18 @@
 - Adenauerplatz, Landgericht und Detmolder Straße sind nach dem Luftbild 2025 nachgezeichnet. Was dort im Schatten liegt, ist ergänzt. Ampelstandorte sind teils geschätzt, Schaltzeiten und Fassaden angenommen.
 - Busse: eigene Form mit den Maßen üblicher Stadtbusse. Herstellername und Markenzeichen fehlen mit Absicht. Wo in Bielefeld Gelenkbusse fahren, ist nicht berücksichtigt.
 - Geschwindigkeit halten ist eine Fahrhilfe im Spiel. Ob M8D oder MB4 so etwas haben, ist nicht belegt.
-- Linien 3 und 4: Fahrbar sind nur Jahnplatz bis Dürkopp Tor 6 und Jahnplatz bis Stieghorst, die Äste nach Babenhausen Süd und Lohmannshof fehlen. Lage der Gleise, Bahnsteige und Brücken ist aus Stadtplan und Luftbild abgelesen. Tiefe des Einschnitts, Höhe und Bauart der Brücken, Ausstattung der Haltestellen, Signalstandorte und Tempo sind angenommen. Der Halt Hartlager Weg fehlt, weil ihn der neue Hochbahnsteig Sieker Mitte ersetzt.
+- Neue Tunnelstrecken: Die Lage der Gleise ist aus dem Stadtplan abgelesen. Tiefe der Stationen, Neigungen, Länge und Breite der Bahnsteige, Raumhöhen, Tempo und Signalstandorte sind angenommen. Farben und Bauteile folgen Fotos und Beschreibungen, die Maße sind geschätzt. Die Treppen enden im Verteiler, die Stadt über diesen Stationen ist nicht gebaut.
+- Hinter Beckhausstraße, Nordpark und Bültmannshof endet die gebaute Strecke.
+- Stieghorst: Gefahren wird immer auf Gleis 1, Gleis 2 ist mit einem abgestellten Zug belegt.
+- Dürkopp Tor 6: Grundriss von Werkhalle und Brücke aus Karte und Luftbild. Höhen, Ziegelfassade, Fenster, Belag und Leuchten sind angenommen.
+- Linien 3 und 4: Fahrbar sind Nordpark bis Dürkopp Tor 6 und Bültmannshof bis Stieghorst, die Strecken weiter nach Babenhausen Süd und Lohmannshof fehlen. Lage der Gleise, Bahnsteige und Brücken ist aus Stadtplan und Luftbild abgelesen. Tiefe des Einschnitts, Höhe und Bauart der Brücken, Ausstattung der Haltestellen, Signalstandorte und Tempo sind angenommen. Der Halt Hartlager Weg fehlt, weil ihn der neue Hochbahnsteig Sieker Mitte ersetzt.
 - Betriebshof Sieker: Lage von Hallen, Toren und Gleisen aus Stadtplan und Luftbild. Dass die Tore von selbst öffnen, folgt der Angabe von Corbin. Bauart, Schaltung, Leuchten, Innenraum, abgestellte Züge und die Rangierfahrt sind angenommen. Werkstatt und Waschanlage sind nicht nachgebaut.
 - Ampeln hinter den Halten auf der Fahrbahn folgen der Angabe von Corbin. Standort, Bauform und Schaltzeiten sind angenommen.
 - Trittstufen und Zielanzeigen folgen Videos und Bildern, Maße und Laufzeiten sind geschätzt. Wann die Anzeigen mit E benutzt werden, ist nicht belegt, darum wählst du sie von Hand. Schriftform der Anzeigen ist frei gezeichnet.
 - Lange Straße und Voltmannstraße der Linie 3 liegen außerhalb der gebauten Strecke, darum gibt es sie nur auf Karte und in der Leitstelle.
 - Liniengrün der Linie 2 ist als Hellgrün nach Angabe von Corbin gewählt. Das Stadtbahn-Wiki nennt einen dunkleren Ton.
 - Neben der Straße sind einzelne Signale und Schilder gegenüber der Karte um einige Meter versetzt, damit sie nicht auf der Fahrbahn stehen.
-- Linie 2: Fahrbar ist nur Hauptbahnhof bis Sieker, der Ast nach Altenhagen fehlt. Die Lage der Gleise stammt aus OpenStreetMap, die Wendeschleife Sieker ist aus dem Stadtplan abgelesen. Lage und Breite der Bahnsteige, Dachformen und das Tempo ohne Angabe sind angenommen. August-Bebel-Straße und Teutoburger Straße folgen Fotos von 2022, die Standorte auf dem Gehweg sind angenommen. Beide sollen Hochbahnsteige bekommen, der heutige Stand ist nicht geprüft. Häuserfarben, Höhe und Fenster der Synagoge sind geschätzt.
+- Linie 2: Fahrbar ist Beckhausstraße bis Sieker, die Strecke weiter nach Altenhagen fehlt. Die Lage der Gleise stammt aus OpenStreetMap, die Wendeschleife Sieker ist aus dem Stadtplan abgelesen. Lage und Breite der Bahnsteige, Dachformen und das Tempo ohne Angabe sind angenommen. August-Bebel-Straße und Teutoburger Straße folgen Fotos von 2022, die Standorte auf dem Gehweg sind angenommen. Beide sollen Hochbahnsteige bekommen, der heutige Stand ist nicht geprüft. Häuserfarben, Höhe und Fenster der Synagoge sind geschätzt.
 - Signale: Standorte der T-Lampen und Fußgängerampeln folgen OpenStreetMap, der Zeitpunkt des T ist angenommen. Bei den Fußgängerampeln in Brackwede sind die Fahrsignale für die Bahn ergänzt. Bauform der gelben Wechselblinker angenommen. Die Ampelkreuzung direkt hinter dem Rathaus fehlt noch. An der Teutoburger Straße führt OpenStreetMap ein Signal So 17, dessen Bedeutung nicht zu klären war.
 - Rasengleis zwischen Rathaus und Gleisdreieck nach Angabe von Corbin.
 - Haltestellen: Zahl der Dächer, Sitze und Laternen folgt dem Stadtbahn-Wiki, Form und Farbe den Fotos dort. Maße der Dächer sind geschätzt. Für Brackwede Friedhof lag keine Vorlage vor, an Schildesche und Kattenkamp ist die Dachform angenommen. Eine Erneuerung in Bethel ist nicht berücksichtigt.
@@ -85,7 +85,7 @@
 - Stadtbusse im Straßenverkehr fahren ohne Linie und Fahrplan.
 - Ersatzbusse: Takt, Fahrzeit, Zahl der Busse und Lage der Ersatzhaltestellen sind angenommen. In der 3D-Welt fahren sie neben der Bahn zwischen Landgericht und Brackwede Friedhof, sonst nur auf Karte und in der Leitstelle.
 - Noch nicht enthalten: Import von GTFS-Fahrplänen, Fahrplaneditor, Fahrerdienste mit Ablösung, reiner Leitstellenmodus, fließende Wetterwechsel, Radfahrer, Rollstühle und Kinderwagen, signierte Update-Pakete.
-- Die Linien 2, 3 und 4 fahren nur als andere Züge, fahrbar sind sie nicht. Fahrten, die es nur an Vorlesungstagen gibt, fehlen. Wagennummern sind errechnet.
+- Fahrten der Linien 2, 3 und 4, die es nur an Vorlesungstagen gibt, fehlen. Wagennummern sind errechnet.
 - Fahrten vom und zum Betriebshof Sieker fährt nur die KI. Wohin der letzte Zug nach 0.52 Uhr ab Hauptbahnhof fährt, steht in keiner Tabelle, sein weiterer Weg ist angenommen.
 - Originalaufnahmen der Bielefelder Ansagen sind nicht enthalten. Belegt ist nur, dass moBiel an Endhaltestellen, Jahnplatz und Hauptbahnhof eine männliche Computerstimme nutzt, der Wortlaut im Spiel ist angenommen.
 - Die Mac-Fassung ist gebaut, aber auf keinem Mac gestartet worden. Sie ist nicht bei Apple beglaubigt.
@@ -97,6 +97,8 @@
 
 | Daten | Quelle | Stand |
 |---|---|---|
+| Nordäste der Linien 2, 3 und 4 | Stadt Bielefeld, Online-Stadtplan und Luftbilder, CC BY 4.0, eigene Auswertung; Hauptbahnhof OpenStreetMap, ODbL; Höhen EU-DEM über opentopodata.org | Gleise auf rund einen Meter genau, Höhen im Tunnel angenommen |
+| Ausstattung der neuen Stationen | Stadtbahn-Wiki Bielefeld, CC BY-SA 4.0, und Wikipedia-Liste der Haltestellen, nur Angaben übernommen | Farben und Bauteile belegt, Maße geschätzt |
 | Adenauerplatz, Landgericht, Detmolder Straße, Bahnübergänge | Stadt Bielefeld, Luftbilder 2025 und Online-Stadtplan, CC BY 4.0, eigene Auswertung | nachgezeichnet, nicht vermessen |
 | Linien 3 und 4, Betriebshof Sieker: Gleise, Häuser, Straßen, Brücken, Dachfarben | Stadt Bielefeld, Online-Stadtplan und Luftbilder, CC BY 4.0, eigene Auswertung | nachgezeichnet, nicht vermessen |
 | Geländehöhen an der Linie 4 | EU-DEM, Copernicus-Programm der Europäischen Union | Raster 25 m, geglättet |

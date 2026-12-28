@@ -38,7 +38,7 @@ export function pflaster(){const[c,g]=cv(512,512),r=rng(23);g.fillStyle='#5d5a56
 // Aus einem Höhenbild die Normalen rechnen
 function hoehe(c,st){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,[o,g]=cv(w,h),I=g.createImageData(w,h),q=I.data;const H=(x,y)=>d[(((y+h)%h)*w+((x+w)%w))*4];for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=(H(x+1,y)-H(x-1,y))*st,dy=(H(x,y+1)-H(x,y-1))*st,l=1/Math.sqrt(dx*dx+dy*dy+1),i=(y*w+x)*4;q[i]=(-dx*l*.5+.5)*255;q[i+1]=(dy*l*.5+.5)*255;q[i+2]=(l*.5+.5)*255;q[i+3]=255}g.putImageData(I,0,0);return tex(o,{srgb:false})}
 // Mauerwerk und Putz aus der Nähe: zweite, feinere Textur nur auf Wandflächen, nicht auf Glas
-export function wandDetail(m,stil){const n=stil===2?'ziegel':stil===4?'klinker':'putz',D=flaeche(n),zg=n!=='putz';m.userData.det=D;m.onBeforeCompile=s=>{s.uniforms.tDc={value:D.map};s.uniforms.tDn={value:D.normalMap};s.uniforms.uDs={value:zg?new THREE.Vector2(10,6):new THREE.Vector2(9,5.5)};
+export function wandDetail(m,stil){const n=stil===2?'ziegel':stil===4?'klinker':'putz',D=flaeche(n),zg=n!=='putz';m.userData.det=D;m.onBeforeCompile=s=>{s.uniforms.tDc={value:D.map};s.uniforms.tDn={value:D.normalMap};s.uniforms.uDs={value:n==='klinker'?new THREE.Vector2(17,10):zg?new THREE.Vector2(12,7):new THREE.Vector2(9,5.5)};
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tDc,tDn;uniform vec2 uDs;').replace('#include <map_fragment>',`#include <map_fragment>
   float wM=step(.6,texture2D(roughnessMap,vRoughnessMapUv).g);vec2 wU=vMapUv*uDs;vec3 wD=texture2D(tDc,wU).rgb;${zg?`{vec3 mt=${stil===2?'vec3(.30,.105,.066)':'vec3(.60,.50,.35)'};float gl=length(diffuseColor.rgb-mt);float z=wM*smoothstep(.30,.12,gl);diffuseColor.rgb=mix(diffuseColor.rgb,wD*(diffuseColor.g/mt.g*.35+.65),z);}`:`diffuseColor.rgb*=mix(vec3(1.),wD*1.22,wM);{float sm=texture2D(tDc,vMapUv*vec2(1.7,.9)+.37).r;diffuseColor.rgb*=mix(1.,.80+.24*sm,wM);}`}`)
   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
@@ -118,10 +118,12 @@ export function matrix(ctx,x,y,w,h,text,{an='#ffb52e',aus='#1a1712',bg='#0b0b0a'
   g.textAlign=align;g.fillText(text,align==='center'?nx/2:1,ny/2+.8);const d=g.getImageData(0,0,nx,ny).data;ctx.fillStyle=bg;ctx.fillRect(x,y,w,h);
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){ctx.fillStyle=d[(j*nx+i)*4]>105?an:aus;ctx.beginPath();ctx.arc(x+(i+.5)*dot,y+(j+.5)*dot,dot*.42,0,6.3);ctx.fill()}}
 // Schilder-Atlas
-export class Atlas{constructor(w=2048,h=2048){[this.c,this.g]=cv(w,h);this.w=w;this.h=h;this.x=0;this.y=0;this.row=0;this.m=new Map();this.g.fillStyle='#444';this.g.fillRect(0,0,w,h);this.t=tex(this.c,{rep:false})}
-  get(key,w,h,draw){let q=this.m.get(key);if(q)return q;if(this.x+w>this.w){this.x=0;this.y+=this.row+4;this.row=0}if(this.y+h>this.h){this.y=0;this.x=0}
-    this.g.save();this.g.translate(this.x,this.y);this.g.beginPath();this.g.rect(0,0,w,h);this.g.clip();draw(this.g,w,h);this.g.restore();
-    q={u0:(this.x+1)/this.w,u1:(this.x+w-1)/this.w,v1:1-(this.y+1)/this.h,v0:1-(this.y+h-1)/this.h};this.x+=w+4;this.row=Math.max(this.row,h);this.m.set(key,q);this.t.needsUpdate=true;return q}}
+// Schilder und Tafeln auf einer gemeinsamen Textur. Reihen je Höhe, damit kaum Platz verloren geht. Ist sie voll, bleiben die vorhandenen Schilder stehen und neue teilen sich ein leeres graues Feld
+export class Atlas{constructor(w=2048,h=4096){[this.c,this.g]=cv(w,h);this.w=w;this.h=h;this.y=20;this.R=[];this.m=new Map();this.voll=0;this.g.fillStyle='#444';this.g.fillRect(0,0,w,h);this.t=tex(this.c,{rep:false})}
+  get(key,w,h,draw){let q=this.m.get(key);if(q)return q;let r=null;for(const k of this.R)if(k.h>=h&&k.h<=h*1.3+6&&k.x+w<=this.w&&(!r||k.h<r.h))r=k;if(!r&&this.y+h<=this.h){r={x:0,y:this.y,h};this.R.push(r);this.y+=h+4}if(!r)for(const k of this.R)if(k.h>=h&&k.x+w<=this.w&&(!r||k.h<r.h))r=k;
+    if(!r){this.voll++;q={u0:2/this.w,u1:14/this.w,v1:1-2/this.h,v0:1-14/this.h};this.m.set(key,q);return q}
+    this.g.save();this.g.translate(r.x,r.y);this.g.beginPath();this.g.rect(0,0,w,h);this.g.clip();draw(this.g,w,h);this.g.restore();
+    q={u0:(r.x+1)/this.w,u1:(r.x+w-1)/this.w,v1:1-(r.y+1)/this.h,v0:1-(r.y+h-1)/this.h};r.x+=w+4;this.m.set(key,q);this.t.needsUpdate=true;return q}}
 
 export function waldboden(jz){const[c,g]=cv(512,512),r=rng(31);const F=jz==='schnee'?['#e9eef1','#dfe6ea','#c9cdc9']:/sommer|fruehling/.test(jz)?['#59603a','#6b6a42','#4a5230']:['#7a5f40','#8f6b3e','#5d4b34'];g.fillStyle=F[0];g.fillRect(0,0,512,512);for(let i=0;i<5200;i++){g.fillStyle=F[r()*3|0];g.globalAlpha=.35+r()*.5;g.beginPath();g.ellipse(r()*512,r()*512,2+r()*5,1.5+r()*3,r()*3,0,7);g.fill()}g.globalAlpha=1;korn(g,512,512,r,20);return tex(c)}
 

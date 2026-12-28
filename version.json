@@ -1,18 +1,18 @@
 {
- "version": "2.7.0",
+ "version": "2.8.0",
  "datum": "2026-12-28",
  "schnitt": 2,
  "rahmen": 1,
- "infrastruktur": "2026.12.7",
+ "infrastruktur": "2026.12.8",
  "geodaten": "2026.12.26",
  "teile": {
   "spiel": {
-   "v": "2.7.0",
+   "v": "2.8.0",
    "dateien": [
     {
      "n": "game.js",
-     "groesse": 3707722,
-     "sha256": "1c09658c849d9373329b945b2351ead05c5504502538690ab6d6d5625637396b"
+     "groesse": 4631355,
+     "sha256": "40d125af5b53ddf43490b09b0000c4878109d0a1799b9c41b48f291c1dbef565"
     },
     {
      "n": "stil.css",
@@ -22,12 +22,12 @@
    ]
   },
   "strecke": {
-   "v": "2026.12.7",
+   "v": "2026.12.8",
    "dateien": [
     {
      "n": "strecke.js",
      "groesse": 1570025,
-     "sha256": "587be41e38309cb23da28d0e1f0bfbf190a1c5360d4899ffcf115bda85239f8c"
+     "sha256": "30048a1187b93274ea67fd42f655c6ab1f6bb3e616cb28f3ad61a6699dcaa1e2"
     }
    ]
   },
@@ -42,12 +42,12 @@
    ]
   },
   "fahrplan": {
-   "v": "2026.12.28",
+   "v": "2026.12.29",
    "dateien": [
     {
      "n": "fahrplan.js",
      "groesse": 22718,
-     "sha256": "4b8ca8f8f34b346cf07c58f1a65776fc920de659f85b27d0ee4048bac195ab0d"
+     "sha256": "4b523026dca0d1cdada3a31e17d6de2ded16029663aef887f75e7d6b1606cf37"
     }
    ]
   }
@@ -98,18 +98,15 @@
   ]
  },
  "notizen": [
-  "Elpke und Flensburger Straße auf der Linie 4 als Bahnübergänge mit Halbschranken, Andreaskreuz, gelbem und rotem Licht, Läutewerk und Schalthaus",
-  "Autos und Fußgänger warten vor der Schranke, das Signal für die Bahn zeigt erst Fahrt, wenn die Schranken unten sind",
-  "Die Bahnsteige der Haltestelle Elpke liegen versetzt vor und hinter dem Übergang",
-  "Adenauerplatz neu: Fahrspuren, Inseln, Rasen, Radwege, Pfeile und Haltlinien nach Luftbild",
-  "Kreuzung am Landgericht neu: Gleisdreieck, Abbiegespuren, Inseln, Ampeln und querender Verkehr nach Luftbild, gleich auf den Linien 1 und 2",
-  "Detmolder Straße neu vom Landgericht bis Sieker: Spuren, Abbieger, Parkstreifen, Sperrflächen und Gleiszone wechseln je Abschnitt",
-  "Häuser und Nebenstraßen rund um das Landgericht auch auf der Linie 1, Asphalt mit natürlicherer Farbe",
-  "Moderner Niederflurbus mit großer Frontscheibe, Dachaufbauten, Innenraum und Zielanzeige",
-  "Gelenkbus mit Faltenbalg, der in Kurven einknickt",
-  "Schienenbremse von Hand mit eigenem Geräusch",
-  "Geschwindigkeit halten als Fahrhilfe",
-  "Scheiben spiegeln bei flachem Blick, Blechstöße und Schürzenfugen sichtbar",
-  "Magnetbremse und Geschwindigkeit halten auch als Tasten am Pult"
+  "Linie 2 fährt jetzt bis Beckhausstraße, Linie 3 bis Nordpark, Linie 4 bis Bültmannshof, alle mit Fahrplan, Signalen und Gegenverkehr",
+  "Fünf neue Tunnelstationen: Beckhausstraße mit Seitenbahnsteigen, Wittekindstraße mit türkisen, Nordpark mit blauen und Siegfriedplatz mit orangeroten Säulen, Rudolf-Oetker-Halle mit hoher Decke und blauen Paneelen",
+  "Kurt-Schumacher-Straße von der Tunnelrampe bis zur Voltmannstraße mit Rasengleis, rund 350 Häusern, Kreuzungen und den Halten Graf-von-Stauffenberg-Straße und Bültmannshof",
+  "Linien 3 und 4 halten am Hauptbahnhof in beiden Richtungen auf Ebene −2",
+  "Stieghorst mit Mittelbahnsteig: Gleis 1 rechts, Gleis 2 links, dort steht ein abgestellter Zug. Rampen an beiden Enden, roter Belag, Prellböcke",
+  "Dürkopp Tor 6 neu: Werkhalle mit Sheddach am Gleis, Glasbrücke über den Gleisen, gepflasterter Platz mit Bänken und Leuchten statt Autostraße",
+  "Neues Licht: kräftigere Sonne, kühlere Schatten, feine Schatten unter Rädern, Bordsteinen und Schienen",
+  "Dunst in der Ferne, Gegenlicht, mehr Tiefe im Bild und natürlichere Farben",
+  "Straßen und Gehwege dunkler, mit Flecken, Rollspuren und unterschiedlich glatten Stellen",
+  "Gras mit trockenen Stellen, dichtere Fichten, mehr Putz und roter Ziegel statt grauem Klinker"
  ]
 }

@@ -1,5 +1,5 @@
 // Versionen der einzelnen Teile. Pakete: programm, spiel, strecke, fahrzeuge, fahrplan
-export const VERSIONEN={programm:'1.11.0',spiel:'2.7.0',strecke:'2026.12.7',fahrzeuge:'2.2.0',modelle:'1.1.0',infrastruktur:'2026.12.7',fahrplan:'2026.12.28',geodaten:'2026.12.26'};
+export const VERSIONEN={programm:'1.11.0',spiel:'2.8.0',strecke:'2026.12.8',fahrzeuge:'2.2.0',modelle:'1.1.0',infrastruktur:'2026.12.8',fahrplan:'2026.12.29',geodaten:'2026.12.26'};
 export const TEILNAMEN={programm:'Programm',spiel:'Spielmechanik',strecke:'Strecke',fahrzeuge:'Fahrzeuge',fahrplan:'Fahrplan',modelle:'Figuren, Bäume, Autos und Oberflächen'};
 export const SCHNITT=2;
 // Unterbau (Electron, Starter): ändert er sich, braucht es das ganze Setup
