@@ -3,7 +3,9 @@
 // Neue Klassen: 9 Garten und Rasen, 10 Hof mit Asphalt, 11 gepflasterter Weg
 import {hash2} from './route.js';
 const {floor,ceil,min,max,hypot,abs,round,sqrt,PI,atan2,sin,cos}=Math;
-let D=null;export const grund=()=>D;
+let D=null,NR='1';const DM=new Map();export const grund=()=>D;
+// Zweite Linie: eigene Grundstücke, die der anderen Linie bleiben gemerkt
+export const grundWechsel=n=>{if(D)DM.set(NR,D);NR=n;D=DM.get(n)||null};
 export function grundstuecke(R,KL,F,ra,GR,DS){if(D)return D;const[x0,z0,q]=ra,w=KL.w,h=KL.h,g=2*q,W=ceil(w/2),H=ceil(h/2),src=new Int32Array(W*H).fill(-1),lab=new Int32Array(W*H).fill(-1);
   const kl=(x,z)=>{const i=floor((x-x0)/q),j=floor((z-z0)/q);return i<0||j<0||i>=w||j>=h?7:KL[j*w+i]},setz=(x,z,c)=>{const i=floor((x-x0)/q),j=floor((z-z0)/q);if(i<0||j<0||i>=w||j>=h)return;const k=j*w+i,v=KL[k];if((v===0||v===9||v===10||v===2||v===8)&&!F.nah[k])KL[k]=c};
   // Häuser ins grobe Raster
@@ -44,6 +46,8 @@ export function verteilen(Wt,CH,DS){const R=Wt.R,Z=Wt.zaeune=Array.from({length:
   for(const l of D.Z){const L=hypot(l.b[0]-l.a[0],l.b[1]-l.a[1]),n=max(1,round(L/2.1));for(let i=0;i<n;i++){const P=t=>[l.a[0]+(l.b[0]-l.a[0])*t/n,l.a[1]+(l.b[1]-l.a[1])*t/n],m=P(i+.5),k=R.nah(m[0],m[1],ab);if(!k)continue;const c=Wt.kl(m[0],m[1]);if(!l.vorn&&(c===1||c===5||c===6||c===7||c===10||c===11))continue;if(!Wt.frei(m[0],m[1],.7)||Wt.offD(m[0],m[1])<3.3||!Wt.eis.frei(m[0],m[1],3)||R.typ[k.i]!=='T'&&k.d<R.rw[k.i]+(R.typ[k.i]==='R'?.6:3.6))continue;Z[max(0,min(Wt.nC-1,floor(k.i*DS/CH)))].push({a:P(i),b:P(i+1),art:l.art,k:l.k,vorn:l.vorn,d:k.d})}}
   for(const p of D.PL){const k=R.nah(p.x,p.z,ab);if(!k||!Wt.frei(p.x,p.z,1.7)||Wt.offD(p.x,p.z)<7||!Wt.eis.frei(p.x,p.z,4)||R.typ[k.i]!=='T'&&k.d<R.rw[k.i]+6)continue;const c=max(0,min(Wt.nC-1,floor(k.i*DS/CH)));S[c].push(p);if(p.v<(k.d<60?.46:.25))((Wt._pk=Wt._pk||{})[c]=Wt._pk[c]||[]).push([p.x,R.boden(p.x,p.z)+.03,p.z,p.h+(p.v<.2?PI:0),floor(p.v*177)%9,p.v<.05?2:p.v<.32?0:1])}}
 const HOLZ=[[.50,.38,.27],[.42,.36,.30],[.46,.35,.24],[.30,.22,.17]],GRUEN=[.16,.27,.20],WEISS=[.80,.79,.74];
+// Park-and-Ride-Platz in der Schleife Sieker: Reihen, Lage und Schrägstellung aus dem Luftbild der Stadt Bielefeld, Belegung zufällig
+export function parkplatz(W,CH,DS){const R=W.R;if(R.linie!=='2')return;const P=(u,v)=>[1523.64+u*.12408+v*.0023,1961.93+v*.12443-u*.0023];for(const[a,e,n,h]of[[[1142,548],[1528,655],15,-.33],[[1108,612],[1512,722],14,.62],[[1100,640],[1490,750],14,.62],[[1038,684],[1300,757],7,-.55]])for(let k=0;k<n;k++){const t=k/(n-1),[x,z]=P(a[0]+(e[0]-a[0])*t,a[1]+(e[1]-a[1])*t),q=R.nah(x,z,340);if(!q)continue;const c=max(0,min(W.nC-1,floor(q.i*DS/CH)));W.stellpl[c].push({x,z,h});const w=hash2(k*7+n,a[1]);if(w<.82)(W._pk[c]=W._pk[c]||[]).push([x,R.boden(x,z)+.03,z,h+(hash2(k,a[0])<.8?0:Math.PI),floor(w*97)%9,w<.1?2:w<.5?0:1])}}
 export function*zaunbau(Wt,c,b){const R=Wt.R,y=p=>R.boden(p[0],p[1]);let n=0;for(const z of Wt.zaeune?.[c]||[]){if(n++%40===0)yield;const{a,b:e,art,k}=z,mx=(a[0]+e[0])/2,mz=(a[1]+e[1])/2,l=hypot(e[0]-a[0],e[1]-a[1]),h=atan2(e[0]-a[0],-(e[1]-a[1])),ya=y(a),ye=y(e),ym=min(ya,ye,y([mx,mz])),v=hash2(mx*5|0,mz*5|0);const pf=(p,yy,w,H,f)=>b('matt').box(p[0],yy-.1,p[1],w,H+.1,w,h,f),holm=(H,w,t,f)=>b('matt').rohr([a[0],ya+H,a[1]],[e[0],ye+H,e[1]],w,4,f);
     if(art==='hecke'){const H=(z.vorn?.85:1.25+floor(k*7)%3*.3)+v*.10;b('hecke').box(mx,ym-.2,mz,z.vorn?.6:.8,H+.2+abs(ya-ye)*.5,l+.12,h,[.72+v*.22,.76+v*.2,.70],{uv:.7})}
     else if(art==='mauer'){b(k<.45?'ziegel':'beton').box(mx,ym-.3,mz,.24,.85+abs(ya-ye)*.5,l+.02,h,k<.45?[.9,.88,.86]:[.86,.84,.79]);b('beton').box(mx,ym+.55+abs(ya-ye)*.5,mz,.32,.06,l+.02,h,[.78,.76,.72])}

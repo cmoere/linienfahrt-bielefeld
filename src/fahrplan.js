@@ -1,4 +1,7 @@
-export {PLAN,ANDERE} from './plandaten.js';
+import {PLAN,ANDERE} from './plandaten.js';export {PLAN,ANDERE};
+// Linie 2 zwischen Hauptbahnhof und Sieker: Abfahrten der Fahrplantabellen, Minuten je Halt aus derselben Quelle. Aufbau wie PLAN: [Abfahrt, Minuten je Halt]
+let P2=null;const T2=[['2S','S2|Sieker','Hauptbahnhof',1],['2N','N2|Altenhagen','Sieker',-1]];
+export function planVon(id){if(String(id)!=='2')return PLAN;if(P2)return P2;P2={};for(const[k,l,von,d]of T2){const H=ANDERE.lauf[l],a=H.findIndex(q=>q[0]===von),M=H.slice(a,a+9).map(q=>q[1]-H[a][1]);P2[d]={};for(const t of['mf','sa','so'])P2[d][t]=(ANDERE[t][k]||[]).filter(q=>q[3]!==2).map(([t0,m])=>{const mu=ANDERE.muster[m],r=t0+(d>0?mu[mu.length-2]:mu[1]);return[r+H[a][1],M,0]}).sort((p,q)=>p[0]-q[0])}return P2}
 export const TAGE={mf:'Montag bis Freitag',sa:'Samstag',so:'Sonn- und Feiertag'};
 export const zeitText=t=>{t%=1440;return Math.floor(t/60)+'.'+String(t%60).padStart(2,'0')};
 // Ostersonntag nach Gauß, dazu die Feiertage in Nordrhein-Westfalen

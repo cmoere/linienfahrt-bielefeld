@@ -1,6 +1,6 @@
 // Fahrgastmeldungen für alle Geräte: Prioritäten, Warteschlange, Zeitsteuerung, Vorschläge bei Störungen, Textprüfung.
 // Alles gehört zur Simulation, nichts davon ist eine echte Meldung von moBiel.
-import {breite,fremd,sauber,SCHRIFT} from './led.js';import {TEXTE,ortVon} from './ansagen.js';
+import {LN} from './linie.js';import {breite,fremd,sauber,SCHRIFT} from './led.js';import {TEXTE,ortVon} from './ansagen.js';
 const {max,min,round,floor,ceil}=Math;
 export const PRIO=[[1,'Reguläre Information'],[2,'Allgemeiner Hinweis'],[3,'Geplante Änderung'],[4,'Betriebsstörung'],[5,'Dringend']];
 export const ARTEN=['Betriebsstörung','Notfalleinsatz','Fahrzeugstörung','Weichenstörung','Signalstörung','Oberleitungsstörung','Gleisschaden','Baustelle','Umleitung','Pendelverkehr','Ersatzverkehr','Fahrtausfall','Vorzeitiges Fahrtende','Haltestellenausfall','Geänderte Abfahrtsposition','Allgemeiner Hinweis'];
@@ -30,8 +30,8 @@ export function trifft(m,D,d){if(m.geraete?.length)return m.geraete.includes(D.i
 const ARTVON={weiche:'Weichenstörung',signal:'Signalstörung',freimeldung:'Signalstörung',tuer:'Fahrzeugstörung',langsam:'Baustelle',gleis:'Gleisschaden',strom:'Oberleitungsstörung',vorzug:'Fahrzeugstörung',ampel:'Betriebsstörung',bahnsteig:'Haltestellenausfall',unfall:'Notfalleinsatz',notfall:'Notfalleinsatz',polizei:'Notfalleinsatz'};
 export function vorschlag(s,f){const T=TEXTE[s.art];if(!T||s.art==='fahrgast')return null;const o=ortVon(s,f),H=f.halte.filter(h=>!h.betr).map(h=>h.name),ri=f.fgZiel,a=o.split(' bis ')[0],i=max(0,H.indexOf(a)),art=ARTVON[s.art]||'Betriebsstörung';
   if(s.art==='bahnsteig'){const x=`Die Haltestelle ${o} wird derzeit in Richtung ${ri} nicht anbedient.`;return{titel:'Haltestelle nicht anbedient',art,prio:5,halte:[o],d:f.dir,darst:'voll',dauer:9,text:x,texte:{app:x+' Bitte weichen Sie auf die nächste Haltestelle aus.',fahrer:x+' Ohne Halt mit höchstens 20 km/h durchfahren.'},kanal:{dfi:1,fzg:1,fahrer:1,app:1}}}
-  const ab=['strom','unfall'].includes(s.art),kurz=`Linie 1: Wegen ${T.u} ${ab?'ist der Verkehr zurzeit unterbrochen.':'kommt es zu Verspätungen.'}`;const wo=/ bis /.test(o)?`zwischen ${o.replace(' bis ',' und ')}`:`im Bereich ${o}`;
-  return{titel:art,art,prio:ab?5:4,halte:H.slice(max(0,i-2)),d:f.dir,darst:'lauf',text:kurz,texte:{fzg:`Wegen ${T.u} ${ab?'ist die Weiterfahrt zurzeit nicht möglich.':'verzögert sich die Fahrt.'}`,app:`Linie 1 Richtung ${ri}: Wegen ${T.u} kommt es ${wo} zu Verspätungen. ${T.a}`,fahrer:`${art} ${wo}. ${T.a} Maßnahme: ${T.m}.`},kanal:{dfi:1,fzg:1,fahrer:1,app:1}}}
+  const ab=['strom','unfall'].includes(s.art),kurz=`Linie ${LN.id}: Wegen ${T.u} ${ab?'ist der Verkehr zurzeit unterbrochen.':'kommt es zu Verspätungen.'}`;const wo=/ bis /.test(o)?`zwischen ${o.replace(' bis ',' und ')}`:`im Bereich ${o}`;
+  return{titel:art,art,prio:ab?5:4,halte:H.slice(max(0,i-2)),d:f.dir,darst:'lauf',text:kurz,texte:{fzg:`Wegen ${T.u} ${ab?'ist die Weiterfahrt zurzeit nicht möglich.':'verzögert sich die Fahrt.'}`,app:`Linie ${LN.id} Richtung ${ri}: Wegen ${T.u} kommt es ${wo} zu Verspätungen. ${T.a}`,fahrer:`${art} ${wo}. ${T.a} Maßnahme: ${T.m}.`},kanal:{dfi:1,fzg:1,fahrer:1,app:1}}}
 // Prüfung vor dem Veröffentlichen
 export function pruefe(m,G,M,T){const o=[],t=sauber(m.text),X=(s,x,v)=>o.push({s,x,v});if(!t.trim())X('fehler','Der Text ist leer.');const f=fremd(m.text+(m.titel||''));if(f.length)X('fehler',`Diese Zeichen kann die LED-Matrix nicht darstellen: ${f.join(' ')}`);
   if(m.von!=null&&m.bis!=null&&!m.taeglich&&m.bis<=m.von)X('fehler','Das Ende liegt vor dem Beginn.');if(m.bis!=null&&!m.taeglich&&m.bis<=T)X('fehler','Der Zeitraum ist schon vorbei.');

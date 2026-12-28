@@ -1,7 +1,7 @@
 // Linie 1: Strecke aus der Streckendatenbank (linie1.js). Jedes Richtungsgleis hat eigene Geometrie, Höhe, Tempo und Haltepositionen.
 import {ZONE,platzStrecke} from './platz.js';
 import {DS,clamp,lerp,smooth,natur} from './route.js';
-import {anwenden} from './korrektur.js';import {WIKI,lage,UEBERWEGE,HINWEISE} from './signaldaten.js';
+import {anwenden} from './korrektur.js';import {setzeLinie} from './linie.js';import {WIKI,lage,UEBERWEGE,HINWEISE,TLAMPE,KREUZLSA,FUSSLSA,WARNLICHT} from './signaldaten.js';
 const {PI,sin,cos,atan2,hypot,min,max,abs,sqrt,round,floor,ceil}=Math;
 const wrap=a=>atan2(sin(a),cos(a));
 const glatt=(A,r,it=2)=>{const n=A.length;for(let k=0;k<it;k++){const S=new Float64Array(n+1);for(let i=0;i<n;i++)S[i+1]=S[i]+A[i];for(let i=0;i<n;i++){const q=min(r,i,n-1-i);A[i]=(S[i+q+1]-S[i-q])/(2*q+1)}}return A};
@@ -16,7 +16,8 @@ export function gelaende(D){const Q=60;let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(con
   let front=[];for(let k=0;k<A.length;k++)if(!isNaN(A[k]))front.push(k);for(let d=1;front.length;d++){const neu=new Map();for(const k of front){const i=k%w,j=(k-i)/w;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=w||y>=h)continue;const q=y*w+x;if(isNaN(A[q])){const e=neu.get(q)||[0,0];e[0]+=A[k];e[1]++;neu.set(q,e)}}}front=[];for(const[q,e]of neu){A[q]=e[0]/e[1];E[q]=d;front.push(q)}}
   const g=(B,x,z)=>{const a=clamp(x/Q-u0,0,w-1.001),b=clamp(z/Q-v0,0,h-1.001),i=floor(a),j=floor(b),s=smooth(a-i),t=smooth(b-j),k=j*w+i;return lerp(lerp(B[k],B[k+1],s),lerp(B[k+w],B[k+w+1],s),t)};
   return(x,z)=>{const e=g(E,x,z),a=g(A,x,z);if(e<.02)return a;return lerp(a,natur(x,z)+20,smooth(e/13))}}
-export function baueL1(L0){const D=anwenden(L0.l1,L0.korr),L={...L0,l1:D},EXT=D.ext,A=D.achse,n0=A.length;
+const RASEN=[[4690,5122]];
+export function baueL1(L0){setzeLinie(L0.l1.id,L0.l1.off2||0);const D=anwenden(L0.l1,L0.korr),L={...L0,l1:D},EXT=D.ext,A=D.achse,n0=A.length;
   const v0=[A[0][0]-A[5][0],A[0][1]-A[5][1]],l0=hypot(...v0),v1=[A[n0-1][0]-A[n0-6][0],A[n0-1][1]-A[n0-6][1]],l1=hypot(...v1);
   const raw=[[A[0][0]+v0[0]/l0*EXT,A[0][1]+v0[1]/l0*EXT],...A,[A[n0-1][0]+v1[0]/l1*EXT,A[n0-1][1]+v1[1]/l1*EXT]];const cum=[0];for(let i=1;i<raw.length;i++)cum.push(cum[i-1]+hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]));
   const N=floor(cum[cum.length-1]/DS)+1,X=new Float64Array(N),Z=new Float64Array(N);for(let i=0,j=0;i<N;i++){const s=i*DS;while(j<raw.length-2&&cum[j+1]<s)j++;const t=(s-cum[j])/max(1e-6,cum[j+1]-cum[j]);X[i]=lerp(raw[j][0],raw[j+1][0],t);Z[i]=lerp(raw[j][1],raw[j+1][1],t)}glatt(X,1);glatt(Z,1);
@@ -57,17 +58,17 @@ export function baueL1(L0){const D=anwenden(L0.l1,L0.korr),L={...L0,l1:D},EXT=D.
     const e=s<g[1600]?'w':s<g[2246]?'g':s<g[3000]?'m':s<g[5150]?'c':s<g[6350]?'m':s<g[7100]?'g':s<g[8380]?'m':s<g[9560]?'c':s<g[9950]?'m':s<g[10285]?'w':'l';R.typ[i]=t;R.env[i]=e}
   R.tunnel=[{a:TS[0],a2:TS[0],b2:TS[1],b:TS[1]},{a:TM[0]-RN,a2:TM[0],b2:TM[1],b:TM[1]+RS}];R.TS=TS;R.TM=TM;
   // ---------- Haltestellen: Bahnsteig je Gleis [Anfang, Ende, Seite, Breite] in Fahrtrichtung
-  R.stops=D.halte.map((h,i)=>{const p={};for(const d of[1,-1]){const q=h[d],w=R.gl[d].w;let a=q[0]*w,e=q[1]*w;const kurz=/^(Heideg|Rosenh|Sennefr)/.test(h.name),mi=kurz?60.4:69.2;if(e-a<mi){const m=(a+e)/2;a=m-mi/2;e=m+mi/2}p[d]={a,e,seite:q[2],breite:clamp(q[3]-1.2,2.4,6.2),L:e-a,kurz,roh:(q[1]-q[0])*w}}const S={1:G1.S((p[1].a+p[1].e)/2),'-1':G2.S((p[-1].a+p[-1].e)/2)};const u=h.name==='Hauptbahnhof'||h.name==='Jahnplatz';const mitte=p[1].seite<0&&p[-1].seite<0&&i>0;return{...L.stops[i],name:h.name,i,p,u,sd:S,s:(S[1]+S[-1])/2,mitte}});
+  R.stops=D.halte.map((h,i)=>{const p={};for(const d of[1,-1]){const q=h[d],w=R.gl[d].w;let a=q[0]*w,e=q[1]*w;const kurz=/^(Heideg|Rosenh|Sennefr)/.test(h.name),mi=kurz?60.4:69.2;if(e-a<mi){const m=(a+e)/2;a=m-mi/2;e=m+mi/2}let roh=(q[1]-q[0])*w;/* Bethel: rund 57 m Bahnsteig, dahinter die Rampe nach Süden (Stadtbahn-Wiki) */if(h.name==='Bethel'){if(d>0)e=a+60.4;else a=e-60.4;roh=57}p[d]={a,e,seite:q[2],breite:clamp(q[3]-1.2,2.4,6.2),L:e-a,kurz:kurz||h.name==='Bethel',roh}}const S={1:G1.S((p[1].a+p[1].e)/2),'-1':G2.S((p[-1].a+p[-1].e)/2)};const u=h.name==='Hauptbahnhof'||h.name==='Jahnplatz';const weit=()=>{const a=G1.at((p[1].a+p[1].e)/2),b=G2.at((p[-1].a+p[-1].e)/2);return hypot(a.x-b.x,a.z-b.z)>16};const mitte=p[1].seite<0&&p[-1].seite<0&&i>0&&!(D.id&&weit());/* Halt auf der Fahrbahn: gewartet wird auf dem Gehweg, eingestiegen über die Autospur und die Klapptritte */const hoch=/^(August-Bebel|Teutoburger)/.test(h.name)?{hoch:.13,fb:1}:{};return{...L.stops[i],...hoch,name:h.name,i,p,u,sd:S,s:(S[1]+S[-1])/2,mitte}});
   for(const st of R.stops){const c=round(st.s/DS);for(let i=max(0,c-90);i<min(N,c+90);i++){const d=abs(i*DS-st.s);R.stopD[i]=min(R.stopD[i],d);R.plat[i]=max(R.plat[i],1-smooth((d-46)/42))}st.typ=R.typ[c];st.env=R.env[c]}
   // ---------- Höhen
   const nt=R.natur=gelaende(D);F('Y');F('G');for(let i=0;i<N;i++)R.G[i]=nt(X[i],Z[i]);glatt(R.G,D.gel?7:38,2);const mg=D.gel?.054:.048;for(let k=0;k<2;k++){for(let i=1;i<N;i++)R.G[i]=clamp(R.G[i],R.G[i-1]-mg*DS,R.G[i-1]+mg*DS);for(let i=N-2;i>=0;i--)R.G[i]=clamp(R.G[i],R.G[i+1]-mg*DS,R.G[i+1]+mg*DS)}glatt(R.G,D.gel?4:10,2);
-  const iS=R.ix(TS[0]-8),Y0=R.Y0=R.G[iS],sK=G1.S(R.stops[2].p[1].a-10),YK=R.v(R.G,sK),Y1=R.Y1=R.G[R.ix(R.JE)];
+  const iS=R.ix(TS[0]-8),Y0=R.Y0=R.G[iS],sK=D.sK||G1.S(R.stops[2].p[1].a-10),YK=R.v(R.G,sK),Y1=R.Y1=R.G[R.ix(R.JE)];
   const lin=(s,P)=>{if(s<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(s<=P[i][0])return lerp(P[i-1][1],P[i][1],(s-P[i-1][0])/(P[i][0]-P[i-1][0]));return P[P.length-1][1]};
   // Mit Landesdaten: Geländehöhe neben der Rampe und Tiefe der Rampe direkt aus dem Raster
   let tq=null;if(D.gel){tq=new Float64Array(N);for(let i=0;i<N;i++)if(R.typ[i]==='Q'){const o=(q)=>nt(X[i]+cos(R.H[i])*q,Z[i]+sin(R.H[i])*q);const m=nt(X[i],Z[i]),r=max(m,(o(8.5)+o(-8.5))/2);tq[i]=clamp(r-m,0,6.4);R.G[i]=r}
     for(const[p,a,b]of[[TM[0],TM[0]-RN,TM[0]],[TM[1],TM[1],TM[1]+RS]]){let m=0;for(let i=R.ix(a);i<=R.ix(b);i++)m=max(m,tq[i]);if(m<3.4)for(let i=R.ix(a)-1;i<=R.ix(b)+1;i++)tq[i]=NaN}}
   const tz=(s,l)=>{if(!tq||R.typ[R.ix(s)]!=='Q')return l;const v=R.v(tq,s);return isFinite(v)?v:l};let PN=4.75,PS=4.75;if(tq){const a=tq[R.ix(TM[0]-6)],b=tq[R.ix(TM[1]+6)];if(a>3)PN=a;if(b>3)PS=b}
-  const PT=4.75,sH=R.stops[6].s,sJ=R.stops[7].s;const prof={1:[[TM[0]-RN,0],[TM[0],PN],[TM[0]+290,15.4],[sH-150,16.6],[sH+110,16.6],[sJ-60,9.6],[sJ+60,9.6],[TM[1],PS],[TM[1]+RS,0]],'-1':[[TM[0]-RN,0],[TM[0],PN],[TM[0]+210,9.6],[sH-150,10.2],[sH+110,10.2],[sJ-60,9.6],[sJ+60,9.6],[TM[1],PS],[TM[1]+RS,0]]};
+  const PT=4.75,sH=R.stops.find(q=>q.name==='Hauptbahnhof').s,sJ=R.stops.find(q=>q.name==='Jahnplatz').s;const prof={1:[[TM[0]-RN,0],[TM[0],PN],[TM[0]+290,15.4],[sH-150,16.6],[sH+110,16.6],[sJ-60,9.6],[sJ+60,9.6],[TM[1],PS],[TM[1]+RS,0]],'-1':[[TM[0]-RN,0],[TM[0],PN],[TM[0]+210,9.6],[sH-150,10.2],[sH+110,10.2],[sJ-60,9.6],[sJ+60,9.6],[TM[1],PS],[TM[1]+RS,0]]};
   for(let i=0;i<N;i++){const s=i*DS;let y;if(s<=TS[0]){y=Y0;R.G[i]=Y0}else if(s<sK){y=lerp(Y0,YK,(s-TS[0])/(sK-TS[0]));y=min(y,R.G[i]);if(R.typ[i]==='T')R.G[i]=max(R.G[i],y+5.4);else{R.br[i]=6+1.5*(R.G[i]-y);R.G[i]=y}}else{y=R.G[i]-tz(s,lin(s,prof[1]))}if(s>=R.JE){y=R.G[i]=Y1;}R.Y[i]=y;R.tief[i]=max(0,R.G[i]-y)}
   for(const k of D.dh||[])for(let i=0;i<N;i++){const e=abs(i*DS-k.s)/max(10,k.r);if(e<1){const w=(.5+.5*cos(PI*e))*k.dh;R.Y[i]+=w;if(R.typ[i]!=='T')R.G[i]+=w}}
   for(const d of[1,-1]){const G=R.gl[d],yy=G.y;for(let i=0;i<G.n;i++){const s=G.s[i];if(s<=TS[0])yy[i]=Y0;else if(s>=R.JE)yy[i]=Y1;else if(s>=TM[0]-RN&&s<=TM[1]+RS)yy[i]=R.v(R.G,s)-tz(s,lin(s,prof[d]));else yy[i]=R.v(R.Y,s)}
@@ -82,10 +83,12 @@ export function baueL1(L0){const D=anwenden(L0.l1,L0.korr),L={...L0,l1:D},EXT=D.
   if(!D.ohnePlatz)for(let i=round(ZONE[0]/DS);i<=round(ZONE[1]/DS);i++)R.typ[i]='R';
   // ---------- Querschnitt
   const cl=(a,s)=>a[clamp(round((s-EXT)/D.ds),0,a.length-1)];const sp={1:new Float64Array(N),'-1':new Float64Array(N)};
-  for(const st of R.stops)for(const d of[1,-1]){const p=st.p[d];if(p.seite<0||st.u)continue;const a=G1.d&&R.gl[d].S(p.a),e=R.gl[d].S(p.e),lo=min(a,e),hi=max(a,e);for(let i=R.ix(lo-46);i<=R.ix(hi+46);i++){const s=i*DS,q=s<lo?lo-s:s>hi?s-hi:0;sp[d][i]=max(sp[d][i],(1-smooth((q-7)/30))*(p.breite+1.35))}}
-  for(let i=0;i<N;i++){const t=R.typ[i],s=i*DS;const o=max(R.of[1][i],-R.of[-1][i]);R.tz[i]=max(o+(t==='S'?1.45:t==='Q'?2.3:1.75),o+max(sp[1][i],sp[-1][i]))}glatt(R.tz,5,2);
+  for(const st of R.stops)for(const d of[1,-1]){const p=st.p[d];if(p.seite<0||st.u||st.fb)continue;const a=G1.d&&R.gl[d].S(p.a),e=R.gl[d].S(p.e),lo=min(a,e),hi=max(a,e);for(let i=R.ix(lo-46);i<=R.ix(hi+46);i++){const s=i*DS,q=s<lo?lo-s:s>hi?s-hi:0;sp[d][i]=max(sp[d][i],(1-smooth((q-7)/30))*(p.breite+1.35))}}
+  for(let i=0;i<N;i++){const t=R.typ[i],s=i*DS;const o=max(R.of[1][i],-R.of[-1][i]);R.tz[i]=max(o+(t==='S'?1.45:t==='Q'?2.3:1.95),o+max(sp[1][i],sp[-1][i]))}glatt(R.tz,5,2);
   for(let i=0;i<N;i++){const t=R.typ[i],s=i*DS,k=min(cl(D.clr,s),cl(D.cll,s));const w=t==='S'?3.5:t==='E'?6.9:t==='Q'?3.7:0;R.rw[i]=w?max(R.tz[i]+2.8,min(R.tz[i]+w,k-1.3)):R.tz[i]}glatt(R.rw,8,2);
   for(let i=0;i<N;i++){const s=i*DS,t=R.typ[i];R.lane[i]=t==='E'?R.tz[i]+1.9:R.tz[i]+min(1.8,(R.rw[i]-R.tz[i])/2);R.swR[i]=clamp(cl(D.clr,s)-R.rw[i]-.2,.7,2.6);R.swL[i]=clamp(cl(D.cll,s)-R.rw[i]-.2,.7,2.6)}
+  // Wartefläche am Halt auf der Fahrbahn: Gehweg ab Bordstein. q0: Abstand des Bordsteins von der Gleismitte
+  for(const st of R.stops)if(st.fb)for(const d of[1,-1]){const p=st.p[d],G=R.gl[d],sw=d>0?R.swR:R.swL;let b=9;const lo=min(G.S(p.a),G.S(p.e)),hi=max(G.S(p.a),G.S(p.e));for(let i=R.ix(lo-6);i<=R.ix(hi+6);i++)sw[i]=max(2.4,min(3.4,cl(d>0?D.clr:D.cll,i*DS)-R.rw[i]-.2));for(let u=p.a;u<=p.e;u+=2)b=min(b,sw[R.ix(G.S(u))]);p.breite=b;p.q0=u=>{const i=R.ix(G.S(clamp(u,0,G.n-1)));return R.rw[i]-d*R.of[d][i]}}
   // ---------- Boden
   R.boden=(x,z)=>{const y=nt(x,z),q=R.nah(x,z,340);if(!q)return y;const s=q.i*DS;if(s<TS[0]+2||s>R.JE){const e=R.nahG(x,z,true,4),d=e?e.d:99;return lerp((s<TS[0]+2?Y0:Y1)-.14,y,smooth((d-14)/42))}if(R.typ[q.i]==='T'&&s<TS[1]+1)return max(y,R.Y[q.i]+5.4);const w=R.rw[q.i]+(R.br[q.i]<40?1.2:7);return lerp(R.G[q.i],y,smooth((q.d-w)/R.br[q.i]))};
   // ---------- Tempolimit je Gleis: Angaben aus OpenStreetMap, fehlende Abschnitte ergänzt, enge Bögen begrenzt
@@ -99,7 +102,10 @@ export function baueL1(L0){const D=anwenden(L0.l1,L0.korr),L={...L0,l1:D},EXT=D.
   // ---------- Übergänge
   R.kreuz=D.kreuz.map(([s,w,t,a,b,hr,lr,hl,ll,name])=>{const o=R.at(s);return{s,x:o.x,z:o.z,h:o.h,w,sig:!!t,bue:t==='b',nur:a&&b?0:a?1:b?-1:0,hr,lr:a?lr:0,hl,ll:b?ll:0,l1:1,name}}).filter(k=>!'TQ'.includes(R.typ[R.ix(k.s)]));
   const imP=s=>!D.ohnePlatz&&s>ZONE[0]&&s<ZONE[1];for(const k of R.kreuz)if(imP(k.s)){k.platz=1;k.weg=1;k.lr=k.ll=0}
+  const NS=D.signeu||{lsa:KREUZLSA,fuss:FUSSLSA,warn:WARNLICHT,t:TLAMPE};for(const[v,name]of NS.lsa){const k=R.kreuz.find(k=>abs(k.s-v)<14&&!k.weg);if(k){k.sig=true;k.name=name}}
   R.fuss=D.fuss.filter(([s])=>!imP(s)).filter(([s])=>!'TQ'.includes(R.typ[R.ix(s)])).map(([s,l])=>({s,licht:l}));
+  // ---------- Rasengleis: Bereiche entlang der Achse, an Straßenkreuzungen unterbrochen. Lage nach Angabe von Corbin, Länge an Kreuzungen und Weichen angepasst
+  R.rasen=new Uint8Array(N);for(const[a,e]of D.rasen||RASEN)for(let i=R.ix(a);i<=R.ix(e);i++)if('SE'.includes(R.typ[i])&&!R.kreuz.some(k=>!k.weg&&abs(k.s-i*DS-1)<k.w+1.2))R.rasen[i]=1;
   // ---------- Weichen
   R.weichen=D.weichen.map(([nr,x,z,d,u,spitz,seite,gerade,ziel],i)=>({i,nr:nr||'o. Nr.',x,z,d,u:u*R.gl[d].w,spitz:!!spitz,seite,gerade:!!gerade,ziel}));
   R.netz=D.netz.map(([art,t,l,v,ref,p])=>({art,t,l,v,ref,p}));
@@ -110,18 +116,22 @@ export function baueL1(L0){const D=anwenden(L0.l1,L0.korr),L={...L0,l1:D},EXT=D.
     // Zuordnung der Zweige nach Gleisbelegung am Hauptbahnhof (Gleis 3 alle Linien nach Norden, Gleis 4 Linien 1 und 2)
     if(b&&/^Linie/.test(w.ziel)){const r=String(b.n.ref||'')[0];w.ziel={2:'Linien 3 und 4',3:'Linie 2',4:'Linien 3 und 4',5:'Linie 2'}[r]||w.ziel}w.id=(w.nr==='o. Nr.'?'W-':'W')+(w.nr==='o. Nr.'?(w.d>0?'S':'N')+round(w.u):w.nr)}
   // ---------- Signale je Gleis
-  R.sig=[];R.sigG=[];R.sigZ=[];const osm=D.sig.map(([d,u,art,ref,st,pos])=>({d,u:u*R.gl[d].w,art,ref,st,pos}));const weg=new Set();
+  R.linie=D.id||'1';R.enden={1:R.stops[R.stops.length-1].name,'-1':R.stops[0].name};R.sig=[];R.sigG=[];R.sigZ=[];const osm=D.sig.map(([d,u,art,ref,st,pos])=>({d,u:u*R.gl[d].w,art,ref,st,pos}));const weg=new Set();
   const fb=st=>st?[...st].map(c=>'F'+c):['F0','F1','F4'];const nahe=(x,z,d)=>{const G=R.gl[d];let m=1e9,b=0;for(let u=0;u<G.n;u++){const e=(G.x[u]-x)**2+(G.z[u]-z)**2;if(e<m){m=e;b=u}}return b};
   // Standorte aus dem Stadtbahn-Wiki auf das Gleis setzen
-  const wiki=D.wiki===0?[]:WIKI.map(w=>{const[x,z]=lage(w),d=w[7];const o={ref:w[0],b:w[6].split(' '),d,gegen:w[8],x,z};if(d)o.u=nahe(x,z,d);return o});const wk=(d,a,b,f)=>wiki.find(q=>q.d===d&&!q.gegen&&!q.da&&q.u>=a&&q.u<=b&&f(q));
+  const wiki=D.wiki===0?[]:WIKI.map(w=>{const[x,z]=lage(w),d=w[7];const o={ref:w[0],b:w[6].split(' '),d,gegen:w[8],x,z};if(d)o.u=nahe(x,z,d);return o}).filter(o=>{if(!D.wiki2)return true;const G=R.gl[o.d||1],u=o.d?o.u:nahe(o.x,o.z,1);return hypot(G.x[u]-o.x,G.z[u]-o.z)<(o.d?15:60)});const wk=(d,a,b,f)=>wiki.find(q=>q.d===d&&!q.gegen&&!q.da&&q.u>=a&&q.u<=b&&f(q));
   R.kreuz.forEach((k,i)=>{if(!k.sig)return;for(const d of[1,-1]){const G=R.gl[d],uk=G.q(k.s);let u=uk-k.w-3.5,ref='',b=k.bue?['Bü0','Bü1']:['F0','F1','F4'],qu='r';const w=k.bue&&wk(d,uk-45,uk+4,q=>/^(DEC|HAM|MEI)/.test(q.ref));const o=!w&&osm.find(q=>q.d===d&&q.art==='f'&&q.u<uk-k.w&&q.u>uk-70);if(w){u=w.u;ref=w.ref;b=w.b;w.da=1;qu='w'}else if(o){u=o.u;ref=o.ref;b=fb(o.st);weg.add(o);qu='o'}const st=R.stops.find(q=>u>q.p[d].a+4&&u<q.p[d].e+1);if(st&&!o)u=max(u,st.p[d].e+1.5);u=min(u,uk-k.w-.8);R.sig.push({art:'ampel',dir:d,k:i,u,uk,s:G.S(u),bue:k.bue,ref,b,osm:qu==='o',qu})}});
   // Überwege, an denen das Wiki ein Fahrersignal führt
   const nf=R.kreuz.length;for(const[ku,name]of Object.entries(UEBERWEGE)){const p=[1,-1].map(d=>wiki.find(q=>q.d===d&&q.ref.startsWith(ku)));if(!p[0]||!p[1])continue;const s1=G1.S(p[0].u),f=R.fuss.map(q=>q.s).filter(q=>q>s1-4&&q<s1+45).sort((a,b)=>a-b)[0]??(s1+G2.S(p[1].u))/2,o=R.at(f);const F1=p[0].b[0]==='F0';R.kreuz.push({s:f,x:o.x,z:o.z,h:o.h,w:1.6,sig:true,bue:!F1,weg:1,nur:0,hr:0,lr:0,hl:0,ll:0,l1:1,name});for(const q of p){const G=R.gl[q.d],uk=G.q(f);q.da=1;R.sig.push({art:'ampel',dir:q.d,k:R.kreuz.length-1,u:min(q.u,uk-2.4),uk,s:G.S(q.u),bue:!F1,ref:q.ref,b:q.b,qu:'w'})}}
+  // Fußgängerampeln über die Straße, in der die Bahn fährt
+  for(const[s0,name]of NS.fuss){if(R.kreuz.some(k=>k.sig&&abs(k.s-s0)<k.w+9))continue;const o=R.at(s0);R.kreuz.push({s:s0,x:o.x,z:o.z,h:o.h,w:1.7,sig:true,bue:false,weg:1,fg:1,nur:0,hr:0,lr:0,hl:0,ll:0,l1:1,name});for(const d of[1,-1]){const G=R.gl[d],uk=G.q(s0),q=osm.find(q=>q.d===d&&q.art==='f'&&abs(q.u-uk)<8),u=q?min(q.u,uk-2.6):uk-4.6;if(q)weg.add(q);R.sig.push({art:'ampel',dir:d,k:R.kreuz.length-1,u,uk,s:G.S(u),bue:false,ref:q?.ref||'',b:['F0','F1','F4'],qu:q?'o':'a'})}}
+  R.warn=NS.warn.map(([s,name])=>{const o=R.at(s);return{s,name,x:o.x,z:o.z,u:{1:G1.q(s),'-1':G2.q(s)}}});
   for(const o of osm){if(weg.has(o))continue;const w=wiki.find(q=>q.ref&&q.ref===o.ref&&q.d===o.d&&!q.gegen);const nimmW=w&&o.ref!=='HBF A5';if(w)w.da=1;const wo=!o.ref&&o.art==='h'&&wk(o.d,o.u-15,o.u+15,q=>q.b[0]==='H0');if(wo)wo.da=1;const W=w||wo,H=W?W.b[0][0]==='H':o.art==='h';let u=nimmW?W.u:o.u;
     R.sig.push({art:H?'block':'fs',dir:o.d,u,uk:u,s:R.gl[o.d].S(u),ref:o.ref||wo&&wo.ref||'',b:W?W.b:H?['H0','H1','H2']:fb(o.st),st:o.st,pos:o.pos,osm:true,qu:W?'w+o':'o',U:-1})}
   for(const w of wiki){if(w.da)continue;const t={ref:w.ref,b:w.b,qu:'w',x:w.x,z:w.z};if(!w.d){R.sigZ.push({...t,art:w.b[0][0]==='H'?'block':'fs',gegen:w.gegen});continue}const G=R.gl[w.d],q={...t,art:w.b[0][0]==='W'?'wsig':w.b[0][0]==='H'?'block':'fs',dir:w.d,u:w.u,uk:w.u,s:G.S(w.u),U:-1};if(w.gegen)R.sigG.push(q);else R.sig.push(q)}
   // Signal am Bahnsteigende steht vor der Spitze des längsten Zuges, aber nicht hinter der folgenden Weiche
   for(const q of R.sig){if(q.hin=HINWEISE[q.ref]){}if(q.art==='ampel')continue;for(const st of R.stops){const p=st.p[q.dir],h=(p.a+p.e)/2+34.01;if(q.u>h-9&&q.u<h+1.4)q.u=h+1.4}const w=R.weichen.find(w=>w.spitz&&w.d===q.dir&&abs(w.u-q.u)<4);if(w)q.u=min(q.u,w.u-.4);q.uk=q.u;q.s=R.gl[q.dir].S(q.u)}
+  for(const[d,x,z]of NS.t){const u=nahe(x,z,d),q=R.sig.filter(q=>q.dir===d&&q.art!=='block'&&abs(q.u-u)<(D.id?45:14)).sort((a,b)=>abs(a.u-u)-abs(b.u-u))[0];if(q)q.tl=1}
   R.sig.sort((a,b)=>a.u-b.u);const name=()=>{const z={};for(const q of R.sig){const v=q.ref||(q.art==='ampel'?'LSA '+(R.kreuz[q.k].name||'km '+(q.s/1000).toFixed(2)):'Signal km '+(q.s/1000).toFixed(2)),k=v+(q.ref?'':q.dir>0?' S':' N');z[k]=(z[k]||0)+1;q.id=k+(z[k]>1?' '+z[k]:'')}};name();
   for(const k of D.sk||[]){const q=R.sig.find(q=>q.id===k.id);if(!q)continue;if(k.o==='signalweg')R.sig.splice(R.sig.indexOf(q),1);else if(k.o==='signalver'){q.u=clamp(q.u+k.du,2,R.gl[q.dir].n-3);if(q.art!=='ampel')q.uk=q.u;q.s=R.gl[q.dir].S(q.u);q.qu='e'}else if(k.o==='signalbild'){q.b=k.b.split(' ');q.art=q.art==='ampel'?'ampel':q.b[0][0]==='H'?'block':'fs'}}if(D.sk&&D.sk.length)R.sig.sort((a,b)=>a.u-b.u);R.la=(D.la||[]).map(k=>({d:k.d,a:k.a*R.gl[k.d].w,e:k.e*R.gl[k.d].w,v:k.v,grund:'Streckeneditor',fest:1}));
   // Hauptgleise der Schleifen ohne Doppelung

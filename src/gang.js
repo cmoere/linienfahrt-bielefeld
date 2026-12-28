@@ -1,5 +1,5 @@
 // Vom Fahrersitz aufstehen: im Führerstand und durch den Wagen gehen, sich setzen, an jeder Tür hinaus, draußen frei umhergehen und wieder zurück
-import * as THREE from 'three';
+import {HB} from './haltestellen.js';import * as THREE from 'three';
 import {Mitfahrt} from './mitfahrt.js';import {DS} from './route.js';
 const {sin,cos,PI,abs,min,max,hypot,atan2,sign,floor}=Math;const klemm=(x,a,b)=>x<a?a:x>b?b:x;
 const AUG=1.62,SITZ=1.18,WEIT0=260;
@@ -30,7 +30,7 @@ export class Gang{
   hoehe(x,z){const S=this.S,R=S.R,n=R.nah(x,z,300);if(!n)return null;const s=n.i*DS,typ=R.typ[n.i],tu=typ==='T';let g=null;
     // Treppen, Verteilerebenen und Bahnsteige der Tunnelbahnhöfe, darüber die Straße
     const Z=S.w._zug;if(Z&&tu){const b=Z.boden(x,z,this.ay);if(b!==null)return{y:b,art:'platten',steig:1};const o=R.boden(x,z)+.03;if(this.ay>o-1.6&&!Z.loch.some(f=>f.in(x,z,-.1)))return{y:o,art:'pflaster'}}
-    for(const st of R.stops){if(abs(st.p[1].a-R.gl[1].q(s))>190)continue;for(const d of[1,-1]){const G=R.gl[d],p=st.p[d];let u=klemm(G.q(s),1,G.n-2),o=null,l=0;for(let i=0;i<3;i++){o=G.at(u,{});l=(x-o.x)*sin(o.h)-(z-o.z)*cos(o.h);u=klemm(u+l,1,G.n-2)}o=G.at(u,{});const q=((x-o.x)*cos(o.h)+(z-o.z)*sin(o.h))*p.seite;const f=q>1.22&&q<1.23+p.breite+(tu?-.25:.1)?1:0;if(!f)continue;const a=u<p.a?p.a-u:u>p.e?u-p.e:0;if(a===0)return{y:o.y+.9,art:'platten',steig:1};if(a<6&&!tu)g={y:o.y+.9*(1-a/6),art:'platten',steig:1}}}
+    for(const st of R.stops){if(abs(st.p[1].a-R.gl[1].q(s))>190)continue;for(const d of[1,-1]){const G=R.gl[d],p=st.p[d];let u=klemm(G.q(s),1,G.n-2),o=null,l=0;for(let i=0;i<3;i++){o=G.at(u,{});l=(x-o.x)*sin(o.h)-(z-o.z)*cos(o.h);u=klemm(u+l,1,G.n-2)}o=G.at(u,{});const q=((x-o.x)*cos(o.h)+(z-o.z)*sin(o.h))*p.seite;const k0=p.q0?p.q0(u):1.23,f=q>k0-.01&&q<k0+p.breite+(tu?-.25:.1)?1:0;if(!f)continue;if(p.q0){if(u<p.a||u>p.e)continue;return{y:R.v(R.G,s)+.12,art:'pflaster',steig:1}}const a=u<p.a?p.a-u:u>p.e?u-p.e:0;const hb=HB(st),rl=hb<.5?1.4:6;if(a===0)return{y:o.y+hb,art:'platten',steig:1};if(a<rl&&!tu)g={y:o.y+hb*(1-a/rl),art:'platten',steig:1}}}
     if(g)return g;const e=R.nahG(x,z,!tu,1);if(tu){if(!e||e.d>1.75)return null;return{y:e.G.y[e.u]-.02,art:'kies',gl:1}}
     if(R.platz&&R.platz.in(x,z))return{y:R.platzY(x,z),art:'asphalt',gl:e&&e.d<1.3};
     const o=R.at(s,0,{}),q=(x-o.x)*cos(o.h)+(z-o.z)*sin(o.h),rw=R.rw[n.i],sw=(q>0?R.swR:R.swL)[n.i],G=R.v(R.G,s);

@@ -6,6 +6,26 @@ Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht m
 
 Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
 
+## Neu in 2.5.0
+
+- `src/linie.js`, `LFB` und `lfb(id)`: Flächen- und Schriftfarbe je Linie an einer Stelle, für Menü, Schilder, Bildschirme und Karte. Die Leuchtfarben der Anzeiger stehen in `src/dfi.js` (`LF`).
+- `src/wagen.js`: Zielanzeigen und Innenanzeige sind Punktraster aus `src/led.js` (vorn 120 × 24, Seite 96 × 16, innen 128 × 14). `setzZiel` wählt die größte Schrift, die passt.
+- `src/route1.js`: Halte mit `st.fb` liegen auf der Fahrbahn. `p.q0(u)` liefert den Abstand des Bordsteins von der Gleismitte, `p.breite` die Tiefe des Gehwegs. `Q0(p,u)` in `src/haltestellen.js` gilt für alle Halte.
+- `src/sim.js`, `verkehr`: Autos halten hinter jeder Bahn, die an einem solchen Halt steht.
+- `src/world1.js`: `fahrbahn(x,z)` gibt an, wie weit ein Punkt in einer Fahrbahn liegt. `platzFuer` und `raus` suchen den nächsten freien Standort. `test/strasse.mjs` prüft alles, was in der Welt steht.
+- `src/linie2.js`: Straßenraum, Bodenflächen und Dachfarben der Detmolder Straße aus dem Luftbild (`DACH2`).
+
+## Neu in 2.4.0
+
+- `src/linie2.js`: Daten der Linie 2 vom Gleisdreieck am Landgericht bis Sieker. `daten2(L1)` setzt sie mit dem gemeinsamen Teil der Linie 1 zu einer eigenen Strecke zusammen. `fahrLinie(id)` in `src/data.js` liefert die fahrbare Linie, `src/linie.js` merkt sich Kennung und Ziele für alle Texte.
+- `src/fahrplan.js`, `planVon('2')`: Abfahrten der Linie 2 zwischen Hauptbahnhof und Sieker aus denselben Tabellen wie bisher.
+- `src/wege.js`: In der Welt der Linie 2 fährt die Linie 1 als Gast bis zum Gleisdreieck, die Linie 2 kommt vor dem Hauptbahnhof dazu und verlässt dahinter die Strecke.
+- `src/signaldaten.js`: Zusatzlampen T, Fußgängerampeln, Wechselblinklicht. `src/signale3d.js` zeichnet sie, `src/stellwerk.js` schaltet sie.
+- `src/route1.js`, `R.rasen`: Abschnitte mit Rasengleis.
+- `src/sim1.js`, `tuer1`: Sperre der ersten Tür an kurzen Bahnsteigen.
+- `src/haltestellen.js`, Bauart N: Halte ohne Hochbahnsteig. `HB(st)` gibt die Höhe der Wartefläche.
+- Prüfungen `s`, `stellwerk` und `kollision` laufen mit `LINIE=2` auf der Linie 2, dazu `test/linie2.mjs`.
+
 ## Neu in 2.3.0
 
 - `src/haltestellen.js`: `VORBILD` beschreibt jede oberirdische Haltestelle (Bauart, Dachfelder, Sitze, Laternen, Automat, Enden, Belag), `haltBau` zeichnet sie. `offen` und `treppe` sagen dem Fußwegenetz, wo man hinaufkommt.
@@ -112,4 +132,4 @@ Ein Signal fordert eine Fahrstraße an. Das Stellwerk prüft Weichen, Belegung u
 
 ## Erweitern
 
-Eine weitere Linie braucht Streckendaten im selben Format, einen Fahrplan und einen Eintrag in `data.js`. Ein weiterer Wagen braucht Maße in `masse.js`, Daten in `fahrzeugdaten.js` und ein Modell in `wagen.js`. Fahrbar ist zurzeit nur die Linie 1 mit M8D und MB4.
+Eine weitere Linie braucht Streckendaten im selben Format, einen Fahrplan und einen Eintrag in `data.js`. Ein weiterer Wagen braucht Maße in `masse.js`, Daten in `fahrzeugdaten.js` und ein Modell in `wagen.js`. Fahrbar sind die Linie 1 und die Linie 2 zwischen Hauptbahnhof und Sieker, mit M8D und MB4.

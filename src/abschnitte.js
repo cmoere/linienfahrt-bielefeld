@@ -1,9 +1,9 @@
 // Infrastrukturprofil je Abschnitt zwischen zwei Haltestellen und Richtung, berechnet aus der Streckendatenbank
-const {abs,round,max,min,floor,hypot}=Math;
+import {LN} from './linie.js';const {abs,round,max,min,floor,hypot}=Math;
 export const STUFEN=['Noch nicht recherchiert','Geodaten importiert','Gleisverlauf erstellt','Infrastruktur erstellt','Umgebung erstellt','Haltestellen fertiggestellt','Signaltechnik eingerichtet','Fahrphysik getestet','Vollständig geprüft'];
 export const STATUS={b:'bestätigt',r:'näherungsweise rekonstruiert',n:'noch nicht verifiziert'};
 export const gps=(x,z)=>[+(-z/111320+52.0235).toFixed(6),+(x/68504+8.5335).toFixed(6)];
-export function abschnitt(R,k,d){const st=d>0?R.stops:[...R.stops].reverse(),A=st[k],B=st[k+1],G=R.gl[d],D=R.L.l1,a=round((A.p[d].a+A.p[d].e)/2),e=round((B.p[d].a+B.p[d].e)/2);const o={von:A.name,nach:B.name,richtung:d>0?'Senne':'Schildesche',laenge:e-a,gps:[gps(G.x[a],G.z[a]),gps(G.x[e],G.z[e])]};
+export function abschnitt(R,k,d){const st=d>0?R.stops:[...R.stops].reverse(),A=st[k],B=st[k+1],G=R.gl[d],D=R.L.l1,a=round((A.p[d].a+A.p[d].e)/2),e=round((B.p[d].a+B.p[d].e)/2);const o={von:A.name,nach:B.name,richtung:d>0?LN.ri[1]:LN.ri[-1],laenge:e-a,gps:[gps(G.x[a],G.z[a]),gps(G.x[e],G.z[e])]};
   // Kurven
   o.kurven=[];for(let i=a;i<e;){if(abs(G.k[i])<1/900){i++;continue}const s=Math.sign(G.k[i]);let j=i,m=0,w=0;while(j<e&&G.k[j]*s>1/1100){m=max(m,abs(G.k[j]));w+=G.k[j];j++}if(j-i>12&&abs(w)>.03)o.kurven.push({bei:i-a,laenge:j-i,radius:round(1/m),richtung:s>0?'rechts':'links',winkel:round(abs(w)*57.3)});i=j+1}
   // Neigung in 50-m-Stücken

@@ -1,5 +1,5 @@
 // Fahrwege abseits des Regelgleises: Zufahrten und Abzweige anderer Linien, Wendeanlagen, Gleiswechsel. Alle Wege folgen den Gleisen aus dem Datensatz.
-import {clamp,lerp} from './route.js';
+import {LN} from './linie.js';import {clamp,lerp} from './route.js';
 const {sin,cos,atan2,hypot,min,max,abs,round,floor,PI}=Math;
 const wrap=a=>atan2(sin(a),cos(a));
 const glatt=(A,r,a=0,b=A.length)=>{const B=Float64Array.from(A);for(let i=a;i<b;i++){let s=0,n=0;const q=min(r,i,A.length-1-i);for(let k=-q;k<=q;k++){s+=B[i+k];n++}A[i]=s/n}return A};
@@ -24,14 +24,20 @@ export function umweg(R,d,{u,vorn,hinten,tempo=20,y,mehr=0}){const G=R.gl[d];u=r
 // ---------- Wege der übrigen Linien durch den gemeinsamen Tunnel. Die Zuordnung der Linien zu den Gleisen folgt der Gleisbelegung am Hauptbahnhof.
 export function linienwege(R){if(R._lw)return R._lw;const w=(d,a,b)=>R.weichen.find(q=>q.d===d&&q.u>a&&q.u<b);const r=u=>{const G=u[0],o=G.at(u[1]);return[[o.x,o.z],[sin(o.h),-cos(o.h)]]};
   const zu=(d,q,L)=>{const[p,f]=r([R.gl[d],q.u]);return kette(R,p,[-f[0],-f[1]],L).P.reverse()},ab=(d,q,L)=>{const[p,f]=r([R.gl[d],q.u]);return kette(R,p,f,L).P};
-  const o={};const bau=(k,d,e,a,halte,ziel,l0=230,l1=230)=>{if(!e||!a)return;const A=umweg(R,d,{u:e.u,vorn:zu(d,e,l0),tempo:30}),B=umweg(R,d,{u:a.u,hinten:ab(d,a,l1),tempo:15});if(l1>230)for(let i=round(a.u)+80;i<B.n;i++)B.lim[i]=30;
+  const o={};const bau=(k,d,e,a,halte,ziel,l0=230,l1=230)=>{if(!e||!a)return;const A=umweg(R,d,{u:e.u,vorn:e.haupt?stueck(R,d,e.u-l0,e.u-1):zu(d,e,l0),tempo:30}),B=umweg(R,d,{u:a.u,hinten:a.haupt?stueck(R,d,a.u+1,a.u+l1):ab(d,a,l1),tempo:a.haupt?50:15});if(l1>230)for(let i=round(a.u)+80;i<B.n;i++)B.lim[i]=30;
     // Zufahrt und Abzweig zu einem Weg verbinden
     const n=B.n;for(const q of['x','z','y','s','lim','t','h','k'])for(let i=0;i<min(e.u+10,n);i++)B[q][i]=A[q][i];B.ua=A.ua;B.uj=round(e.u);B.kon=[...A.kon,...B.kon];o[k]={d,G:B,halte,ziel,ein:e,aus:a,linie:k[0]}};
+  const Q=LN.off;
+  bau('3S',1,w(1,3930,3990),w(1,4500,4530),['Jahnplatz','Rathaus'],'Dürkopp Tor 6',230,400);bau('3N',-1,w(-1,7200+Q,7240+Q),w(-1,8210+Q,8260+Q),['Rathaus','Jahnplatz','Hauptbahnhof'],'Babenhausen Süd',400);
+  const ein=(k,d,e,L=560)=>{if(e){const G=umweg(R,d,{u:e.u,vorn:zu(d,e,L),tempo:30});for(let i=max(0,round(e.u)-70);i<round(e.u);i++)G.lim[i]=15;o[k]={d,G,ein:e,sk:1,linie:LN.id}}},aus=(k,d,a,L=560)=>{if(a){const G=umweg(R,d,{u:a.u,hinten:ab(d,a,L),tempo:15});for(let i=round(a.u)+80;i<G.n;i++)G.lim[i]=30;o[k]={d,G,aus:a,sk:1,linie:'2'}}};
+  if(R.linie==='2'){// Fahrwelt der Linie 2: Linie 2 kommt vor dem Hauptbahnhof dazu, Linie 1 läuft bis zum Gleisdreieck mit
+    ein('2S',1,w(1,3150,3210),230);aus('2N',-1,w(-1,8500+Q,8560+Q),230);
+    bau('1S',1,{u:3010,haupt:1},w(1,4980,5030),['Hauptbahnhof','Jahnplatz','Rathaus','Landgericht'],'Senne',230,560);bau('1N',-1,w(-1,6700+Q,6750+Q),{u:8640+Q,haupt:1},['Landgericht','Rathaus','Jahnplatz','Hauptbahnhof'],'Schildesche',560,230)}
+  else{
   bau('2S',1,w(1,3150,3210),w(1,4980,5030),['Hauptbahnhof','Jahnplatz','Rathaus','Landgericht'],'Sieker',230,560);bau('2N',-1,w(-1,6700,6750),w(-1,8500,8560),['Landgericht','Rathaus','Jahnplatz','Hauptbahnhof'],'Altenhagen',560);
-  bau('3S',1,w(1,3930,3990),w(1,4500,4530),['Jahnplatz','Rathaus'],'Dürkopp Tor 6',230,400);bau('3N',-1,w(-1,7200,7240),w(-1,8210,8260),['Rathaus','Jahnplatz','Hauptbahnhof'],'Babenhausen Süd',400);
   // Gleisdreieck am Landgericht: Züge der Linie 1 vom und zum Betriebshof Sieker
-  const ein=(k,d,e,L=560)=>{if(e){const G=umweg(R,d,{u:e.u,vorn:zu(d,e,L),tempo:30});for(let i=max(0,round(e.u)-70);i<round(e.u);i++)G.lim[i]=15;o[k]={d,G,ein:e,sk:1,linie:'1'}}},aus=(k,d,a,L=560)=>{if(a){const G=umweg(R,d,{u:a.u,hinten:ab(d,a,L),tempo:15});for(let i=round(a.u)+80;i<G.n;i++)G.lim[i]=30;o[k]={d,G,aus:a,sk:1,linie:'2'}}};
   ein('1A',1,w(1,5050,5080));ein('1C',-1,w(-1,6700,6750));aus('2B',1,w(1,4980,5030));aus('2E',-1,w(-1,6640,6690));/* letzte Fahrt bis Hauptbahnhof: Weiterfahrt ohne Fahrgäste angenommen */aus('HB',-1,w(-1,8500,8560),230);if(o.HB)o.HB.linie='1';
+  }
   if(o['3S']){o['4S']={...o['3S'],linie:'4',ziel:'Stieghorst'};o['4N']={...o['3N'],linie:'4',ziel:'Lohmannshof'}}return R._lw=o}
 // ---------- Wendestellen: nur dort, wo Weichen und Gleise vorhanden sind. an: Ankunftsrichtung, halt: letzter Halt, ab: erster Halt danach
 export const WENDEN=[

@@ -1,10 +1,10 @@
 // Texte für Fahrgastansagen, Fahrgastmeldungen und Archiv. Alles entsteht aus der laufenden Simulation, keine echten Meldungen von moBiel
-import {sprich} from './sim.js';
+import {LN} from './linie.js';import {sprich} from './sim.js';
 const {round,max,abs,floor}=Math;
 export const UMSTIEG={Hauptbahnhof:'Umstieg zu den Linien 2, 3 und 4 sowie zum Regional- und Fernverkehr.',Jahnplatz:'Umstieg zu den Linien 2, 3 und 4 und zum Busverkehr.',Rathaus:'Umstieg zu den Linien 2, 3 und 4.',Landgericht:'Umstieg zur Linie 2.','Brackwede Bahnhof':'Umstieg zum Regionalverkehr und zum Busverkehr.'};
-export const halteText=(n,letzte,sev)=>`Nächster Halt: ${sprich(n)}.${UMSTIEG[n]?' '+UMSTIEG[n]:''}${letzte?sev?` Diese Bahn endet hier. Bitte alle aussteigen. Bis ${sprich(sev[1])} fahren Ersatzbusse. Die Haltestellen werden von den Bussen anbedient.`:' Endstation. Bitte alle aussteigen.':''}`;
+export const halteText=(n,letzte,sev,t1)=>`Nächster Halt: ${sprich(n)}.${UMSTIEG[n]?' '+UMSTIEG[n]:''}${t1?' Die erste Tür öffnet dort nicht. Bitte nutzen Sie die übrigen Türen.':''}${letzte?sev?` Diese Bahn endet hier. Bitte alle aussteigen. Bis ${sprich(sev[1])} fahren Ersatzbusse. Die Haltestellen werden von den Bussen anbedient.`:' Endstation. Bitte alle aussteigen.':''}`;
 // Fahrgastmeldung zum Ersatzverkehr
-export const sevMeldung=(sev,min)=>({titel:'Linie 1 – Ersatzverkehr mit Bussen',text:`Die Strecke zwischen ${sev[0]} und ${sev[1]} ist gesperrt. Die Haltestellen in diesem Abschnitt werden nicht von der StadtBahn anbedient. Es fahren Ersatzbusse mit Anschluss an jede Bahn, die Fahrt dauert etwa ${min} Minuten.`});
+export const sevMeldung=(sev,min)=>({titel:`Linie ${LN.id} – Ersatzverkehr mit Bussen`,text:`Die Strecke zwischen ${sev[0]} und ${sev[1]} ist gesperrt. Die Haltestellen in diesem Abschnitt werden nicht von der StadtBahn anbedient. Es fahren Ersatzbusse mit Anschluss an jede Bahn, die Fahrt dauert etwa ${min} Minuten.`});
 const min=s=>{const m=max(1,round(s/60));return m===1?'eine Minute':`${m} Minuten`};
 // je Störung: d Durchsage beim Beginn, e beim Ende, u Ursache, a Auswirkung, m Maßnahme
 export const TEXTE={
@@ -27,9 +27,9 @@ export function ortVon(s,f){if(s.halt!==undefined&&f.halte[s.halt]&&!['langsam',
 const abschnitt=o=>/ bis /.test(o)?`zwischen ${o.replace(' bis ',' und ')}`:`im Bereich der Haltestelle ${o}`;
 // Fahrgastmeldung aus dem Zustand der Störung
 export function meldung(s,f,ende){const T=TEXTE[s.art];if(!T)return null;const o=ortVon(s,f),ri=f.fgZiel,sp=max(0,f.delay);
-  if(ende)return{titel:'Linie 1 – Störung beendet',text:`Die Störung ${abschnitt(o)} in Richtung ${ri} ist beendet.${sp>60?` Es kann noch zu Verspätungen von etwa ${min(sp)} kommen.`:' Die Bahnen fahren wieder nach Plan.'}`};
+  if(ende)return{titel:`Linie ${LN.id} – Störung beendet`,text:`Die Störung ${abschnitt(o)} in Richtung ${ri} ist beendet.${sp>60?` Es kann noch zu Verspätungen von etwa ${min(sp)} kommen.`:' Die Bahnen fahren wieder nach Plan.'}`};
   const a=s.art==='bahnsteig'?`Die Haltestelle ${o} wird in Richtung ${ri} nicht anbedient.`:T.a;
-  return{titel:`Linie 1 – ${{unfall:'Verkehrsunfall',notfall:'Rettungseinsatz',polizei:'Polizeieinsatz',langsam:'Bauarbeiten',bahnsteig:'Haltestelle nicht anbedient'}[s.art]||'Betriebsstörung'}`,text:`Wegen ${T.u} ${s.art==='bahnsteig'?'gilt eine Änderung. ':`kommt es ${abschnitt(o)} in Richtung ${ri} zu Verspätungen. `}${a}`}}
+  return{titel:`Linie ${LN.id} – ${{unfall:'Verkehrsunfall',notfall:'Rettungseinsatz',polizei:'Polizeieinsatz',langsam:'Bauarbeiten',bahnsteig:'Haltestelle nicht anbedient'}[s.art]||'Betriebsstörung'}`,text:`Wegen ${T.u} ${s.art==='bahnsteig'?'gilt eine Änderung. ':`kommt es ${abschnitt(o)} in Richtung ${ri} zu Verspätungen. `}${a}`}}
 export const durchsage=(s,f,ende)=>{const T=TEXTE[s.art],t=T&&(ende?T.e:T.d);return typeof t==='function'?t(s,f):t||null};
 export function spaetAnsage(sek){return`Diese Bahn hat zurzeit etwa ${min(sek)} Verspätung. Wir bitten um Entschuldigung.`}
 // Archiveintrag beim Ende einer Störung

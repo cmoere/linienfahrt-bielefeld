@@ -63,6 +63,6 @@ export class Einsaetze{
       for(let k=0;k<5;k++)P.leute.push({ziv:1,u:u-6+k*3.7+f.r()*2,q:rk+2.4+f.r()*1.1,st:['schau','steh','tel','hoer','schau'][k],h:-PI/2+(f.r()-.5)*.5});
       for(let k=0;k<6;k++)P.kegel.push({u:u-15.5+k*.75,q:-1.1+k*.5});for(let k=0;k<5;k++)P.kegel.push({u:u+2+k*6.5,q:la-1.35})}
     else{const h=f.halte[s.halt],p=h.p,m=h.u-f.F.L*.35;const sp=R.spur(R.ix(f.S(p.e+13)),1);if(!h.st.u&&sp!=null){const A=s.art==='notfall'?[[4,6.5,14],[5,4.7,23]]:[[3,4.8,14],[3,4.8,21]];A.forEach(([typ,L,o],i)=>{const uu=p.e+o,j=R.ix(f.S(uu));if(R.spur(j,1)==null||f.Tu(uu)||uu>f.uE-20)return;P.autos.push({typ,L,u:uu,q:R.rw[j]-1.25,dh:.0,bl:1})})}
-      const D=s.art==='notfall'?['ret','ret']:['pol','pol'];D.forEach((d,i)=>P.leute.push({d,u:m-i*1.1,q:p.seite*(2.0+i*.5),st:'steh',h:p.seite>0?-PI/2:PI/2,steig:1,geht:1}))}
+      const D=s.art==='notfall'?['ret','ret']:['pol','pol'];D.forEach((d,i)=>P.leute.push({d,u:m-i*1.1,q:p.seite*((p.q0?p.q0(m)+.6:2.0)+i*.5),st:'steh',h:p.seite>0?-PI/2:PI/2,steig:1,geht:1}))}
     return P}
 }

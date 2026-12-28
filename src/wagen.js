@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {GB,C,W,rundrecht} from './geo.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import {cv,tex,matrix} from './textures.js';
+import {cv,tex} from './textures.js';import {Matrix,breite,ledTextur,ledMaterial} from './led.js';
 import {M,WL} from './masse.js';
 import {FARBEN} from './fahrzeugdaten.js';
 import {fahrzeugMaterial} from './fzmat.js';
@@ -42,22 +42,31 @@ function schale3(pol,sch,P,u,c,s){const n=PROF.length,N=PROF.map((p,i)=>{const a
   for(const i of[0,n-1]){const w=N[i],q=(x,o)=>P(x,PROF[i][1]+w[1]*o,PROF[i][0]+w[0]*o);const k=sch.i.length;sch.q(q(-u-.024,-.026),q(u+.024,-.026),q(u+.024,.022),q(-u-.024,.022),G)}}
 // Entwerter am Rohr: gerundetes Gehäuse, Beschriftung zum Gang
 function entwerter(I,x,y,z,rot){const c=rot?C('#ab240c'):C('#d9480f'),m=x>0?-1:1;I('innen').box(x,y,z,.125,.40,.17,0,c,{boden:1});I('innen').box(x,y+.40,z,.10,.018,.145,0,c);I('innen').box(x,y-.018,z,.10,.018,.145,0,c,{boden:1});I('stange').scheibe([x+m*.064,y+.37,z],[m,0,0],.011,10,[.75,.76,.77]);const U=rot?.25:0,a=z-m*.080,e=z+m*.080,X=x+m*.0636;I('zettel').quad([X,y+.02,e],[X,y+.02,a],[X,y+.34,a],[X,y+.34,e],[U,0],[U+.25,0],[U+.25,.5],[U,.5],W);for(const q of[y+.45,y-.06])I('stange').box(x,q,z,.05,.05,.05,0,[.80,.81,.82],{boden:1})}
+// Helligkeit aller Anzeigen am Zug: tagl 1 am Tag, 0 in der Nacht
+export const LEDTAG={value:1},LEDHELL={value:1};const AMBER=[255,150,40];
+const ledFarbe=l=>({1:[[24,84,235],[255,255,255]],2:[[120,225,40],null],3:[[255,205,0],null],4:[[235,20,24],[255,255,255]]})[l]||[[90,90,90],[255,255,255]];
+const umbrich=(t,W)=>{const q=t.split(/(?<=[ /-])/);for(let i=q.length-1;i>0;i--){const a=q.slice(0,i).join('').trim(),b=q.slice(i).join('').trim();if(breite(a,'klein')<=W&&breite(b,'klein')<=W)return[a,b]}return null};
 export class Fzg{
   // opt: zug ['M8D','MB4','M8Dr'], stufe 2 eigener Zug mit Innenraum, 1 übrige Züge; lack; nr
   constructor(art,opt={}){this.o=opt;this.d=opt.detail!==false;this.g=new THREE.Group();this.teile=[];this.tueren=[];this.dreh=[];this.pante=[];this.kupp=[];this.balg=[];this.fein=[];this.innenG=[];this.M=fahrzeugMaterial();this.lack=opt.lack||'led';
-    this.mk('vorn',640,128);this.mk('seite',384,64);this.mk('innenA',512,56);this.mk('haelt',160,56);this.zeigHaelt(false);
+    this.mkLed('vorn',120,24,'#241a10');this.mkLed('seite',96,16,'#241a10');this.mkLed('innen',128,14,'#1c1e14');this.mk('haelt',160,56);this.zeigHaelt(false);
     const L=c=>new THREE.MeshBasicMaterial({color:c});this.LA=[0,1].map(()=>({sw:L('#999'),fern:L('#999'),rl:L('#400'),bw:L('#300'),bl:L('#420'),br:L('#420'),nb:L('#999')}));this.tm={aus:L('#23262a'),frei:L('#22c55e'),warn:L('#ff3b1f'),zu:L('#4a1410')};this.nrT={};
     let o=.35;opt.zug.forEach((w,u)=>{const t=w==='MB4'?'MB4':'M8D',m=M[t],r=w==='M8Dr',ganz=WL[t]-.7;const K=[];let z=0;m.kasten.forEach((l,k)=>{K.push([z,l,k]);z+=l+m.fuge});if(r)K.reverse();
       for(const[z,l,k]of K){const kopf=t==='MB4'?'mb':k===0?'cab':k===2?'heck':'mitte';this.kasten({w:t,wagen:u,kopf,k,z0:r?o+ganz-z-l:o+z,len:l,rev:r?1:0,von:z})}
       m.dreh.forEach((d,k)=>this.gestell(t,u,r?o+ganz-d:o+d,t==='M8D'&&(k===0||k===3),r));o+=WL[t]});this.L=o-.35;this.kupplungen();if(this.d)this.klein()}
   mk(n,w,h){const[c,g]=cv(w,h),t=tex(c,{rep:false});this[n+'C']=g;this[n+'T']=t;this[n+'M']=new THREE.MeshBasicMaterial({map:t})}
+  // Leuchtpunkte einer Anzeige: w mal h Punkte, Farbe je Punkt
+  mkLed(n,w,h,aus){const m=this[n+'L']=new Matrix(w,h),t=this[n+'T']=ledTextur(m),M=this[n+'M']=ledMaterial(t,w,h,{aus,winkel:.12});M.uniforms.tagl=LEDTAG;M.uniforms.hell=LEDHELL}
   // ---------- Anzeigen
   zielText(art,line,ziel){const T={betrieb:'Betriebsfahrt',sonder:'Sonderfahrt',nicht:'Nicht einsteigen',aus:'Außer Betrieb',schule:'Fahrschule'}[art];return T?['',T]:[line,ziel]}
-  text(line,ziel,naechst,art='linie',aus={}){[line,ziel]=this.zielText(art,line,ziel);const roll=this.lack==='rollband',blau='#1f5fae';this._t=[line,ziel];
-    const mal=(g,w,h,klein)=>{if(klein?aus.seite:aus.front){g.fillStyle='#080807';g.fillRect(0,0,w,h);return}g.fillStyle=roll?'#23282d':'#0b0b0a';g.fillRect(0,0,w,h);const b=line?(klein?h*1.35:h*1.25):0;if(roll){if(line){g.fillStyle=blau;g.fillRect(h*.12,h*.08,b-h*.2,h*.84)}g.fillStyle='#f3f1e6';g.textBaseline='middle';g.textAlign='center';g.font=`700 ${h*.78}px "Barlow Condensed",sans-serif`;if(line)g.fillText(line,h*.02+b/2,h*.54);g.textAlign=line?'left':'center';let f=h*.7;const Z=ziel.toUpperCase();do{g.font=`600 ${f}px "Barlow Condensed",sans-serif`;f*=.94}while(g.measureText(Z).width>w-b-h*.35);g.fillText(Z,line?b+h*.1:w/2,h*.54)}
-      else{if(line){matrix(g,h*.04,h*.04,b-h*.1,h*.92,line,{dot:h/24,an:'#f5f8ff',aus:'#1f58c8',bg:'#123a94'})}matrix(g,b+h*.05,h*.04,w-b-h*.1,h*.92,ziel,{dot:h/24,an:'#ff8a2a',aus:'#1d1712',align:line?'left':'center',px:15})}};
-    mal(this.vornC,640,128);this.vornT.needsUpdate=true;mal(this.seiteC,384,64,1);this.seiteT.needsUpdate=true;if(naechst!==undefined)this.innen(naechst)}
-  innen(t){if(this._i===t)return;this._i=t;matrix(this.innenAC,0,0,512,56,t,{dot:4,an:'#e8ea4a',aus:'#1c1e14',px:14});this.innenAT.needsUpdate=true}
+  // Größte Schrift, die passt: hohe fette Schrift, dann normale, danach bekannte Abkürzung oder zwei Zeilen
+  setzZiel(m,t,x0,x1,mitte){const W=x1-x0,H=m.h,f=AMBER;const pass=(q,g,b)=>breite(q,g,b)<=W;const zeig=(q,g,b,y)=>{const w=breite(q,g,b);m.text(q,mitte?x0+(W-w)/2:x0,y,{gr:g,fett:b,f,x0,x1})};
+    if(H>=20){for(const[g,b]of[['hoch',true],['hoch',false]])if(pass(t,g,b))return zeig(t,g,b,floor((H-14)/2));const Z=umbrich(t,W);if(Z)return Z.forEach((q,i)=>zeig(q,'klein',pass(q,'klein',true),2+i*floor(H/2)));return zeig(t,'normal',false,floor((H-10)/2))}
+    for(const[g,b]of[['normal',true],['normal',false],['klein',false]])if(pass(t,g,b))return zeig(t,g,b,floor((H-(g==='klein'?7:10))/2));zeig(t.replace('straße','str.').replace('Straße','Str.'),'klein',false,floor((H-7)/2))}
+  text(line,ziel,naechst,art='linie',aus={}){[line,ziel]=this.zielText(art,line,ziel);line=String(line||'');this._t=[line,ziel];
+    const mal=(n,dunkel)=>{const m=this[n+'L'],H=m.h;m.leer();if(!dunkel){let x0=1;if(line){const[bg,sf]=ledFarbe(line),gr=H>=20?'gross':'normal',b=breite(line,gr,true),w=max(H,b+4),h=H>=20?14:10;m.feld(0,0,w,H,bg);if(sf)m.text(line,floor((w-b)/2+.5),floor((H-h)/2),{gr,fett:true,f:sf});else m.loescheText(line,floor((w-b)/2+.5),floor((H-h)/2),gr,true);x0=w+3}this.setzZiel(m,ziel||'',x0,m.w-1,!line)}this[n+'T'].needsUpdate=true};
+    mal('vorn',aus.front);mal('seite',aus.seite);if(naechst!==undefined)this.innen(naechst)}
+  innen(t){if(this._i===t)return;this._i=t;const m=this.innenL;m.leer();const q=t||'';const g=breite(q,'normal')<=m.w-2?'normal':'klein';m.text(q,max(1,floor((m.w-breite(q,g))/2)),floor((m.h-(g==='klein'?7:10))/2),{gr:g,f:[225,235,70]});this.innenT.needsUpdate=true}
   zeigHaelt(an){if(this._ha===an)return;this._ha=an;const g=this.haeltC;g.fillStyle='#140707';g.fillRect(0,0,160,56);g.fillStyle=an?'#ff4632':'#3a1512';g.font='600 32px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Wagen hält',80,30);this.haeltT.needsUpdate=true}
   // ---------- Wagenkasten
   kasten(q){const m=M[q.w],g=new THREE.Group(),d=this.d,mat=this.M,h=m.h;this.g.add(g);const key=`${q.w}${q.kopf}${d?1:0}`;let G=gc.get(key);if(!G){G=this.bauKasten(q,m,d);gc.set(key,G)}
@@ -231,7 +240,7 @@ export class Fzg{
       const B=(mt,x,y,w,h,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,.02),mt);o.position.set(x,y,z);g.add(o)};B(L.bw,s*.58,.80,.13,.065,.008);D(L.nb,s*.56,.63,.032,-.054);
       // Seitenblinker hinter der Kabine
       const o=new THREE.Mesh(new THREE.BoxGeometry(.03,.14,.055),re?L.br:L.bl);o.position.set(s*(m.breite/2+.008),2.36,1.74);g.add(o)}
-    const dz=new THREE.Mesh(new THREE.PlaneGeometry(1.30,.26),this.vornM);const y=3.105;dz.position.set(0,y,bug(m,y)+.03);dz.rotation.order='YXZ';dz.rotation.y=PI;dz.rotation.x=.225*m.rake;g.add(dz);/* Ziel steht vorn und hinten */const gl=new THREE.Mesh(new THREE.PlaneGeometry(1.36,.315),this.M.glas);gl.position.set(0,y+.002,bug(m,y)+.004);gl.rotation.order='YXZ';gl.rotation.y=PI;gl.rotation.x=.225*m.rake;gl.renderOrder=8;g.add(gl);(this.vornP=this.vornP||[]).push(dz)}
+    const dz=new THREE.Mesh(new THREE.PlaneGeometry(1.30,.26),this.vornM);const y=3.105;dz.position.set(0,y,bug(m,y)+.018);dz.rotation.order='YXZ';dz.rotation.y=PI;dz.rotation.x=-atan2(.2286*m.rake,1);g.add(dz);/* Ziel steht vorn und hinten */const gl=new THREE.Mesh(new THREE.PlaneGeometry(1.36,.315),this.M.glas);gl.position.set(0,y+.002,bug(m,y)+.004);gl.rotation.order='YXZ';gl.rotation.y=PI;gl.rotation.x=-atan2(.2286*m.rake,1);gl.renderOrder=8;g.add(gl);(this.vornP=this.vornP||[]).push(dz)}
   heckLampen(g,m,q){const mt=[new THREE.MeshStandardMaterial({color:'#8a4a10',roughness:.3}),new THREE.MeshStandardMaterial({color:'#c8cac6',roughness:.2}),new THREE.MeshStandardMaterial({color:'#5e1210',roughness:.3})];for(const s of[1,-1])mt.forEach((k,i)=>{const o=new THREE.Mesh(gc.get('hl')||(gc.set('hl',new THREE.CircleGeometry(.058,16)),gc.get('hl')),k);o.position.set(s*(.68-i*.135),.995,q.len+.018);g.add(o)})}
   // o: licht, fern, bl, br, brems, stand (0 vorn besetzt, 1 hinten), nebel
   licht(o){const a=(m,on,x,y)=>m.color.set(on?x:y);const v=o.stand?1:0;this.LA.forEach((L,i)=>{const f=i===v;a(L.sw,o.licht&&f,'#fffbe8','#a9aca9');a(L.fern,o.licht&&o.fern&&f,'#ffffff','#b9bcb8');a(L.nb,o.licht&&f,'#fff6da','#8d908d');a(L.rl,o.licht&&!f,o.brems?'#ff3a2c':'#e8150e','#3c0d0b');a(L.bw,!f&&o.brems,'#ff2a1e','#4a0f0d');
@@ -255,7 +264,7 @@ export class Fzg{
       const nr=(x,y,z,ry)=>P(N.dunkel,x,y,z,ry,.26,.098);if(q.kopf==='mb'){nr(.5,2.72,q.len-.17,PI);nr(-.5,2.72,.17,0)}if(q.kopf==='heck')nr(.45,1.55,q.len-.32,PI);
       // 19-Zoll-Doppelbildschirm an der Trennwand neben dem Durchgang. Einbauort angenommen
       if(q.w==='M8D'||q.w==='MB4'){const mm=this.mfdM||(this.mfdM=[0,1].map(()=>new THREE.MeshBasicMaterial({color:'#0a0c0d'})));const D=(z,ry)=>{const G=new THREE.Group();G.userData.w=q.w;const c=cos(ry);for(const k of[0,1]){const x=(k?1:-1)*c*.80,b=new GB();b.box(0,-.165,0,.455,.33,.055,0,C('#1b1e20'),{boden:1});b.box(0,.165,0,.10,.10,.04,0,C('#7d8386'),{boden:1});const h=netz(b,this.M.pult,false),p=new THREE.Mesh(new THREE.PlaneGeometry(.408,.255),mm[k]);p.position.set(0,.005,.029);const e=new THREE.Group();e.add(h,p);e.position.set(x,2.70,z+c*.05);e.rotation.order='YXZ';e.rotation.y=ry;e.rotation.x=.12;G.add(e)}g.add(G);(this.mfdG=this.mfdG||[]).push(G)};if(q.kopf==='mitte'){D(.14,0);D(q.len-.14,PI)}if(q.kopf==='heck')D(.14,0);if(q.kopf==='cab')D(9.86,PI);if(q.kopf==='mb')D(.30,0)}
-      if(q.w==='M8D'||q.w==='MB4'){const A=(z,ry)=>{P(this.innenAM,.09,3.02,z,ry,.70,.0766);P(this.haeltM,(cos(ry))*-.42+.0,3.02,z,ry,.22,.077);const k=new GB();k.box(0,2.97,z-cos(ry)*.012,1.16,.12,.02,0,DK,{boden:1});g.add(netz(k,this.M.pult,false))};if(q.kopf==='cab'){A(9.86,PI);A(2.0,0)}if(q.kopf==='mitte'){A(.14,0);A(q.len-.14,PI)}if(q.kopf==='heck'){A(.14,0)}if(q.kopf==='mb'){A(q.len/2+1.6,PI);A(q.len/2-1.6,0)}}
+      if(q.w==='M8D'||q.w==='MB4'){const A=(z,ry)=>{P(this.innenM,.09,3.02,z,ry,.70,.0766);P(this.haeltM,(cos(ry))*-.42+.0,3.02,z,ry,.22,.077);const k=new GB();k.box(0,2.97,z-cos(ry)*.012,1.16,.12,.02,0,DK,{boden:1});g.add(netz(k,this.M.pult,false))};if(q.kopf==='cab'){A(9.86,PI);A(2.0,0)}if(q.kopf==='mitte'){A(.14,0);A(q.len-.14,PI)}if(q.kopf==='heck'){A(.14,0)}if(q.kopf==='mb'){A(q.len/2+1.6,PI);A(q.len/2-1.6,0)}}
       const nk=(x,z,ry)=>{const p=new THREE.Mesh(zGeo(4,.12),zeichen());p.position.set(x,2.72,z);p.rotation.y=ry;g.add(p)};if(q.kopf==='cab')nk(.75,9.87,PI);if(q.kopf==='heck')nk(-.75,.13,0)}}
   // Kleinteile fremder Züge nur in der Nähe zeigen
   nah(an){if(this._nah===an)return;this._nah=an;for(const o of this.fein)o.visible=an}

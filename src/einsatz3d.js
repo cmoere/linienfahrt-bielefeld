@@ -1,5 +1,5 @@
 // Darstellung der Einsätze: Fahrzeuge mit Blaulicht, Einsatzkräfte, Absicherung
-import * as THREE from 'three';
+import {HB} from './haltestellen.js';import * as THREE from 'three';
 import {autoGeo,autoMat,beklebung,DIENSTF} from './autos.js';import {GB} from './geo.js';
 const {sin,cos,PI,abs,min,max,floor,hypot}=Math;const MAXF=8;
 export class Einsatzbild{
@@ -27,7 +27,7 @@ export class Einsatzbild{
     for(const t in this.am)for(const m of this.am[t]){m.count=this.n[t];m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}this.ke.count=nk;this.ke.visible=nk>0;this.ke.instanceMatrix.needsUpdate=true;
     this.bl.sort((a,b)=>a[0]-b[0]);this.li.forEach((l,i)=>{const b=this.bl[i];if(!b||b[0]>140){l.intensity=0;return}l.position.set(b[1],b[2],b[3]);l.intensity=b[4]*(8+nacht*46)})}
   leute(s,P,ort){const L=this.S.leute;s.leute=[];if(s.art!=='unfall'&&this.S.f.halte[s.halt].u-this.S.f.uF>240){s.leute=null;return}
-    for(const a of P.leute){const o=ort(a.u,a.q),x={x:o.x,y:a.steig?o.y+.9:max(o.y,a.q>this.S.R.rw[this.S.R.ix(this.S.f.S(a.u))]+.2?this.S.R.boden(o.x,o.z)+.04:o.y+.02),z:o.z,h:-(o.h+(a.h||0)),st:a.st||'steh'};if(a.pat){x.lieg=1;x.y+=.13;x.st='steh'}const p=a.d?L.neuDienst(a.d,x):L.neu(x);if(!p)continue;p._a=a;s.leute.push(p)}}
+    for(const a of P.leute){const o=ort(a.u,a.q),x={x:o.x,y:a.steig?o.y+HB(this.S.f.halte[s.halt]?.st):max(o.y,a.q>this.S.R.rw[this.S.R.ix(this.S.f.S(a.u))]+.2?this.S.R.boden(o.x,o.z)+.04:o.y+.02),z:o.z,h:-(o.h+(a.h||0)),st:a.st||'steh'};if(a.pat){x.lieg=1;x.y+=.13;x.st='steh'}const p=a.d?L.neuDienst(a.d,x):L.neu(x);if(!p)continue;p._a=a;s.leute.push(p)}}
   // Rettungskräfte oder Polizei gehen durch eine offene Tür in den Zug und wieder heraus
   ablauf(s,P,ort,dt){if(!s.leute)return;const S=this.S,f=S.f;if(s.art==='unfall'){if(s.frei&&!s._ab){s._ab=1;for(const p of s.leute){const a=p._a;if(a.ziv||!a.d&&!a.pat)continue;if(a.pat||a.kn){p.leben=2;continue}const o=ort(a.u+2,S.R.rw[S.R.ix(f.S(a.u))]+1.1);p.ziel=[o.x,o.y+.12,o.z];p.st='steh'}}return}
     if(s.ph==='rein'&&!s._in){const T=S.fz.tueren.filter(t=>t.auf>.5&&t.sek<3);if(!T.length)return;s._in=1;const l=s.leute.filter(p=>p._a.geht);const p0=l[0];const w=t=>{const g=S.fz.teile[t.sek].g;g.updateMatrixWorld();return(x,y,z)=>new THREE.Vector3(x,y,z).applyMatrix4(g.matrixWorld)};let t=T[0],b=1e9;for(const k of T){const v=w(k)(k.side*(k.x+.45),k.y,k.t),d=hypot(v.x-p0.x,v.z-p0.z);if(d<b){b=d;t=k}}const m=w(t);s.tuer=t;const aus=m(t.side*(t.x+.5),t.y,t.t),ein=m(t.side*(t.x-.75),t.y,t.t);s.w=[aus,ein];
@@ -35,5 +35,5 @@ export class Einsatzbild{
       l.forEach((p,i)=>{const z=m(t.side*(.18+i*.1),t.y,t.t+(i?.62:-.30));p.ziel=[aus.x,p.y,aus.z];p.weg=[[ein.x,ein.y,ein.z],[z.x,z.y,z.z]];p.tempo=1.7-i*.12;p._da=0;p._h=h+(i?.6:-.4)})}
     if(s._in&&s.ph==='rein')for(const p of s.leute)if(p._a.geht&&!p.ziel&&!p._da){p._da=1;p.h=p._h;p.st=s.art==='notfall'?(p===s.leute[0]?'knie':'knie2'):p===s.leute[0]?'rede':'steh'}
     if(s.ph==='raus'&&!s._out&&s.w){s._out=1;const[aus,ein]=s.w,h=f.halte[s.halt],o=ort(h.p.e+3,h.p.seite*2.6);if(s.pat){s.pat.lieg=0;s.pat.y-=.13}else{const g=S.leute.neu({x:ein.x,y:ein.y,z:ein.z});g._a={};s.pat=g;s.leute.push(g)}
-      s.leute.forEach((p,i)=>{p.st='steh';p.ziel=[ein.x,ein.y,ein.z];p.weg=[[aus.x,ein.y,aus.z],[o.x+cos(o.h)*(i-.8)*.7,o.y+.9,o.z+sin(o.h)*(i-.8)*.7]];p.tempo=1.25-i*.1;p.leben=60})}}
+      s.leute.forEach((p,i)=>{p.st='steh';p.ziel=[ein.x,ein.y,ein.z];p.weg=[[aus.x,ein.y,aus.z],[o.x+cos(o.h)*(i-.8)*.7,o.y+HB(h.st),o.z+sin(o.h)*(i-.8)*.7]];p.tempo=1.25-i*.1;p.leben=60})}}
 }

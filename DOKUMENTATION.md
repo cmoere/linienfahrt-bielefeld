@@ -1,27 +1,36 @@
-# Dokumentation zu Version 2.3.0
+# Dokumentation zu Version 2.5.0
 
 ## Neu
 
-- Alle 19 oberirdischen Haltestellen einzeln nachgebaut: blaue Unterstände mit schrägen Dachplatten, Zahl der Dächer, Sitze, Laternen und Mülleimer je Haltestelle
-- Gaswerkstraße, Normannenstraße und Brackwede Kirche mit dunklen Rahmen, Glasdach, Holzbänken und Lichtstelen
-- Senne mit langem Flachdach, blauem Rahmenbau und Dienstraum am Kopfende
-- Rotbraune Bahnsteigwände an der Artur-Ladebeck-Straße, graue mit Überstand an den Außenästen
-- Heidegärten nur über Treppen, Kattenkamp und Bethel nur über eine Rampe, Deciusstraße und Johannesstift mit Treppe und Rampe
-- Gärten, Einfahrten, Terrassen und Höfe statt durchgehendem Pflaster
-- Hecken, Lattenzäune, Mauern und Drahtzäune zwischen den Grundstücken, Vorgärten an der Straße
-- Stellplätze mit Linien und parkenden Autos an Betrieben und Wohnblocks
-- Weiße Häuser an Johannesstift und Deciusstraße, Ziegelhalle und Schornstein an der Sudbrackstraße, Blechhallen am Eggeweg
-- Waldboden grün und braun statt rötlich, Flachdächer grau statt braun
-- Alle 22 Haltestellen sind an die Fußwege angeschlossen
-- An Übergängen ohne Ampel warten Fußgänger, bis kein Zug kommt
-- Obergrenze für den Zeichenaufwand wird an jeder Haltestelle geprüft
+- August-Bebel-Straße und Teutoburger Straße ohne Bahnsteig: Die Fahrgäste warten auf dem Gehweg, gehen über die Fahrbahn und steigen über die Klapptritte ein
+- Autos halten hinter der Bahn, solange ein- und ausgestiegen wird
+- Haltestellenmast, Schaukasten, Automat und Wartehäuschen nach Fotos, auch andere Züge klappen die Tritte aus
+- Lange Straße und Voltmannstraße der Linie 3 sind auf der Karte als Halte auf der Fahrbahn gekennzeichnet
+- Linie 2 hellgrün, Linie 3 gelb, Linie 4 rot, überall gleich: Züge, Anzeiger, Schilder, Karte, Menü
+- Zielanzeigen an den Zügen mit einzelnen Leuchtpunkten, größerer Schrift und Linienfeld in der Farbe der Linie
+- Linienfelder auf den Anzeigern im Tunnel leuchten in voller Farbe
+- Signale, Ampeln, Schilder, Laternen, Bäume und Zäune stehen auf beiden Linien nirgends mehr auf einer Fahrbahn
+- Masten in der Straße stehen auf dem Gehweg
+- Detmolder Straße nach dem Luftbild: Gleise bis Sieker in der Fahrbahn, Kastenmasten auf beiden Gehwegen mit Querseilen und hängenden Leuchten
+- Helle Putzhäuser statt Klinker, Dachfarben von rund 1400 Häusern aus dem Luftbild
+- Synagoge an der Mozartstraße und Wohnhäuser an der Prießallee, Park-and-Ride-Platz in der Schleife Sieker
+- Fenster statt Betonwänden im Erdgeschoss vieler Häuser
 
 ## Behobene Fehler
 
-- An Johannesstift, Eggeweg und Senne verschwanden Aussteigende am Bahnsteigende
+- Zielanzeige am eigenen Zug zeigte auf der Linie 2 eine 1
+- Drähte hingen an manchen Stellen der Straße bis auf den Boden
+- Park- und Halteverbotsschilder waren von hinten unsichtbar
+- Oberer Rand der Zielanzeige verschwand hinter der Scheibe
 
 ## Offen oder nicht belegt
 
+- Lange Straße und Voltmannstraße der Linie 3 liegen außerhalb der gebauten Strecke, darum gibt es sie nur auf Karte und in der Leitstelle.
+- Liniengrün der Linie 2 ist als Hellgrün nach Angabe von Corbin gewählt. Das Stadtbahn-Wiki nennt einen dunkleren Ton.
+- Neben der Straße sind einzelne Signale und Schilder gegenüber der Karte um einige Meter versetzt, damit sie nicht auf der Fahrbahn stehen.
+- Linie 2: Fahrbar ist nur Hauptbahnhof bis Sieker, der Ast nach Altenhagen fehlt. Die Lage der Gleise stammt aus OpenStreetMap, die Wendeschleife Sieker ist aus dem Stadtplan abgelesen. Lage und Breite der Bahnsteige, Dachformen und das Tempo ohne Angabe sind angenommen. August-Bebel-Straße und Teutoburger Straße folgen Fotos von 2022, die Standorte auf dem Gehweg sind angenommen. Beide sollen Hochbahnsteige bekommen, der heutige Stand ist nicht geprüft. Häuserfarben, Höhe und Fenster der Synagoge sind geschätzt. Der Betriebshof hat nur Gebäude, keine Abstellgleise.
+- Signale: Standorte der T-Lampen und Fußgängerampeln folgen OpenStreetMap, der Zeitpunkt des T ist angenommen. Bei den Fußgängerampeln in Brackwede sind die Fahrsignale für die Bahn ergänzt. Bauform der gelben Wechselblinker angenommen. Die Ampelkreuzung direkt hinter dem Rathaus fehlt noch. An der Teutoburger Straße führt OpenStreetMap ein Signal So 17, dessen Bedeutung nicht zu klären war.
+- Rasengleis zwischen Rathaus und Gleisdreieck nach Angabe von Corbin.
 - Haltestellen: Zahl der Dächer, Sitze und Laternen folgt dem Stadtbahn-Wiki, Form und Farbe den Fotos dort. Maße der Dächer sind geschätzt. Für Brackwede Friedhof lag keine Vorlage vor, an Schildesche und Kattenkamp ist die Dachform angenommen. Eine Erneuerung in Bethel ist nicht berücksichtigt.
 - Gärten, Hecken, Zäune, Einfahrten und Stellplätze sind ergänzt. Der Stadtplan enthält sie nicht. Standort und Höhe von Schornstein und Kühlturm an der Sudbrackstraße sind angenähert.
 - Lage der Zugänge: Glasdach am Hauptbahnhof und die drei südlichen Abgänge am Jahnplatz folgen den Luftbildern. Der nördliche Abgang, alle Gänge und Verteilerebenen unter der Erde, ihre Maße und die Treppe zwischen Ebene −3 und −2 sind angenommen. Aufzüge sind nicht gebaut. Das geschlossene Jahnplatz-Forum fehlt.
@@ -80,6 +89,11 @@
 
 | Daten | Quelle | Stand |
 |---|---|---|
+| Halte auf der Fahrbahn: Lage, Ausstattung, Einstieg | Stadtbahn-Wiki Bielefeld (stadtbahn-bi.wiki), CC BY-SA 4.0, Stand 2022 | Angaben übernommen, keine Fotos |
+| Detmolder Straße: Fahrbahn, Masten, Dachfarben, Park-and-Ride-Platz | Stadt Bielefeld, Luftbilder im Online-Stadtplan, eigene Auswertung | nachgezeichnet, nicht vermessen |
+| Linie 2 bis Sieker: Gleise, Signale, Übergänge | © OpenStreetMap-Mitwirkende, ODbL | Lage übernommen, Schleife Sieker aus dem Stadtplan |
+| Linie 2 bis Sieker: Häuser, Straßen, Flächen | Stadt Bielefeld, Online-Stadtplan, CC BY 4.0 | eigene Auswertung, nicht vermessen |
+| Zusatzsignale T, A, So 9 bis So 19 | BOStrab Anlage 4; Dienstvorschrift für Fahrdienst Straßenbahn; Stadtbahn-Wiki Bielefeld | Bedeutung belegt, Bilder selbst gezeichnet |
 | Bauart und Ausstattung der oberirdischen Haltestellen | Stadtbahn-Wiki Bielefeld (stadtbahn-bi.wiki), CC BY-SA 4.0; Planunterlagen zur Hauptstraße in Brackwede, Bezirksregierung Detmold | Ausstattung belegt, Maße geschätzt, keine Fotos übernommen |
 | Zugänge Hauptbahnhof und Jahnplatz, Haltestellendächer | Stadt Bielefeld, Luftbilder 2025; © OpenStreetMap-Mitwirkende | oberirdisch nachgezeichnet, unterirdisch angenommen |
 | Fahrspuren am Adenauerplatz, Dachfarben, befestigte Flächen | Stadt Bielefeld, Luftbilder 2025 im Online-Stadtplan, eigene Auswertung | nachgezeichnet, nicht vermessen |

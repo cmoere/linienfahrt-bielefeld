@@ -1,4 +1,4 @@
-# Bestandsaufnahme zu Version 2.3.0
+# Bestandsaufnahme zu Version 2.5.0
 
 Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Ergebnisse stehen in [testbericht.md](testbericht.md).
 
@@ -9,6 +9,11 @@ Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Erg
 | Anforderung | Stand | Bemerkung |
 |---|---|---|
 | Linie 1 in beiden Richtungen, 22 Haltestellen | Fertig | Gleislage aus OpenStreetMap |
+| Linie 2 Hauptbahnhof bis Sieker in beiden Richtungen, 9 Haltestellen | Teilweise | Gleise und Signale aus OpenStreetMap, Schleife Sieker aus dem Stadtplan abgelesen, Bahnsteigbreiten angenommen. Ast nach Altenhagen fehlt |
+| Halte auf der Fahrbahn an August-Bebel-Straße und Teutoburger Straße | Fertig | Einstieg vom Straßenniveau laut Stadtbahn-Wiki, Standorte auf dem Gehweg angenommen. Lange Straße und Voltmannstraße der Linie 3 liegen außerhalb der gebauten Strecke und sind nur auf der Karte gekennzeichnet |
+| Keine Masten, Signale oder Schilder auf Fahrbahnen | Fertig | beide Linien vollständig geprüft mit `test/strasse.mjs`, Standorte neben der Straße teils verschoben |
+| Rasengleis Rathaus bis Gleisdreieck | Fertig | nach Angabe von Corbin |
+| Ampeln, Fußgängerampeln, Wechselblinklicht zwischen den Haltestellen | Teilweise | Standorte aus OpenStreetMap, die Kreuzung direkt hinter dem Rathaus fehlt |
 | Weichen, Abstellgleise, Wendeschleifen | Fertig | alle Fahrwege befahren |
 | Bahnsteiglage, Länge, Türseite, gesperrte Türen | Fertig | Stadtbahn-Wiki und offene Daten |
 | Geländehöhen, Steigungen | Teilweise | Raster 25 m, genauere Landesdaten nachladbar |
@@ -31,7 +36,8 @@ Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Erg
 | Führerstand | Nicht belegt | alle Bedienteile wirken, Anordnung angenommen |
 | Bisheriger Bordrechner mit acht Seiten | Nicht belegt | alles wirkt, Aufbau frei gestaltet |
 | Türen einzeln, Störung, Einklemmschutz, Anfahrsperre | Fertig | |
-| Klappstufen im Fahrbetrieb | Teilweise | nur in der Fahrzeughalle ausklappbar |
+| Klappstufen im Fahrbetrieb | Fertig | fahren an August-Bebel-Straße und Teutoburger Straße aus |
+| Erste Tür an kurzen Bahnsteigen sperren | Fertig | von Hand oder von selbst, Bedienung im echten Zug nicht belegt |
 
 ## Phase 5: Signale und Sicherung
 

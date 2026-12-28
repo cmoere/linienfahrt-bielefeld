@@ -1,10 +1,10 @@
 // Nebenstraßen: Mittellinien und Breiten aus dem Stadtplan der Stadt Bielefeld (CC BY 4.0). Daraus entstehen Fahrbahn, Bordstein, Rinne, Gehweg,
 // Mittelmarkierung, Laternen und geparkte Autos. Genaue Breite, Gehwege, Markierung und Möblierung sind angenähert.
 import * as THREE from 'three';import {noise} from './route.js';
-const {hypot,min,max,floor,round,abs,cos,sin,sqrt,PI}=Math;export const SF=2,WEIT=8;let D=null;
+const {hypot,min,max,floor,round,abs,cos,sin,sqrt,PI}=Math;export const SF=2,WEIT=8;let D=null,DK=null;
 export function netz(R){const L=R.L.l1.strassen||[];return L.map(a=>{const P=[[a[1]/10,a[2]/10]];for(let i=3;i<a.length;i+=2)P.push([P[P.length-1][0]+a[i]/10,P[P.length-1][1]+a[i+1]/10]);return{w:a[0]/10,P}})}
 // Feld aus Randabstand (r), Abstand zur Mitte (g) und Strichphase (b, a). kl: Klassenraster, wird an die Vektoren angepasst
-export function strassenfeld(R,kl,q0){if(D)return D;const N=netz(R),[x0,z0,q]=q0,W=Math.ceil(kl.w*q/SF),H=Math.ceil(kl.h*q/SF),sd=new Float32Array(W*H).fill(-99),T=new Uint8Array(W*H*4);for(let i=0;i<T.length;i+=4){T[i]=0;T[i+1]=0;T[i+2]=8;T[i+3]=128}
+export function strassenfeld(R,kl,q0){if(D&&DK===kl)return D;DK=kl;const N=netz(R),[x0,z0,q]=q0,W=Math.ceil(kl.w*q/SF),H=Math.ceil(kl.h*q/SF),sd=new Float32Array(W*H).fill(-99),T=new Uint8Array(W*H*4);for(let i=0;i<T.length;i+=4){T[i]=0;T[i+1]=0;T[i+2]=8;T[i+3]=128}
   const deg=new Map(),K=p=>round(p[0])+','+round(p[1]);for(const n of N)for(const p of[n.P[0],n.P[n.P.length-1]])deg.set(K(p),(deg.get(K(p))||0)+1);
   // im Bereich der Hauptstraße neben dem Gleis gilt deren eigene Geometrie
   const eigen=(x,z)=>{const n=R.nah(x,z,60);if(!n)return false;const t=R.typ[n.i];return(t==='S'||t==='E')&&n.d<R.rw[n.i]+1.2||t==='R'&&n.d<R.rw[n.i]+.5};
@@ -16,7 +16,7 @@ export function strassenfeld(R,kl,q0){if(D)return D;const N=netz(R),[x0,z0,q]=q0
   for(let o=0;o<W*H;o++)T[o*4]=sd[o]<-90?0:max(1,min(255,round(128+sd[o]*15)));
   // Klassenraster angleichen: unter der Straße gilt Straße, zackige Reste daneben werden zu Grundstück
   const nah=new Uint8Array(kl.w*kl.h);for(let j=0;j<kl.h;j++)for(let i=0;i<kl.w;i++){const k=j*kl.w+i,c=kl[k];if(c===7||c===6)continue;const X=(i+.5)*q/SF-.5,Y=(j+.5)*q/SF-.5,a=floor(X),b=floor(Y);if(a<0||b<0||a>=W-1||b>=H-1)continue;const o=b*W+a;if(sd[o]<-20&&sd[o+1]<-20&&sd[o+W]<-20)continue;const u=X-a,v=Y-b,S=(sd[o]*(1-u)+sd[o+1]*u)*(1-v)+(sd[o+W]*(1-u)+sd[o+W+1]*u)*v;if(S>0){kl[k]=1;nah[k]=1}else if(c===1&&S>-7)kl[k]=0}
-  const t=new THREE.DataTexture(T,W,H,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;return D={t,W,H,N,nah,rand:(x,z)=>{const h=floor((x-x0)/SF),j=floor((z-z0)/SF);return h<0||j<0||h>=W||j>=H?-99:sd[j*W+h]}}}
+  const t=new THREE.DataTexture(T,W,H,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;return D={t,W,H,N,nah,rand:(x,z)=>{const h=floor((x-x0)/SF),j=floor((z-z0)/SF);return h<0||j<0||h>=W||j>=H?-99:sd[j*W+h]},/* genauer: zwischen den Rasterpunkten gemittelt */rand2:(x,z)=>{const X=(x-x0)/SF-.5,Y=(z-z0)/SF-.5,a=floor(X),c=floor(Y);if(a<0||c<0||a>=W-1||c>=H-1)return-99;const u=X-a,v=Y-c,o=c*W+a;return(sd[o]*(1-u)+sd[o+1]*u)*(1-v)+(sd[o+W]*(1-u)+sd[o+W+1]*u)*v}}}
 // Laternen und geparkte Autos entlang der Nebenstraßen, höchstens 170 m neben dem Gleis
 export function moebel(W,r,CH,DS){const R=W.R,F=D;if(!F)return;for(const n of F.N){if(n.l<24)continue;let L=14+r()*10,A=9+r()*6;for(const g of n.S){const dx=(g.b[0]-g.a[0])/g.l,dz=(g.b[1]-g.a[1])/g.l,h=Math.atan2(dx,-dz);const ort=(s,q)=>{const t=s-g.s;return[g.a[0]+dx*t-dz*q,g.a[1]+dz*t+dx*q]};
       while(L<g.s+g.l){const s=L;L+=34+r()*4;if(s<g.s||s>n.l-9)continue;const sd=floor(s/36)%2?1:-1,[x,z]=ort(s,sd*(n.w+.55)),q=R.nah(x,z,170);if(!q||F.rand(x,z)>.3||W.kl(x,z)===3||!W.frei(x,z,.5)||W.offD(x,z)<4||!W.eis.frei(x,z,3)||R.typ[q.i]!=='T'&&q.d<R.rw[q.i]+3)continue;W.lamp[max(0,min(W.nC-1,floor(q.i*DS/CH)))].push({s:q.i*DS,sd,x,z,y:R.boden(x,z)+.02,h,neben:1})}

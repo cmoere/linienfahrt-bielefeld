@@ -4,7 +4,8 @@ const {hypot,atan2,max,min,floor,round,abs}=Math;
 // Putz- und Steinfarben, wie sie im Stadtbild vorkommen: gedeckt, nie reinweiß
 const PUTZ=['#d6cbb2','#c9c2b4','#d3c6a4','#c2c0b8','#bdb5a3','#d0b994','#b3b9ae','#c7b09a','#a9aaa6','#d9d0bd','#bfa583','#cabfa9','#b7a894','#d2c9bd'].map(C);
 const KLASSE=[.94,.92,.80,.94,.88,.86,.86,.90];
-export function wandfarbe(st,a,b){const k=1.18*(.90+b*.16)*(KLASSE[st]||.9);if(st===2){const v=.70+a*.26;return[v,v*.97,v*.95]}if(st===4){const v=.76+a*.20;return[v,v,v*.98]}const p=PUTZ[floor(a*13.99)];return p.map(v=>min(1,v*k*1.12))}
+const HELL=['#d9d8d2','#e3ddcc','#dcd3b8','#cfd0cc','#e0cf9c','#d6c08c','#e6e3da','#c4c8c9','#d9c7ae','#c9cfc4'].map(C);
+export function wandfarbe(st,a,b,hell){if(hell&&st!==2&&st!==4){const p=HELL[floor(a*9.99)],k=(.94+b*.12)*(KLASSE[st]||.9)*1.12;return p.map(v=>min(1,v*k))}const k=1.18*(.90+b*.16)*(KLASSE[st]||.9);if(st===2){const v=.70+a*.26;return[v,v*.97,v*.95]}if(st===4){const v=.76+a*.20;return[v,v,v*.98]}const p=PUTZ[floor(a*13.99)];return p.map(v=>min(1,v*k*1.12))}
 const TUER=['#4a3324','#2f3d36','#5c6166','#6b2f28','#e2dfd6','#31404f'].map(C),BR=['#c9ccca','#8b9aa3','#a3957f','#7f8a78','#b9b2a4','#94685a'].map(C),GRAU=[.40,.41,.42],ROHR=[.46,.47,.48];
 // h: p Grundriss im Umlaufsinn, y Boden, yt Traufe, sock Höhe Laden, st Stil, fl Geschosse, col, dn Abstand zum Gleis, dach, rx/rz Gleispunkt
 export function zier(b,h){if(h.dn>150||h.st<0||h.st===6&&h.dn>60)return;const p=h.p,n=p.length,w0=hash2(p[0][0]*3|0,p[0][1]*7|0);const nah=h.dn<95,B=b('beton'),M=b('metall'),Q=b('matt');const so=h.col.map(v=>v*.46);let tuer=false;

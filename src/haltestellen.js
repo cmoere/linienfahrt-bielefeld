@@ -1,12 +1,16 @@
 // Oberirdische Haltestellen der Linie 1, jede nach ihrem Vorbild. Bauarten, Farben und Ausstattung nach Fotos und Tabellen des
 // Stadtbahn-Wikis Bielefeld (CC BY-SA 4.0) und nach den Planunterlagen zur Hauptstraße in Brackwede. Fotos selbst sind nicht enthalten.
 // Maße der Dächer sind aus den Fotos geschätzt. „belegt" nennt, was angenommen ist.
-import {W,C} from './geo.js';import {rng} from './route.js';
+import {lfb} from './linie.js';import {W,C} from './geo.js';import {rng} from './route.js';
 const {sin,cos,abs,min,max,floor,round,PI,hypot}=Math;
-const BLAU=C('#3f7fa6'),BLAUD=C('#2f6488'),GRAU=C('#8d9294'),UNTER=[.80,.79,.75],ROT=[.52,.29,.25],ROTD=[.42,.225,.195],HELL=[.80,.78,.73],BET=[.66,.64,.59],DUNKEL=C('#3a3d40'),HOLZ=[.62,.44,.27];
+const BLAU=C('#54585c'),BLAUD=C('#44484c'),GRAU=C('#8d9294'),UNTER=[.80,.79,.75],ROT=[.52,.29,.25],ROTD=[.42,.225,.195],HELL=[.80,.78,.73],BET=[.66,.64,.59],DUNKEL=C('#3a3d40'),HOLZ=[.62,.44,.27];
 // m: Felder der Überdachung von hinten nach vorn (Zugrichtung d=1): W Glaswand mit Schild und Bank, O offen. a: Feld mit Automat, z: Lage der Dachmitte
 // enden: [hinten, vorn] rampe, treppe oder zu. boden: rot, grau. n: Laternen, e: Mülleimer, w: freistehende Werbung, b: Bänke ohne Dach
-const A=(m,x={})=>({art:'A',m,...x}),B=(x={})=>({art:'B',...x});
+const A=(m,x={})=>({art:'A',m,...x}),B=(x={})=>({art:'B',...x}),FB=(x={})=>({art:'F',...x});
+// Höhe der Wartefläche über der Schiene: an den beiden Halten ohne Hochbahnsteig wartet man auf dem Gehweg und steigt von der Fahrbahn über Klapptritte ein
+export const NIEDRIG=.13;
+// Innenkante der Wartefläche: Bahnsteigkante oder, am Halt auf der Fahrbahn, der Bordstein
+export const Q0=(p,u)=>p.q0?p.q0(u):1.23;export const HB=st=>st&&st.hoch!==undefined?st.hoch:.9;
 export const VORBILD={
  'Schildesche':{1:A('WWWW',{a:3,n:3,e:3,s:3,wand:'beton'}),'-1':A('WW',{n:4,e:3,wand:'beton'}),offen:'Dachform angenommen, belegt sind Sitzplätze, Laternen und Schaukästen'},
  'Heidegärten':{1:A('WW',{z:10,n:2,e:2,s:1,wand:'beton',boden:'grau',stufen:-14}),'-1':A('',{n:2,e:1,s:1,wand:'beton',boden:'grau',stufen:14}),zaun:1,enden:['zu','zu']},
@@ -24,6 +28,11 @@ export const VORBILD={
  'Brackwede Friedhof':{1:B({n:4,e:2,kurz:1}),offen:'Bauart angenommen'},
  'Rosenhöhe':{1:A('WW',{a:0,n:3,e:2,s:1,wi:1,wand:'beton',boden:'grau',gel:1}),'-1':A('WW',{a:1,n:3,e:3,s:1,w:1,wand:'beton',boden:'grau'})},
  'Sennefriedhof':{1:A('',{n:3,e:2,wand:'beton',boden:'grau',hecke:1,name:1}),'-1':A('WW',{n:3,e:3,s:1,wand:'beton',boden:'grau',hecke:1})},
+ 'August-Bebel-Straße':{1:FB({at:'alt'}),'-1':FB({at:'neu',haus:1}),offen:'Halt auf der Fahrbahn, Ausstattung nach Fotos von 2022. Genaue Standorte auf dem Gehweg angenommen'},
+ 'Teutoburger Straße':{1:FB({at:'alt'}),'-1':FB({at:'neu'}),offen:'Halt auf der Fahrbahn, Ausstattung nach Fotos von 2022. Genaue Standorte auf dem Gehweg angenommen'},
+ 'Mozartstraße/Synagoge':{1:A('WWW',{a:1,n:4,e:4,s:3,b:4}),offen:'Ausstattung nach Stadtbahn-Wiki, Dachform angenommen'},
+ 'Prießallee':{1:A('WWW',{a:1,n:4,e:4,s:3,b:4}),offen:'Ausstattung nach Stadtbahn-Wiki, Dachform angenommen'},
+ 'Sieker':{1:A('WW',{a:1,n:2,e:3,s:2,b:2}),'-1':A('WWW',{a:1,n:4,e:3,s:3,b:4}),offen:'Ausstattung nach Stadtbahn-Wiki, Dachform und Bahnsteigbreite angenommen'},
  'Senne':{1:{art:'S',e:3,n:4},'-1':{art:'S',e:2,n:2,kiosk:1,a:1}}};
 export const vorbild=(st,d)=>{const v=VORBILD[st.name];return v&&{...(v[st.mitte?1:d]||v[1]),enden:v.enden||['rampe','rampe'],zaun:v.zaun}};
 const STUFEN=10;
@@ -38,7 +47,7 @@ export function haltBau({welt,b,Bs,E0,E1,F,pt,hl,st,d,se,T,pts,schl,licht}){cons
   const mp=o=>(E0(o)+E1(o))/2,breit=F(0).q1-F(0).q0;
   // Achse der Ausstattung: Mitte des Mittelbahnsteigs oder Rückseite des Seitenbahnsteigs. vor: Richtung zum Gleis
   const ax=mit?mp:se>0?o=>E1(o)-.62:o=>E0(o)+.62,vor=mit?1:-se,hinter=se>0?o=>E1(o):o=>E0(o);
-  const P=(t,q,y)=>{const o=F(t);return pt(o,typeof q==='function'?q(o):q,y)},H=t=>F(t).h;
+  const N=art==='F',DY=N?NIEDRIG-.9:0;const P=(t,q,y)=>{const o=F(t);return pt(o,typeof q==='function'?q(o):q,y>=.9?y+DY:y)},H=t=>F(t).h;
   const box=(m,t,q,y,w,h,l,c,o2={boden:1},dh=0)=>{const p=P(t,q,y);b(m).box(p[0],p[1],p[2],w,h,l,H(t)+dh,c,o2)};
   const rohr=(m,t0,q0,y0,t1,q1,y1,rr,c,n=8)=>b(m).rohr(P(t0,q0,y0),P(t1,q1,y1),rr,n,c);
   const aus=(q,v)=>o=>q(o)+v;const schild=(t,q,y,w,h,tx,f,m='schild')=>{const p=P(t,q,y);welt.schildQ(b,p[0],p[1],p[2],H(t)+f,w,h,tx,m)};
@@ -46,7 +55,7 @@ export function haltBau({welt,b,Bs,E0,E1,F,pt,hl,st,d,se,T,pts,schl,licht}){cons
   const kanten=mit?[[E0,1],[E1,-1]]:se>0?[[E0,1]]:[[E1,-1]];
   // ---------- Bahnsteigkörper
   const bf=art==='B'?[.90,.89,.86]:V.boden==='rot'?[.80,.52,.45]:V.boden==='grau'?[.70,.67,.62]:[.76,.66,.60],kv=art==='B'?[1.02,1.01,.98]:[.98,.97,.93];
-  for(let t=-hl;t<hl-.1;t+=2){const a=F(t),e=F(t+2);const Q=(m,o0,o1,y0,y1,cl,k=2.6)=>b(m).quad(pt(a,o0(a),y0),pt(a,o1(a),y1),pt(e,o1(e),y1),pt(e,o0(e),y0),[o0(a)/k,t/k],[o1(a)/k,t/k],[o1(e)/k,(t+2)/k],[o0(e)/k,(t+2)/k],cl);
+  if(!N)for(let t=-hl;t<hl-.1;t+=2){const a=F(t),e=F(t+2);const Q=(m,o0,o1,y0,y1,cl,k=2.6)=>b(m).quad(pt(a,o0(a),y0),pt(a,o1(a),y1),pt(e,o1(e),y1),pt(e,o0(e),y0),[o0(a)/k,t/k],[o1(a)/k,t/k],[o1(e)/k,(t+2)/k],[o0(e)/k,(t+2)/k],cl);
     Q('steig',E0,E1,.9,.9,bf,art==='B'?3.4:2.2);
     for(const[K,m]of kanten){const s=(x,y)=>m>0?[aus(K,x),aus(K,y)]:[aus(K,-y),aus(K,-x)];Q('beton',...s(0,.32),.906,.906,kv,2);Q('weiss',...s(.32,.40),.909,.909,[.98,.97,.93]);Q('steig',...s(art==='B'?.55:.45,art==='B'?.95:.75),.908,.908,art==='B'?[1.06,1.05,1.02]:[.93,.91,.86],.6)}
     // Stirnfläche zum Gleis und, beim Seitenbahnsteig, nach hinten
@@ -56,12 +65,12 @@ export function haltBau({welt,b,Bs,E0,E1,F,pt,hl,st,d,se,T,pts,schl,licht}){cons
       else if(V.wand==='beton'||art==='S'){wandQ(0,0,.66,.9,[.80,.78,.72]);wandQ(.34,.34,-.3,.66,[.60,.58,.53]);/* Unterseite der Kragplatte */const A0=pt(a,K(a),.66),B0=pt(e,K(e),.66),C1=pt(e,K(e)+m*.34,.66),D1=pt(a,K(a)+m*.34,.66);m<0?b('beton').quad(A0,D1,C1,B0,[0,0],[0,.2],[1,.2],[1,0],[.30,.29,.27]):b('beton').quad(B0,C1,D1,A0,[0,0],[0,.2],[1,.2],[1,0],[.30,.29,.27])}
       else{wandQ(0,0,.76,.9,HELL);wandQ(.03,.03,.74,.76,[.34,.30,.27]);wandQ(.13,.13,.42,.74,ROTD);wandQ(.07,.07,-.3,.42,ROT);const A0=pt(a,K(a)+m*.07,.42),B0=pt(e,K(e)+m*.07,.42),C1=pt(e,K(e)+m*.13,.42),D1=pt(a,K(a)+m*.13,.42);m<0?b('beton').quad(A0,B0,C1,D1,[0,0],[1,0],[1,.1],[0,.1],[.6,.36,.31]):b('beton').quad(B0,A0,D1,C1,[0,0],[1,0],[1,.1],[0,.1],[.6,.36,.31])}}}
   // Fugen und Pfeiler der Verkleidung
-  for(const[K,m]of kanten){if(art==='A'&&V.wand!=='beton'){for(let t=-hl+1.6;t<hl;t+=5.3)box('beton',t,aus(K,m*.075),-.3,.13,1.05,.95,ROT,{});for(let t=-hl+.5;t<hl;t+=1.32)box('matt',t,aus(K,m*.085),-.25,.04,.98,.018,[.24,.13,.11],{ohneDach:1})}
+  if(!N)for(const[K,m]of kanten){if(art==='A'&&V.wand!=='beton'){for(let t=-hl+1.6;t<hl;t+=5.3)box('beton',t,aus(K,m*.075),-.3,.13,1.05,.95,ROT,{});for(let t=-hl+.5;t<hl;t+=1.32)box('matt',t,aus(K,m*.085),-.25,.04,.98,.018,[.24,.13,.11],{ohneDach:1})}
     else for(let t=-hl+1.2;t<hl;t+=art==='B'?2.4:1.5)box('matt',t,aus(K,m*(art==='B'?.145:.352)),-.25,art==='B'?.24:.03,art==='B'?.95:.90,.02,art==='B'?[.42,.37,.32]:[.34,.33,.30],{ohneDach:1})}
   // ---------- Enden
   const gelaender=(t0,q0,y0,t1,q1,y1,c=BLAU,netz=0)=>{const L=hypot(t1-t0,1e-6),n=max(1,round(L/1.9));for(let i=0;i<=n;i++){const k=i/n,tt=t0+(t1-t0)*k,qq=typeof q0==='function'?q0:q0+(q1-q0)*k,yy=y0+(y1-y0)*k;rohr('metall',tt,qq,yy,tt,qq,yy+1.02,.022,c,6)}for(const y of netz?[1.02,.12]:[1.02,.55])rohr('metall',t0,q0,y0+y,t1,typeof q1==='function'?q1:q1,y1+y,y>1?.026:.016,c,6);if(netz){for(let i=0;i<n;i++){const a=t0+(t1-t0)*i/n,e=t0+(t1-t0)*(i+1)/n;for(let k=1;k<9;k++){const u=a+(e-a)*k/9;rohr('metall',u,q0,y0+.14,u,q0,y0+1.0,.007,c,4)}}}};
   const rg=art==='B'?DUNKEL:art==='S'?BLAUD:BLAU;
-  for(const e of[1,-1]){const wie=V.enden?.[e<0?0:1]||'rampe',o=F(e*hl),k0=E0(o),k1=E1(o);
+  if(!N)for(const e of[1,-1]){const wie=V.enden?.[e<0?0:1]||'rampe',o=F(e*hl),k0=E0(o),k1=E1(o);
     const stirn=(q0,q1,y1)=>{const a=pt(o,q0,-.3),c=pt(o,q1,-.3),f=pt(o,q1,y1),g=pt(o,q0,y1),w=art==='A'&&V.wand!=='beton'?ROT:BET;e>0?b('beton').quad(c,a,g,f,[0,0],[1.6,0],[1.6,.5],[0,.5],w):b('beton').quad(a,c,f,g,[0,0],[1.6,0],[1.6,.5],[0,.5],w)};
     if(wie==='zu'){stirn(k0,k1,.9);const p=pt(o,k0+.1,.9),q=pt(o,k1-.1,.9);for(const y of[.35,.7,1.04])b('metall').rohr([p[0],p[1]+y,p[2]],[q[0],q[1]+y,q[2]],.022,6,rg);for(const z of[p,q])b('metall').rohr(z,[z[0],z[1]+1.06,z[2]],.025,6,rg);continue}
     if(wie==='treppe'){// fünf Stufen über die ganze Breite, Handlauf in der Mitte und außen
@@ -76,12 +85,29 @@ export function haltBau({welt,b,Bs,E0,E1,F,pt,hl,st,d,se,T,pts,schl,licht}){cons
   const plan=T('hplan',128,96,g=>{g.fillStyle='#f6f6f2';g.fillRect(0,0,128,96);g.fillStyle='#d9dcd6';g.fillRect(6,16,72,44);g.strokeStyle='#c64b2c';g.lineWidth=2;g.beginPath();g.moveTo(10,50);g.lineTo(30,30);g.lineTo(56,38);g.lineTo(74,22);g.stroke();g.strokeStyle='#1f6fb0';g.beginPath();g.moveTo(12,24);g.lineTo(40,46);g.lineTo(72,50);g.stroke();g.fillStyle='#00497f';g.fillRect(6,5,116,7);g.fillStyle='#7a7f82';for(let i=0;i<9;i++)g.fillRect(84,18+i*5,34-(i*7%12),2);for(let i=0;i<4;i++)g.fillRect(8,68+i*6,108-(i*23%40),2)});
   const werb=k=>T('hw'+k,128,176,g=>{const F0=[['#1f6d4d','#f2efe2','Teutoburger Wald','Raus ins Grüne'],['#b3202c','#fff3d6','Theater','Neue Spielzeit'],['#174a7c','#e9f3fb','Stadtbibliothek','Lies dich fort'],['#e0a100','#231a00','Wochenmarkt','Jeden Samstag']][k%4];const z=g.createLinearGradient(0,0,0,176);z.addColorStop(0,F0[0]);z.addColorStop(1,'#14181c');g.fillStyle=z;g.fillRect(0,0,128,176);g.fillStyle=F0[1];g.globalAlpha=.25;g.beginPath();g.moveTo(0,130);g.lineTo(40,70);g.lineTo(70,110);g.lineTo(98,60);g.lineTo(128,120);g.lineTo(128,176);g.lineTo(0,176);g.fill();g.globalAlpha=1;g.font='700 15px Barlow,sans-serif';g.fillText(F0[2],10,28);g.font='500 11px Barlow,sans-serif';g.fillText(F0[3],10,46)});
   const beid=(t,q,y,w,h,tx,dq=.05,m='schild')=>{for(const s of mit?[1,-1]:[vor])schild(t,aus(q,s*dq),y,w,h,tx,s>0?-PI/2:PI/2,m)};
-  const automat=(t,q)=>{const tx=T('haut',96,192,g=>{g.fillStyle='#d5d9d8';g.fillRect(0,0,96,192);g.fillStyle='#20376b';g.fillRect(0,0,96,24);g.fillStyle='#fff';g.font='600 15px Barlow,sans-serif';g.fillText('Tickets',8,17);g.fillStyle='#1a2126';g.fillRect(10,46,38,30);g.fillStyle='#4f83a6';g.fillRect(13,49,32,24);g.fillStyle='#2c3337';for(const[a,c,w,h]of[[60,40,12,16],[76,40,10,16],[60,62,26,6],[62,76,22,14],[12,96,34,10],[60,100,24,18]])g.fillRect(a,c,w,h);g.fillStyle='#b8bdbc';g.fillRect(6,130,84,56)});box('beton',t,q,.9,.72,.42,1.02,[.66,.65,.61],{});box('metall',t,q,1.32,.66,1.62,.96,art==='B'?DUNKEL:C('#273a63'),{boden:1});for(const s of mit?[1]:[vor])schild(t,aus(q,s*.345),1.36,.88,1.5,tx,s>0?-PI/2:PI/2)};
+  const automat=(t,q)=>{const tx=T('haut',96,192,g=>{g.fillStyle='#d5d9d8';g.fillRect(0,0,96,192);g.fillStyle='#3c4044';g.fillRect(0,0,96,24);g.fillStyle='#fff';g.font='600 15px Barlow,sans-serif';g.fillText('Tickets',8,17);g.fillStyle='#1a2126';g.fillRect(10,46,38,30);g.fillStyle='#4f83a6';g.fillRect(13,49,32,24);g.fillStyle='#2c3337';for(const[a,c,w,h]of[[60,40,12,16],[76,40,10,16],[60,62,26,6],[62,76,22,14],[12,96,34,10],[60,100,24,18]])g.fillRect(a,c,w,h);g.fillStyle='#b8bdbc';g.fillRect(6,130,84,56)});box('beton',t,q,.9,.72,.42,1.02,[.66,.65,.61],{});box('metall',t,q,1.32,.66,1.62,.96,art==='B'?DUNKEL:C('#45494d'),{boden:1});for(const s of mit?[1]:[vor])schild(t,aus(q,s*.345),1.36,.88,1.5,tx,s>0?-PI/2:PI/2)};
   const korb=(t,q,c=BLAU)=>{box('metall',t,q,.9,.10,1.05,.10,c,{});const p=P(t+.24,q,1.28);b('metall').zyl(p[0],p[1],p[2],.17,.17,.56,10,c);b('metall').scheibe([p[0],p[1]+.56,p[2]],[0,1,0],.17,10,[.10,.11,.12])};
   const laterne=(t,q,c=BLAU)=>{const p=P(t,q,.9);b('metall').zyl(p[0],p[1],p[2],.055,.05,2.75,8,c);const G=b('metall'),K=b('lampe');for(let i=0;i<4;i++){const a0=i*PI/8,a1=(i+1)*PI/8;G.zyl(p[0],p[1]+2.98+.22*sin(a0),p[2],.23*cos(a0),.23*cos(a1),.22*(sin(a1)-sin(a0)),10,c)}for(let i=0;i<3;i++){const a0=-PI/2+i*PI/6,a1=a0+PI/6;K.zyl(p[0],p[1]+2.98+.22*sin(a0),p[2],max(.02,.22*cos(a0)),.22*cos(a1),.22*(sin(a1)-sin(a0)),10,[1,.98,.93])}pts.push(p[0],p[1]+2.95,p[2]);licht&&licht(t)};
   const bank=(t,q,n=3)=>{if(art==='B'){for(const e of[-.85,.85])box('matt',t+e,q,.9,.42,.36,.16,DUNKEL);box('matt',t,q,1.26,.50,.09,2.5,HOLZ);return}rohr('metall',t-n*.29,q,1.30,t+n*.29,q,1.30,.03,GRAU,6);for(const e of[-1,1])rohr('metall',t+e*n*.24,q,.9,t+e*n*.24,q,1.3,.025,GRAU,6);for(let i=0;i<n;i++){const u=t+(i-(n-1)/2)*.56;box('matt',u,q,1.32,.42,.05,.46,BLAUD);if(!mit)box('matt',u,aus(q,-vor*.20),1.36,.05,.26,.46,BLAUD)}};
   const rahmen=(t,q,y,w,h,tx,c=BLAU)=>{for(const s of[-1,1])box('metall',t+s*w/2,q,y-.03,.09,h+.06,.055,c,{});for(const yy of[y-.05,y+h])box('metall',t,q,yy,.09,.055,w+.05,c);box('metall',t,q,y,.055,h,w-.02,[.28,.30,.32],{});beid(t,q,y+.02,w-.08,h-.04,tx,.034)};
   const tafel=(t,q,w,h,tx)=>{for(const s of[-1,1])box('metall',t+s*(w/2+.05),q,.9,.10,h+.72,.08,BLAU,{});rahmen(t,q,1.5,w,h,tx)};
+  // ---------- Halt auf der Fahrbahn: Mast, Automat, Schaukasten und Abfallbehälter auf dem Gehweg
+  if(N){const q=ax,kante=aus(E0,.55),NM=C('#2f3336'),SG=C('#7d8a80');
+    // Mast mit Haltestellenzeichen und Linien am Bordstein, an der Zugspitze
+    const hs=T('hschild',96,96,g=>{g.fillStyle='#f5d800';g.beginPath();g.arc(48,48,47,0,7);g.fill();g.fillStyle='#0d7a3c';g.beginPath();g.arc(48,48,43,0,7);g.fill();g.fillStyle='#f5d800';g.beginPath();g.arc(48,48,34,0,7);g.fill();g.fillStyle='#0d7a3c';g.font='700 56px Barlow,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('H',48,51)});
+    const ls=T('hlin'+st.name+d,192,128,(g,w,h)=>{g.fillStyle='#f4f4f0';g.fillRect(0,0,w,h);g.fillStyle='#1c1d1f';g.textBaseline='middle';let f=30;do{g.font=`600 ${f}px "Barlow Condensed",sans-serif`;f--}while(g.measureText(st.name).width>w-14);g.fillText(st.name,7,24);const[fl,sf]=lfb('2');g.fillStyle=fl;g.fillRect(7,46,50,44);g.fillStyle=sf;g.font='700 38px Barlow,sans-serif';g.textAlign='center';g.fillText('2',32,70);g.textAlign='left';g.fillStyle='#1c1d1f';let z=25;const zi=d>0?'Sieker':'Altenhagen';g.font=`500 ${z}px "Barlow Condensed",sans-serif`;g.fillText(zi,66,70);g.fillStyle='#5b6167';g.font='500 15px "Barlow Condensed",sans-serif';g.fillText('Einstieg über die Fahrbahn',7,110)});
+    const tm=hl-6;box('metall',tm,kante,.9,.07,3.05,.07,GRAU,{});for(const f of[0,PI]){schild(tm+(f?-.045:.045),aus(kante,vor*0),3.35,.5,.5,hs,f);schild(tm+(f?-.045:.045),kante,2.92,.62,.40,ls,f)}box('metall',tm,kante,3.33,.52,.54,.03,NM);box('metall',tm,kante,2.91,.64,.42,.03,NM);
+    // Haltestellenname, Fahrplan und Netz im Schaukasten auf grauem Schrank
+    const ts=hl-14;box('matt',ts,q,.9,.42,.95,1.25,SG,{});box('metall',ts,q,1.85,.20,1.02,1.25,NM);for(const s of[vor])schild(ts,aus(q,s*.115),1.89,1.15,.92,plan,s>0?-PI/2:PI/2);
+    const na=T('hfb'+st.name,320,56,(g,w,h)=>{g.fillStyle='#f3f3ee';g.fillRect(0,0,w,h);g.fillStyle='#1c1d1f';g.textAlign='center';g.textBaseline='middle';let f=36;do{g.font=`600 ${f}px Barlow,sans-serif`;f--}while(g.measureText(st.name).width>w-20);g.fillText(st.name,w/2,h/2+2)});
+    const tn=2;for(const s of[-1,1])box('metall',tn+s*.95,q,.9,.07,2.35,.07,GRAU,{});box('metall',tn,q,2.82,.05,.38,1.96,NM);for(const s of[1,-1])schild(tn,aus(q,s*.03),2.84,1.92,.34,na,s>0?-PI/2:PI/2);
+    // Automat: ältere Bauart oder neuer Automat mit der Aufschrift Tickets
+    const ta=hl-23;if(V.at==='neu')automat(ta,q);else{const tx=T('haltt',96,192,g=>{g.fillStyle='#8f979a';g.fillRect(0,0,96,192);g.fillStyle='#e9ebe8';g.fillRect(6,8,84,30);g.fillStyle='#1c1d1f';g.font='600 14px Barlow,sans-serif';g.fillText('Fahrscheine',10,28);g.fillStyle='#22292d';g.fillRect(10,48,44,26);for(let k=0;k<12;k++){g.fillStyle=k%3?'#d7dad8':'#c8a63a';g.fillRect(60+k%3*10,48+floor(k/3)*10,8,7)}g.fillStyle='#22292d';g.fillRect(12,96,26,6);g.fillRect(58,100,24,10);g.fillStyle='#5f676b';g.fillRect(14,146,68,30)});box('metall',ta,q,.9,.52,1.78,.78,[.52,.55,.56],{});schild(ta,aus(q,vor*.27),.98,.74,1.6,tx,vor>0?-PI/2:PI/2)}
+    // Eckiger Abfallbehälter
+    const te=ts+1.9;box('metall',te,q,.9,.06,1.0,.06,GRAU,{});box('matt',te,aus(q,vor*.18),1.18,.30,.62,.36,NM,{});box('matt',te,aus(q,vor*.18),1.80,.33,.04,.39,GRAU);
+    // Wartehäuschen mit Bank und Werbefläche
+    if(V.haus){const t0=-7,L=3.9,tief=1.25,hy=3.25;const v=o=>q(o)+vor*(tief-.35);for(const t of[t0-L/2,t0+L/2])for(const k of[aus(q,-vor*.28),v])box('metall',t,k,.9,.07,hy-.9,.07,NM,{});box('matt',t0,o=>(q(o)-vor*.28+v(o))/2,hy,tief+.35,.10,L+.4,NM);b('glas').quad(P(t0-L/2,aus(q,-vor*.28),1.1),P(t0+L/2,aus(q,-vor*.28),1.1),P(t0+L/2,aus(q,-vor*.28),3.1),P(t0-L/2,aus(q,-vor*.28),3.1),[0,0],[1,0],[1,1],[0,1],W);box('metall',t0-L/2,o=>(q(o)-vor*.28+v(o))/2,1.05,1.2,1.85,.10,NM);for(const f of[0,PI])schild(t0-L/2+(f?-.06:.06),o=>(q(o)-vor*.28+v(o))/2,1.12,1.05,1.68,werb(1),f);box('matt',t0+.35,aus(q,vor*.05),1.32,.40,.06,2.3,HOLZ);for(const e of[-.9,.9])box('metall',t0+.35+e,aus(q,vor*.05),.9,.30,.42,.06,NM);beid(t0+.3,aus(q,-vor*.2),2.95,2.3,.24,na,.03)}
+    return}
   // ---------- Überdachung Bauart A: gestaffelte, leicht geneigte Dachplatten an Rohrstützen, dazwischen Glaswände
   let z0=V.z||0,belegt=[];
   if(art==='A'&&V.m){const n=V.m.length,Lm=4.75,ges=n*Lm,q=ax,wv=mit?min(1.42,breit/2-.42):min(1.95,breit-.95),wh=mit?wv:.42;let kw=0;belegt.push([z0-ges/2-.5,z0+ges/2+.5]);
@@ -124,7 +150,7 @@ export function haltBau({welt,b,Bs,E0,E1,F,pt,hl,st,d,se,T,pts,schl,licht}){cons
     for(let k=0;k<(V.b||0)/2;k++){const x=nimm(k%2?.74:.28,3);if(x!==null){bank(x,mit?aus(q,-.02):aus(q,vor*.2),4)}}
     for(let k=0;k<(V.e||0);k++){const x=nimm((k+.5)/(V.e||1));if(x!==null)korb(x,q)}}
   // ---------- Rückseite der Seitenbahnsteige
-  if(!mit){const q=aus(hinter,se*-.06);const von=V.stufen!==undefined?V.stufen:99;if(!V.hecke||art==='S'){for(let t=-hl+.2;t<hl-1.8;t+=5.6){const e=min(hl-.1,t+5.5);if(von<e+1&&von>t-1)continue;if(art==='S'&&abs(t+2)<14)continue;gelaender(t,q,.9,e,q,.9,V.wand==='beton'&&V.boden==='grau'&&!V.gel?[.35,.52,.60]:BLAU,V.gel?1:0)}}
+  if(!mit){const q=aus(hinter,se*-.06);const von=V.stufen!==undefined?V.stufen:99;if(!V.hecke||art==='S'){for(let t=-hl+.2;t<hl-1.8;t+=5.6){const e=min(hl-.1,t+5.5);if(von<e+1&&von>t-1)continue;if(art==='S'&&abs(t+2)<14)continue;gelaender(t,q,.9,e,q,.9,V.wand==='beton'&&V.boden==='grau'&&!V.gel?[.30,.32,.34]:BLAU,V.gel?1:0)}}
     if(V.hecke)for(let t=-hl+1;t<hl;t+=2.0){const p=P(t,aus(hinter,se*.75),.05),h=1.35+r()*.5;b('hecke').box(p[0],p[1],p[2],.95,h+.7,2.1,H(t),[.75+r()*.2,.78+r()*.2,.72],{uv:.7})}
     if(V.stufen!==undefined){// Treppe durch die Böschung hinauf zur Straße
       const t=V.stufen,n=STUFEN,st0=.17;const oben=.9+n*st0;for(let i=0;i<n;i++)box('beton',t,aus(hinter,se*(1.5+i*.34)),-.2,.35,1.1+(i+1)*st0,2.0,[.70,.68,.63],{});for(const s of[-1.12,1.12]){for(let i=0;i<n;i++)box('beton',t+s,aus(hinter,se*(1.5+i*.34)),-.2,.35,1.35+(i+1)*st0,.24,[.62,.60,.55],{});rohr('metall',t+s,aus(hinter,se*1.4),2.1,t+s,aus(hinter,se*(1.4+n*.34)),oben+1.25,.026,BLAU,6);for(const k of[0,.5,1])rohr('metall',t+s,aus(hinter,se*(1.4+k*n*.34)),1.0+k*n*st0,t+s,aus(hinter,se*(1.4+k*n*.34)),2.1+k*(oben-.85),.022,BLAU,6)}box('beton',t,aus(hinter,se*.75),-.2,1.5,1.1,2.2,[.70,.68,.63],{});box('beton',t,aus(hinter,se*(1.5+n*.34+1.2)),-.2,2.4,1.1+n*st0,2.4,[.66,.64,.60],{})}}

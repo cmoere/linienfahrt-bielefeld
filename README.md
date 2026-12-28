@@ -1,6 +1,6 @@
 # Linienfahrt Bielefeld
 
-Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährst die Linie 1 zwischen Schildesche und Senne, 22 Haltestellen, Stand Dezember 2026.
+Inoffizieller Stadtbahn-Fahrsimulator für Windows 10 und 11 (64 Bit). Du fährst die Linie 1 zwischen Schildesche und Senne, 22 Haltestellen, oder die Linie 2 zwischen Hauptbahnhof und Sieker, 9 Haltestellen. Stand Dezember 2026.
 
 ## Installieren
 
@@ -13,8 +13,11 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 ## Was drin ist
 
 - Beide Richtungsgleise der Linie 1 mit eigener Lage, Höhe und eigenem Tempo, 35 Weichen, Abstell- und Verbindungsgleise, beide Wendeschleifen
+- Linie 2 vom Hauptbahnhof über das Gleisdreieck am Landgericht bis zur Wendeschleife Sieker, mit Fahrplan nach Tabelle. Der Ast nach Altenhagen ist nicht fahrbar
+- Halte auf der Fahrbahn an August-Bebel-Straße und Teutoburger Straße: Warten auf dem Gehweg, Einstieg über Klapptritte, Autos halten hinter der Bahn
+- Rasengleis zwischen Rathaus und Gleisdreieck, Fußgängerampeln, Zusatzlampe T, gelbe Wechselblinker an Überwegen
 - Tunnel mit Hauptbahnhof auf zwei Ebenen und Jahnplatz, kurzer Tunnel in Schildesche, Einschnitt mit Brücke in Heidegärten
-- 22 Haltestellen mit eigener Bahnsteiglänge und Türseite, gesperrte Tür an kurzen Bahnsteigen. Dächer, Sitze, Laternen und Automaten je Haltestelle nach dem Stadtbahn-Wiki, Maße geschätzt
+- 22 Haltestellen mit eigener Bahnsteiglänge und Türseite, erste Tür an kurzen Bahnsteigen selbst sperrbar. Dächer, Sitze, Laternen und Automaten je Haltestelle nach dem Stadtbahn-Wiki, Maße geschätzt
 - Zwei Züge: M8D + MB4 + M8D und M8D + M8D, der hintere M8D gedreht
 - Alle Züge der Linie 1 fahren nach dem Fahrplan des gewählten Tages, gültig ab 20.07.2026
 - Virtuelles Stellwerk mit Gleisabschnitten, Fahrstraßen, Weichenlauf und Belegung über die ganze Zuglänge, sichtbar und bedienbar als Stelltisch
@@ -37,7 +40,7 @@ Neue Versionen findet das Spiel selbst: im Menü unter „Updates“ und auf Wun
 - Gamepad, Joystick und Fahrhebel mit Profilen, Untertitel, eigene Ansagen
 - Einsätze mit Polizei, Rettungsdienst und Feuerwehr: Unfall im Gleis, Notfall im Zug, Polizeieinsatz am Halt, Durchfahrten mit Blaulicht und Martinshorn. Häufigkeit im Menü wählbar
 - Hauptbahnhof, Jahnplatz und Rathaus nach Fotos nachgebaut
-- Acht Wendestellen und acht Betriebslagen neben dem Regelbetrieb, Züge der Linien 2 bis 4 nach ihrem echten Fahrplan im gemeinsamen Abschnitt, Linien 2, 3 und 4 auf Karte und Leitstelle auf ganzer Länge (nicht fahrbar)
+- Acht Wendestellen und acht Betriebslagen neben dem Regelbetrieb, Züge der Linien 2 bis 4 nach ihrem echten Fahrplan im gemeinsamen Abschnitt, Linien 2, 3 und 4 auf Karte und Leitstelle auf ganzer Länge
 - Signallexikon, Infrastrukturliste mit Quelle und Datenstand, neun Übungen und abschaltbare Fahrhilfen. Spielsimulation, kein Ersatz für eine Ausbildung
 - M8D und MB4 mit beweglichen Drehgestellen, Faltenbälgen, Stromabnehmern, Innenräumen und einem Führerstand, in dem jede Taste wirkt
 - Fahrzeughalle mit Galerie, Zugbildung nach Wagennummern und Fahrzeugeditor
@@ -58,7 +61,9 @@ Die Grafik braucht eine eigene oder aktuelle eingebaute Grafikkarte. Das Spiel p
 | Taste | Wirkung |
 |---|---|
 | W / S oder Pfeil hoch / runter | Fahrhebel vor und zurück |
-| X | Fahrhebel auf null |
+| A | Fahrhebel auf null |
+| K | Erste Tür an kurzen Bahnsteigen sperren, gestörte Tür sperren |
+| X | Warnblinker |
 | E / Q | Türen rechts / links freigeben |
 | T | Türen schließen |
 | Umschalt | Totmann quittieren |
@@ -84,7 +89,7 @@ npm run build
 npx electron .
 ```
 
-Alles auf einmal prüfen: `node test/alle.mjs`, das Ergebnis steht in `docs/testbericht.md`. Einzeln: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/stellwerk.mjs` (ganzer Betriebstag ohne Konflikt), `node test/wenden.mjs` (Wendestellen), `node test/betrieb.mjs` (Betriebslagen, Stelltisch, Signaleditor), `node test/uebung.mjs` (Ausbildung), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/mit.mjs` (Mitfahren), `node test/stadt.mjs` (Verkehr, Fußwege, Zugänge, Kamera), `node test/leit.mjs` (Leitstelle und Szenarien), `node test/foto.mjs` (Fotomodus und Bildwerte), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
+Alles auf einmal prüfen: `node test/alle.mjs`, das Ergebnis steht in `docs/testbericht.md`. Einzeln: `node test/s.mjs` (ganze Strecke, beide Richtungen, beide Züge), `node test/linie2.mjs` (Linie 2, Zusatzsignale, Türsperre), `node test/strasse.mjs` (nichts steht auf der Fahrbahn), `node test/weg.mjs` (Weichen und Wendeschleifen), `node test/stellwerk.mjs` (ganzer Betriebstag ohne Konflikt), `node test/wenden.mjs` (Wendestellen), `node test/betrieb.mjs` (Betriebslagen, Stelltisch, Signaleditor), `node test/uebung.mjs` (Ausbildung), `node test/zug.mjs` (Gelenke, Kupplungen, Bahnsteigspalt), `node test/mit.mjs` (Mitfahren), `node test/stadt.mjs` (Verkehr, Fußwege, Zugänge, Kamera), `node test/leit.mjs` (Leitstelle und Szenarien), `node test/foto.mjs` (Fotomodus und Bildwerte), `node test/fahrzeug.mjs` (Bedienteile, Türen, Halle), `node test/kollision.mjs` (3D-Welt gegen den Lichtraum, braucht Chrome), `node test/entwicklung.mjs` (Editor), `node test/geo.mjs` (Geodatenimport), `node test/update.mjs` und `node test/pakete.mjs` (Updates).
 
 Höhen des Landes NRW laden: im Spiel unter Einstellungen den Entwicklungsmodus einschalten, dann „Geodaten“, oder `node app/geoimport.js <Ordner>`.
 
@@ -96,7 +101,7 @@ Der Ordner [unreal](unreal/) bereitet eine Fassung mit Unreal Engine 5 vor: Stre
 
 ## Datenquellen
 
-- Karte: Stadt Bielefeld, Amt für Geoinformation und Kataster, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), und © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL. Für das Spiel in Flächenklassen, Grundrisse und Gleisachsen umgewandelt (`src/linie1.js`). Diese abgeleiteten Daten stehen unter der [ODbL](https://opendatacommons.org/licenses/odbl/).
+- Karte: Stadt Bielefeld, Amt für Geoinformation und Kataster, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), und © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL. Für das Spiel in Flächenklassen, Grundrisse und Gleisachsen umgewandelt (`src/linie1.js`, `src/linie2.js`). Diese abgeleiteten Daten stehen unter der [ODbL](https://opendatacommons.org/licenses/odbl/).
 - Gleise, Weichen, Signale, Tempo, Geschosse, Bäume und Zäune: © OpenStreetMap-Mitwirkende, ODbL, Stand 26.12.2026
 - Optional nachladbar: Gelände- und Oberflächenhöhen DGM1 und DOM1, Land NRW, [Datenlizenz Deutschland Zero 2.0](https://www.govdata.de/dl-de/zero-2-0)
 - Geländehöhen: EU-DEM v1.1, erzeugt mit Mitteln der Europäischen Union, Copernicus Land Monitoring Service, bezogen über Open Topo Data

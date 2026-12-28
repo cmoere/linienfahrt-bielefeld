@@ -13,13 +13,13 @@ const roh=new Map();const GL=c=>{let g=roh.get(c);if(!g){const h=Z[c];if(!h)retu
 export const kann=c=>c in Z;const ERS={'\u00a0':' ','—':'–','ẞ':'ß','É':'E','á':'a','à':'a','ó':'o','í':'i','ç':'c','«':'„','»':'“','‘':'’','\t':' ','\n':' '};
 export const sauber=t=>[...String(t)].map(c=>kann(c)?c:ERS[c]??'').join('');export const fremd=t=>[...new Set([...String(t)].filter(c=>!kann(c)&&!(c in ERS)))];
 // Schriftgrößen: Zeilen je Zeichen, Grundlinie. „normal“ entsteht durch Strecken an Zeilen ohne waagerechten Strich
-export const SCHRIFT={klein:{h:8,v:7,n:'Klein, 7 Punkte'},normal:{h:11,v:10,n:'Normal, 10 Punkte'},gross:{h:16,v:14,n:'Groß, 14 Punkte'},riesig:{h:22,v:20,n:'Sehr groß, 20 Punkte'}};
+export const SCHRIFT={klein:{h:8,v:7,n:'Klein, 7 Punkte'},normal:{h:11,v:10,n:'Normal, 10 Punkte'},hoch:{h:16,v:14,n:'Hoch, 14 Punkte'},gross:{h:16,v:14,n:'Groß, 14 Punkte'},riesig:{h:22,v:20,n:'Sehr groß, 20 Punkte'}};
 const lang=(g,r)=>{let m=0,l=0;for(const s of g){l=s>>r&1?l+1:0;m=Math.max(m,l)}return m};
 const gc=new Map();
 export function zeichen(c,gr='normal',fett=false){const K=gr+(fett?'f':'')+c;let q=gc.get(K);if(q)return q;const g=GL(c);if(!g)return zeichen(' ',gr,fett);let S;
   const reihen=(rows)=>g.map(s=>{let v=0;rows.forEach((r,i)=>{if(s>>r&1)v|=1<<i});return v});
   const mitte=()=>{const klein=/[a-zäöüß,;.:]/.test(c),w=(v,n)=>v.map((r,i)=>[lang(g,r),i,r]).sort((a,b)=>(a[0]>2)-(b[0]>2)||a[1]-b[1]).slice(0,n).map(x=>x[2]);const dop=klein?[1,...w([5,3,4],2)]:w([1,5,2,4,3],3);const o=[];for(let r=0;r<8;r++){o.push(r);if(dop.includes(r))o.push(r)}return o};
-  if(gr==='klein')S=g;else{const N=reihen(mitte());if(gr==='normal')S=N;else{const B=gr==='gross'?g:N,h=gr==='gross'?8:11;S=[];for(const s of B){let v=0;for(let r=0;r<h;r++)if(s>>r&1)v|=3<<2*r;S.push(v,v)}}}
+  if(gr==='klein')S=g;else if(gr==='hoch')S=g.map(s=>{let v=0;for(let r=0;r<8;r++)if(s>>r&1)v|=3<<2*r;return v});else{const N=reihen(mitte());if(gr==='normal')S=N;else{const B=gr==='gross'?g:N,h=gr==='gross'?8:11;S=[];for(const s of B){let v=0;for(let r=0;r<h;r++)if(s>>r&1)v|=3<<2*r;S.push(v,v)}}}
   if(fett){const o=[];for(let i=0;i<=S.length;i++)o.push((S[i]||0)|(S[i-1]||0));S=o}gc.set(K,S);return S}
 const ab=gr=>gr==='gross'||gr==='riesig'?2:1;
 // Breite in Leuchtpunkten, nicht in Zeichen
@@ -30,6 +30,8 @@ export class Matrix{
   set(x,y,f=this.f){if(x<0||y<0||x>=this.w||y>=this.h)return;const i=(y*this.w+x)*4;this.d[i]=f[0];this.d[i+1]=f[1];this.d[i+2]=f[2];this.d[i+3]=255}
   feld(x,y,w,h,f){for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)this.set(i,j,f)}
   loesche(x,y,w,h){for(let j=Math.max(0,y);j<Math.min(this.h,y+h);j++)for(let i=Math.max(0,x);i<Math.min(this.w,x+w);i++){const k=(j*this.w+i)*4;this.d[k]=this.d[k+1]=this.d[k+2]=this.d[k+3]=0}}
+  // Schrift aus dunklen Punkten in einer leuchtenden Fläche
+  loescheText(t,x,y,gr,fett){for(const c of sauber(t)){const g=zeichen(c,gr,fett);g.forEach((v,i)=>{for(let r=0;v>>>r;r++)if(v>>>r&1)this.loesche(x+i,y+r,1,1)});x+=g.length+ab(gr)}}
   text(t,x,y,{gr='normal',fett=false,f=this.f,x0=0,x1=this.w}={}){x=Math.round(x);for(const c of sauber(t)){const g=zeichen(c,gr,fett);if(x+g.length>x0&&x<x1)for(let i=0;i<g.length;i++){const X=x+i;if(X<x0||X>=x1)continue;let v=g[i];for(let r=0;v;r++,v>>>=1)if(v&1)this.set(X,y+r,f)}x+=g.length+ab(gr);if(x>=x1)break}return x}
 }
 // Laufband: alle Texte einmal gesetzt, dann nur noch verschoben

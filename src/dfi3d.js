@@ -1,7 +1,7 @@
 // Anzeiger in der Spielwelt: Gehäuse, Halterung, Bildfläche. Nur Geräte in der Nähe existieren, entfernte werden seltener neu gezeichnet.
-import * as THREE from 'three';import {ledTextur,ledMaterial} from './led.js';import {malTft} from './dfi.js';
+import {HB} from './haltestellen.js';import * as THREE from 'three';import {ledTextur,ledMaterial} from './led.js';import {malTft} from './dfi.js';
 const {sin,cos,PI,hypot,max,min,floor,round}=Math;const WEITE=230;
-export function ortAuf(w,g){const B=w.steig.find(b=>b.st.name===g.halt&&(b.st.mitte||b.d===g.d))||w.steig.find(b=>b.st.name===g.halt);if(!B)return null;const o=B.F(g.t),mit=(o.q0+o.q1)/2,se=B.p.seite,hin=B.st.mitte?mit:se>0?o.q1-.45:o.q0+.45;let q=(g.montage==='stele'||g.montage==='wand'?hin:mit)+(g.q||0);return{x:o.x+cos(o.h)*q,y:o.y+.9,z:o.z+sin(o.h)*q,h:o.h,q,hin,mit,u:B.st.u,inselig:B.st.mitte,se,rueck:q-hin}}
+export function ortAuf(w,g){const B=w.steig.find(b=>b.st.name===g.halt&&(b.st.mitte||b.d===g.d))||w.steig.find(b=>b.st.name===g.halt);if(!B)return null;const o=B.F(g.t),mit=(o.q0+o.q1)/2,se=B.p.seite,hin=B.st.mitte?mit:se>0?o.q1-.45:o.q0+.45;let q=(g.montage==='stele'||g.montage==='wand'?hin:mit)+(g.q||0);return{x:o.x+cos(o.h)*q,y:o.y+HB(B.st),z:o.z+sin(o.h)*q,h:o.h,q,hin,mit,u:B.st.u,inselig:B.st.mitte,se,rueck:q-hin}}
 export function geo(w,g){const o=ortAuf(w,g);return o?{lon:8.5335+o.x/68504,lat:52.0235-o.z/111320,h:((o.h*180/PI)%360+360)%360}:null}
 export class Dfi3D{
   constructor(S,F){this.S=S;this.F=F;this.g=new THREE.Group();S.g.add(this.g);this.m=new Map();this.fr=0;this.mt={g:new THREE.MeshStandardMaterial({color:'#23272a',roughness:.55,metalness:.25}),r:new THREE.MeshStandardMaterial({color:'#8b9296',roughness:.45,metalness:.6}),gl:new THREE.MeshStandardMaterial({color:'#0c0d0e',roughness:.15}),t:new THREE.MeshStandardMaterial({color:'#e6b800',roughness:.5}),s:new THREE.MeshStandardMaterial({color:'#15181a',roughness:.8})}}

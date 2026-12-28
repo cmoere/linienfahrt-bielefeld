@@ -19,7 +19,7 @@ await pg.evaluate(()=>{const e=document.querySelector('#da');e.value='2026-12-28
 const st=()=>pg.evaluate(()=>{const f=APP.spiel.f;return{v:+(f.v*3.6).toFixed(1),lev:+f.lever.toFixed(2),r:f.tR.ziel,l:f.tL.ziel,idx:f.idx,halt:f.amHalt,feder:f.feder,tipp:document.querySelector('#tipp').textContent,u:+f.uF.toFixed(1),dir:f.dir,ki:f.ki.length,nr:f.nr}});const vor=(s)=>pg.evaluate(s=>{const f=APP.spiel.f;for(let i=0;i<s*60;i++)f.step(1/60)},s);
 await S(800);console.log(JSON.stringify(await st()));soll('Türen links offen in Schildesche',(await st()).l===1);soll('Umlauf mit Wagennummern',(await st()).nr.length===3);
 await vor(60);await pg.keyboard.press('KeyT');await vor(5);soll('Türen zu',(await st()).l===0);await pg.keyboard.down('KeyW');await S(12000);await pg.keyboard.up('KeyW');await vor(4);let q=await st();soll('Zug fährt',q.v>3);await shot('f1');
-await pg.keyboard.press('KeyX');await pg.keyboard.press('Space');await vor(8);soll('Gefahrbremsung hält',(await st()).v===0);await pg.keyboard.press('Space');
+await pg.keyboard.press('KeyA');await pg.keyboard.press('Space');await vor(8);soll('Gefahrbremsung hält',(await st()).v===0);await pg.keyboard.press('Space');
 await pg.keyboard.press('KeyM');await S(500);await shot('f_karte');soll('Karte offen, Spiel hält an',await pg.evaluate(()=>APP.pausiert&&!!document.querySelector('#gk')));await pg.click('.kkopf [data-k=plan]');await S(200);await shot('f_plan');await pg.click('.kkopf [data-zu]');
 await pg.keyboard.press('KeyP');await S(300);soll('Funk offen',!!await pg.$('#funk'));await shot('f_funk');await pg.keyboard.press('Digit1');await S(200);soll('Leitstelle antwortet',await pg.evaluate(()=>APP.spiel.f.funk.length>0));
 // Maus am Pult

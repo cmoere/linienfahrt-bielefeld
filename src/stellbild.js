@@ -1,5 +1,5 @@
 // Stelltisch der Linie 1: Mosaikfelder wie bei einem Relaisstellwerk, gezeichnet aus dem laufenden Betrieb
-import {zustand,bild,ZS} from './stellwerk.js';
+import {LN} from './linie.js';import {zustand,bild,ZS} from './stellwerk.js';
 const {abs,min,max,floor,round,sin,cos,PI,hypot}=Math;const cl=(x,a,b)=>x<a?a:x>b?b:x;
 const C={tisch:'#c5ccc0',fuge:'#b3bbae',band:'#22282a',aus:'#5d676a',fs:'#ffe9a0',bel:'#ff3a26',sperr:'#4da3ff',falsch:'#ff9d2e',text:'#1a2224',steig:'#8f9a8d'};
 export const LEGENDE=[['aus','frei'],['fs','Fahrstraße'],['bel','besetzt'],['sperr','gesperrt'],['falsch','Freimeldung gestört']].map(([k,t])=>[C[k],t]);
@@ -39,6 +39,6 @@ export class Stellbild{
     // Züge
     for(const z of S.zuege){let u=z.u-z.L/2,d=z.d;if(z.G&&z.G.ub!=null&&u>z.G.ub+30&&z.weg)continue;if(z.G&&z.G.uj!=null&&u<z.G.uj-60&&z.weg)continue;let p;if(z.G&&(z.G.ub!=null&&u>z.G.ub||z.G.uj!=null&&u<z.G.uj)&&!z.weg){const a=z.G.at(u),q=R.nah(a.x,a.z,200);if(!q)continue;const L=R.lokal(a.x,a.z,q.i,40),cc=R.v(R.cc,L.s);const[x,y]=this.xy(L.s,0);p=[x,y+cl(L.o/cc*D,-D-26,D+26)]}else p=this.lage(d,u);const s=R.gl[d].S(cl(u,0,R.gl[d].n-1));if(gross&&(p[0]<-20||p[0]>W+20))continue;const l=max(gross?30:20,z.L/this.LZ*this.W),h=gross?17:13;g.fillStyle=z.ich?'#14386b':C.band;g.strokeStyle=z.ich?'#fff':C.bel;g.lineWidth=1.5;g.beginPath();g.roundRect(p[0]-l/2,p[1]-h/2,l,h,3);g.fill();g.stroke();g.fillStyle='#fff';g.font=`600 ${gross?13:11}px "Barlow Condensed"`;g.fillText(z.ich?'Du':gross?`${z.linie}${z.d>0?' →':' ←'}`:z.linie,p[0],p[1]+1);T.push({x:p[0],y:p[1],r:l/2,k:'zug',o:z})}
     if(o.wahl){const t=T.find(t=>t.o===o.wahl);if(t){g.strokeStyle='#14386b';g.lineWidth=2.5;g.beginPath();g.arc(t.x,t.y,16,0,7);g.stroke()}}
-    g.fillStyle=C.text;g.font='500 13px "Barlow Condensed"';g.textAlign='left';if(!gross)g.fillText('Schildesche',28,16);g.textAlign='right';if(!gross)g.fillText('Senne',W-28,H-14);g.textAlign='left'}
+    g.fillStyle=C.text;g.font='500 13px "Barlow Condensed"';g.textAlign='left';if(!gross)g.fillText(LN.ri[-1],28,16);g.textAlign='right';if(!gross)g.fillText(LN.ri[1],W-28,H-14);g.textAlign='left'}
   treffer(x,y){let b=null,m=1e9;const R={zug:0,weiche:1,signal:2,anlage:3,abschnitt:9};for(const t of this.T||[]){if(t.gl){if(abs(x-t.x)<max(t.r,t.rx||0)&&abs(y-t.y)<10){const e=100+abs(x-t.x)*.01;if(e<m){m=e;b=t}}continue}const e=hypot(x-t.x,y-t.y);if(e<t.r+3&&e+R[t.k]*.5<m){m=e+R[t.k]*.5;b=t}}return b}
 }

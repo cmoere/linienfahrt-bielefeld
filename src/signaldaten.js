@@ -27,3 +27,12 @@ export const lage=([, g,m,s,lm,ls])=>[(8+lm/60+ls/3600-8.5335)*68504,-(g+m/60+s/
 export const UEBERWEGE={KAT:'Kattenkamp',POG:'Am Poggenbrink',ENG:'Engersche Straße'};
 // Abweichungen zwischen den Quellen und wie sie gelöst sind
 export const HINWEISE={'HBF A5':'Wiki und OpenStreetMap liegen rund 80 m auseinander, übernommen ist die Lage am Bahnsteigende (OpenStreetMap)','SUB S2':'Gerade Nummer, die Koordinate liegt aber auf dem Gleis Richtung Senne. Nach Koordinate eingebaut','JEN S1':'Aus OpenStreetMap','RTH A1':'Wiki nennt F 5, OpenStreetMap F 4. Beide Bilder sind hinterlegt'};
+
+// Zusatzlampe T (BOStrab A 1, Türen schließen) an Fahrsignalen: [Gleis, x, z] aus OpenStreetMap
+export const TLAMPE=[[1,-592.81,679.70],[-1,-1091.62,1500.04],[-1,-2081.38,2724.95],[-1,-1254.73,3996.82]];
+// Kreuzungen, an denen OpenStreetMap Fahrsignale oder Ampeln führt, der Straßendatensatz aber keine Anlage: Streckenmeter
+export const KREUZLSA=[[5144,'Gleisdreieck Landgericht'],[9944,'Hauptstraße']];
+// Fußgängerampeln über die Hauptstraße in Brackwede (OpenStreetMap: crossing=traffic_signals). Fahrsignale der Bahn sind dort angenommen
+export const FUSSLSA=[[5469,'Fußgängerampel vor Adenauerplatz'],[8088,'Fußgängerampel Brackwede Bahnhof'],[9030,'Fußgängerampel Gaswerkstraße'],[9361,'Fußgängerampel Normannenstraße'],[10432,'Fußgängerampel Brackwede Friedhof']];
+// Fußwege mit Licht, an denen kein Fahrsignal steht: gelbes Wechselblinklicht warnt vor der Bahn (Rathaus, Adenauerplatz). Bauform angenommen
+export const WARNLICHT=[[4637,'Rathaus'],[5707,'Adenauerplatz']];

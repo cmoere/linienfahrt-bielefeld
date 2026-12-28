@@ -1,6 +1,6 @@
 // Haltestellen: moBiel GmbH / Stadt Bielefeld Open Data, CC BY 4.0
 // Name|Breite|Länge|U=unterirdisch ; Abschnitt zum nächsten Halt: Streckenart+Umgebung
-import {L1} from './linie1.js';
+import {L1} from './linie1.js';import {daten2} from './linie2.js';
 const T = {
 hbf:'Hauptbahnhof|52.0284594|8.5331636|U', jp:'Jahnplatz|52.0234936|8.5335211|U', rat:'Rathaus|52.0204036|8.5344864',
 bjp:'Jahnplatz|52.0236500|8.5328000', bhbf:'Hauptbahnhof|52.0288000|8.5318000',
@@ -11,11 +11,11 @@ bjp:'Jahnplatz|52.0236500|8.5328000', bhbf:'Hauptbahnhof|52.0288000|8.5318000',
 const RAW = [
 {id:'1',art:'bahn',farbe:'#0a63b0',netz:'Stadtbahn',takt:10,stops:[
 'Schildesche|52.0557936|8.5447811','Sw','Heidegärten|52.0526069|8.5463214','Sw','Kattenkamp|52.0498431|8.5440458','Sm','Deciusstraße|52.0465489|8.5438822','Em','Johannesstift|52.0400089|8.5419233','Em','Sudbrackstraße|52.0362856|8.5386936','Tm',T.hbf,'Tc',T.jp,'Tc',T.rat,'Sc','Landgericht|52.0177497|8.5335106','Sc','Adenauerplatz|52.0172225|8.5255214','Ec','Bethel|52.0130275|8.5213','Em','Friedrich-List-Straße|52.0098128|8.5174778','Em','Eggeweg|52.00506|8.5094069','El','Brackwede Bahnhof|51.9986389|8.5027217','Sm','Gaswerkstraße|51.9940206|8.5066944','Sc','Normannenstraße|51.9907131|8.5108936','Sc','Brackwede Kirche|51.9878328|8.5142144','Sm','Brackwede Friedhof|51.9852000|8.5196000','Ew','Rosenhöhe|51.9834536|8.5259039','Ew','Sennefriedhof|51.9811719|8.5293906','Rl','Senne|51.9792469|8.5351047']},
-{id:'2',art:'bahn',farbe:'#2f9a41',netz:'Stadtbahn',takt:10,stops:[
+{id:'2',art:'bahn',farbe:'#86c440',dunkel:1,netz:'Stadtbahn',takt:10,stops:[
 'Altenhagen|52.0575511|8.6268781','Rf','Buschbachtal|52.0566892|8.6178156','Rf','Milse|52.057685|8.6104719','Ew','Schelpmilser Weg|52.0530456|8.602425','Rw','Baumheide|52.0499536|8.5959186','Rw','Seidenstickerstraße|52.0480289|8.5906164','Rg','Schüco|52.0432711|8.5769236','Eg','Ziegelstraße|52.03928|8.5690286','Eg','Finkenstraße|52.0380731|8.5639344','Em','Schillerstraße|52.0369944|8.5589486','Em','Stadtheider Straße|52.0361167|8.5551386','Tm','Beckhausstraße|52.0333847|8.5434061|U','Tm',T.hbf,'Tc',T.jp,'Tc',T.rat,'Sc','Landgericht|52.0177497|8.5335106','Sc','August-Bebel-Straße|52.0127889|8.5363986','Sm','Teutoburger Straße|52.0107675|8.5394903','Sm','Mozartstraße|52.0084997|8.5433456','Sw','Prießallee|52.0062731|8.5492139','Sw','Sieker|52.0051389|8.5580183']},
-{id:'3',art:'bahn',farbe:'#f2b705',dunkel:1,netz:'Stadtbahn',takt:10,stops:[
+{id:'3',art:'bahn',farbe:'#ffe100',dunkel:1,netz:'Stadtbahn',takt:10,stops:[
 'Babenhausen Süd|52.0551503|8.5186','Ew','Voltmannstraße|52.0531783|8.5193836','Ew','Koblenzer Straße|52.0493675|8.5216806','Sw','Lange Straße|52.0445214|8.5226872','Sm','Auf der Hufe|52.0412514|8.5230475','Tm','Nordpark|52.0365086|8.5234617|U','Tm','Wittekindstraße|52.0326242|8.5260569|U','Tc',T.hbf,'Tc',T.jp,'Tc',T.rat,'Sc','Dürkopp Tor 6|52.0197517|8.54205']},
-{id:'4',art:'bahn',farbe:'#d8232a',netz:'Stadtbahn',takt:10,stops:[
+{id:'4',art:'bahn',farbe:'#e30613',netz:'Stadtbahn',takt:10,stops:[
 'Lohmannshof|52.0451481|8.4855275','Rf','Wellensiek|52.0422828|8.4904697','Rp','Universität|52.0392725|8.4969911','Ep','Bültmannshof|52.0359686|8.5041119','Em','Graf-von-Stauffenberg-Straße|52.0329872|8.5089078','Tm','Rudolf-Oetker-Halle|52.0287947|8.5140806|U','Tc','Siegfriedplatz|52.0277189|8.5219406|U','Tc',T.hbf,'Tc',T.jp,'Tc',T.rat,'Sc','August-Schroeder-Straße|52.0197269|8.5404525','Sm','Krankenhaus Mitte|52.0157842|8.5453742','Sm','Oststraße|52.0140936|8.5519042','Sm','Hartlager Weg|52.0133436|8.5571514','Em','Sieker Mitte|52.0125283|8.5633744','Em','Lutherkirche|52.0095622|8.5621925','Ew','Roggenkamp|52.0073897|8.5709725','Ew','Elpke|52.0047853|8.5772983','Ew','Stieghorst Gesamtschule|52.0020558|8.584665','Ew','Stieghorst|52.0008189|8.5890983']},
 {id:'21',art:'bus',farbe:'#7a3f98',netz:'Stadtbus',takt:20,stops:[
 T.bjp,'Sc','Kesselbrink|52.0242914|8.5380764','Sc','Turnerstraße|52.0214617|8.5369217','Sc','Volkshochschule|52.0214064|8.5420528','Sc','Ravensberger Park|52.0215414|8.5466994','Sp','Carl-Severing-Schulen|52.0219931|8.5518322','Sm','Ostbahnhof|52.0226|8.5601008','Sm','Lohbreite|52.0241261|8.5645939','Sm','Nachtigallstraße|52.0247022|8.5689847','Sw','Bachstelzenweg|52.0218156|8.5755481','Ww','Westfalen-Kolleg|52.0199772|8.5777128','Ww','Am Strebkamp|52.0179461|8.5814067','Ww','Friedrich-Hagemann-Straße|52.01563|8.5887075','Lf','Speckenheide|52.0152078|8.5957944','Sf','Am Vollbruch|52.0166831|8.5978358','Sw','Huttelweg|52.0194|8.5993','Sw','Heeperholz|52.0206347|8.6048519','Sl','Am Kuhlenbrink|52.0211533|8.6102608','Sw','Lübrasser Krug|52.0235253|8.6105178','Sw','Gustav-Bastert-Straße|52.0258003|8.6095078','Ww','Theodor-Heuss-Straße|52.0284622|8.6073617','Ww','Hassebrock|52.0298514|8.6070561','Ww','Rüggesiek|52.0321936|8.6095808','Ww','Am Alten Bauhof|52.0349003|8.6115133']},
@@ -45,3 +45,7 @@ export const LINIEN = RAW.map(L=>{
   if(L.id==='1')return{...L,stops:L1.halte.map(h=>{const p=L1.gl[1][Math.round((h[1][0]+h[1][1])/4)];return{name:h.name,x:p[0],z:p[1],u:/^Hauptb|^Jahnpl/.test(h.name)}}),segs:[],l1:L1};
   return {...L,stops,segs};
 });
+
+// Fahrbare Linien: Linie 1 ganz, Linie 2 zwischen Hauptbahnhof und Sieker (weiter nach Altenhagen ist nicht gebaut)
+let F2=null;
+export function fahrLinie(id){const L=LINIEN.find(l=>l.id===String(id));if(L.id!=='2')return L;if(F2)return F2;const D=daten2(L1);return F2={...L,ganz:L,teil:1,l1:D,segs:[],stops:D.halte.map(h=>{const p=D.gl[1][Math.round((h[1][0]+h[1][1])/4)];return{name:h.name,x:p[0],z:p[1],u:/^Hauptb|^Jahnpl/.test(h.name)}})}}
