@@ -1,4 +1,4 @@
-# Bestandsaufnahme zu Version 2.5.0
+# Bestandsaufnahme zu Version 2.6.0
 
 Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Ergebnisse stehen in [testbericht.md](testbericht.md).
 
@@ -10,6 +10,12 @@ Bewertet nach Tests und Sichtprüfung, nicht nach vorhandenem Code. Einzelne Erg
 |---|---|---|
 | Linie 1 in beiden Richtungen, 22 Haltestellen | Fertig | Gleislage aus OpenStreetMap |
 | Linie 2 Hauptbahnhof bis Sieker in beiden Richtungen, 9 Haltestellen | Teilweise | Gleise und Signale aus OpenStreetMap, Schleife Sieker aus dem Stadtplan abgelesen, Bahnsteigbreiten angenommen. Ast nach Altenhagen fehlt |
+| Linie 4 Jahnplatz bis Stieghorst, 11 Halte | Fertig | Gleise, Häuser, Straßen aus Stadtplan und Luftbild. Höhen im Einschnitt, Brücken, Ausstattung der Halte angenommen |
+| Linie 3 Jahnplatz bis Dürkopp Tor 6, 3 Halte | Fertig | wie Linie 4 |
+| Nordäste der Linien 2, 3 und 4 | Fehlt | Altenhagen, Babenhausen Süd, Lohmannshof |
+| Betriebshof Sieker mit Gleisen, Hallen und selbsttätigen Toren | Fertig | Lage aus Stadtplan und Luftbild. Steuerung der Tore, Innenraum und Zugverteilung angenommen, Werkstatt und Waschanlage nicht nachgebaut |
+| Ampeln hinter den Halten auf der Fahrbahn | Fertig | nach Angabe von Corbin, Standort, Bauform und Schaltzeiten angenommen |
+| Trittstufen, rotes Türlicht, Zielanzeigen | Fertig | nach Videos und Bildern von Corbin, Maße geschätzt |
 | Halte auf der Fahrbahn an August-Bebel-Straße und Teutoburger Straße | Fertig | Einstieg vom Straßenniveau laut Stadtbahn-Wiki, Standorte auf dem Gehweg angenommen. Lange Straße und Voltmannstraße der Linie 3 liegen außerhalb der gebauten Strecke und sind nur auf der Karte gekennzeichnet |
 | Keine Masten, Signale oder Schilder auf Fahrbahnen | Fertig | beide Linien vollständig geprüft mit `test/strasse.mjs`, Standorte neben der Straße teils verschoben |
 | Rasengleis Rathaus bis Gleisdreieck | Fertig | nach Angabe von Corbin |

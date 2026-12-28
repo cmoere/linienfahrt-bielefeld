@@ -6,6 +6,16 @@ Electron 37 zeigt eine einzelne Seite (`app/index.html`). Die 3D-Welt entsteht m
 
 Rechenlogik und Bild sind getrennt. `sim.js`, `sim1.js`, `stellwerk.js`, `ki.js`, `wege.js`, `korridor.js` und `zustand.js` laufen auch ohne Browser, darum lassen sich ganze Betriebstage in Sekunden prüfen.
 
+## Neu in 2.6.0
+
+- `src/linie4.js`: Daten der Linien 3 und 4 hinter dem Rathaus und des Betriebshofs, erzeugt aus Stadtplan und Luftbild. `daten34(id,L1)` setzt sie an die Strecke der Linie 1 bis zum Rathaus.
+- `src/trasse.js`: Brücken über die eigene Trasse der Linie 4. `R.bruecken`, `R.profil`, `R.boesch` und `R.drahtH(s)` in `src/route1.js`.
+- `src/route1.js`: `R.stumpf` für Endstellen mit einem Gleis für beide Richtungen, `R.um(d,u,L)` für den Führerstandswechsel, `R.gegen(d,a,e)` für die Belegung des gemeinsamen Gleises im Stellwerk.
+- `src/betriebshof.js`: Halle, Tore, abgestellte Züge, Rangierfahrt. `ausrueck(R,L)` in `src/wege.js` ist der Weg aus der Halle, seine Meter vor dem Streckenanfang sind negativ.
+- `src/sim.js`: `T.tf` ist die Lage der Trittstufe einer Zugseite, `R.zi` sind die Ampeln hinter den Halten auf der Fahrbahn.
+- `src/wagen.js`: `trittLage` bewegt Klappe, Bodenplatte und Stufe, `zielText` liefert Kennung, Ziel und Farbfeld.
+- `test/linie34.mjs` fährt beide Linien hin und zurück, rückt aus und prüft Tor, Tritte, Türlicht und Ampel.
+
 ## Neu in 2.5.0
 
 - `src/linie.js`, `LFB` und `lfb(id)`: Flächen- und Schriftfarbe je Linie an einer Stelle, für Menü, Schilder, Bildschirme und Karte. Die Leuchtfarben der Anzeiger stehen in `src/dfi.js` (`LF`).

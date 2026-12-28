@@ -4,7 +4,7 @@ import {Einsaetze,EINSATZ} from './einsatz.js';import {Fahrt,FZG} from './sim.js
 import {TUEREN,WL} from './masse.js';
 import {zweigweg} from './route1.js';
 import {Stellwerk,inZS,zustand,lageText,bild} from './stellwerk.js';
-import {wende} from './wege.js';
+import {wende,ausrueck} from './wege.js';
 import {AKTIONEN,BEHALTEN,anlagenAn,anlagenTaste,anlagenUp} from './anlagen.js';
 import {clamp,lerp} from './route.js';
 const {abs,max,min,sqrt,sign,round,floor}=Math;
@@ -14,11 +14,11 @@ export function tuerlagen(zug){const o=[];let a=0;zug.forEach((w,k)=>{const L=WL
 export const STOER={weiche:'Weichenstörung',signal:'Signalstörung',tuer:'Türstörung',langsam:'Langsamfahrstelle',strom:'Ausfall der Fahrspannung',vorzug:'Zug voraus bleibt stehen',fahrgast:'Fahrgast blockiert die Tür',ampel:'Ampelausfall',freimeldung:'Gleisfreimeldung gestört',gleis:'Gleisschaden',bahnsteig:'Bahnsteig gesperrt',...EINSATZ};
 export class Fahrt1 extends Fahrt{
   schliessen(){const l=this.eins&&this.eins.arbeitet;if(l)return this.msg(l.art==='notfall'?'Rettungsdienst arbeitet noch im Zug, Türen bleiben offen':'Polizei ist noch im Zug, Türen bleiben offen','warn');super.schliessen()}
-  vorab(o){this.G0=this.R.gl[o.dir];this.G=this.G0;this.uE=this.G.n;this.bt=o.betrieb;this.stw=o.stw||new Stellwerk(this.R,{betrieb:o.betrieb,seed:o.seed});this.lang=[];this.st=[];this.TL=null;this.wei=this.stw.wv[o.dir];this.strom=1;this.funk=[];this.meld=[];this.hand=new Map();this.we=o.wendeId?wende(this.R,o.wendeId,FZG[o.fzg].L):null;this.weg2=o.wegId?wende(this.R,o.wegId,FZG[o.fzg].L):null}
+  vorab(o){const hf=o.hof&&!o.wegId?ausrueck(this.R,FZG[o.fzg].L):null;if(hf&&o.anfahrt===undefined){o.anfahrt=hf.uStart;o.jetzt=o.zeit-270}this.G0=this.R.gl[o.dir];this.G=this.G0;this.uE=this.G.n;this.bt=o.betrieb;this.stw=o.stw||new Stellwerk(this.R,{betrieb:o.betrieb,seed:o.seed});this.lang=[];this.st=[];this.TL=null;this.wei=this.stw.wv[o.dir];this.strom=1;this.funk=[];this.meld=[];this.hand=new Map();this.we=o.wendeId?wende(this.R,o.wendeId,FZG[o.fzg].L):null;this.weg2=hf||(o.wegId?wende(this.R,o.wegId,FZG[o.fzg].L):null)}
   haltU(q){return this.R.haltU(q,this.dir,FZG[this.o.fzg].L)}
   sigListe(){return this.R.sig.filter(q=>q.dir===this.dir)}
   S(u){return this.G.S(u)} U(s){return this.G0.q(s)}
-  ix1(u){return clamp(round(u),0,this.GL.n-1)}
+  ix1(u){const G=this.GL,o=G.off||0;return clamp(round(u)+o,0,G.n+o-1)}
   // Weg vor dem Zug: führt die Fahrt in eine Wendeanlage, gelten ab der Weiche deren Tempo und Bögen
   get aufWende(){const w=this.we;return!!(w&&w.hin&&(this.G===w.hin||this.G===this.G0&&this.uF<w.hin.ub&&this.hand.get(this._ww)!==0))}
   get GL(){return this.G===this.G0&&this.aufWende?this.we.hin:this.G}
@@ -26,8 +26,8 @@ export class Fahrt1 extends Fahrt{
   Li(u){let v=this.GL.lim[this.ix1(u)]||30;for(const l of this.lang)if(u>=l.a&&u<=l.e)v=min(v,l.v);return v}
   Kr(u){return this.GL.k[this.ix1(u)]} Tu(u){return this.GL.t[this.ix1(u)]===1}
   Hang(){const L=this.F.L,G=this.G;return(G.steig(this.uF-4)+G.steig(this.uF-L*.35)+G.steig(this.uF-L*.65)+G.steig(this.uF-L+4))/4}
-  // Linie 2 Richtung Altenhagen fährt hinter dem Hauptbahnhof weiter, im Spiel endet die Fahrt dort
-  get endet(){const h=this.halte;return!(this.R.linie==='2'&&this.dir<0&&h[h.length-1].name==='Hauptbahnhof'&&!this.zielNeu)}
+  // Linien 2 bis 4 fahren stadteinwärts hinter dem letzten gebauten Halt weiter, im Spiel endet die Fahrt dort
+  get endet(){const h=this.halte;return!(this.R.linie!=='1'&&this.dir<0&&h[h.length-1].name===this.R.stops[0].name&&!this.zielNeu)}
   get fgZiel(){const h=this.halte,n=h.length;if(!this.endet)return LN.ri[-1];return h[n-1].betr?h[n-2].name:h[n-1].name}
   get masse(){return this.F.leer+this.anBord*.07}
   // Bremsvermögen: voller Zug bremst schwächer, der Langzug mit antriebslosem Beiwagen ebenfalls (Annahme)
@@ -74,7 +74,8 @@ export class Fahrt1 extends Fahrt{
   // ---- Schritt
   step(dt){if(this.fertig)return;{const h=this.halte[this.idx];if(h&&h.betr&&this.amHalt&&!h.ang&&(h._w=(h._w||0)+dt)>2.5){h.ang=1;h.aus=0}}super.step(dt);if(this.fertig)return;anlagenUp(this,dt);termUp(this,dt);if(this.lever>.05&&this.pantoH<1&&!this._ps){this._ps=1;this.msg(`Kein Fahrstrom: Stromabnehmer heben (${this.tn('panto')})`,'warn')}if(this.lever<=0)this._ps=0;this.kiUp(dt);this.stoerUp(dt);this.wegPruefen();this.zsUp(dt)}
   wegPruefen(){for(const w of this.wei){if(!w.spitz)continue;if(this.uF<w.u-1){w.durch=0;continue}if(w.durch)continue;if(this.uF>=w.u){w.durch=1;if(this.G===this.G0&&w.lage===1&&this.uF<w.u+3){const plan=this.we&&this.we.hin&&w.ref===this.we.wei[0];const Z=plan?this.we.hin:zweigweg(this.R,w.ref);if(plan){this.G=Z;this.uE=Z.n;this.zw=w;this.msg('Einfahrt in die Wendeanlage '+this.we.name)}else if(Z&&w.st!=='laeuft'){this.G=Z;this.uE=Z.n;this.zw=w;this.abzug(8,'weg',`Weiche ${w.nr} stand auf ${w.ziel}: falscher Fahrweg. Anhalten und mit R zurücksetzen.`)}}}else if(this.uF<w.u-1)w.durch=0}
-    if(this.weg2&&this.G===this.weg2.rueck){if(this.uF-this.F.L>this.G.uj+2){this.G=this.G0;this.uE=this.G0.n;this.z.sl=null;this.sig=this.stw.alle[this.dir];for(const q of this.sig)q.vorbei=this.uF>q.u;this.weg2=null;this.msg('Wieder auf dem Regelgleis')}return}
+    if(this.torD!=null&&this.torD<.4&&this.torD>-1&&this.v>.1&&!this._torS){this._torS=1;this.v=0;this.not=1;this.abzug(15,'tor','Gegen das noch geschlossene Hallentor gefahren')}
+    if(this.weg2&&this.G===this.weg2.rueck){if(this.uF-this.F.L>this.G.uj+2){this.G=this.G0;this.uE=this.G0.n;this.z.sl=null;this.sig=this.stw.alle[this.dir];for(const q of this.sig)q.vorbei=this.uF>q.u;const hof=this.weg2.art==='hof';this.weg2=null;this.msg(hof?'Auf der Strecke, nächster Halt mit Fahrgästen: '+this.halte[this.idx].name:'Wieder auf dem Regelgleis')}return}
     if(this.G!==this.G0){const Z=this.G,w=this.zw;if(this.uF<w.u-.5){this.G=this.G0;this.uE=this.G0.n;this.zw=null;this.hand.set(w,0);w.soll=0;w.st='laeuft';w.t=2.6;w.durch=0;this.msg(`Weiche ${w.nr} läuft zurück auf Linie 1`)}
       else if(Z.ziel&&Z.ziel.gleich&&Z.ziel.d===this.dir&&this.uF-this.F.L>Z.nZ+1){this.uF=Z.ziel.u+(this.uF-Z.nZ+1);this.G=this.G0;this.uE=this.G0.n;this.zw=null;this.msg('Wieder auf dem Gleis der Linie 1')}
       else if(this.uF>=this.uE-1.5&&this.v!==0){if(abs(this.v)>1){this.v=0;this.abzug(15,'weg','Ende des befahrbaren Gleises erreicht')}this.v=min(0,this.v)}}}
@@ -148,5 +149,5 @@ export class Fahrt1 extends Fahrt{
   // ---- Speichern und fortsetzen
   stName(a){return STOER[a]}
   sichern(){return{zn:this.zielNeu?this.halte.length-1:null,fgi:this.fgi?this.fgi.sichern():this._fgi,voll:packen(this),an:this.anlagen,u:this.uF,idx:this.idx,amHalt:this.amHalt,zeit:this.zeit,anBord:this.anBord,bef:this.bef,km:this.km,t:this.t,pkt:this.pkt,log:this.log,h:this.halte.map(h=>({w:h.warten,a:h.aus,g:h.ang,i:h.ist,f:h.fehler,b:h.abIst,o:h.ohne?1:0,z:h.zu?1:0,s:h.gesagt?1:0}))}}
-  laden(q){this._fgi=q.fgi||null;if(q.zn!=null)this.endeBei(q.zn,1);if(q.an)for(const k of BEHALTEN)if(q.an[k]!==undefined)this[k]=q.an[k];this.uF=q.u;this.idx=q.idx;this.amHalt=q.amHalt;this.zeit=q.zeit;this.anBord=q.anBord;this.bef=q.bef;this.km=q.km;this.t=q.t;this.pkt=q.pkt;this.log=q.log;this.v=0;this.kraft=0;this.lever=0;this.feder=true;this.tR.ziel=this.tL.ziel=0;this.tR.auf=this.tL.auf=0;q.h.forEach((x,i)=>{const h=this.halte[i];if(h){h.warten=x.w;h.aus=x.a;h.ang=x.g;h.ist=x.i;h.fehler=x.f;h.abIst=x.b;if(x.o)h.ohne=true;if(x.z)h.zu=1;if(x.s)h.gesagt=true}});this.sig.forEach(s=>{s.vorbei=this.uF>s.u});this.wei.forEach(w=>{w.durch=this.uF>=w.u});this.kiUp(0,true);auspacken(this,q.voll);this.ev.length=0}
+  laden(q){this._fgi=q.fgi||null;if(q.zn!=null)this.endeBei(q.zn,1);if(q.an)for(const k of BEHALTEN)if(q.an[k]!==undefined)this[k]=q.an[k];this.uF=q.u;this.idx=q.idx;this.amHalt=q.amHalt;this.zeit=q.zeit;this.anBord=q.anBord;this.bef=q.bef;this.km=q.km;this.t=q.t;this.pkt=q.pkt;this.log=q.log;this.v=0;this.kraft=0;this.lever=0;this.feder=true;this.tR.ziel=this.tL.ziel=0;this.tR.auf=this.tL.auf=0;this.tR.tf=this.tL.tf=0;q.h.forEach((x,i)=>{const h=this.halte[i];if(h){h.warten=x.w;h.aus=x.a;h.ang=x.g;h.ist=x.i;h.fehler=x.f;h.abIst=x.b;if(x.o)h.ohne=true;if(x.z)h.zu=1;if(x.s)h.gesagt=true}});this.sig.forEach(s=>{s.vorbei=this.uF>s.u});this.wei.forEach(w=>{w.durch=this.uF>=w.u});this.kiUp(0,true);auspacken(this,q.voll);this.ev.length=0}
 }

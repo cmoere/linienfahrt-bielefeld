@@ -1,18 +1,18 @@
 {
- "version": "2.5.0",
+ "version": "2.6.0",
  "datum": "2026-12-28",
  "schnitt": 2,
  "rahmen": 1,
- "infrastruktur": "2026.12.5",
+ "infrastruktur": "2026.12.6",
  "geodaten": "2026.12.26",
  "teile": {
   "spiel": {
-   "v": "2.5.0",
+   "v": "2.6.0",
    "dateien": [
     {
      "n": "game.js",
-     "groesse": 2720649,
-     "sha256": "e4fac58f3a12466b3a5262455fa7fc256c1ec161f5271a030dc16e7b1a06760c"
+     "groesse": 3603116,
+     "sha256": "d9a098c3c29cb1a7b60e8804c19d5587d5082596fc251b61d44424ef9750226b"
     },
     {
      "n": "stil.css",
@@ -98,18 +98,21 @@
   ]
  },
  "notizen": [
-  "August-Bebel-Straße und Teutoburger Straße ohne Bahnsteig: Die Fahrgäste warten auf dem Gehweg, gehen über die Fahrbahn und steigen über die Klapptritte ein",
-  "Autos halten hinter der Bahn, solange ein- und ausgestiegen wird",
-  "Haltestellenmast, Schaukasten, Automat und Wartehäuschen nach Fotos, auch andere Züge klappen die Tritte aus",
-  "Lange Straße und Voltmannstraße der Linie 3 sind auf der Karte als Halte auf der Fahrbahn gekennzeichnet",
-  "Linie 2 hellgrün, Linie 3 gelb, Linie 4 rot, überall gleich: Züge, Anzeiger, Schilder, Karte, Menü",
-  "Zielanzeigen an den Zügen mit einzelnen Leuchtpunkten, größerer Schrift und Linienfeld in der Farbe der Linie",
-  "Linienfelder auf den Anzeigern im Tunnel leuchten in voller Farbe",
-  "Signale, Ampeln, Schilder, Laternen, Bäume und Zäune stehen auf beiden Linien nirgends mehr auf einer Fahrbahn",
-  "Masten in der Straße stehen auf dem Gehweg",
-  "Detmolder Straße nach dem Luftbild: Gleise bis Sieker in der Fahrbahn, Kastenmasten auf beiden Gehwegen mit Querseilen und hängenden Leuchten",
-  "Helle Putzhäuser statt Klinker, Dachfarben von rund 1400 Häusern aus dem Luftbild",
-  "Synagoge an der Mozartstraße und Wohnhäuser an der Prießallee, Park-and-Ride-Platz in der Schleife Sieker",
-  "Fenster statt Betonwänden im Erdgeschoss vieler Häuser"
+  "Linie 4 vom Jahnplatz bis Stieghorst fahrbar, 11 Haltestellen: Marktstraße, Krankenhaus Mitte, Oststraße, Sieker Mitte, Lutherkirche, Roggenkamp, Elpke, Stieghorst Gesamtschule und Stieghorst",
+  "Linie 3 vom Jahnplatz bis Dürkopp Tor 6 fahrbar",
+  "Häuser, Straßen, Kreuzungen, Dachfarben und Gelände entlang beider Strecken aus Stadtplan, Luftbild und Höhendaten",
+  "Einschnitt der Linie 4 hinter Sieker Mitte mit Böschungen und sieben Brücken",
+  "Endstellen mit Stumpfgleis: Führerstand wechseln und vom selben Bahnsteig zurückfahren",
+  "Abfahrten nach den Fahrplantabellen, andere Linien fahren mit",
+  "Hallen, Abstellgleise und Weichen nach Stadtplan und Luftbild, zu sehen auf den Linien 2 und 4",
+  "Acht Tore, die von selbst öffnen und schließen, mit gelbem Blinklicht und rot-grüner Leuchte",
+  "Ausrücken: Start in der Halle, durch das Tor auf die Linie 2",
+  "Ein Zug rangiert zwischen Halle und Abstellgleis",
+  "Trittstufen fahren sichtbar aus, bevor die Türen öffnen, und nach dem Schließen wieder ein",
+  "Rotes Blinklicht über jeder Tür beim Schließen, innen und außen, auch an anderen Zügen",
+  "Anfahren geht erst, wenn die Stufen eingefahren sind",
+  "Eine Ampel mit Haltlinie hinter jedem Halt schaltet auf Rot, wenn eine Bahn kommt, und erst nach der Abfahrt wieder auf Grün",
+  "Zielanzeigen nach Vorbild: Großschrift, weiße Liniennummer mit dunkler Kontur im Farbfeld, kurze Ziele über die volle Höhe",
+  "Neue Anzeigen: S Sonderfahrt, Nicht einsteigen mit gelben Streifen, E Sieker Mitte, E R.-Oetker-Halle"
  ]
 }

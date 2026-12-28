@@ -33,6 +33,16 @@ export const VORBILD={
  'Mozartstraße/Synagoge':{1:A('WWW',{a:1,n:4,e:4,s:3,b:4}),offen:'Ausstattung nach Stadtbahn-Wiki, Dachform angenommen'},
  'Prießallee':{1:A('WWW',{a:1,n:4,e:4,s:3,b:4}),offen:'Ausstattung nach Stadtbahn-Wiki, Dachform angenommen'},
  'Sieker':{1:A('WW',{a:1,n:2,e:3,s:2,b:2}),'-1':A('WWW',{a:1,n:4,e:3,s:3,b:4}),offen:'Ausstattung nach Stadtbahn-Wiki, Dachform und Bahnsteigbreite angenommen'},
+ // Linien 3 und 4: Lage der Bahnsteige aus Karte und Luftbild, Bauart und Ausstattung nach dem Muster der übrigen Hochbahnsteige angenommen
+ 'Dürkopp Tor 6':{1:A('WOW',{a:1,n:4,e:3,s:2,b:2}),enden:['rampe','zu'],offen:'Dachform und Ausstattung angenommen, Lage aus Karte und Luftbild'},
+ 'Marktstraße':{1:A('WOW',{a:1,n:4,e:3,s:2,b:2}),enden:['zu','rampe'],offen:'Hochbahnsteig zwischen den Gleisen laut Planfeststellung, Ausstattung angenommen'},
+ 'Krankenhaus Mitte':{1:A('WOWOW',{a:1,n:4,e:4,s:2,b:2,wi:2}),offen:'Ausstattung angenommen'},'Oststraße':{1:A('WOW',{a:1,n:4,e:3,s:2,b:2}),offen:'Ausstattung angenommen'},
+ 'Sieker Mitte':{1:A('WOWOW',{a:3,n:5,e:4,s:3,b:4,wi:2}),offen:'Hochbahnsteig von 2021, Ausstattung angenommen'},
+ 'Lutherkirche':{1:A('WW',{a:0,n:3,e:3,s:1,wand:'beton',boden:'grau'}),'-1':A('WOW',{a:1,n:3,e:3,s:2,wand:'beton',boden:'grau'}),offen:'Ausstattung angenommen'},
+ 'Roggenkamp':{1:A('WW',{a:0,n:3,e:3,s:1,wand:'beton',boden:'grau'}),'-1':A('WOW',{a:1,n:3,e:3,s:2,wand:'beton',boden:'grau'}),offen:'Ausstattung angenommen'},
+ 'Elpke':{1:A('WW',{a:0,n:3,e:3,s:1,wand:'beton',boden:'grau'}),'-1':A('WOW',{a:1,n:3,e:3,s:2,wand:'beton',boden:'grau'}),offen:'Ausstattung angenommen'},
+ 'Stieghorst Gesamtschule':{1:A('WW',{a:0,n:3,e:3,s:1,wand:'beton',boden:'grau'}),'-1':A('WOW',{a:1,n:3,e:3,s:2,wand:'beton',boden:'grau'}),offen:'Ausstattung angenommen'},
+ 'Stieghorst':{1:A('WWOWW',{a:1,n:5,e:4,s:3,b:4}),enden:['rampe','treppe'],offen:'Mittelbahnsteig zwischen zwei Stumpfgleisen laut Karte, Ausstattung angenommen'},
  'Senne':{1:{art:'S',e:3,n:4},'-1':{art:'S',e:2,n:2,kiosk:1,a:1}}};
 export const vorbild=(st,d)=>{const v=VORBILD[st.name];return v&&{...(v[st.mitte?1:d]||v[1]),enden:v.enden||['rampe','rampe'],zaun:v.zaun}};
 const STUFEN=10;

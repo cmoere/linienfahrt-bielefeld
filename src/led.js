@@ -32,6 +32,8 @@ export class Matrix{
   loesche(x,y,w,h){for(let j=Math.max(0,y);j<Math.min(this.h,y+h);j++)for(let i=Math.max(0,x);i<Math.min(this.w,x+w);i++){const k=(j*this.w+i)*4;this.d[k]=this.d[k+1]=this.d[k+2]=this.d[k+3]=0}}
   // Schrift aus dunklen Punkten in einer leuchtenden Fläche
   loescheText(t,x,y,gr,fett){for(const c of sauber(t)){const g=zeichen(c,gr,fett);g.forEach((v,i)=>{for(let r=0;v>>>r;r++)if(v>>>r&1)this.loesche(x+i,y+r,1,1)});x+=g.length+ab(gr)}}
+  // Schrift mit dunkler Kontur auf farbiger Fläche, wie bei den Linienziffern
+  textRand(t,x,y,o){const p=new Matrix(this.w,this.h);p.text(t,x,y,o);for(let j=0;j<this.h;j++)for(let i=0;i<this.w;i++)if(p.d[(j*this.w+i)*4+3])this.loesche(i-1,j-1,3,3);p.text(t,x,y,o);for(let k=0;k<p.d.length;k+=4)if(p.d[k+3])for(let q=0;q<4;q++)this.d[k+q]=p.d[k+q]}
   text(t,x,y,{gr='normal',fett=false,f=this.f,x0=0,x1=this.w}={}){x=Math.round(x);for(const c of sauber(t)){const g=zeichen(c,gr,fett);if(x+g.length>x0&&x<x1)for(let i=0;i<g.length;i++){const X=x+i;if(X<x0||X>=x1)continue;let v=g[i];for(let r=0;v;r++,v>>>=1)if(v&1)this.set(X,y+r,f)}x+=g.length+ab(gr);if(x>=x1)break}return x}
 }
 // Laufband: alle Texte einmal gesetzt, dann nur noch verschoben

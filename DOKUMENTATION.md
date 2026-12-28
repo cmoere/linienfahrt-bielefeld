@@ -1,34 +1,42 @@
-# Dokumentation zu Version 2.5.0
+# Dokumentation zu Version 2.6.0
 
 ## Neu
 
-- August-Bebel-Straße und Teutoburger Straße ohne Bahnsteig: Die Fahrgäste warten auf dem Gehweg, gehen über die Fahrbahn und steigen über die Klapptritte ein
-- Autos halten hinter der Bahn, solange ein- und ausgestiegen wird
-- Haltestellenmast, Schaukasten, Automat und Wartehäuschen nach Fotos, auch andere Züge klappen die Tritte aus
-- Lange Straße und Voltmannstraße der Linie 3 sind auf der Karte als Halte auf der Fahrbahn gekennzeichnet
-- Linie 2 hellgrün, Linie 3 gelb, Linie 4 rot, überall gleich: Züge, Anzeiger, Schilder, Karte, Menü
-- Zielanzeigen an den Zügen mit einzelnen Leuchtpunkten, größerer Schrift und Linienfeld in der Farbe der Linie
-- Linienfelder auf den Anzeigern im Tunnel leuchten in voller Farbe
-- Signale, Ampeln, Schilder, Laternen, Bäume und Zäune stehen auf beiden Linien nirgends mehr auf einer Fahrbahn
-- Masten in der Straße stehen auf dem Gehweg
-- Detmolder Straße nach dem Luftbild: Gleise bis Sieker in der Fahrbahn, Kastenmasten auf beiden Gehwegen mit Querseilen und hängenden Leuchten
-- Helle Putzhäuser statt Klinker, Dachfarben von rund 1400 Häusern aus dem Luftbild
-- Synagoge an der Mozartstraße und Wohnhäuser an der Prießallee, Park-and-Ride-Platz in der Schleife Sieker
-- Fenster statt Betonwänden im Erdgeschoss vieler Häuser
+- Linie 4 vom Jahnplatz bis Stieghorst fahrbar, 11 Haltestellen: Marktstraße, Krankenhaus Mitte, Oststraße, Sieker Mitte, Lutherkirche, Roggenkamp, Elpke, Stieghorst Gesamtschule und Stieghorst
+- Linie 3 vom Jahnplatz bis Dürkopp Tor 6 fahrbar
+- Häuser, Straßen, Kreuzungen, Dachfarben und Gelände entlang beider Strecken aus Stadtplan, Luftbild und Höhendaten
+- Einschnitt der Linie 4 hinter Sieker Mitte mit Böschungen und sieben Brücken
+- Endstellen mit Stumpfgleis: Führerstand wechseln und vom selben Bahnsteig zurückfahren
+- Abfahrten nach den Fahrplantabellen, andere Linien fahren mit
+- Hallen, Abstellgleise und Weichen nach Stadtplan und Luftbild, zu sehen auf den Linien 2 und 4
+- Acht Tore, die von selbst öffnen und schließen, mit gelbem Blinklicht und rot-grüner Leuchte
+- Ausrücken: Start in der Halle, durch das Tor auf die Linie 2
+- Ein Zug rangiert zwischen Halle und Abstellgleis
+- Trittstufen fahren sichtbar aus, bevor die Türen öffnen, und nach dem Schließen wieder ein
+- Rotes Blinklicht über jeder Tür beim Schließen, innen und außen, auch an anderen Zügen
+- Anfahren geht erst, wenn die Stufen eingefahren sind
+- Eine Ampel mit Haltlinie hinter jedem Halt schaltet auf Rot, wenn eine Bahn kommt, und erst nach der Abfahrt wieder auf Grün
+- Zielanzeigen nach Vorbild: Großschrift, weiße Liniennummer mit dunkler Kontur im Farbfeld, kurze Ziele über die volle Höhe
+- Neue Anzeigen: S Sonderfahrt, Nicht einsteigen mit gelben Streifen, E Sieker Mitte, E R.-Oetker-Halle
 
 ## Behobene Fehler
 
-- Zielanzeige am eigenen Zug zeigte auf der Linie 2 eine 1
-- Drähte hingen an manchen Stellen der Straße bis auf den Boden
-- Park- und Halteverbotsschilder waren von hinten unsichtbar
-- Oberer Rand der Zielanzeige verschwand hinter der Scheibe
+- An der Einmündung der Linie 4 in die August-Bebel-Straße konnten sich zwei Züge gegenseitig blockieren
+- Am Gelände des Betriebshofs stand ein falscher großer Gebäudeklotz
+- Boden der Türnische war geschlossen, auch wenn die Stufen draußen waren
+- Autos in Nebenstraßen standen in seltenen Fällen ineinander
+- Einsatzfahrzeuge streiften beim Überholen manchmal ein Auto
 
 ## Offen oder nicht belegt
 
+- Linien 3 und 4: Fahrbar sind nur Jahnplatz bis Dürkopp Tor 6 und Jahnplatz bis Stieghorst, die Äste nach Babenhausen Süd und Lohmannshof fehlen. Lage der Gleise, Bahnsteige und Brücken ist aus Stadtplan und Luftbild abgelesen. Tiefe des Einschnitts, Höhe und Bauart der Brücken, Ausstattung der Haltestellen, Signalstandorte und Tempo sind angenommen. Der Halt Hartlager Weg fehlt, weil ihn der neue Hochbahnsteig Sieker Mitte ersetzt.
+- Betriebshof Sieker: Lage von Hallen, Toren und Gleisen aus Stadtplan und Luftbild. Dass die Tore von selbst öffnen, folgt der Angabe von Corbin. Bauart, Schaltung, Leuchten, Innenraum, abgestellte Züge und die Rangierfahrt sind angenommen. Werkstatt und Waschanlage sind nicht nachgebaut.
+- Ampeln hinter den Halten auf der Fahrbahn folgen der Angabe von Corbin. Standort, Bauform und Schaltzeiten sind angenommen.
+- Trittstufen und Zielanzeigen folgen Videos und Bildern, Maße und Laufzeiten sind geschätzt. Wann die Anzeigen mit E benutzt werden, ist nicht belegt, darum wählst du sie von Hand. Schriftform der Anzeigen ist frei gezeichnet.
 - Lange Straße und Voltmannstraße der Linie 3 liegen außerhalb der gebauten Strecke, darum gibt es sie nur auf Karte und in der Leitstelle.
 - Liniengrün der Linie 2 ist als Hellgrün nach Angabe von Corbin gewählt. Das Stadtbahn-Wiki nennt einen dunkleren Ton.
 - Neben der Straße sind einzelne Signale und Schilder gegenüber der Karte um einige Meter versetzt, damit sie nicht auf der Fahrbahn stehen.
-- Linie 2: Fahrbar ist nur Hauptbahnhof bis Sieker, der Ast nach Altenhagen fehlt. Die Lage der Gleise stammt aus OpenStreetMap, die Wendeschleife Sieker ist aus dem Stadtplan abgelesen. Lage und Breite der Bahnsteige, Dachformen und das Tempo ohne Angabe sind angenommen. August-Bebel-Straße und Teutoburger Straße folgen Fotos von 2022, die Standorte auf dem Gehweg sind angenommen. Beide sollen Hochbahnsteige bekommen, der heutige Stand ist nicht geprüft. Häuserfarben, Höhe und Fenster der Synagoge sind geschätzt. Der Betriebshof hat nur Gebäude, keine Abstellgleise.
+- Linie 2: Fahrbar ist nur Hauptbahnhof bis Sieker, der Ast nach Altenhagen fehlt. Die Lage der Gleise stammt aus OpenStreetMap, die Wendeschleife Sieker ist aus dem Stadtplan abgelesen. Lage und Breite der Bahnsteige, Dachformen und das Tempo ohne Angabe sind angenommen. August-Bebel-Straße und Teutoburger Straße folgen Fotos von 2022, die Standorte auf dem Gehweg sind angenommen. Beide sollen Hochbahnsteige bekommen, der heutige Stand ist nicht geprüft. Häuserfarben, Höhe und Fenster der Synagoge sind geschätzt.
 - Signale: Standorte der T-Lampen und Fußgängerampeln folgen OpenStreetMap, der Zeitpunkt des T ist angenommen. Bei den Fußgängerampeln in Brackwede sind die Fahrsignale für die Bahn ergänzt. Bauform der gelben Wechselblinker angenommen. Die Ampelkreuzung direkt hinter dem Rathaus fehlt noch. An der Teutoburger Straße führt OpenStreetMap ein Signal So 17, dessen Bedeutung nicht zu klären war.
 - Rasengleis zwischen Rathaus und Gleisdreieck nach Angabe von Corbin.
 - Haltestellen: Zahl der Dächer, Sitze und Laternen folgt dem Stadtbahn-Wiki, Form und Farbe den Fotos dort. Maße der Dächer sind geschätzt. Für Brackwede Friedhof lag keine Vorlage vor, an Schildesche und Kattenkamp ist die Dachform angenommen. Eine Erneuerung in Bethel ist nicht berücksichtigt.
@@ -89,6 +97,10 @@
 
 | Daten | Quelle | Stand |
 |---|---|---|
+| Linien 3 und 4, Betriebshof Sieker: Gleise, Häuser, Straßen, Brücken, Dachfarben | Stadt Bielefeld, Online-Stadtplan und Luftbilder, CC BY 4.0, eigene Auswertung | nachgezeichnet, nicht vermessen |
+| Geländehöhen an der Linie 4 | EU-DEM, Copernicus-Programm der Europäischen Union | Raster 25 m, geglättet |
+| Abfahrten der Linien 3 und 4 | moBiel, Fahrplantabellen | gültig ab 20.07.2026 |
+| Trittstufen und Zielanzeigen | Videos und Bilder, genannt von Corbin | nur angesehen, nichts übernommen |
 | Halte auf der Fahrbahn: Lage, Ausstattung, Einstieg | Stadtbahn-Wiki Bielefeld (stadtbahn-bi.wiki), CC BY-SA 4.0, Stand 2022 | Angaben übernommen, keine Fotos |
 | Detmolder Straße: Fahrbahn, Masten, Dachfarben, Park-and-Ride-Platz | Stadt Bielefeld, Luftbilder im Online-Stadtplan, eigene Auswertung | nachgezeichnet, nicht vermessen |
 | Linie 2 bis Sieker: Gleise, Signale, Übergänge | © OpenStreetMap-Mitwirkende, ODbL | Lage übernommen, Schleife Sieker aus dem Stadtplan |

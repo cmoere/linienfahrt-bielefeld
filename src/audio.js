@@ -75,7 +75,7 @@ export class Ton{
   tick(f,v){this.huell(f,'sine',.002,.09,v*2);this.zisch(500,.05,v)}
   // Martinshorn: zwei Töne im Wechsel, Lautstärke nach Entfernung, Tonhöhe nach Annäherung
   horn(l,ph,dop,innen){if(!this.q||!this.c)return;if(!this.ho){if(l<=0)return;this.ho=[this.osz('sawtooth',435,1500),this.osz('square',870,1900)]}const t=this.c.currentTime,f=(Math.floor(ph/.72)%2?580:435)*dop,a=(ph%5.76)<5.5?1:.0;this.ho[0].o.frequency.setTargetAtTime(f,t,.012);this.ho[1].o.frequency.setTargetAtTime(f*2.01,t,.012);for(const h of this.ho)h.lp.frequency.setTargetAtTime(innen?900:2300,t,.05);this.ho[0].g.gain.setTargetAtTime(l*.13*a*(innen?.55:1),t,.04);this.ho[1].g.gain.setTargetAtTime(l*.035*a*(innen?.4:1),t,.04)}
-  spiel(n){if(!this.c)return;const g={weiche:'weiche',weiche2:'weiche',tuerauf:'tuer',tuerzu:'tuer',tuerdicht:'tuer',bord:'umg',unfall:'umg',schritt:'umg',gong:'ans',warn:'menu',fehler:'menu',gut:'menu'}[n]||'kab';const E=EIGEN[n]&&this.eigen&&this.eigen.get(EIGEN[n]);if(E)return n==='schlag'?0:this.datei(E,1,g);this.in(g,()=>this.spiel1(n))}
+  spiel(n){if(!this.c)return;const g={weiche:'weiche',weiche2:'weiche',tuerauf:'tuer',tuerzu:'tuer',tuerdicht:'tuer',tritt:'tuer',bord:'umg',unfall:'umg',schritt:'umg',gong:'ans',warn:'menu',fehler:'menu',gut:'menu'}[n]||'kab';const E=EIGEN[n]&&this.eigen&&this.eigen.get(EIGEN[n]);if(E)return n==='schlag'?0:this.datei(E,1,g);this.in(g,()=>this.spiel1(n))}
   spiel1(n){const H=(...a)=>this.huell(...a);switch(n){case'donner':for(let i=0;i<5;i++)this.zisch(70+Math.random()*60,2.2+Math.random()*2,.5,i*.25+Math.random()*.3,.5);break;case'funkaus':this.zisch(2200,.12,.05);H(900,'square',.002,.03,.02);break;
     case'weiche':this.zisch(900,.12,.10);H(140,'sawtooth',.02,1.6,.03,.05,120,500);break;case'weiche2':H(95,'sine',.002,.12,.22);this.zisch(700,.08,.14);break;case'funk':H(1320,'sine',.005,.09,.07);H(1760,'sine',.005,.12,.07,.12);this.zisch(2600,.25,.04,.2);break;
     case'klingel':this.schlag(1);this.schlag(.92,.17);break;case'schlag':this.schlag(.95);break;case'taste':H(2100,'sine',.001,.022,.03);this.zisch(3200,.012,.03);break;
@@ -83,6 +83,7 @@ export class Ton{
     // Türen: Freigabeton, Entriegeln, Elektromotor, Anschlag
     case'tuerauf':H(880,'sine',.01,.25,.06);H(1175,'sine',.01,.35,.06,.14);this.zisch(1200,.05,.20,.05);H(105,'sine',.002,.07,.16,.05);H(168,'sawtooth',.12,1.25,.020,.12,232,700);this.zisch(900,1.3,.045,.12);this.zisch(500,.08,.16,1.5);H(82,'sine',.002,.10,.18,1.5);break;
     case'tuerzu':for(let i=0;i<5;i++)H(1560,'sine',.005,.13,.05,i*.25);H(232,'sawtooth',.1,1.5,.018,1.3,160,650);this.zisch(850,1.6,.040,1.3);break;
+    case'tritt':H(148,'sawtooth',.06,1.15,.022,0,176,620);this.zisch(620,1.1,.03,.05);this.zisch(420,.09,.15,1.2);H(74,'sine',.002,.09,.16,1.2);break;
     case'tuerdicht':H(120,'sine',.002,.12,.25);this.zisch(700,.12,.15);break;
     case'wasch':this.zisch(3600,1.1,.07);H(95,'sawtooth',.02,1.4,.02,0,null,400);break;case'panto':this.zisch(1400,.5,.10);H(82,'sawtooth',.05,2.3,.035,.1,112,420);this.tick(140,.12);break;case'luft':this.zisch(2600,.7,.16);break;case'sand':this.zisch(3200,1.6,.06);break;case'relais':H(1900,'square',.001,.03,.03);break;
     // Blinkrelais: Anker zieht an und fällt ab

@@ -70,9 +70,11 @@ export class Stadtverkehr{
   // steht hier dicht voraus ein Auto?
   blockiert(x,z,h,L){const fx=sin(h),fz=-cos(h);for(const k of this.l){if(k.x===undefined||k.st==='park')continue;const dx=k.x-x,dz=k.z-z,l=dx*fx+dz*fz;if(l>0&&l<(L+k.L)/2+3.5&&abs(dx*cos(h)+dz*sin(h))<1.6)return true}return false}
   step(dt,f){this.f=f;this.fremde(f);this.t+=dt;this._n-=dt;if(this._n<=0){this._n=.6;this.setzen(!this._erst);this._erst=1}const H=this.l,X=this.fremd||[],o={};
+    // Zwei fahrende Autos ineinander: das hintere wartet. Bleibt es dabei, verschwindet das weiter entfernte aus dem Verkehr
+    this._e=(this._e||0)-dt;if(this._e<=0){this._e=.2;const F=H.filter(q=>q.st==='fahrt'&&q.x!==undefined);for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++){const a=F[i],b=F[j],dx=b.x-a.x,dz=b.z-a.z;if(dx*dx+dz*dz>5.3)continue;const h=dx*sin(a.h)-dz*cos(a.h)>0?a:b;h.wart=.35;h.eng=(h.eng||0)+.2;if(h.eng>1){const e=q=>hypot(q.x-this.auge.x,q.z-this.auge.z),w=e(a)>e(b)?a:b;w.weg=1}}for(const q of F)if(!(q.wart>0))q.eng=0;for(let i=H.length-1;i>=0;i--)if(H[i].weg&&H[i].st==='fahrt')H.splice(i,1)}
     for(const q of H){if(q.st==='park'){q.warte-=dt;q.v=0;q.a=-1;q.bl=0;if(q.warte<0){// frei zum Ausparken?
           const hx=sin(q.h),hz=-cos(q.h);const zuEng=H.some(k=>k!==q&&k.st==='fahrt'&&(()=>{const dx=k.x-q.x,dz=k.z-q.z,l=dx*hx+dz*hz,s=abs(dx*hz*-1+dz*hx);return s<5&&l>-26&&l<9})());if(zuEng||!this.los(q,q.e,q.s,q.r))q.warte=2+rd()*4;else{q.vonPark=1;q.dq=0}}continue}
-      const W=q.W;this.ort(q,q.p,o);const fx=sin(o.h),fz=-cos(o.h);let gap=200,vl=20;
+      if(q.wart>0){q.wart-=dt;q.v=0;q.a=0;continue}const W=q.W;this.ort(q,q.p,o);const fx=sin(o.h),fz=-cos(o.h);let gap=200,vl=20;
       const seh=(x,z,h,L,v,breit=1.55)=>{const dx=x-q.x,dz=z-q.z,l=dx*fx+dz*fz,s=abs(dx*cos(o.h)+dz*sin(o.h));if(l<0||l>34)return;const g=l-(L+q.L)/2;if(g>-1.5&&g<gap&&(s<breit)&&(h===null||cos(h-o.h)>.3)){gap=max(0,g);vl=v}};
       // an geparkten Autos links vorbei, bei Gegenverkehr wartet einer
       let soll=0;const nb=(x,z,L)=>{const dx=x-q.x,dz=z-q.z,l=dx*fx+dz*fz;if(l<-5.5||l>17||q.Z.art==='park'&&W.l-q.p<l-3)return;const s=dx*cos(o.h)+dz*sin(o.h)-(q.sl||0);if(s<-.9||s>2.05)return;const n=2.05-s;if(n>soll)soll=n;if(l>0&&n-(q.sl||0)>.55){const g=l-(L+q.L)/2-1.2;if(g<gap&&g>-1){gap=max(0,g);vl=q.v>3?2.2:1.2}}};if(!(q.vonPark&&q.p<5)){for(const k of H)if(k!==q&&k.st==='park')nb(k.x,k.z,k.L);if(this.o.park)for(const k of this.o.park(q.x,q.z))nb(k[0],k[1],4.6)}

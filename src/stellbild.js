@@ -5,11 +5,11 @@ const C={tisch:'#c5ccc0',fuge:'#b3bbae',band:'#22282a',aus:'#5d676a',fs:'#ffe9a0
 export const LEGENDE=[['aus','frei'],['fs','Fahrstraße'],['bel','besetzt'],['sperr','gesperrt'],['falsch','Freimeldung gestört']].map(([k,t])=>[C[k],t]);
 export class Stellbild{
   constructor(R){this.R=R;const o=this.sch={};// Schleifen: gemeinsames Gleis am Ende von d und am Anfang von -d
-    for(const d of[1,-1]){const A=R.gl[d],B=R.gl[-d],sE=d>0?R.JE:R.J0,uE=A.q(sE),uA=B.q(sE);o[d]={uE,uA,L:R.wende[d]+uA-uE}}
+    for(const d of[1,-1]){const A=R.gl[d],B=R.gl[-d],sE=d>0?R.JE:R.J0,uE=A.q(sE),uA=B.q(sE);o[d]={uE,uA,L:d>0&&R.stumpf?0:R.wende[d]+uA-uE}}
     // Nebengleise einmalig auf Streckenmeter und Querabstand abbilden
-    this.neb=R.netz.map((n,i)=>{const P=[];for(let k=0;k<n.p.length;k++){const p=n.p[k],q=R.nah(p[0],p[1],160);if(!q)continue;const L=R.lokal(p[0],p[1],q.i,40);if(abs(L.o)>150)continue;P.push([L.s,L.o])}return{i,t:n.t,P}}).filter(n=>n.P.length>1&&n.i!==46&&n.i!==47)}
+    this.neb=R.netz.map((n,i)=>{const P=[];if(n.art==='bhof')return{i,t:1,P};for(let k=0;k<n.p.length;k++){const p=n.p[k],q=R.nah(p[0],p[1],160);if(!q)continue;const L=R.lokal(p[0],p[1],q.i,40);if(abs(L.o)>150)continue;P.push([L.s,L.o])}return{i,t:n.t,P}}).filter(n=>n.P.length>1&&(R.linie!=='1'||n.i!==46&&n.i!==47))}
   // Bildschirmlage eines Gleispunkts
-  lage(d,u){const R=this.R,G=R.gl[d],E=this.sch[d],A=this.sch[-d];let s,q=d*this.D;if(u>E.uE&&E.L>0){const p=cl((u-E.uE)/E.L,0,1);return this.bogen(d,p)}if(u<A.uA){const p=cl((u+R.wende[-d]-A.uE)/A.L,0,1);return this.bogen(-d,p)}return this.xy(G.S(u),q)}
+  lage(d,u){const R=this.R,G=R.gl[d],E=this.sch[d],A=this.sch[-d];let s,q=d*this.D;if(u>E.uE&&E.L>0){const p=cl((u-E.uE)/E.L,0,1);return this.bogen(d,p)}if(u<A.uA&&A.L>0){const p=cl((u+R.wende[-d]-A.uE)/A.L,0,1);return this.bogen(-d,p)}return this.xy(G.S(u),q)}
   bogen(d,p){const s=d>0?this.R.JE:this.R.J0,b=(this.LZ*46/this.W);const[x,y]=this.xy(s,0);return[x+d*sin(p*PI)*46,y+d*this.D*cos(p*PI)]}
   xy(s,q){const z=cl(floor((s-this.a0)/this.LZ),0,this.Z-1);return[this.r+(s-this.a0-z*this.LZ)/this.LZ*this.W,this.h0+this.hz*(z+.5)+q]}
   male(g,W,H,S,o={}){this.r=26;this.W=W-52;this.h0=0;const R=this.R;this.D=15;const tot0=R.J0-210,tot1=R.JE+210;if(o.von!=null){this.Z=1;this.a0=o.von;this.LZ=o.weite;this.D=22}else{this.Z=4;this.a0=tot0;this.LZ=(tot1-tot0)/4}this.hz=H/this.Z;const D=this.D,gross=this.Z===1,T=[],Bl=[];this.T=T;

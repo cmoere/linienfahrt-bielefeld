@@ -1,5 +1,5 @@
 // Fahrwege abseits des Regelgleises: Zufahrten und Abzweige anderer Linien, Wendeanlagen, Gleiswechsel. Alle Wege folgen den Gleisen aus dem Datensatz.
-import {LN} from './linie.js';import {clamp,lerp} from './route.js';
+import {bhPunkte,BHWEG} from './linie4.js';import {LN} from './linie.js';import {clamp,lerp} from './route.js';
 const {sin,cos,atan2,hypot,min,max,abs,round,floor,PI}=Math;
 const wrap=a=>atan2(sin(a),cos(a));
 const glatt=(A,r,a=0,b=A.length)=>{const B=Float64Array.from(A);for(let i=a;i<b;i++){let s=0,n=0;const q=min(r,i,A.length-1-i);for(let k=-q;k<=q;k++){s+=B[i+k];n++}A[i]=s/n}return A};
@@ -28,8 +28,13 @@ export function linienwege(R){if(R._lw)return R._lw;const w=(d,a,b)=>R.weichen.f
     // Zufahrt und Abzweig zu einem Weg verbinden
     const n=B.n;for(const q of['x','z','y','s','lim','t','h','k'])for(let i=0;i<min(e.u+10,n);i++)B[q][i]=A[q][i];B.ua=A.ua;B.uj=round(e.u);B.kon=[...A.kon,...B.kon];o[k]={d,G:B,halte,ziel,ein:e,aus:a,linie:k[0]}};
   const Q=LN.off;
+  const ein=(k,d,e,L=560)=>{if(e){const G=umweg(R,d,{u:e.u,vorn:zu(d,e,L),tempo:30});for(let i=max(0,round(e.u)-70);i<round(e.u);i++)G.lim[i]=15;o[k]={d,G,ein:e,sk:1,linie:LN.id}}},aus=(k,d,a,L=560)=>{if(a){const G=umweg(R,d,{u:a.u,hinten:ab(d,a,L),tempo:15});for(let i=round(a.u)+80;i<G.n;i++)G.lim[i]=30;o[k]={d,G,aus:a,sk:1,linie:LN.id==='1'?'2':LN.id}}};
+  if(R.linie==='3'||R.linie==='4'){// Fahrwelt der Linien 3 und 4: die eigene Linie kommt vor dem Jahnplatz dazu, Linien 1 und 2 zweigen hinter dem Rathaus ab, die jeweils andere Linie an der August-Bebel-Straße
+    const L=R.linie,X=L==='3'?'4':'3',a1=w(1,3930,3990),z1=w(1,4500,4530),a2=w(-1,7200+Q,7240+Q),z2=w(-1,8210+Q,8260+Q),n=R.netz.length,nah=(d,p)=>{const G=R.gl[d];let m=1e9,b=0;for(let u=0;u<G.n;u++){const e=(G.x[u]-p[0])**2+(G.z[u]-p[1])**2;if(e<m){m=e;b=u}}return{u:b}};
+    ein(L+'S',1,a1);aus(L+'N',-1,z2);const zg=nah(1,R.netz[n-2].p[0]),zr=nah(-1,R.netz[n-1].p[0]);bau(X+'S',1,a1,zg,['Jahnplatz','Rathaus'],X==='3'?'Dürkopp Tor 6':'Stieghorst',230,235);bau(X+'N',-1,zr,z2,['Rathaus','Jahnplatz'],X==='3'?'Babenhausen Süd':'Lohmannshof',235,400);
+    for(const[l,z,r,m]of[['1','Senne','Schildesche'],['2','Sieker','Altenhagen',1]]){bau(l+'S',1,{u:3640,haupt:1},z1,['Jahnplatz','Rathaus'],z,230,560);bau(l+'N',-1,a2,{u:8130+Q,haupt:1},['Rathaus','Jahnplatz'],r,560,230)}
+    for(const k of[X+'N'])if(o[k])o[k].m0=0;for(const k of['2S','2N'])if(o[k])o[k].m0=1;return R._lw=o}
   bau('3S',1,w(1,3930,3990),w(1,4500,4530),['Jahnplatz','Rathaus'],'Dürkopp Tor 6',230,400);bau('3N',-1,w(-1,7200+Q,7240+Q),w(-1,8210+Q,8260+Q),['Rathaus','Jahnplatz','Hauptbahnhof'],'Babenhausen Süd',400);
-  const ein=(k,d,e,L=560)=>{if(e){const G=umweg(R,d,{u:e.u,vorn:zu(d,e,L),tempo:30});for(let i=max(0,round(e.u)-70);i<round(e.u);i++)G.lim[i]=15;o[k]={d,G,ein:e,sk:1,linie:LN.id}}},aus=(k,d,a,L=560)=>{if(a){const G=umweg(R,d,{u:a.u,hinten:ab(d,a,L),tempo:15});for(let i=round(a.u)+80;i<G.n;i++)G.lim[i]=30;o[k]={d,G,aus:a,sk:1,linie:'2'}}};
   if(R.linie==='2'){// Fahrwelt der Linie 2: Linie 2 kommt vor dem Hauptbahnhof dazu, Linie 1 läuft bis zum Gleisdreieck mit
     ein('2S',1,w(1,3150,3210),230);aus('2N',-1,w(-1,8500+Q,8560+Q),230);
     bau('1S',1,{u:3010,haupt:1},w(1,4980,5030),['Hauptbahnhof','Jahnplatz','Rathaus','Landgericht'],'Senne',230,560);bau('1N',-1,w(-1,6700+Q,6750+Q),{u:8640+Q,haupt:1},['Landgericht','Rathaus','Jahnplatz','Hauptbahnhof'],'Schildesche',560,230)}
@@ -65,6 +70,15 @@ export function wende(R,id,L){const D=WENDEN.find(w=>w.id===id);if(!D)return nul
   return R._we[key]={...D,hin,uHalt,rueck,uStart,wei,versatz:m,anRichtung:an,abRichtung:ab}}
 
 // Betriebslagen mit gesperrter Strecke: nur an vorhandenen Wendestellen. Ohne Wendegleis fahren dort Ersatzbusse.
+// Ausrücken aus dem Betriebshof Sieker auf das Gleis Richtung Innenstadt. Die Fahrt beginnt in Halle 5, der Weg liegt vor dem Anfang des Streckengleises,
+// deshalb sind die Gleismeter dort negativ. Gleislage aus Stadtplan und Luftbild, Fahrweg aus den Gleisen abgeleitet
+export function ausrueck(R,L){if(!R.hof)return null;if(R._aus)return{...R._aus,uStart:R._aus.a+min(70,L+3)};const P=bhPunkte(BHWEG.aus),G=R.gl[-1],z=P[P.length-1];let u=0,m=1e9;for(let v=0;v<min(700,G.n);v++){const e=hypot(G.x[v]-z[0],G.z[v]-z[1]);if(e<m){m=e;u=v}}const l=Math.ceil(len(P)),off=max(0,l-u+8);
+  const X={n:G.n+off,q:s=>G.q(s)+off};for(const k of['x','z','y','s','lim','h','k','t']){const A=X[k]=new(G[k].constructor)(G.n+off);A.set(Array.from(G[k]).slice(0,G.n),off);A.fill(G[k][0],0,off)}const R2=Object.create(R);R2.gl={1:R.gl[1],[-1]:X};const W=umweg(R2,-1,{u:u+off,vorn:P,tempo:15}),smax=R.len-2;
+  const V={...W,n:W.n-off,off,hof:1,uj:u,ua:W.ua-off,ub:null,at:(v,o={})=>{W.at(v+off,o);return o},neben:(v,q,y,o)=>W.neben(v+off,q,y,o),S:v=>min(smax,W.S(v+off)),q:s=>G.q(s),steig:v=>W.steig(v+off),kon:W.kon.map(([i,e,b])=>[i-off,e,e<0?b-off:b])};
+  R._aus={id:'HOF',name:'Betriebshof Sieker',art:'hof',an:1,anRichtung:1,abRichtung:-1,rueck:V,a:V.ua,wei:[null,null],hin:null};return ausrueck(R,L)}
+export const SZENEN2=[
+  {id:'regel',name:'Regelbetrieb',text:'Alle Züge fahren nach Fahrplan.'},
+  {id:'hof',name:'Ausrücken aus dem Betriebshof Sieker',hof:1,text:'Du startest in der Halle, das Tor öffnet von selbst. Hinter dem Tor geht es über das Westgleis auf die Strecke, der erste Halt mit Fahrgästen ist Prießallee.'}];
 export const SZENEN=[
   {id:'regel',name:'Regelbetrieb',text:'Alle Züge fahren zwischen Schildesche und Senne.'},
   {id:'tunnel',name:'Tunnel gesperrt',w:'NWN',text:'Züge pendeln zwischen Senne und Landgericht und wenden am Niederwall. Nördlich fahren Ersatzbusse, weil es zwischen Schildesche und Tunnel kein Wendegleis für Züge aus dem Norden gibt.',sev:['Landgericht','Schildesche']},

@@ -1,6 +1,6 @@
 // Haltestellen: moBiel GmbH / Stadt Bielefeld Open Data, CC BY 4.0
 // Name|Breite|Länge|U=unterirdisch ; Abschnitt zum nächsten Halt: Streckenart+Umgebung
-import {L1} from './linie1.js';import {daten2} from './linie2.js';
+import {L1} from './linie1.js';import {daten2} from './linie2.js';import {daten34} from './linie4.js';
 const T = {
 hbf:'Hauptbahnhof|52.0284594|8.5331636|U', jp:'Jahnplatz|52.0234936|8.5335211|U', rat:'Rathaus|52.0204036|8.5344864',
 bjp:'Jahnplatz|52.0236500|8.5328000', bhbf:'Hauptbahnhof|52.0288000|8.5318000',
@@ -46,6 +46,6 @@ export const LINIEN = RAW.map(L=>{
   return {...L,stops,segs};
 });
 
-// Fahrbare Linien: Linie 1 ganz, Linie 2 zwischen Hauptbahnhof und Sieker (weiter nach Altenhagen ist nicht gebaut)
-let F2=null;
-export function fahrLinie(id){const L=LINIEN.find(l=>l.id===String(id));if(L.id!=='2')return L;if(F2)return F2;const D=daten2(L1);return F2={...L,ganz:L,teil:1,l1:D,segs:[],stops:D.halte.map(h=>{const p=D.gl[1][Math.round((h[1][0]+h[1][1])/4)];return{name:h.name,x:p[0],z:p[1],u:/^Hauptb|^Jahnpl/.test(h.name)}})}}
+// Fahrbare Linien: Linie 1 ganz, Linie 2 zwischen Hauptbahnhof und Sieker, Linie 3 zwischen Jahnplatz und Dürkopp Tor 6, Linie 4 zwischen Jahnplatz und Stieghorst. Die nördlichen Äste der Linien 2 bis 4 sind nicht gebaut
+const FL={};
+export function fahrLinie(id){const L=LINIEN.find(l=>l.id===String(id));if(L.id==='1')return L;if(FL[L.id])return FL[L.id];const D=L.id==='2'?daten2(L1):daten34(L.id,L1);return FL[L.id]={...L,ganz:L,teil:1,l1:D,segs:[],stops:D.halte.map(h=>{const p=D.gl[1][Math.round((h[1][0]+h[1][1])/4)];return{name:h.name,x:p[0],z:p[1],u:/^Hauptb|^Jahnpl/.test(h.name)}})}}

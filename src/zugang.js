@@ -15,7 +15,7 @@ export function plan(welt){if(welt._zug)return welt._zug;const R=welt.R,o={orte:
   const flaeche=(f,y0,y1=y0)=>o.flaechen.push({f,y0,y1});
   const HA=welt.hallen();
   // ---------- Hauptbahnhof
-  {const h=HA.find(h=>h.st.name==='Hauptbahnhof'&&h.d<0),h3=HA.find(h=>h.st.name==='Hauptbahnhof'&&h.d>0),st=h.st,G=R.gl[-1],s=st.p[-1].seite,um=(st.p[-1].a+st.p[-1].e)/2,M=hbfMass(R,G,s,h.u0,h.u1),oM=G.at(um,{}),N=[];
+  if(HA.some(h=>h.st.name==='Hauptbahnhof')){const h=HA.find(h=>h.st.name==='Hauptbahnhof'&&h.d<0),h3=HA.find(h=>h.st.name==='Hauptbahnhof'&&h.d>0),st=h.st,G=R.gl[-1],s=st.p[-1].seite,um=(st.p[-1].a+st.p[-1].e)/2,M=hbfMass(R,G,s,h.u0,h.u1),oM=G.at(um,{}),N=[];
     const A=G.neben(um,s*M.GW(um)+s*.12,0),Mu=[30.6,-557.4],hh=zu([A.x,A.z],Mu),L=hypot(Mu[0]-A.x,Mu[1]-A.z),yf=oM.y+5.42,yg=R.boden(...Mu)+.03,u1=21,b=3.6;const f=feld(A.x,A.z,hh,L,-b,b),st0=(yg-yf)/(L-u1);
     // Treppe von Ebene −3 auf den westlichen Bahnsteig der Ebene −2
     const G1=R.gl[1],p1=st.p[1],s1=p1.seite;let best=null;const quer=(G,q,X,Z,u0,u1)=>{let c=null,mm=1e9;for(let v=u0;v<=u1;v+=.5){const w=G.at(v,{}),d=abs((X-w.x)*sin(w.h)-(Z-w.z)*cos(w.h));if(d<mm&&hypot(X-w.x,Z-w.z)<18){mm=d;c=[v,((X-w.x)*cos(w.h)+(Z-w.z)*sin(w.h))*q]}}return c};const lt3=round(4.52/.165)*.29;

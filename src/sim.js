@@ -74,9 +74,11 @@ export class Fahrt{
   abzug(n,art,text){this.pkt.sicher=max(0,this.pkt.sicher-n);this.log.push({zeit:this.zeit,text,n});this.msg(text,'fehler')}
   // ---- Schritt
   step(dt){if(this.fertig)return;this.t+=dt;this.zeit+=dt;if(this.autopilot)this.auto(dt);
-    const zu=this.tR.auf<.02&&this.tL.auf<.02&&!this.tR.ziel&&!this.tL.ziel;const v0=this.v,F=this.F,R=this.R;const g=9.81*this.Hang();
+    const zu=this.tR.auf<.02&&this.tL.auf<.02&&!this.tR.ziel&&!this.tL.ziel&&!(this.tR.tf>0)&&!(this.tL.tf>0);const v0=this.v,F=this.F,R=this.R;const g=9.81*this.Hang();
     // Türen
-    for(const T of[this.tR,this.tL]){if(T.ziel)T.auf=min(1,T.auf+dt/1.6);else if(T.warnt>0)T.warnt-=dt;else if(T.auf>0){T.auf=max(0,T.auf-dt/1.9);if(T.auf===0)this.e('ton',{n:'tuerdicht'})}}
+    {const h=this.halte[this.idx];this.trittN=!!(this.amHalt&&h&&h.st&&h.st.fb)}
+    for(const T of[this.tR,this.tL]){/* Halt auf der Fahrbahn: erst Trittstufe aus, dann Türen auf, beim Schließen umgekehrt */const tn=this.trittN&&(T.ziel||T.auf>0);if(tn&&!(T.tf>=1)){if(!T.tf)this.e('ton',{n:'tritt'});T.tf=min(1,(T.tf||0)+dt/1.3)}else if(!tn&&T.tf>0&&!T.ziel&&T.auf===0){if(T.tf===1)this.e('ton',{n:'tritt'});T.tf=max(0,T.tf-dt/1.3)}
+      if(T.ziel){if(!tn||T.tf>=1)T.auf=min(1,T.auf+dt/1.6)}else if(T.warnt>0)T.warnt-=dt;else if(T.auf>0){T.auf=max(0,T.auf-dt/1.9);if(T.auf===0)this.e('ton',{n:'tuerdicht'})}}
     // Beschleunigung
     const V=abs(this.v);let soll;const lim=F.vmax/3.6;const fr=this.zugkraft(V);
     if(this.bahn){if(this.not||this.zwang)soll=-2.7;else if(this.lever>0&&zu&&!this.feder)soll=this.lever*fr*(V>lim?0:1);else if(this.lever<0){soll=this.lever*this.bmax;/* kurz vor dem Stand lässt die Bremse nach, sonst ruckt der Zug beim Anhalten */if(V<.8&&this.lever>-.95&&this.kraft<-.4&&g>-.25)soll*=.55+.45*V/.8}else soll=0;if(this.lever>0&&!zu&&V<.2&&!this._tz){this._tz=1;this.msg('Fahrsperre: erst Türen schließen (T)','warn')}if(this.lever<=0)this._tz=0;}
@@ -90,7 +92,7 @@ export class Fahrt{
     if(this.feder){v=abs(v)<.5?0:v-sign(v)*2*dt}if(v===0&&this.zwang&&this.v===0){this.zwang.t-=dt;if(this.zwang.t<0){this.zwang=null;this.not=0;this.lever=0;this.msg('Zwangsbremsung quittiert, Weiterfahrt möglich')}}
     this.v=v;this.a=lerp(this.a,(v-v0)/dt,min(1,dt*6));this.km+=abs(v)*dt;
     if(this.bahn)this.uF+=v*dt;else this.busBewegung(dt);
-    this.uF=clamp(this.uF,F.L*.3,this.uE-1);
+    this.uF=clamp(this.uF,this.G&&this.G.hof?this.G.ua+F.L:F.L*.3,this.uE-1);
     this.komfort(dt);this.signale(dt);this.haltLogik(dt,zu);this.fahrgaeste(dt);this.verkehr(dt);this.ueberwachung(dt);this.blitz+=dt;this.blinkerUp();
   }
   busBewegung(dt){const F=this.F,R=this.R;const V=abs(this.v);const ma=min(.80,atan2(F.wb*4.2,max(4,this.v*this.v)));const z=clamp(this.steer,-1,1)*ma;const rate=(this.autopilot?1.6:.95)*(V>12?.7:1);this.lw=(this.lw||0);this.lw+=clamp(z-this.lw,-rate*dt,rate*dt);const l0=this.latH;const om=this.v/F.wb*tan(this.lw);this.h+=om*dt;this.x+=sin(this.h)*this.v*dt;this.z-=cos(this.h)*this.v*dt;this.ay=this.v*om;
@@ -128,11 +130,15 @@ export class Fahrt{
             const T=this.r();A.push({u,dir,v:9*this.r()+3,f:.88+this.r()*.2,typ:T<.50?0:T<.80?1:T<.90?2:T<.95?8:7,L:T<.50?4.2:T<.80?4.75:T<.90?5.4:T<.95?7.2:12,col:floor(this.r()*9),id:this._id=(this._id||0)+1,lat:0,sp:this.r()<.45?1:0})}}}
     // Halt auf der Fahrbahn: Autos warten hinter der Bahn, solange ein- und ausgestiegen wird
     const FB=[];if(this.bahn&&R.stops.some(s=>s.fb)){const h=this.halte[this.idx];if(h&&h.st&&h.st.fb&&(this.amHalt||h.u-this.uF<26&&h.u>this.uF-3&&this.v<7))FB.push({dir:1,u:this.uF-this.F.L});for(const k of this.ki||[]){if(k.G||!(k.halt||k.v<5&&k.tuer>.02))continue;const st=R.stops.find(s=>s.fb&&k.u>s.p[k.d].a-9&&k.u<s.p[k.d].e+6);if(st&&(k.tuer>.02||k.halt))FB.push({dir:k.d===this.dir?1:-1,u:this.U(R.gl[k.d].S(max(1,k.u-(k.L||54))))})}}
+    for(const z of R.zi||[]){let an=0;const p=z.st.p[z.d];if(z.d===this.dir&&this.bahn){const h=this.halte[this.idx];if(h&&h.st===z.st&&this.uF>z.u0-75&&this.G===this.G0)an=1}
+      for(const k of this.ki||[])if(!an&&!k.G&&k.d===z.d&&k.u>z.u0-65&&k.u<p.e+8&&(k.halt||k.tuer>.02||k.u<p.e-9))an=1;z.t+=dt;if(z.ph==='gruen'){if(an&&z.t>4){z.ph='gelb';z.t=0}}else if(z.ph==='gelb'){if(z.t>3){z.ph='rot';z.t=0}}else if(z.ph==='rot'){if(an)z.t=0;else if(z.t>1.5){z.ph='rotgelb';z.t=0}}else if(z.t>1){z.ph='gruen';z.t=0}
+      z.v=this.U(R.gl[z.d].S(max(1,z.u0)));z.dc=z.d===this.dir?1:-1}
     for(const q of A){const dirc=q.dir;if(KO&&this.biege(q,dt,KO))continue;let gap=200,vl=20;for(const o of A){if(o===q||o.dir!==dirc||o.bog&&o.bog.aus&&o.p>9)continue;const d=(o.u-q.u)*dirc-(o.L+q.L)/2;if(d>-1&&d<gap){gap=d;vl=o.v}}if(this.eins){const g=this.eins.hinter(q);if(g&&g[0]<gap)[gap,vl]=g}
       if(!this.bahn&&dirc>0){const im=R.lane[this.i0]-this.lat>-1.6||abs(this.kurs)>.12;const steht=this.lat>R.lane[this.i0]+1.6&&this.amHalt&&this.bl!==-1;const d=(this.uF-this.F.L)-(q.u+q.L/2);if(d>-1.6&&d<gap&&!steht){gap=max(0,d);vl=max(0,this.v)}}
       if(!this.bahn&&dirc<0)for(const c of this.ecken){const d=q.u-q.L/2-c-17;if(d>-3&&d<gap&&me>c-34&&me<c+24+this.F.L){gap=max(0,d);vl=0}}
       if(!this.bahn&&dirc<0&&this.lat<.2){const d=(q.u-q.L/2)-this.uF;if(d>-3&&d<gap){gap=max(0,d);vl=0}}
       for(const h of FB)if(h.dir===dirc){const d=(h.u-q.u)*dirc-q.L/2-1.6;if(d>-1.4&&d<gap){gap=max(0,d);vl=0}}
+      for(const z of R.zi||[])if(z.dc===dirc&&(z.ph==='rot'||z.ph==='gelb')){const d=(z.v-q.u)*dirc-q.L/2-.6;if(d>-1.2&&d<gap&&(z.ph==='rot'&&d>q.v*q.v/12-.5||d>q.v*1.4)){gap=max(0,d);vl=0}}
       if(this.fuss){const i=R.ix(this.S(q.u)),sw=R.spur(i,this.dir*q.dir);if(sw!=null&&abs(this.fuss.q-sw)<1.9){const d=(this.fuss.u-q.u)*dirc-q.L/2-1.2;if(d>-1&&d<gap){gap=max(0,d);vl=0}}}
       for(const s of this.sig){if(s.art!=='ampel'||s.bue)continue;const line=dirc>0?s.u:2*s.uk-s.u;const d=(line-q.u)*dirc-q.L/2;const rot=s.anl?s.anl.quer==='gruen'||s.anl.quer==='rotgelb':this.bahn?s.ph==='rot':s.ph!=='gruen';if(d>-1.5&&d<gap&&rot&&(d>q.v*1.2||q.v<3)){gap=d;vl=0}}
       if(q.sev){const h=q.sev.H[q.i];if(q.hl){q.v=0;q.a=0;q.th+=dt;q.rl=min(1.3,(q.rl||0)+dt*.5);if(q.th>(q.i?13:16)&&this.zeit>=h.ab+(q.i?0:q.sev.v)&&q.i<q.sev.H.length-1||q.th>26&&q.i===q.sev.H.length-1){if(q.i<q.sev.H.length-1)q.sev.v=max(0,this.zeit-h.ab);q.hl=0;q.i++;q.gast=0}continue}if(h){const d=(this.U(h.s)-q.u)*dirc;if(d<.8&&q.v<.5){q.hl=1;q.th=0;q.v=0;continue}if(d>-3&&d<gap){gap=max(0,d)+1.6;vl=0}}}
@@ -168,11 +174,11 @@ export class Fahrt{
   auto(dt){const h=this.halte[this.idx],F=this.F,R=this.R;if(!h)return;this.wach=0;if(this.zwang)return;this.not=0;
     if(this.amHalt){this.lever=-.5;this.gas=0;this.brems=.4;if(abs(this.v)<.05){if(!h.ang||(!this.T.ziel&&this.T.auf===0&&!h._zu)){if(this.idx===0&&h._zu!==1&&this.T.ziel){}else if(!this.T.ziel)this.tueroffen()}
         const fertig=!this.fgWarte&&!(this.eins&&this.eins.arbeitet)&&(h.aus||0)<=0&&(h.warten<=0||this.anBord>=F.cap);if(this.T.ziel&&this.T.auf>=1&&fertig&&this.zeit>=h.ab-3&&this.idx<this.halte.length-1){h._zu=1;this.schliessen()}
-        if(!this.T.ziel&&this.T.auf===0&&h._zu){if(!this.bahn){this.bl=-1;this._bz=this.uF;if(R.lane[this.i0]+1<this.lat&&this.autos.some(q=>q.dir>0&&q.u>this.uF-F.L-1&&q.u<this.uF+5))return}this.feder=false}else return;}}
+        if(!this.T.ziel&&this.T.auf===0&&!(this.T.tf>0)&&h._zu){if(!this.bahn){this.bl=-1;this._bz=this.uF;if(R.lane[this.i0]+1<this.lat&&this.autos.some(q=>q.dir>0&&q.u>this.uF-F.L-1&&q.u<this.uF+5))return}this.feder=false}else return;}}
     if(!this.bahn&&!this.amHalt){if(this.bl===-1&&this.uF-this._bz>22)this.bl=0;if(h&&!h.ohne&&h.u-this.uF<70)this.bl=1;}else if(!this.bahn&&this.amHalt&&this.T.ziel)this.bl=0;
     if(h&&!this.amHalt&&this.v<.05&&h.u-this.uF<-.3&&!h.ohne&&this.t-(this._ueb||0)>20){this._ueb=this.t;h.ohne=true}
     const B=this.bahn?.85:1.15;let vz=99;const hs=h._zu?this.halte[this.idx+1]:h;const vis=max(60,this.v*this.v/(2*B)+45);for(let d=0;d<vis;d+=4){const l=(this.bahn&&d===0?this.limit():this.grenze(this.uF+d))/3.6-.6;vz=min(vz,sqrt(l*l+2*B*max(0,d-3)))}
-    const halt=(d,e=.15)=>{d-=this.bahn?min(1.6,this.v*.42):.0;vz=min(vz,d<=e?0:sqrt(2*B*.8*max(0,d-e)))};if(hs&&!hs.ohne)halt(hs.u-this.uF);if(this.eins&&this.eins.halt!==null)halt(this.eins.halt-this.uF-2);for(const q of this.sig){if(q.vorbei||q.okd)continue;const d=q.u-this.uF-1.5;if(d>-1&&d<290&&q.ph!=='gruen'&&!(q.ph==='gelb'&&d<this.v*1.5))halt(d,.6)}
+    const halt=(d,e=.15)=>{d-=this.bahn?min(1.6,this.v*.42):.0;vz=min(vz,d<=e?0:sqrt(2*B*.8*max(0,d-e)))};if(hs&&!hs.ohne)halt(hs.u-this.uF);if(this.torD!=null&&this.torD<40)halt(this.torD-2.5);if(this.eins&&this.eins.halt!==null)halt(this.eins.halt-this.uF-2);for(const q of this.sig){if(q.vorbei||q.okd)continue;const d=q.u-this.uF-1.5;if(d>-1&&d<290&&q.ph!=='gruen'&&!(q.ph==='gelb'&&d<this.v*1.5))halt(d,.6)}
     if(this.bahn){for(const q of this.stoer){const d=q.u-q.L/2-this.uF-4;if(d>0&&d<200&&q.lat<R.tz[R.ix(this.S(q.u))]+.6){halt(d);if(d<70&&!q.geklingelt)this.taste('klingel')}}}
     else for(const q of this.autos)if(q.dir>0&&abs(R.lane[R.ix(this.S(q.u))]-this.lat)<2.2){const d=q.u-q.L/2-this.uF-3;if(d>-3&&d<120)vz=min(vz,sqrt(max(0,q.v*q.v+2*B*d)))}
     const e=vz-this.v;if(this.bahn){const z=clamp(e*.9,-1,1);this.lever=vz===0?-.8:z;if(this.v<.3&&vz>.3)this.lever=max(.35,z);if(this.lever>0)this.feder=false}

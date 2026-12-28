@@ -32,7 +32,7 @@ export class Einsaetze{
     for(const z of this.zuege){let g=300,vl=20;for(const o of this.zuege){if(o===z||o.dir!==z.dir)continue;const d=(o.u-z.u)*z.dir-(o.L+z.L)/2;if(d>-1&&d<g){g=d;vl=o.v}}
       const nah=f.autos.some(q=>q.dir===z.dir&&(q.u-z.u)*z.dir>-9&&(q.u-z.u)*z.dir<34);const gg=f.autos.some(q=>q.dir!==z.dir&&(q.u-z.u)*z.dir>-4&&(q.u-z.u)*z.dir<45);
       // neben der Bahn ist kein Platz zum Ausscheren; solange die Gasse zu eng ist, dahinter bleiben (Versatz in Metern)
-      const nb=z.dir>0?z.u>f.uF-f.F.L-22&&z.u<f.uF+12:!!(f.ki||[]).some(k=>k.d!==f.dir&&abs((k.d===f.dir?k.u:f.R.gl[f.dir].n-k.u)-z.u)<60);z.eng=nb&&nah;{const zr=nah?(nb?-.35:-1.3):0,m=(.1+min(1,z.v/3)*1.3)*dt;z.rl+=clamp(zr-z.rl,-m,m)}
+      const nb=z.dir>0?z.u>f.uF-f.F.L-22&&z.u<f.uF+12:!!(f.ki||[]).some(k=>k.d!==f.dir&&abs((k.d===f.dir?k.u:f.R.gl[f.dir].n-k.u)-z.u)<60);z.eng=nb&&nah;{let zr=nah?(nb?-.35:-1.3):0;/* neben einem Auto nicht wieder einscheren */for(const q of f.autos)if(q.dir===z.dir&&abs(q.u-z.u)<(q.L+z.L)/2+.6)zr=min(zr,max(-1.3,(q.rl||0)-1.78));const m=(.1+min(1,z.v/3)*1.3)*dt;z.rl+=clamp(zr-z.rl,-m,m)}
       for(const q of f.autos){if(q.dir!==z.dir)continue;const d=(q.u-z.u)*z.dir-(q.L+z.L)/2;if(d>-1&&d<g&&(q.rl||0)-z.rl<1.88-(d>14?1.2:0)&&d<45){g=max(.4,d-1);vl=q.v}}
       let vz=nah?8.5:gg?12:z.vz;for(const s of f.sig)if(s.art==='ampel'&&!s.bue){const d=(s.uk-z.u)*z.dir;if(d>0&&d<32)vz=min(vz,7.5)}
       const rad=1/max(1e-5,abs(f.Kr(z.u)||0));vz=min(vz,max(4,(3.2*rad)**.5));const ds=6+z.v*.9+z.v*(z.v-vl)/4;const a=clamp(2.6*(1-(z.v/vz)**4-(ds/max(.5,g))**2),-6,2.6);z.v=max(0,z.v+a*dt);z.u+=z.v*dt*z.dir;z.ph+=dt}

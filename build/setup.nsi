@@ -3,7 +3,7 @@ Unicode true
 !include "x64.nsh"
 !include "WinVer.nsh"
 !include "FileFunc.nsh"
-!define V "2.5.0"
+!define V "2.6.0"
 !define N "Linienfahrt Bielefeld"
 !define K "Software\Microsoft\Windows\CurrentVersion\Uninstall\LinienfahrtBielefeld"
 Name "${N}"
